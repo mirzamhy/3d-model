@@ -1,0 +1,1779 @@
+{
+  "source_file": "C:\\Mirza Personal\\3d-studio-lab\\references\\RobotExpressive.glb",
+  "summary": {
+    "object_count": 32,
+    "mesh_count": 15,
+    "total_vertices": 7256,
+    "total_edges": 8578,
+    "total_faces": 3314,
+    "total_triangles": 3314,
+    "material_count": 3
+  },
+  "bounding_box": {
+    "min": [
+      -1.52069,
+      -1.43801,
+      -1.0
+    ],
+    "max": [
+      1.57876,
+      1.3531,
+      4.02659
+    ],
+    "size": [
+      3.09945,
+      2.79111,
+      5.02659
+    ],
+    "center": [
+      0.02904,
+      -0.04246,
+      1.51329
+    ]
+  },
+  "proportions": {
+    "width_to_height": 0.6166,
+    "depth_to_height": 0.5553,
+    "width_to_depth": 1.1105,
+    "normalized_xyz": [
+      0.6166,
+      0.5553,
+      1.0
+    ]
+  },
+  "materials": [
+    {
+      "name": "Black",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.04624,
+            0.04624,
+            0.04624,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.1,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.9,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Grey",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.37376,
+            0.3713,
+            0.33497,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.1,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.9,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Main",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.59033,
+            0.29131,
+            0.03834,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.1,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.9,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Foot.L",
+      "vertices": 64,
+      "edges": 80,
+      "faces": 32,
+      "triangles": 32,
+      "materials": [
+        "Grey"
+      ],
+      "bbox": {
+        "min": [
+          0.37602,
+          -0.06467,
+          0.00024
+        ],
+        "max": [
+          0.87191,
+          0.88311,
+          0.25039
+        ],
+        "size": [
+          0.49589,
+          0.94778,
+          0.25015
+        ],
+        "center": [
+          0.62397,
+          0.40922,
+          0.12531
+        ]
+      }
+    },
+    {
+      "name": "Torso",
+      "vertices": 1912,
+      "edges": 2261,
+      "faces": 870,
+      "triangles": 870,
+      "materials": [
+        "Grey",
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          -0.76463,
+          -0.67653,
+          0.64973
+        ],
+        "max": [
+          0.7539,
+          0.70731,
+          2.26085
+        ],
+        "size": [
+          1.51853,
+          1.38384,
+          1.61112
+        ],
+        "center": [
+          -0.00537,
+          0.01539,
+          1.45529
+        ]
+      }
+    },
+    {
+      "name": "Head",
+      "vertices": 1742,
+      "edges": 2086,
+      "faces": 810,
+      "triangles": 810,
+      "materials": [
+        "Grey",
+        "Main",
+        "Black"
+      ],
+      "bbox": {
+        "min": [
+          -1.43299,
+          -1.43801,
+          2.12754
+        ],
+        "max": [
+          1.38705,
+          1.3531,
+          4.02659
+        ],
+        "size": [
+          2.82004,
+          2.79111,
+          1.89904
+        ],
+        "center": [
+          -0.02297,
+          -0.04245,
+          3.07706
+        ]
+      }
+    },
+    {
+      "name": "Shoulder.L",
+      "vertices": 232,
+      "edges": 299,
+      "faces": 122,
+      "triangles": 122,
+      "materials": [
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          0.18921,
+          -0.12625,
+          2.78701
+        ],
+        "max": [
+          0.50075,
+          0.13124,
+          3.08637
+        ],
+        "size": [
+          0.31153,
+          0.25749,
+          0.29935
+        ],
+        "center": [
+          0.34498,
+          0.0025,
+          2.93669
+        ]
+      }
+    },
+    {
+      "name": "Arm.L",
+      "vertices": 296,
+      "edges": 310,
+      "faces": 108,
+      "triangles": 108,
+      "materials": [
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          0.19869,
+          -0.30031,
+          2.13475
+        ],
+        "max": [
+          0.79285,
+          0.18771,
+          3.01726
+        ],
+        "size": [
+          0.59416,
+          0.48802,
+          0.88251
+        ],
+        "center": [
+          0.49577,
+          -0.0563,
+          2.57601
+        ]
+      }
+    },
+    {
+      "name": "Shoulder.R",
+      "vertices": 232,
+      "edges": 299,
+      "faces": 122,
+      "triangles": 122,
+      "materials": [
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          -0.53918,
+          -0.12616,
+          2.77771
+        ],
+        "max": [
+          -0.22638,
+          0.13135,
+          3.079
+        ],
+        "size": [
+          0.3128,
+          0.25751,
+          0.30129
+        ],
+        "center": [
+          -0.38278,
+          0.0026,
+          2.92836
+        ]
+      }
+    },
+    {
+      "name": "Arm.R",
+      "vertices": 284,
+      "edges": 301,
+      "faces": 106,
+      "triangles": 106,
+      "materials": [
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          -0.86429,
+          -0.13681,
+          2.12398
+        ],
+        "max": [
+          -0.28918,
+          0.19314,
+          2.92701
+        ],
+        "size": [
+          0.57511,
+          0.32995,
+          0.80303
+        ],
+        "center": [
+          -0.57674,
+          0.02816,
+          2.5255
+        ]
+      }
+    },
+    {
+      "name": "Leg.L",
+      "vertices": 270,
+      "edges": 282,
+      "faces": 98,
+      "triangles": 98,
+      "materials": [
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          0.47303,
+          -0.015,
+          1.35241
+        ],
+        "max": [
+          0.74661,
+          0.28511,
+          2.03749
+        ],
+        "size": [
+          0.27358,
+          0.30011,
+          0.68508
+        ],
+        "center": [
+          0.60982,
+          0.13506,
+          1.69495
+        ]
+      }
+    },
+    {
+      "name": "LowerLeg.L",
+      "vertices": 370,
+      "edges": 404,
+      "faces": 146,
+      "triangles": 146,
+      "materials": [
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          0.33946,
+          -0.50636,
+          0.61019
+        ],
+        "max": [
+          0.99598,
+          0.17816,
+          1.41088
+        ],
+        "size": [
+          0.65652,
+          0.68452,
+          0.80069
+        ],
+        "center": [
+          0.66772,
+          -0.1641,
+          1.01053
+        ]
+      }
+    },
+    {
+      "name": "Leg.R",
+      "vertices": 270,
+      "edges": 282,
+      "faces": 98,
+      "triangles": 98,
+      "materials": [
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          -0.76687,
+          -0.02807,
+          1.34697
+        ],
+        "max": [
+          -0.46421,
+          0.3061,
+          2.03815
+        ],
+        "size": [
+          0.30266,
+          0.33416,
+          0.69118
+        ],
+        "center": [
+          -0.61554,
+          0.13901,
+          1.69256
+        ]
+      }
+    },
+    {
+      "name": "LowerLeg.R",
+      "vertices": 370,
+      "edges": 404,
+      "faces": 146,
+      "triangles": 146,
+      "materials": [
+        "Main"
+      ],
+      "bbox": {
+        "min": [
+          -1.05891,
+          -0.5204,
+          0.60925
+        ],
+        "max": [
+          -0.36154,
+          0.20568,
+          1.41196
+        ],
+        "size": [
+          0.69737,
+          0.72609,
+          0.80271
+        ],
+        "center": [
+          -0.71022,
+          -0.15736,
+          1.01061
+        ]
+      }
+    },
+    {
+      "name": "Foot.R",
+      "vertices": 64,
+      "edges": 80,
+      "faces": 32,
+      "triangles": 32,
+      "materials": [
+        "Grey"
+      ],
+      "bbox": {
+        "min": [
+          -0.88585,
+          -0.06467,
+          0.00024
+        ],
+        "max": [
+          -0.38996,
+          0.88311,
+          0.25039
+        ],
+        "size": [
+          0.49589,
+          0.94778,
+          0.25015
+        ],
+        "center": [
+          -0.6379,
+          0.40922,
+          0.12531
+        ]
+      }
+    },
+    {
+      "name": "Hand.R",
+      "vertices": 554,
+      "edges": 685,
+      "faces": 272,
+      "triangles": 272,
+      "materials": [
+        "Main",
+        "Grey"
+      ],
+      "bbox": {
+        "min": [
+          -1.52069,
+          -1.33641,
+          0.24848
+        ],
+        "max": [
+          -0.78068,
+          -0.04332,
+          1.8171
+        ],
+        "size": [
+          0.74001,
+          1.29309,
+          1.56862
+        ],
+        "center": [
+          -1.15069,
+          -0.68987,
+          1.03279
+        ]
+      }
+    },
+    {
+      "name": "Hand.L",
+      "vertices": 554,
+      "edges": 685,
+      "faces": 272,
+      "triangles": 272,
+      "materials": [
+        "Main",
+        "Grey"
+      ],
+      "bbox": {
+        "min": [
+          0.82192,
+          -1.33163,
+          0.42642
+        ],
+        "max": [
+          1.57876,
+          0.14293,
+          1.83766
+        ],
+        "size": [
+          0.75685,
+          1.47456,
+          1.41124
+        ],
+        "center": [
+          1.20034,
+          -0.59435,
+          1.13204
+        ]
+      }
+    },
+    {
+      "name": "Icosphere",
+      "vertices": 42,
+      "edges": 120,
+      "faces": 80,
+      "triangles": 80,
+      "materials": [],
+      "bbox": {
+        "min": [
+          -0.95106,
+          -1.0,
+          -1.0
+        ],
+        "max": [
+          0.95106,
+          1.0,
+          1.0
+        ],
+        "size": [
+          1.90212,
+          2.0,
+          2.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "hierarchy": [
+    {
+      "name": "RootNode",
+      "type": "EMPTY",
+      "parent": null,
+      "children": [
+        "RobotArmature"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "RobotArmature",
+      "type": "ARMATURE",
+      "parent": "RootNode",
+      "children": [
+        "Arm.L",
+        "Arm.R",
+        "Foot.L",
+        "Foot.L_end",
+        "Foot.R",
+        "Foot.R_end",
+        "Hand.L",
+        "Hand.R",
+        "Head",
+        "Head_end",
+        "Index2.L_end",
+        "Index2.R_end",
+        "Leg.L",
+        "Leg.R",
+        "LowerLeg.L",
+        "LowerLeg.L_end",
+        "LowerLeg.R",
+        "LowerLeg.R_end",
+        "Middle2.L_end",
+        "Middle2.R_end",
+        "PoleTarget.L_end",
+        "PoleTarget.R_end",
+        "Ring2.L_end",
+        "Ring2.R_end",
+        "Shoulder.L",
+        "Shoulder.R",
+        "Thumb2.L_end",
+        "Thumb2.R_end",
+        "Torso"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Foot.L",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        9e-05,
+        -0.00323,
+        0.00383
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.37602,
+          -0.06467,
+          0.00024
+        ],
+        "max": [
+          0.87191,
+          0.88311,
+          0.25039
+        ],
+        "size": [
+          0.49589,
+          0.94778,
+          0.25015
+        ],
+        "center": [
+          0.62397,
+          0.40922,
+          0.12531
+        ]
+      }
+    },
+    {
+      "name": "Foot.L_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.00314,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Torso",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        -5e-05,
+        0.0014,
+        -0.00132
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.76463,
+          -0.67653,
+          0.64973
+        ],
+        "max": [
+          0.7539,
+          0.70731,
+          2.26085
+        ],
+        "size": [
+          1.51853,
+          1.38384,
+          1.61112
+        ],
+        "center": [
+          -0.00537,
+          0.01539,
+          1.45529
+        ]
+      }
+    },
+    {
+      "name": "Head",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        -1e-05,
+        0.00064,
+        0.00036
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -1.43299,
+          -1.43801,
+          2.12754
+        ],
+        "max": [
+          1.38705,
+          1.3531,
+          4.02659
+        ],
+        "size": [
+          2.82004,
+          2.79111,
+          1.89904
+        ],
+        "center": [
+          -0.02297,
+          -0.04245,
+          3.07706
+        ]
+      }
+    },
+    {
+      "name": "Head_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        0.00524,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Shoulder.L",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        -0.0,
+        -0.00585,
+        -4e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.18921,
+          -0.12625,
+          2.78701
+        ],
+        "max": [
+          0.50075,
+          0.13124,
+          3.08637
+        ],
+        "size": [
+          0.31153,
+          0.25749,
+          0.29935
+        ],
+        "center": [
+          0.34498,
+          0.0025,
+          2.93669
+        ]
+      }
+    },
+    {
+      "name": "Arm.L",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.00035,
+        -0.01325,
+        -0.00076
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.19869,
+          -0.30031,
+          2.13475
+        ],
+        "max": [
+          0.79285,
+          0.18771,
+          3.01726
+        ],
+        "size": [
+          0.59416,
+          0.48802,
+          0.88251
+        ],
+        "center": [
+          0.49577,
+          -0.0563,
+          2.57601
+        ]
+      }
+    },
+    {
+      "name": "Middle2.L_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.01143,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Thumb2.L_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.01148,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Index2.L_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.00291,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Ring2.L_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.00295,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Shoulder.R",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.00584,
+        -4e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.53918,
+          -0.12616,
+          2.77771
+        ],
+        "max": [
+          -0.22638,
+          0.13135,
+          3.079
+        ],
+        "size": [
+          0.3128,
+          0.25751,
+          0.30129
+        ],
+        "center": [
+          -0.38278,
+          0.0026,
+          2.92836
+        ]
+      }
+    },
+    {
+      "name": "Arm.R",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        -8e-05,
+        -0.0024,
+        -5e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.22704,
+        0.22704,
+        0.22704
+      ],
+      "bbox": {
+        "min": [
+          -0.86429,
+          -0.13681,
+          2.12398
+        ],
+        "max": [
+          -0.28918,
+          0.19314,
+          2.92701
+        ],
+        "size": [
+          0.57511,
+          0.32995,
+          0.80303
+        ],
+        "center": [
+          -0.57674,
+          0.02816,
+          2.5255
+        ]
+      }
+    },
+    {
+      "name": "Middle2.R_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.01154,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Thumb2.R_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.01159,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Index2.R_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.00291,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Ring2.R_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.00295,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Leg.L",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        -7e-05,
+        -0.00279,
+        -3e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999
+      ],
+      "bbox": {
+        "min": [
+          0.47303,
+          -0.015,
+          1.35241
+        ],
+        "max": [
+          0.74661,
+          0.28511,
+          2.03749
+        ],
+        "size": [
+          0.27358,
+          0.30011,
+          0.68508
+        ],
+        "center": [
+          0.60982,
+          0.13506,
+          1.69495
+        ]
+      }
+    },
+    {
+      "name": "LowerLeg.L",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        -7e-05,
+        -0.00112,
+        -0.00252
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99999
+      ],
+      "bbox": {
+        "min": [
+          0.33946,
+          -0.50636,
+          0.61019
+        ],
+        "max": [
+          0.99598,
+          0.17816,
+          1.41088
+        ],
+        "size": [
+          0.65652,
+          0.68452,
+          0.80069
+        ],
+        "center": [
+          0.66772,
+          -0.1641,
+          1.01053
+        ]
+      }
+    },
+    {
+      "name": "LowerLeg.L_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        0.00317,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Leg.R",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        5e-05,
+        -0.00278,
+        6e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99997
+      ],
+      "bbox": {
+        "min": [
+          -0.76687,
+          -0.02807,
+          1.34697
+        ],
+        "max": [
+          -0.46421,
+          0.3061,
+          2.03815
+        ],
+        "size": [
+          0.30266,
+          0.33416,
+          0.69118
+        ],
+        "center": [
+          -0.61554,
+          0.13901,
+          1.69256
+        ]
+      }
+    },
+    {
+      "name": "LowerLeg.R",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        5e-05,
+        -0.00112,
+        -0.00252
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        0.99997
+      ],
+      "bbox": {
+        "min": [
+          -1.05891,
+          -0.5204,
+          0.60925
+        ],
+        "max": [
+          -0.36154,
+          0.20568,
+          1.41196
+        ],
+        "size": [
+          0.69737,
+          0.72609,
+          0.80271
+        ],
+        "center": [
+          -0.71022,
+          -0.15736,
+          1.01061
+        ]
+      }
+    },
+    {
+      "name": "LowerLeg.R_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        0.00317,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "PoleTarget.L_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        -0.0,
+        -0.00331,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Foot.R",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        -2e-05,
+        -0.00323,
+        0.00383
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.88585,
+          -0.06467,
+          0.00024
+        ],
+        "max": [
+          -0.38996,
+          0.88311,
+          0.25039
+        ],
+        "size": [
+          0.49589,
+          0.94778,
+          0.25015
+        ],
+        "center": [
+          -0.6379,
+          0.40922,
+          0.12531
+        ]
+      }
+    },
+    {
+      "name": "Foot.R_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.00314,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "PoleTarget.R_end",
+      "type": "EMPTY",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        -0.00331,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "Hand.R",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -1.52069,
+          -1.33641,
+          0.24848
+        ],
+        "max": [
+          -0.78068,
+          -0.04332,
+          1.8171
+        ],
+        "size": [
+          0.74001,
+          1.29309,
+          1.56862
+        ],
+        "center": [
+          -1.15069,
+          -0.68987,
+          1.03279
+        ]
+      }
+    },
+    {
+      "name": "Hand.L",
+      "type": "MESH",
+      "parent": "RobotArmature",
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.82192,
+          -1.33163,
+          0.42642
+        ],
+        "max": [
+          1.57876,
+          0.14293,
+          1.83766
+        ],
+        "size": [
+          0.75685,
+          1.47456,
+          1.41124
+        ],
+        "center": [
+          1.20034,
+          -0.59435,
+          1.13204
+        ]
+      }
+    },
+    {
+      "name": "Icosphere",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.95106,
+          -1.0,
+          -1.0
+        ],
+        "max": [
+          0.95106,
+          1.0,
+          1.0
+        ],
+        "size": [
+          1.90212,
+          2.0,
+          2.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

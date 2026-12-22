@@ -1,0 +1,5198 @@
+{
+  "source_file": "C:\\Mirza Personal\\3d-studio-lab\\references\\ferrari.glb",
+  "summary": {
+    "object_count": 58,
+    "mesh_count": 51,
+    "total_vertices": 337834,
+    "total_edges": 674953,
+    "total_faces": 358788,
+    "total_triangles": 358788,
+    "material_count": 17
+  },
+  "bounding_box": {
+    "min": [
+      -1.12854,
+      -2.2668,
+      -0.0
+    ],
+    "max": [
+      1.12858,
+      2.26679,
+      1.23589
+    ],
+    "size": [
+      2.25712,
+      4.53359,
+      1.23589
+    ],
+    "center": [
+      2e-05,
+      -1e-05,
+      0.61795
+    ]
+  },
+  "proportions": {
+    "width_to_height": 1.8263,
+    "depth_to_height": 3.6683,
+    "width_to_depth": 0.4979,
+    "normalized_xyz": [
+      0.4979,
+      1.0,
+      0.2726
+    ]
+  },
+  "materials": [
+    {
+      "name": "_0098_DodgerBlue",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.11765,
+            0.56471,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Body_Color",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.60784,
+            0.01961,
+            0.02745,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Carbon_Fiber",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Carpet",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Ferrari_Yellow",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.97255,
+            0.8,
+            0.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Glass_Gray",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.50196,
+            0.50196,
+            0.50196,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Interior_dark",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.13725,
+            0.13725,
+            0.13333,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Interior_light",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Leather",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.15686,
+            0.15686,
+            0.16863,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Leather_red",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.23922,
+            0.09412,
+            0.09412,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "metal_chrome",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.78431,
+            0.78431,
+            0.78431,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "metal_gray",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.50196,
+            0.50196,
+            0.50196,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "plastic_gray",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.22745,
+            0.22745,
+            0.22745,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Projector_Glass",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.43922,
+            0.43922,
+            0.43922,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Taillight_Glass",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.72941,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Tires",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.03922,
+            0.03922,
+            0.03922,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "Turn_Signal_LED",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.76078,
+            0.11373,
+            0.11373,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.8,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    }
+  ],
+  "meshes": [
+    {
+      "name": "trim",
+      "vertices": 3478,
+      "edges": 6602,
+      "faces": 3254,
+      "triangles": 3254,
+      "materials": [
+        "Leather_red"
+      ],
+      "bbox": {
+        "min": [
+          -0.7266,
+          -0.3645,
+          0.22302
+        ],
+        "max": [
+          0.71781,
+          1.12276,
+          1.09751
+        ],
+        "size": [
+          1.44441,
+          1.48726,
+          0.87449
+        ],
+        "center": [
+          -0.00439,
+          0.37913,
+          0.66027
+        ]
+      }
+    },
+    {
+      "name": "lights_red",
+      "vertices": 15312,
+      "edges": 25622,
+      "faces": 12020,
+      "triangles": 12020,
+      "materials": [
+        "Taillight_Glass"
+      ],
+      "bbox": {
+        "min": [
+          -0.8584,
+          -2.16448,
+          0.38066
+        ],
+        "max": [
+          0.85046,
+          0.3381,
+          0.95899
+        ],
+        "size": [
+          1.70887,
+          2.50258,
+          0.57833
+        ],
+        "center": [
+          -0.00397,
+          -0.91319,
+          0.66983
+        ]
+      }
+    },
+    {
+      "name": "plastic_gray",
+      "vertices": 13320,
+      "edges": 26790,
+      "faces": 13920,
+      "triangles": 13920,
+      "materials": [
+        "plastic_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.83584,
+          -2.26186,
+          0.12477
+        ],
+        "max": [
+          0.83401,
+          2.045,
+          1.17027
+        ],
+        "size": [
+          1.66985,
+          4.30686,
+          1.0455
+        ],
+        "center": [
+          -0.00092,
+          -0.10843,
+          0.64752
+        ]
+      }
+    },
+    {
+      "name": "metal",
+      "vertices": 6122,
+      "edges": 11018,
+      "faces": 5344,
+      "triangles": 5344,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.95428,
+          -2.23442,
+          0.1318
+        ],
+        "max": [
+          0.94443,
+          1.79909,
+          1.21656
+        ],
+        "size": [
+          1.8987,
+          4.03351,
+          1.08476
+        ],
+        "center": [
+          -0.00492,
+          -0.21766,
+          0.67418
+        ]
+      }
+    },
+    {
+      "name": "lights",
+      "vertices": 404,
+      "edges": 1040,
+      "faces": 640,
+      "triangles": 640,
+      "materials": [
+        "Projector_Glass"
+      ],
+      "bbox": {
+        "min": [
+          -0.71135,
+          1.83499,
+          0.57589
+        ],
+        "max": [
+          0.70738,
+          1.85577,
+          0.64153
+        ],
+        "size": [
+          1.41873,
+          0.02078,
+          0.06564
+        ],
+        "center": [
+          -0.00198,
+          1.84538,
+          0.60871
+        ]
+      }
+    },
+    {
+      "name": "leds",
+      "vertices": 1816,
+      "edges": 3484,
+      "faces": 1812,
+      "triangles": 1812,
+      "materials": [
+        "Turn_Signal_LED"
+      ],
+      "bbox": {
+        "min": [
+          -0.96368,
+          0.76127,
+          0.62247
+        ],
+        "max": [
+          0.96174,
+          1.76882,
+          0.7742
+        ],
+        "size": [
+          1.92542,
+          1.00754,
+          0.15173
+        ],
+        "center": [
+          -0.00097,
+          1.26505,
+          0.69834
+        ]
+      }
+    },
+    {
+      "name": "leather",
+      "vertices": 20434,
+      "edges": 41260,
+      "faces": 21960,
+      "triangles": 21960,
+      "materials": [
+        "Leather"
+      ],
+      "bbox": {
+        "min": [
+          -0.80778,
+          -0.42754,
+          0.19297
+        ],
+        "max": [
+          0.80374,
+          1.12299,
+          1.09744
+        ],
+        "size": [
+          1.61152,
+          1.55053,
+          0.90447
+        ],
+        "center": [
+          -0.00202,
+          0.34773,
+          0.6452
+        ]
+      }
+    },
+    {
+      "name": "interior_light",
+      "vertices": 50748,
+      "edges": 99624,
+      "faces": 52534,
+      "triangles": 52534,
+      "materials": [
+        "Interior_dark"
+      ],
+      "bbox": {
+        "min": [
+          -0.90188,
+          -2.24549,
+          0.11635
+        ],
+        "max": [
+          0.89398,
+          2.23609,
+          1.22888
+        ],
+        "size": [
+          1.79586,
+          4.48158,
+          1.11253
+        ],
+        "center": [
+          -0.00395,
+          -0.0047,
+          0.67262
+        ]
+      }
+    },
+    {
+      "name": "grills",
+      "vertices": 1348,
+      "edges": 2876,
+      "faces": 1568,
+      "triangles": 1568,
+      "materials": [
+        "Tires"
+      ],
+      "bbox": {
+        "min": [
+          -0.89977,
+          -2.17013,
+          0.31579
+        ],
+        "max": [
+          0.88618,
+          2.07341,
+          0.97059
+        ],
+        "size": [
+          1.78595,
+          4.24354,
+          0.65481
+        ],
+        "center": [
+          -0.0068,
+          -0.04836,
+          0.64319
+        ]
+      }
+    },
+    {
+      "name": "glass",
+      "vertices": 7954,
+      "edges": 16834,
+      "faces": 8952,
+      "triangles": 8952,
+      "materials": [
+        "Glass_Gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.84297,
+          -2.05038,
+          0.54284
+        ],
+        "max": [
+          0.83911,
+          2.04802,
+          1.19676
+        ],
+        "size": [
+          1.68209,
+          4.0984,
+          0.65392
+        ],
+        "center": [
+          -0.00193,
+          -0.00118,
+          0.8698
+        ]
+      }
+    },
+    {
+      "name": "chrome",
+      "vertices": 26246,
+      "edges": 40758,
+      "faces": 18568,
+      "triangles": 18568,
+      "materials": [
+        "metal_chrome"
+      ],
+      "bbox": {
+        "min": [
+          -1.11774,
+          -2.2668,
+          0.2464
+        ],
+        "max": [
+          1.11763,
+          2.2004,
+          1.1195
+        ],
+        "size": [
+          2.23537,
+          4.4672,
+          0.8731
+        ],
+        "center": [
+          -6e-05,
+          -0.0332,
+          0.68295
+        ]
+      }
+    },
+    {
+      "name": "carpet",
+      "vertices": 631,
+      "edges": 1084,
+      "faces": 524,
+      "triangles": 524,
+      "materials": [
+        "Carpet"
+      ],
+      "bbox": {
+        "min": [
+          -0.76748,
+          -0.57842,
+          0.21395
+        ],
+        "max": [
+          0.7595,
+          1.13951,
+          0.66926
+        ],
+        "size": [
+          1.52698,
+          1.71793,
+          0.4553
+        ],
+        "center": [
+          -0.00399,
+          0.28055,
+          0.44161
+        ]
+      }
+    },
+    {
+      "name": "carbon_fibre_trim",
+      "vertices": 7916,
+      "edges": 17606,
+      "faces": 9756,
+      "triangles": 9756,
+      "materials": [
+        "Carbon_Fiber"
+      ],
+      "bbox": {
+        "min": [
+          -0.78289,
+          -0.36201,
+          0.3424
+        ],
+        "max": [
+          0.77872,
+          0.7169,
+          0.92957
+        ],
+        "size": [
+          1.56161,
+          1.07892,
+          0.58716
+        ],
+        "center": [
+          -0.00209,
+          0.17745,
+          0.63599
+        ]
+      }
+    },
+    {
+      "name": "carbon fibre",
+      "vertices": 1208,
+      "edges": 2298,
+      "faces": 1148,
+      "triangles": 1148,
+      "materials": [
+        "Carbon_Fiber"
+      ],
+      "bbox": {
+        "min": [
+          -0.52749,
+          0.40652,
+          0.70539
+        ],
+        "max": [
+          -0.16446,
+          0.46923,
+          0.88277
+        ],
+        "size": [
+          0.36303,
+          0.06271,
+          0.17738
+        ],
+        "center": [
+          -0.34598,
+          0.43787,
+          0.79408
+        ]
+      }
+    },
+    {
+      "name": "brakes",
+      "vertices": 19218,
+      "edges": 30180,
+      "faces": 14172,
+      "triangles": 14172,
+      "materials": [
+        "Taillight_Glass"
+      ],
+      "bbox": {
+        "min": [
+          -0.85828,
+          -2.15075,
+          0.79119
+        ],
+        "max": [
+          0.85032,
+          -1.82818,
+          0.96087
+        ],
+        "size": [
+          1.7086,
+          0.32257,
+          0.16968
+        ],
+        "center": [
+          -0.00398,
+          -1.98946,
+          0.87603
+        ]
+      }
+    },
+    {
+      "name": "interior_dark",
+      "vertices": 20565,
+      "edges": 39466,
+      "faces": 19939,
+      "triangles": 19939,
+      "materials": [
+        "Interior_light"
+      ],
+      "bbox": {
+        "min": [
+          -1.11909,
+          -2.24595,
+          0.13752
+        ],
+        "max": [
+          1.11898,
+          2.23923,
+          1.23589
+        ],
+        "size": [
+          2.23807,
+          4.48518,
+          1.09837
+        ],
+        "center": [
+          -5e-05,
+          -0.00336,
+          0.6867
+        ]
+      }
+    },
+    {
+      "name": "body",
+      "vertices": 51404,
+      "edges": 132040,
+      "faces": 80566,
+      "triangles": 80566,
+      "materials": [
+        "Body_Color"
+      ],
+      "bbox": {
+        "min": [
+          -1.12854,
+          -2.25601,
+          0.16033
+        ],
+        "max": [
+          1.12858,
+          2.26679,
+          1.23589
+        ],
+        "size": [
+          2.25712,
+          4.52281,
+          1.07556
+        ],
+        "center": [
+          2e-05,
+          0.00539,
+          0.69811
+        ]
+      }
+    },
+    {
+      "name": "blue",
+      "vertices": 72,
+      "edges": 144,
+      "faces": 72,
+      "triangles": 72,
+      "materials": [
+        "_0098_DodgerBlue"
+      ],
+      "bbox": {
+        "min": [
+          -0.44575,
+          0.34429,
+          0.73372
+        ],
+        "max": [
+          -0.42444,
+          0.35494,
+          0.7539
+        ],
+        "size": [
+          0.02131,
+          0.01065,
+          0.02019
+        ],
+        "center": [
+          -0.43509,
+          0.34962,
+          0.74381
+        ]
+      }
+    },
+    {
+      "name": "wipers",
+      "vertices": 1896,
+      "edges": 3064,
+      "faces": 1418,
+      "triangles": 1418,
+      "materials": [
+        "Tires"
+      ],
+      "bbox": {
+        "min": [
+          -0.65881,
+          0.89069,
+          0.73747
+        ],
+        "max": [
+          0.67178,
+          1.28711,
+          0.83404
+        ],
+        "size": [
+          1.33059,
+          0.39642,
+          0.09657
+        ],
+        "center": [
+          0.00648,
+          1.0889,
+          0.78575
+        ]
+      }
+    },
+    {
+      "name": "yellow_trim",
+      "vertices": 228,
+      "edges": 440,
+      "faces": 218,
+      "triangles": 218,
+      "materials": [
+        "Ferrari_Yellow"
+      ],
+      "bbox": {
+        "min": [
+          -0.94569,
+          0.67353,
+          0.57358
+        ],
+        "max": [
+          0.93999,
+          2.12069,
+          0.87249
+        ],
+        "size": [
+          1.88569,
+          1.44715,
+          0.29891
+        ],
+        "center": [
+          -0.00285,
+          1.39711,
+          0.72303
+        ]
+      }
+    },
+    {
+      "name": "wheel",
+      "vertices": 9628,
+      "edges": 18078,
+      "faces": 9120,
+      "triangles": 9120,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          0.68272,
+          -1.77836,
+          0.07548
+        ],
+        "max": [
+          0.96595,
+          -1.21414,
+          0.63953
+        ],
+        "size": [
+          0.28323,
+          0.56422,
+          0.56405
+        ],
+        "center": [
+          0.82433,
+          -1.49625,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "tire",
+      "vertices": 1000,
+      "edges": 2200,
+      "faces": 1200,
+      "triangles": 1200,
+      "materials": [
+        "Tires"
+      ],
+      "bbox": {
+        "min": [
+          0.68291,
+          -1.85364,
+          -0.0
+        ],
+        "max": [
+          0.95507,
+          -1.13899,
+          0.71605
+        ],
+        "size": [
+          0.27216,
+          0.71465,
+          0.71605
+        ],
+        "center": [
+          0.81899,
+          -1.49632,
+          0.35802
+        ]
+      }
+    },
+    {
+      "name": "rim_rr",
+      "vertices": 3010,
+      "edges": 6464,
+      "faces": 3490,
+      "triangles": 3490,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          0.93323,
+          -1.77837,
+          0.07549
+        ],
+        "max": [
+          0.96607,
+          -1.2143,
+          0.63949
+        ],
+        "size": [
+          0.03285,
+          0.56407,
+          0.564
+        ],
+        "center": [
+          0.94965,
+          -1.49633,
+          0.35749
+        ]
+      }
+    },
+    {
+      "name": "centre",
+      "vertices": 60,
+      "edges": 114,
+      "faces": 56,
+      "triangles": 56,
+      "materials": [
+        "Ferrari_Yellow"
+      ],
+      "bbox": {
+        "min": [
+          0.93707,
+          -1.53188,
+          0.32177
+        ],
+        "max": [
+          0.93707,
+          -1.46079,
+          0.39323
+        ],
+        "size": [
+          0.0,
+          0.07109,
+          0.07146
+        ],
+        "center": [
+          0.93707,
+          -1.49634,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "brake",
+      "vertices": 4120,
+      "edges": 7312,
+      "faces": 3672,
+      "triangles": 3672,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          0.81797,
+          -1.69778,
+          0.15483
+        ],
+        "max": [
+          0.84861,
+          -1.29255,
+          0.56004
+        ],
+        "size": [
+          0.03065,
+          0.40523,
+          0.40521
+        ],
+        "center": [
+          0.83329,
+          -1.49516,
+          0.35744
+        ]
+      }
+    },
+    {
+      "name": "nuts",
+      "vertices": 559,
+      "edges": 910,
+      "faces": 422,
+      "triangles": 422,
+      "materials": [
+        "Interior_dark"
+      ],
+      "bbox": {
+        "min": [
+          0.91673,
+          -1.57369,
+          0.29004
+        ],
+        "max": [
+          0.93782,
+          -1.41895,
+          0.43888
+        ],
+        "size": [
+          0.02109,
+          0.15474,
+          0.14884
+        ],
+        "center": [
+          0.92728,
+          -1.49632,
+          0.36446
+        ]
+      }
+    },
+    {
+      "name": "tire.001",
+      "vertices": 1000,
+      "edges": 2200,
+      "faces": 1200,
+      "triangles": 1200,
+      "materials": [
+        "Tires"
+      ],
+      "bbox": {
+        "min": [
+          -0.95189,
+          -1.85231,
+          0.0
+        ],
+        "max": [
+          -0.67973,
+          -1.13766,
+          0.71605
+        ],
+        "size": [
+          0.27216,
+          0.71465,
+          0.71605
+        ],
+        "center": [
+          -0.81581,
+          -1.49499,
+          0.35802
+        ]
+      }
+    },
+    {
+      "name": "brake.001",
+      "vertices": 4120,
+      "edges": 7312,
+      "faces": 3672,
+      "triangles": 3672,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.85422,
+          -1.69879,
+          0.15483
+        ],
+        "max": [
+          -0.82345,
+          -1.29356,
+          0.56004
+        ],
+        "size": [
+          0.03077,
+          0.40523,
+          0.40521
+        ],
+        "center": [
+          -0.83884,
+          -1.49617,
+          0.35744
+        ]
+      }
+    },
+    {
+      "name": "centre.001",
+      "vertices": 60,
+      "edges": 114,
+      "faces": 56,
+      "triangles": 56,
+      "materials": [
+        "Ferrari_Yellow"
+      ],
+      "bbox": {
+        "min": [
+          -0.93406,
+          -1.53063,
+          0.32177
+        ],
+        "max": [
+          -0.93406,
+          -1.45954,
+          0.39323
+        ],
+        "size": [
+          0.0,
+          0.07109,
+          0.07146
+        ],
+        "center": [
+          -0.93406,
+          -1.49509,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "wheel.001",
+      "vertices": 9660,
+      "edges": 18094,
+      "faces": 9120,
+      "triangles": 9120,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.9629,
+          -1.77711,
+          0.07548
+        ],
+        "max": [
+          -0.67967,
+          -1.21289,
+          0.63953
+        ],
+        "size": [
+          0.28323,
+          0.56422,
+          0.56405
+        ],
+        "center": [
+          -0.82129,
+          -1.495,
+          0.35751
+        ]
+      }
+    },
+    {
+      "name": "rim_rl",
+      "vertices": 3010,
+      "edges": 6464,
+      "faces": 3490,
+      "triangles": 3490,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.96302,
+          -1.77718,
+          0.07549
+        ],
+        "max": [
+          -0.93018,
+          -1.21311,
+          0.63949
+        ],
+        "size": [
+          0.03285,
+          0.56407,
+          0.564
+        ],
+        "center": [
+          -0.9466,
+          -1.49515,
+          0.35749
+        ]
+      }
+    },
+    {
+      "name": "nuts.001",
+      "vertices": 559,
+      "edges": 910,
+      "faces": 422,
+      "triangles": 422,
+      "materials": [
+        "Interior_dark"
+      ],
+      "bbox": {
+        "min": [
+          -0.9348,
+          -1.57243,
+          0.29004
+        ],
+        "max": [
+          -0.91371,
+          -1.4177,
+          0.43889
+        ],
+        "size": [
+          0.02109,
+          0.15474,
+          0.14884
+        ],
+        "center": [
+          -0.92425,
+          -1.49507,
+          0.36446
+        ]
+      }
+    },
+    {
+      "name": "rim_fl",
+      "vertices": 2994,
+      "edges": 6456,
+      "faces": 3490,
+      "triangles": 3490,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.97135,
+          0.87343,
+          0.07549
+        ],
+        "max": [
+          -0.9415,
+          1.4375,
+          0.63949
+        ],
+        "size": [
+          0.02985,
+          0.56407,
+          0.564
+        ],
+        "center": [
+          -0.95643,
+          1.15546,
+          0.35749
+        ]
+      }
+    },
+    {
+      "name": "brake.002",
+      "vertices": 4120,
+      "edges": 7312,
+      "faces": 3672,
+      "triangles": 3672,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.8609,
+          0.9382,
+          0.14184
+        ],
+        "max": [
+          -0.82831,
+          1.36944,
+          0.57304
+        ],
+        "size": [
+          0.03259,
+          0.43123,
+          0.43121
+        ],
+        "center": [
+          -0.84461,
+          1.15382,
+          0.35744
+        ]
+      }
+    },
+    {
+      "name": "centre.002",
+      "vertices": 60,
+      "edges": 114,
+      "faces": 56,
+      "triangles": 56,
+      "materials": [
+        "Ferrari_Yellow"
+      ],
+      "bbox": {
+        "min": [
+          -0.94503,
+          1.11991,
+          0.32177
+        ],
+        "max": [
+          -0.94503,
+          1.19101,
+          0.39323
+        ],
+        "size": [
+          0.0,
+          0.07109,
+          0.07146
+        ],
+        "center": [
+          -0.94503,
+          1.15546,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "nuts.002",
+      "vertices": 559,
+      "edges": 910,
+      "faces": 422,
+      "triangles": 422,
+      "materials": [
+        "Interior_dark"
+      ],
+      "bbox": {
+        "min": [
+          -0.94571,
+          1.0781,
+          0.29004
+        ],
+        "max": [
+          -0.92654,
+          1.23284,
+          0.43888
+        ],
+        "size": [
+          0.01917,
+          0.15474,
+          0.14884
+        ],
+        "center": [
+          -0.93612,
+          1.15547,
+          0.36446
+        ]
+      }
+    },
+    {
+      "name": "wheel.002",
+      "vertices": 9656,
+      "edges": 18092,
+      "faces": 9120,
+      "triangles": 9120,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.97126,
+          0.87343,
+          0.07548
+        ],
+        "max": [
+          -0.71376,
+          1.43765,
+          0.63953
+        ],
+        "size": [
+          0.2575,
+          0.56422,
+          0.56405
+        ],
+        "center": [
+          -0.84251,
+          1.15554,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "tire.002",
+      "vertices": 1000,
+      "edges": 2200,
+      "faces": 1200,
+      "triangles": 1200,
+      "materials": [
+        "Tires"
+      ],
+      "bbox": {
+        "min": [
+          -0.96125,
+          0.798,
+          -0.0
+        ],
+        "max": [
+          -0.71382,
+          1.51265,
+          0.71605
+        ],
+        "size": [
+          0.24742,
+          0.71465,
+          0.71605
+        ],
+        "center": [
+          -0.83753,
+          1.15532,
+          0.35802
+        ]
+      }
+    },
+    {
+      "name": "brake.003",
+      "vertices": 4120,
+      "edges": 7312,
+      "faces": 3672,
+      "triangles": 3672,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          0.81379,
+          0.93897,
+          0.14445
+        ],
+        "max": [
+          0.84625,
+          1.37024,
+          0.57566
+        ],
+        "size": [
+          0.03246,
+          0.43127,
+          0.43122
+        ],
+        "center": [
+          0.83002,
+          1.1546,
+          0.36005
+        ]
+      }
+    },
+    {
+      "name": "centre.003",
+      "vertices": 60,
+      "edges": 114,
+      "faces": 56,
+      "triangles": 56,
+      "materials": [
+        "Ferrari_Yellow"
+      ],
+      "bbox": {
+        "min": [
+          0.93115,
+          1.11882,
+          0.3244
+        ],
+        "max": [
+          0.93115,
+          1.18991,
+          0.39586
+        ],
+        "size": [
+          0.0,
+          0.07109,
+          0.07146
+        ],
+        "center": [
+          0.93115,
+          1.15437,
+          0.36013
+        ]
+      }
+    },
+    {
+      "name": "wheel.003",
+      "vertices": 9640,
+      "edges": 18084,
+      "faces": 9120,
+      "triangles": 9120,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          0.69991,
+          0.87234,
+          0.07811
+        ],
+        "max": [
+          0.95741,
+          1.43656,
+          0.64216
+        ],
+        "size": [
+          0.2575,
+          0.56422,
+          0.56405
+        ],
+        "center": [
+          0.82866,
+          1.15445,
+          0.36014
+        ]
+      }
+    },
+    {
+      "name": "rim_fr",
+      "vertices": 2994,
+      "edges": 6456,
+      "faces": 3490,
+      "triangles": 3490,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          0.92762,
+          0.87227,
+          0.07812
+        ],
+        "max": [
+          0.95747,
+          1.43634,
+          0.64212
+        ],
+        "size": [
+          0.02985,
+          0.56407,
+          0.564
+        ],
+        "center": [
+          0.94255,
+          1.1543,
+          0.36012
+        ]
+      }
+    },
+    {
+      "name": "tire.003",
+      "vertices": 1000,
+      "edges": 2200,
+      "faces": 1200,
+      "triangles": 1200,
+      "materials": [
+        "Tires"
+      ],
+      "bbox": {
+        "min": [
+          0.69997,
+          0.79714,
+          0.00263
+        ],
+        "max": [
+          0.94739,
+          1.51179,
+          0.71868
+        ],
+        "size": [
+          0.24742,
+          0.71465,
+          0.71605
+        ],
+        "center": [
+          0.82368,
+          1.15447,
+          0.36065
+        ]
+      }
+    },
+    {
+      "name": "nuts.003",
+      "vertices": 559,
+      "edges": 910,
+      "faces": 422,
+      "triangles": 422,
+      "materials": [
+        "Interior_dark"
+      ],
+      "bbox": {
+        "min": [
+          0.91265,
+          1.07701,
+          0.29267
+        ],
+        "max": [
+          0.93183,
+          1.23174,
+          0.44152
+        ],
+        "size": [
+          0.01917,
+          0.15474,
+          0.14884
+        ],
+        "center": [
+          0.92224,
+          1.15437,
+          0.3671
+        ]
+      }
+    },
+    {
+      "name": "steering_carbon",
+      "vertices": 4134,
+      "edges": 9774,
+      "faces": 5632,
+      "triangles": 5632,
+      "materials": [
+        "Carbon_Fiber"
+      ],
+      "bbox": {
+        "min": [
+          -0.47063,
+          0.28819,
+          0.63399
+        ],
+        "max": [
+          -0.22086,
+          0.43648,
+          0.96453
+        ],
+        "size": [
+          0.24978,
+          0.14829,
+          0.33054
+        ],
+        "center": [
+          -0.34575,
+          0.36233,
+          0.79926
+        ]
+      }
+    },
+    {
+      "name": "steering_centre",
+      "vertices": 73,
+      "edges": 180,
+      "faces": 108,
+      "triangles": 108,
+      "materials": [
+        "Ferrari_Yellow"
+      ],
+      "bbox": {
+        "min": [
+          -0.36671,
+          0.33751,
+          0.7792
+        ],
+        "max": [
+          -0.32521,
+          0.35327,
+          0.81874
+        ],
+        "size": [
+          0.0415,
+          0.01576,
+          0.03954
+        ],
+        "center": [
+          -0.34596,
+          0.34539,
+          0.79897
+        ]
+      }
+    },
+    {
+      "name": "steering_column",
+      "vertices": 3408,
+      "edges": 7434,
+      "faces": 4110,
+      "triangles": 4110,
+      "materials": [
+        "Interior_dark"
+      ],
+      "bbox": {
+        "min": [
+          -0.47278,
+          0.32588,
+          0.67495
+        ],
+        "max": [
+          -0.21899,
+          0.48358,
+          0.84856
+        ],
+        "size": [
+          0.25379,
+          0.1577,
+          0.17361
+        ],
+        "center": [
+          -0.34588,
+          0.40473,
+          0.76176
+        ]
+      }
+    },
+    {
+      "name": "steering_leather",
+      "vertices": 5838,
+      "edges": 13934,
+      "faces": 8144,
+      "triangles": 8144,
+      "materials": [
+        "Leather"
+      ],
+      "bbox": {
+        "min": [
+          -0.53073,
+          0.29685,
+          0.66308
+        ],
+        "max": [
+          -0.16106,
+          0.42815,
+          0.93735
+        ],
+        "size": [
+          0.36967,
+          0.1313,
+          0.27427
+        ],
+        "center": [
+          -0.34589,
+          0.3625,
+          0.80022
+        ]
+      }
+    },
+    {
+      "name": "steering_metal",
+      "vertices": 21,
+      "edges": 39,
+      "faces": 19,
+      "triangles": 19,
+      "materials": [
+        "metal_gray"
+      ],
+      "bbox": {
+        "min": [
+          -0.27429,
+          0.33774,
+          0.71547
+        ],
+        "max": [
+          -0.24512,
+          0.34791,
+          0.7435
+        ],
+        "size": [
+          0.02917,
+          0.01017,
+          0.02803
+        ],
+        "center": [
+          -0.25971,
+          0.34283,
+          0.72949
+        ]
+      }
+    },
+    {
+      "name": "steering_red_lights",
+      "vertices": 444,
+      "edges": 938,
+      "faces": 504,
+      "triangles": 504,
+      "materials": [
+        "Taillight_Glass"
+      ],
+      "bbox": {
+        "min": [
+          -0.4282,
+          0.3318,
+          0.70765
+        ],
+        "max": [
+          -0.25251,
+          0.3482,
+          0.74187
+        ],
+        "size": [
+          0.17569,
+          0.0164,
+          0.03422
+        ],
+        "center": [
+          -0.34035,
+          0.34,
+          0.72476
+        ]
+      }
+    },
+    {
+      "name": "steering_trim",
+      "vertices": 48,
+      "edges": 92,
+      "faces": 46,
+      "triangles": 46,
+      "materials": [
+        "Leather_red"
+      ],
+      "bbox": {
+        "min": [
+          -0.49809,
+          0.31306,
+          0.67429
+        ],
+        "max": [
+          -0.1943,
+          0.35673,
+          0.77142
+        ],
+        "size": [
+          0.30379,
+          0.04367,
+          0.09713
+        ],
+        "center": [
+          -0.3462,
+          0.33489,
+          0.72285
+        ]
+      }
+    }
+  ],
+  "hierarchy": [
+    {
+      "name": "RootNode",
+      "type": "EMPTY",
+      "parent": null,
+      "children": [
+        "main",
+        "steering_wheel",
+        "wheel_fl",
+        "wheel_fr",
+        "wheel_rl",
+        "wheel_rr"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "main",
+      "type": "EMPTY",
+      "parent": "RootNode",
+      "children": [
+        "blue",
+        "body",
+        "brakes",
+        "carbon fibre",
+        "carbon_fibre_trim",
+        "carpet",
+        "chrome",
+        "glass",
+        "grills",
+        "interior_dark",
+        "interior_light",
+        "leather",
+        "leds",
+        "lights",
+        "lights_red",
+        "metal",
+        "plastic_gray",
+        "trim",
+        "wipers",
+        "yellow_trim"
+      ],
+      "location": [
+        0.0,
+        -0.0,
+        0.67618
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "trim",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -0.37913,
+        0.01593,
+        -0.00439
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.7266,
+          -0.3645,
+          0.22302
+        ],
+        "max": [
+          0.71781,
+          1.12276,
+          1.09751
+        ],
+        "size": [
+          1.44441,
+          1.48726,
+          0.87449
+        ],
+        "center": [
+          -0.00439,
+          0.37913,
+          0.66027
+        ]
+      }
+    },
+    {
+      "name": "lights_red",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        0.91319,
+        0.00632,
+        -0.00398
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.8584,
+          -2.16448,
+          0.38066
+        ],
+        "max": [
+          0.85046,
+          0.3381,
+          0.95899
+        ],
+        "size": [
+          1.70887,
+          2.50258,
+          0.57833
+        ],
+        "center": [
+          -0.00397,
+          -0.91319,
+          0.66983
+        ]
+      }
+    },
+    {
+      "name": "plastic_gray",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        0.10843,
+        0.02871,
+        -0.00097
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.83584,
+          -2.26186,
+          0.12477
+        ],
+        "max": [
+          0.83401,
+          2.045,
+          1.17027
+        ],
+        "size": [
+          1.66985,
+          4.30686,
+          1.0455
+        ],
+        "center": [
+          -0.00092,
+          -0.10843,
+          0.64752
+        ]
+      }
+    },
+    {
+      "name": "metal",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        0.21766,
+        0.00199,
+        -0.00488
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.95428,
+          -2.23442,
+          0.1318
+        ],
+        "max": [
+          0.94443,
+          1.79909,
+          1.21656
+        ],
+        "size": [
+          1.8987,
+          4.03351,
+          1.08476
+        ],
+        "center": [
+          -0.00492,
+          -0.21766,
+          0.67418
+        ]
+      }
+    },
+    {
+      "name": "lights",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -1.8454,
+        0.06746,
+        -0.00198
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.71135,
+          1.83499,
+          0.57589
+        ],
+        "max": [
+          0.70738,
+          1.85577,
+          0.64153
+        ],
+        "size": [
+          1.41873,
+          0.02078,
+          0.06564
+        ],
+        "center": [
+          -0.00198,
+          1.84538,
+          0.60871
+        ]
+      }
+    },
+    {
+      "name": "leds",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -1.26508,
+        -0.02214,
+        -0.00097
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.96368,
+          0.76127,
+          0.62247
+        ],
+        "max": [
+          0.96174,
+          1.76882,
+          0.7742
+        ],
+        "size": [
+          1.92542,
+          1.00754,
+          0.15173
+        ],
+        "center": [
+          -0.00097,
+          1.26505,
+          0.69834
+        ]
+      }
+    },
+    {
+      "name": "leather",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -0.34773,
+        0.03096,
+        -0.00203
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.80778,
+          -0.42754,
+          0.19297
+        ],
+        "max": [
+          0.80374,
+          1.12299,
+          1.09744
+        ],
+        "size": [
+          1.61152,
+          1.55053,
+          0.90447
+        ],
+        "center": [
+          -0.00202,
+          0.34773,
+          0.6452
+        ]
+      }
+    },
+    {
+      "name": "interior_light",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        0.00469,
+        0.0035,
+        -0.00388
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.90188,
+          -2.24549,
+          0.11635
+        ],
+        "max": [
+          0.89398,
+          2.23609,
+          1.22888
+        ],
+        "size": [
+          1.79586,
+          4.48158,
+          1.11253
+        ],
+        "center": [
+          -0.00395,
+          -0.0047,
+          0.67262
+        ]
+      }
+    },
+    {
+      "name": "grills",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        0.04836,
+        0.03299,
+        -0.00684
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.89977,
+          -2.17013,
+          0.31579
+        ],
+        "max": [
+          0.88618,
+          2.07341,
+          0.97059
+        ],
+        "size": [
+          1.78595,
+          4.24354,
+          0.65481
+        ],
+        "center": [
+          -0.0068,
+          -0.04836,
+          0.64319
+        ]
+      }
+    },
+    {
+      "name": "glass",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        0.00118,
+        -0.1936,
+        -0.00191
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.84297,
+          -2.05038,
+          0.54284
+        ],
+        "max": [
+          0.83911,
+          2.04802,
+          1.19676
+        ],
+        "size": [
+          1.68209,
+          4.0984,
+          0.65392
+        ],
+        "center": [
+          -0.00193,
+          -0.00118,
+          0.8698
+        ]
+      }
+    },
+    {
+      "name": "chrome",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        0.03319,
+        -0.00673,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -1.11774,
+          -2.2668,
+          0.2464
+        ],
+        "max": [
+          1.11763,
+          2.2004,
+          1.1195
+        ],
+        "size": [
+          2.23537,
+          4.4672,
+          0.8731
+        ],
+        "center": [
+          -6e-05,
+          -0.0332,
+          0.68295
+        ]
+      }
+    },
+    {
+      "name": "carpet",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -0.28055,
+        0.23456,
+        -0.004
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.76748,
+          -0.57842,
+          0.21395
+        ],
+        "max": [
+          0.7595,
+          1.13951,
+          0.66926
+        ],
+        "size": [
+          1.52698,
+          1.71793,
+          0.4553
+        ],
+        "center": [
+          -0.00399,
+          0.28055,
+          0.44161
+        ]
+      }
+    },
+    {
+      "name": "carbon_fibre_trim",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -0.17743,
+        0.04019,
+        -0.00209
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.78289,
+          -0.36201,
+          0.3424
+        ],
+        "max": [
+          0.77872,
+          0.7169,
+          0.92957
+        ],
+        "size": [
+          1.56161,
+          1.07892,
+          0.58716
+        ],
+        "center": [
+          -0.00209,
+          0.17745,
+          0.63599
+        ]
+      }
+    },
+    {
+      "name": "carbon fibre",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -0.43787,
+        -0.11791,
+        -0.34598
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.52749,
+          0.40652,
+          0.70539
+        ],
+        "max": [
+          -0.16446,
+          0.46923,
+          0.88277
+        ],
+        "size": [
+          0.36303,
+          0.06271,
+          0.17738
+        ],
+        "center": [
+          -0.34598,
+          0.43787,
+          0.79408
+        ]
+      }
+    },
+    {
+      "name": "brakes",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        1.98946,
+        -0.19985,
+        -0.00398
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.85828,
+          -2.15075,
+          0.79119
+        ],
+        "max": [
+          0.85032,
+          -1.82818,
+          0.96087
+        ],
+        "size": [
+          1.7086,
+          0.32257,
+          0.16968
+        ],
+        "center": [
+          -0.00398,
+          -1.98946,
+          0.87603
+        ]
+      }
+    },
+    {
+      "name": "interior_dark",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        0.00336,
+        -0.01058,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -1.11909,
+          -2.24595,
+          0.13752
+        ],
+        "max": [
+          1.11898,
+          2.23923,
+          1.23589
+        ],
+        "size": [
+          2.23807,
+          4.48518,
+          1.09837
+        ],
+        "center": [
+          -5e-05,
+          -0.00336,
+          0.6867
+        ]
+      }
+    },
+    {
+      "name": "body",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -0.00539,
+        -0.02199,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -1.12854,
+          -2.25601,
+          0.16033
+        ],
+        "max": [
+          1.12858,
+          2.26679,
+          1.23589
+        ],
+        "size": [
+          2.25712,
+          4.52281,
+          1.07556
+        ],
+        "center": [
+          2e-05,
+          0.00539,
+          0.69811
+        ]
+      }
+    },
+    {
+      "name": "blue",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -0.34962,
+        -0.06763,
+        -0.4351
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.44575,
+          0.34429,
+          0.73372
+        ],
+        "max": [
+          -0.42444,
+          0.35494,
+          0.7539
+        ],
+        "size": [
+          0.02131,
+          0.01065,
+          0.02019
+        ],
+        "center": [
+          -0.43509,
+          0.34962,
+          0.74381
+        ]
+      }
+    },
+    {
+      "name": "wipers",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -1.08888,
+        -0.10959,
+        0.00648
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.65881,
+          0.89069,
+          0.73747
+        ],
+        "max": [
+          0.67178,
+          1.28711,
+          0.83404
+        ],
+        "size": [
+          1.33059,
+          0.39642,
+          0.09657
+        ],
+        "center": [
+          0.00648,
+          1.0889,
+          0.78575
+        ]
+      }
+    },
+    {
+      "name": "yellow_trim",
+      "type": "MESH",
+      "parent": "main",
+      "children": [],
+      "location": [
+        -1.39713,
+        -0.04683,
+        -0.00285
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.94569,
+          0.67353,
+          0.57358
+        ],
+        "max": [
+          0.93999,
+          2.12069,
+          0.87249
+        ],
+        "size": [
+          1.88569,
+          1.44715,
+          0.29891
+        ],
+        "center": [
+          -0.00285,
+          1.39711,
+          0.72303
+        ]
+      }
+    },
+    {
+      "name": "wheel_rr",
+      "type": "EMPTY",
+      "parent": "RootNode",
+      "children": [
+        "brake",
+        "centre",
+        "nuts",
+        "rim_rr",
+        "tire",
+        "wheel"
+      ],
+      "location": [
+        0.82439,
+        -1.49632,
+        0.35802
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "wheel",
+      "type": "MESH",
+      "parent": "wheel_rr",
+      "children": [],
+      "location": [
+        -5e-05,
+        0.00052,
+        7e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.68272,
+          -1.77836,
+          0.07548
+        ],
+        "max": [
+          0.96595,
+          -1.21414,
+          0.63953
+        ],
+        "size": [
+          0.28323,
+          0.56422,
+          0.56405
+        ],
+        "center": [
+          0.82433,
+          -1.49625,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "tire",
+      "type": "MESH",
+      "parent": "wheel_rr",
+      "children": [],
+      "location": [
+        -0.0054,
+        -0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.68291,
+          -1.85364,
+          -0.0
+        ],
+        "max": [
+          0.95507,
+          -1.13899,
+          0.71605
+        ],
+        "size": [
+          0.27216,
+          0.71465,
+          0.71605
+        ],
+        "center": [
+          0.81899,
+          -1.49632,
+          0.35802
+        ]
+      }
+    },
+    {
+      "name": "rim_rr",
+      "type": "MESH",
+      "parent": "wheel_rr",
+      "children": [],
+      "location": [
+        0.12525,
+        0.00053,
+        -1e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.93323,
+          -1.77837,
+          0.07549
+        ],
+        "max": [
+          0.96607,
+          -1.2143,
+          0.63949
+        ],
+        "size": [
+          0.03285,
+          0.56407,
+          0.564
+        ],
+        "center": [
+          0.94965,
+          -1.49633,
+          0.35749
+        ]
+      }
+    },
+    {
+      "name": "centre",
+      "type": "MESH",
+      "parent": "wheel_rr",
+      "children": [],
+      "location": [
+        0.11268,
+        0.00052,
+        -2e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.93707,
+          -1.53188,
+          0.32177
+        ],
+        "max": [
+          0.93707,
+          -1.46079,
+          0.39323
+        ],
+        "size": [
+          0.0,
+          0.07109,
+          0.07146
+        ],
+        "center": [
+          0.93707,
+          -1.49634,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "brake",
+      "type": "MESH",
+      "parent": "wheel_rr",
+      "children": [],
+      "location": [
+        0.0089,
+        0.00059,
+        0.00116
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.81797,
+          -1.69778,
+          0.15483
+        ],
+        "max": [
+          0.84861,
+          -1.29255,
+          0.56004
+        ],
+        "size": [
+          0.03065,
+          0.40523,
+          0.40521
+        ],
+        "center": [
+          0.83329,
+          -1.49516,
+          0.35744
+        ]
+      }
+    },
+    {
+      "name": "nuts",
+      "type": "MESH",
+      "parent": "wheel_rr",
+      "children": [],
+      "location": [
+        0.10289,
+        -0.00644,
+        1e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.91673,
+          -1.57369,
+          0.29004
+        ],
+        "max": [
+          0.93782,
+          -1.41895,
+          0.43888
+        ],
+        "size": [
+          0.02109,
+          0.15474,
+          0.14884
+        ],
+        "center": [
+          0.92728,
+          -1.49632,
+          0.36446
+        ]
+      }
+    },
+    {
+      "name": "wheel_rl",
+      "type": "EMPTY",
+      "parent": "RootNode",
+      "children": [
+        "brake.001",
+        "centre.001",
+        "nuts.001",
+        "rim_rl",
+        "tire.001",
+        "wheel.001"
+      ],
+      "location": [
+        -0.82134,
+        -1.49499,
+        0.35802
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "tire.001",
+      "type": "MESH",
+      "parent": "wheel_rl",
+      "children": [],
+      "location": [
+        0.00553,
+        0.0,
+        -0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.95189,
+          -1.85231,
+          0.0
+        ],
+        "max": [
+          -0.67973,
+          -1.13766,
+          0.71605
+        ],
+        "size": [
+          0.27216,
+          0.71465,
+          0.71605
+        ],
+        "center": [
+          -0.81581,
+          -1.49499,
+          0.35802
+        ]
+      }
+    },
+    {
+      "name": "brake.001",
+      "type": "MESH",
+      "parent": "wheel_rl",
+      "children": [],
+      "location": [
+        -0.0175,
+        0.00059,
+        -0.00118
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.85422,
+          -1.69879,
+          0.15483
+        ],
+        "max": [
+          -0.82345,
+          -1.29356,
+          0.56004
+        ],
+        "size": [
+          0.03077,
+          0.40523,
+          0.40521
+        ],
+        "center": [
+          -0.83884,
+          -1.49617,
+          0.35744
+        ]
+      }
+    },
+    {
+      "name": "centre.001",
+      "type": "MESH",
+      "parent": "wheel_rl",
+      "children": [],
+      "location": [
+        -0.11271,
+        0.00052,
+        -9e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.93406,
+          -1.53063,
+          0.32177
+        ],
+        "max": [
+          -0.93406,
+          -1.45954,
+          0.39323
+        ],
+        "size": [
+          0.0,
+          0.07109,
+          0.07146
+        ],
+        "center": [
+          -0.93406,
+          -1.49509,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "wheel.001",
+      "type": "MESH",
+      "parent": "wheel_rl",
+      "children": [],
+      "location": [
+        6e-05,
+        0.00052,
+        -1e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.9629,
+          -1.77711,
+          0.07548
+        ],
+        "max": [
+          -0.67967,
+          -1.21289,
+          0.63953
+        ],
+        "size": [
+          0.28323,
+          0.56422,
+          0.56405
+        ],
+        "center": [
+          -0.82129,
+          -1.495,
+          0.35751
+        ]
+      }
+    },
+    {
+      "name": "rim_rl",
+      "type": "MESH",
+      "parent": "wheel_rl",
+      "children": [],
+      "location": [
+        -0.12526,
+        0.00053,
+        -0.00015
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.96302,
+          -1.77718,
+          0.07549
+        ],
+        "max": [
+          -0.93018,
+          -1.21311,
+          0.63949
+        ],
+        "size": [
+          0.03285,
+          0.56407,
+          0.564
+        ],
+        "center": [
+          -0.9466,
+          -1.49515,
+          0.35749
+        ]
+      }
+    },
+    {
+      "name": "nuts.001",
+      "type": "MESH",
+      "parent": "wheel_rl",
+      "children": [],
+      "location": [
+        -0.10291,
+        -0.00644,
+        -7e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.9348,
+          -1.57243,
+          0.29004
+        ],
+        "max": [
+          -0.91371,
+          -1.4177,
+          0.43889
+        ],
+        "size": [
+          0.02109,
+          0.15474,
+          0.14884
+        ],
+        "center": [
+          -0.92425,
+          -1.49507,
+          0.36446
+        ]
+      }
+    },
+    {
+      "name": "wheel_fl",
+      "type": "EMPTY",
+      "parent": "RootNode",
+      "children": [
+        "brake.002",
+        "centre.002",
+        "nuts.002",
+        "rim_fl",
+        "tire.002",
+        "wheel.002"
+      ],
+      "location": [
+        -0.84256,
+        1.15532,
+        0.35802
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "rim_fl",
+      "type": "MESH",
+      "parent": "wheel_fl",
+      "children": [],
+      "location": [
+        -0.11387,
+        0.00053,
+        0.00015
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.97135,
+          0.87343,
+          0.07549
+        ],
+        "max": [
+          -0.9415,
+          1.4375,
+          0.63949
+        ],
+        "size": [
+          0.02985,
+          0.56407,
+          0.564
+        ],
+        "center": [
+          -0.95643,
+          1.15546,
+          0.35749
+        ]
+      }
+    },
+    {
+      "name": "brake.002",
+      "type": "MESH",
+      "parent": "wheel_fl",
+      "children": [],
+      "location": [
+        -0.00204,
+        0.00058,
+        -0.0015
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.8609,
+          0.9382,
+          0.14184
+        ],
+        "max": [
+          -0.82831,
+          1.36944,
+          0.57304
+        ],
+        "size": [
+          0.03259,
+          0.43123,
+          0.43121
+        ],
+        "center": [
+          -0.84461,
+          1.15382,
+          0.35744
+        ]
+      }
+    },
+    {
+      "name": "centre.002",
+      "type": "MESH",
+      "parent": "wheel_fl",
+      "children": [],
+      "location": [
+        -0.10247,
+        0.00052,
+        0.00014
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.94503,
+          1.11991,
+          0.32177
+        ],
+        "max": [
+          -0.94503,
+          1.19101,
+          0.39323
+        ],
+        "size": [
+          0.0,
+          0.07109,
+          0.07146
+        ],
+        "center": [
+          -0.94503,
+          1.15546,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "nuts.002",
+      "type": "MESH",
+      "parent": "wheel_fl",
+      "children": [],
+      "location": [
+        -0.09356,
+        -0.00644,
+        0.00015
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.94571,
+          1.0781,
+          0.29004
+        ],
+        "max": [
+          -0.92654,
+          1.23284,
+          0.43888
+        ],
+        "size": [
+          0.01917,
+          0.15474,
+          0.14884
+        ],
+        "center": [
+          -0.93612,
+          1.15547,
+          0.36446
+        ]
+      }
+    },
+    {
+      "name": "wheel.002",
+      "type": "MESH",
+      "parent": "wheel_fl",
+      "children": [],
+      "location": [
+        4e-05,
+        0.00052,
+        0.00023
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.97126,
+          0.87343,
+          0.07548
+        ],
+        "max": [
+          -0.71376,
+          1.43765,
+          0.63953
+        ],
+        "size": [
+          0.2575,
+          0.56422,
+          0.56405
+        ],
+        "center": [
+          -0.84251,
+          1.15554,
+          0.3575
+        ]
+      }
+    },
+    {
+      "name": "tire.002",
+      "type": "MESH",
+      "parent": "wheel_fl",
+      "children": [],
+      "location": [
+        0.00502,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.96125,
+          0.798,
+          -0.0
+        ],
+        "max": [
+          -0.71382,
+          1.51265,
+          0.71605
+        ],
+        "size": [
+          0.24742,
+          0.71465,
+          0.71605
+        ],
+        "center": [
+          -0.83753,
+          1.15532,
+          0.35802
+        ]
+      }
+    },
+    {
+      "name": "wheel_fr",
+      "type": "EMPTY",
+      "parent": "RootNode",
+      "children": [
+        "brake.003",
+        "centre.003",
+        "nuts.003",
+        "rim_fr",
+        "tire.003",
+        "wheel.003"
+      ],
+      "location": [
+        0.82869,
+        1.15446,
+        0.36065
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "brake.003",
+      "type": "MESH",
+      "parent": "wheel_fr",
+      "children": [],
+      "location": [
+        0.00133,
+        0.00061,
+        0.00015
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.81379,
+          0.93897,
+          0.14445
+        ],
+        "max": [
+          0.84625,
+          1.37024,
+          0.57566
+        ],
+        "size": [
+          0.03246,
+          0.43127,
+          0.43122
+        ],
+        "center": [
+          0.83002,
+          1.1546,
+          0.36005
+        ]
+      }
+    },
+    {
+      "name": "centre.003",
+      "type": "MESH",
+      "parent": "wheel_fr",
+      "children": [],
+      "location": [
+        0.10246,
+        0.00052,
+        -9e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.93115,
+          1.11882,
+          0.3244
+        ],
+        "max": [
+          0.93115,
+          1.18991,
+          0.39586
+        ],
+        "size": [
+          0.0,
+          0.07109,
+          0.07146
+        ],
+        "center": [
+          0.93115,
+          1.15437,
+          0.36013
+        ]
+      }
+    },
+    {
+      "name": "wheel.003",
+      "type": "MESH",
+      "parent": "wheel_fr",
+      "children": [],
+      "location": [
+        -4e-05,
+        0.00052,
+        -1e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.69991,
+          0.87234,
+          0.07811
+        ],
+        "max": [
+          0.95741,
+          1.43656,
+          0.64216
+        ],
+        "size": [
+          0.2575,
+          0.56422,
+          0.56405
+        ],
+        "center": [
+          0.82866,
+          1.15445,
+          0.36014
+        ]
+      }
+    },
+    {
+      "name": "rim_fr",
+      "type": "MESH",
+      "parent": "wheel_fr",
+      "children": [],
+      "location": [
+        0.11386,
+        0.00053,
+        -0.00015
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.92762,
+          0.87227,
+          0.07812
+        ],
+        "max": [
+          0.95747,
+          1.43634,
+          0.64212
+        ],
+        "size": [
+          0.02985,
+          0.56407,
+          0.564
+        ],
+        "center": [
+          0.94255,
+          1.1543,
+          0.36012
+        ]
+      }
+    },
+    {
+      "name": "tire.003",
+      "type": "MESH",
+      "parent": "wheel_fr",
+      "children": [],
+      "location": [
+        -0.00501,
+        -0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.69997,
+          0.79714,
+          0.00263
+        ],
+        "max": [
+          0.94739,
+          1.51179,
+          0.71868
+        ],
+        "size": [
+          0.24742,
+          0.71465,
+          0.71605
+        ],
+        "center": [
+          0.82368,
+          1.15447,
+          0.36065
+        ]
+      }
+    },
+    {
+      "name": "nuts.003",
+      "type": "MESH",
+      "parent": "wheel_fr",
+      "children": [],
+      "location": [
+        0.09355,
+        -0.00644,
+        -9e-05
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.91265,
+          1.07701,
+          0.29267
+        ],
+        "max": [
+          0.93183,
+          1.23174,
+          0.44152
+        ],
+        "size": [
+          0.01917,
+          0.15474,
+          0.14884
+        ],
+        "center": [
+          0.92224,
+          1.15437,
+          0.3671
+        ]
+      }
+    },
+    {
+      "name": "steering_wheel",
+      "type": "EMPTY",
+      "parent": "RootNode",
+      "children": [
+        "steering_carbon",
+        "steering_centre",
+        "steering_column",
+        "steering_leather",
+        "steering_metal",
+        "steering_red_lights",
+        "steering_trim"
+      ],
+      "location": [
+        -0.34596,
+        0.34566,
+        0.79887
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": null
+    },
+    {
+      "name": "steering_carbon",
+      "type": "MESH",
+      "parent": "steering_wheel",
+      "children": [],
+      "location": [
+        0.00027,
+        -0.00621,
+        0.01551
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.47063,
+          0.28819,
+          0.63399
+        ],
+        "max": [
+          -0.22086,
+          0.43648,
+          0.96453
+        ],
+        "size": [
+          0.24978,
+          0.14829,
+          0.33054
+        ],
+        "center": [
+          -0.34575,
+          0.36233,
+          0.79926
+        ]
+      }
+    },
+    {
+      "name": "steering_centre",
+      "type": "MESH",
+      "parent": "steering_wheel",
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.36671,
+          0.33751,
+          0.7792
+        ],
+        "max": [
+          -0.32521,
+          0.35327,
+          0.81874
+        ],
+        "size": [
+          0.0415,
+          0.01576,
+          0.03954
+        ],
+        "center": [
+          -0.34596,
+          0.34539,
+          0.79897
+        ]
+      }
+    },
+    {
+      "name": "steering_column",
+      "type": "MESH",
+      "parent": "steering_wheel",
+      "children": [],
+      "location": [
+        -6e-05,
+        0.01467,
+        0.06821
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.47278,
+          0.32588,
+          0.67495
+        ],
+        "max": [
+          -0.21899,
+          0.48358,
+          0.84856
+        ],
+        "size": [
+          0.25379,
+          0.1577,
+          0.17361
+        ],
+        "center": [
+          -0.34588,
+          0.40473,
+          0.76176
+        ]
+      }
+    },
+    {
+      "name": "steering_leather",
+      "type": "MESH",
+      "parent": "steering_wheel",
+      "children": [],
+      "location": [
+        6e-05,
+        -0.00708,
+        0.01537
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.53073,
+          0.29685,
+          0.66308
+        ],
+        "max": [
+          -0.16106,
+          0.42815,
+          0.93735
+        ],
+        "size": [
+          0.36967,
+          0.1313,
+          0.27427
+        ],
+        "center": [
+          -0.34589,
+          0.3625,
+          0.80022
+        ]
+      }
+    },
+    {
+      "name": "steering_metal",
+      "type": "MESH",
+      "parent": "steering_wheel",
+      "children": [],
+      "location": [
+        0.08624,
+        0.06617,
+        0.02107
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.27429,
+          0.33774,
+          0.71547
+        ],
+        "max": [
+          -0.24512,
+          0.34791,
+          0.7435
+        ],
+        "size": [
+          0.02917,
+          0.01017,
+          0.02803
+        ],
+        "center": [
+          -0.25971,
+          0.34283,
+          0.72949
+        ]
+      }
+    },
+    {
+      "name": "steering_red_lights",
+      "type": "MESH",
+      "parent": "steering_wheel",
+      "children": [],
+      "location": [
+        0.00561,
+        0.07158,
+        0.02004
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.4282,
+          0.3318,
+          0.70765
+        ],
+        "max": [
+          -0.25251,
+          0.3482,
+          0.74187
+        ],
+        "size": [
+          0.17569,
+          0.0164,
+          0.03422
+        ],
+        "center": [
+          -0.34035,
+          0.34,
+          0.72476
+        ]
+      }
+    },
+    {
+      "name": "steering_trim",
+      "type": "MESH",
+      "parent": "steering_wheel",
+      "children": [],
+      "location": [
+        -0.00048,
+        0.07527,
+        0.01588
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.49809,
+          0.31306,
+          0.67429
+        ],
+        "max": [
+          -0.1943,
+          0.35673,
+          0.77142
+        ],
+        "size": [
+          0.30379,
+          0.04367,
+          0.09713
+        ],
+        "center": [
+          -0.3462,
+          0.33489,
+          0.72285
+        ]
+      }
+    }
+  ]
+}

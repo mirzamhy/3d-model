@@ -1,0 +1,3427 @@
+{
+  "source_file": "C:\\Mirza Personal\\3d-studio-lab\\models\\skyline_r34\\skyline_r34.glb",
+  "summary": {
+    "object_count": 17,
+    "mesh_count": 17,
+    "total_vertices": 94520,
+    "total_edges": 217954,
+    "total_faces": 127348,
+    "total_triangles": 127348,
+    "material_count": 31
+  },
+  "bounding_box": {
+    "min": [
+      -0.96702,
+      -2.29284,
+      0.0
+    ],
+    "max": [
+      0.96702,
+      2.301,
+      1.34364
+    ],
+    "size": [
+      1.93404,
+      4.59384,
+      1.34364
+    ],
+    "center": [
+      0.0,
+      0.00408,
+      0.67182
+    ]
+  },
+  "proportions": {
+    "width_to_height": 1.4394,
+    "depth_to_height": 3.419,
+    "width_to_depth": 0.421,
+    "normalized_xyz": [
+      0.421,
+      1.0,
+      0.2925
+    ]
+  },
+  "materials": [
+    {
+      "name": "R34_2F2F_Blue",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00605,
+            0.10702,
+            0.83077,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.45,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.13,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.95,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_2F2F_Livery",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "is_linked": true,
+          "links": [
+            {
+              "node_type": "TEX_IMAGE",
+              "node_name": "Image Texture",
+              "image": "R34_Livery_BaseColor"
+            }
+          ]
+        },
+        "Metallic": {
+          "default": 0.0,
+          "is_linked": true,
+          "links": [
+            {
+              "node_type": "SEPARATE_COLOR",
+              "node_name": "Separate Color"
+            }
+          ]
+        },
+        "Roughness": {
+          "default": 0.5,
+          "is_linked": true,
+          "links": [
+            {
+              "node_type": "SEPARATE_COLOR",
+              "node_name": "Separate Color"
+            }
+          ]
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.96,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.025,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 5
+    },
+    {
+      "name": "R34_Brake_Rotor",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.27889,
+            0.30947,
+            0.35153,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.92,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.26,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Brembo_YellowGold",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.87137,
+            0.45641,
+            0.00913,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.68,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.18,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.85,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.04,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Bride_Blue",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00857,
+            0.06663,
+            0.57758,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.72,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Carbon_Trim",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "is_linked": true,
+          "links": [
+            {
+              "node_type": "TEX_IMAGE",
+              "node_name": "Image Texture",
+              "image": "R34_Carbon_BaseColor"
+            }
+          ]
+        },
+        "Metallic": {
+          "default": 0.0,
+          "is_linked": true,
+          "links": [
+            {
+              "node_type": "SEPARATE_COLOR",
+              "node_name": "Separate Color"
+            }
+          ]
+        },
+        "Roughness": {
+          "default": 0.5,
+          "is_linked": true,
+          "links": [
+            {
+              "node_type": "SEPARATE_COLOR",
+              "node_name": "Separate Color"
+            }
+          ]
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.55,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.08,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 5
+    },
+    {
+      "name": "R34_Chrome",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.88792,
+            0.92158,
+            0.95597,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.06,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Clear_Signal",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.69387,
+            0.7454,
+            0.80695,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.55,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.16,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.92,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Exhaust_BurntBlue",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.02416,
+            0.14996,
+            0.7913,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.96,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.14,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Exhaust_Titanium",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.7011,
+            0.76052,
+            0.8388,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.98,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.1,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_GTR_Red",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.71569,
+            0.007,
+            0.016,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.45,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.18,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            0.35785,
+            0.0035,
+            0.008,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Headlight_ChromeHousing",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.65837,
+            0.71569,
+            0.7913,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.96,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.12,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Headlight_LED",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.88792,
+            0.93869,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.06,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            0.68669,
+            0.8388,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 12.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Headlight_Lens",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.77582,
+            0.85499,
+            0.93869,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 0.18,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.015,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Intercooler_Alum",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.5972,
+            0.64448,
+            0.7011,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.94,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.24,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Interior_Alcantara",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00913,
+            0.01096,
+            0.016,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.02,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.82,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Matte_Black",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00439,
+            0.00518,
+            0.007,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.78,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_MFD_Screen",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00439,
+            0.02416,
+            0.10702,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.1,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.12,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            0.02416,
+            0.26225,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 2.2,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Plate_JDMGreen",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00478,
+            0.06848,
+            0.02732,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.18,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.34,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Plate_White",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.8388,
+            0.85499,
+            0.83077,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.12,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.32,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.45,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Reverse_Light",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.84687,
+            0.88792,
+            0.93011,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.12,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.14,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.85,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            0.93801,
+            0.96429,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 1.36282,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Rim_HyperChrome",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.80695,
+            0.84687,
+            0.90466,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.94,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.16,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.58,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_RollCage_Blue",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00605,
+            0.09759,
+            0.7454,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.72,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.2,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.85,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Rubber_Trim",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00605,
+            0.007,
+            0.00913,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.02,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.68,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Silver_Metallic",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.72306,
+            0.77582,
+            0.85499,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.88,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.16,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.96,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.025,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Taillight_Bezel",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00802,
+            0.00913,
+            0.01298,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.35,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.26,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Taillight_Core",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.43415,
+            0.00152,
+            0.00304,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.02,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.07,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.015,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            0.00339,
+            0.00614,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 2.14708,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Taillight_Red",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.15593,
+            0.00061,
+            0.00182,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.08,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.015,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            0.78314,
+            0.00121,
+            0.00486,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Tinted_Glass",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00439,
+            0.00913,
+            0.01764,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.04,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.04,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 0.36,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.45,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.45,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Tire_Rubber",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.00605,
+            0.007,
+            0.00857,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.76,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.05,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    },
+    {
+      "name": "R34_Turn_Signal",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.7454,
+            0.08866,
+            0.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Metallic": {
+          "default": 0.04,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.1,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.02,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            0.12214,
+            0.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 4.2,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 2
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Body_Shell",
+      "vertices": 43076,
+      "edges": 118070,
+      "faces": 75020,
+      "triangles": 75020,
+      "materials": [
+        "R34_2F2F_Livery",
+        "R34_Matte_Black",
+        "R34_Carbon_Trim"
+      ],
+      "bbox": {
+        "min": [
+          -0.93063,
+          -2.26349,
+          0.09596
+        ],
+        "max": [
+          0.93063,
+          2.28103,
+          1.34364
+        ],
+        "size": [
+          1.86126,
+          4.54452,
+          1.24768
+        ],
+        "center": [
+          -0.0,
+          0.00877,
+          0.7198
+        ]
+      }
+    },
+    {
+      "name": "Brake_Calipers",
+      "vertices": 784,
+      "edges": 2304,
+      "faces": 1536,
+      "triangles": 1536,
+      "materials": [
+        "R34_Brembo_YellowGold",
+        "R34_GTR_Red"
+      ],
+      "bbox": {
+        "min": [
+          -0.77979,
+          -1.47874,
+          0.26843
+        ],
+        "max": [
+          0.77979,
+          1.30183,
+          0.46877
+        ],
+        "size": [
+          1.55958,
+          2.78057,
+          0.20034
+        ],
+        "center": [
+          0.0,
+          -0.08846,
+          0.3686
+        ]
+      }
+    },
+    {
+      "name": "Exhaust",
+      "vertices": 452,
+      "edges": 895,
+      "faces": 446,
+      "triangles": 446,
+      "materials": [
+        "R34_Exhaust_Titanium",
+        "R34_Matte_Black",
+        "R34_Exhaust_BurntBlue"
+      ],
+      "bbox": {
+        "min": [
+          -0.5448,
+          -2.29284,
+          0.09634
+        ],
+        "max": [
+          -0.3352,
+          -1.80435,
+          0.28366
+        ],
+        "size": [
+          0.20961,
+          0.48849,
+          0.18732
+        ],
+        "center": [
+          -0.44,
+          -2.0486,
+          0.19
+        ]
+      }
+    },
+    {
+      "name": "Exterior_Details",
+      "vertices": 212,
+      "edges": 570,
+      "faces": 380,
+      "triangles": 380,
+      "materials": [
+        "R34_Matte_Black"
+      ],
+      "bbox": {
+        "min": [
+          -0.58397,
+          -1.49418,
+          0.90915
+        ],
+        "max": [
+          0.58397,
+          0.88773,
+          1.10025
+        ],
+        "size": [
+          1.16795,
+          2.38192,
+          0.19109
+        ],
+        "center": [
+          0.0,
+          -0.30323,
+          1.0047
+        ]
+      }
+    },
+    {
+      "name": "Front_Bumper",
+      "vertices": 3968,
+      "edges": 6146,
+      "faces": 2812,
+      "triangles": 2812,
+      "materials": [
+        "R34_Carbon_Trim",
+        "R34_Matte_Black",
+        "R34_Intercooler_Alum",
+        "R34_GTR_Red",
+        "R34_Clear_Signal",
+        "R34_Chrome"
+      ],
+      "bbox": {
+        "min": [
+          -0.91804,
+          -1.57232,
+          0.095
+        ],
+        "max": [
+          0.91804,
+          2.301,
+          0.82378
+        ],
+        "size": [
+          1.83608,
+          3.87332,
+          0.72878
+        ],
+        "center": [
+          0.0,
+          0.36434,
+          0.45939
+        ]
+      }
+    },
+    {
+      "name": "Glass",
+      "vertices": 588,
+      "edges": 1740,
+      "faces": 1160,
+      "triangles": 1160,
+      "materials": [
+        "R34_Tinted_Glass"
+      ],
+      "bbox": {
+        "min": [
+          -0.69971,
+          -1.5041,
+          0.89916
+        ],
+        "max": [
+          0.69971,
+          0.78843,
+          1.29199
+        ],
+        "size": [
+          1.39942,
+          2.29252,
+          0.39283
+        ],
+        "center": [
+          0.0,
+          -0.35783,
+          1.09557
+        ]
+      }
+    },
+    {
+      "name": "GT_Wing",
+      "vertices": 2250,
+      "edges": 4841,
+      "faces": 2674,
+      "triangles": 2674,
+      "materials": [
+        "R34_Silver_Metallic",
+        "R34_Carbon_Trim",
+        "R34_Chrome"
+      ],
+      "bbox": {
+        "min": [
+          -0.798,
+          -2.09452,
+          0.94529
+        ],
+        "max": [
+          0.798,
+          -1.74,
+          1.335
+        ],
+        "size": [
+          1.596,
+          0.35452,
+          0.38971
+        ],
+        "center": [
+          0.0,
+          -1.91726,
+          1.14015
+        ]
+      }
+    },
+    {
+      "name": "Headlights",
+      "vertices": 1564,
+      "edges": 3026,
+      "faces": 1496,
+      "triangles": 1496,
+      "materials": [
+        "R34_Headlight_ChromeHousing",
+        "R34_Headlight_LED",
+        "R34_Headlight_Lens",
+        "R34_Chrome",
+        "R34_Clear_Signal",
+        "R34_Matte_Black"
+      ],
+      "bbox": {
+        "min": [
+          -0.665,
+          2.12763,
+          0.57664
+        ],
+        "max": [
+          0.665,
+          2.23542,
+          0.68336
+        ],
+        "size": [
+          1.33,
+          0.10779,
+          0.10672
+        ],
+        "center": [
+          0.0,
+          2.18152,
+          0.63
+        ]
+      }
+    },
+    {
+      "name": "Interior",
+      "vertices": 2648,
+      "edges": 4110,
+      "faces": 1900,
+      "triangles": 1900,
+      "materials": [
+        "R34_Interior_Alcantara",
+        "R34_Bride_Blue",
+        "R34_RollCage_Blue",
+        "R34_Chrome",
+        "R34_MFD_Screen",
+        "R34_2F2F_Blue"
+      ],
+      "bbox": {
+        "min": [
+          -0.65,
+          -1.25515,
+          0.33107
+        ],
+        "max": [
+          0.65,
+          0.76,
+          1.253
+        ],
+        "size": [
+          1.3,
+          2.01515,
+          0.92193
+        ],
+        "center": [
+          0.0,
+          -0.24758,
+          0.79203
+        ]
+      }
+    },
+    {
+      "name": "Mirrors",
+      "vertices": 1948,
+      "edges": 5680,
+      "faces": 3744,
+      "triangles": 3744,
+      "materials": [
+        "R34_Silver_Metallic",
+        "R34_Carbon_Trim"
+      ],
+      "bbox": {
+        "min": [
+          -0.96702,
+          0.60369,
+          0.91084
+        ],
+        "max": [
+          0.96702,
+          0.69812,
+          0.99576
+        ],
+        "size": [
+          1.93405,
+          0.09443,
+          0.08492
+        ],
+        "center": [
+          0.0,
+          0.6509,
+          0.9533
+        ]
+      }
+    },
+    {
+      "name": "Rear_Bumper",
+      "vertices": 3982,
+      "edges": 7693,
+      "faces": 3936,
+      "triangles": 3936,
+      "materials": [
+        "R34_Carbon_Trim",
+        "R34_Matte_Black",
+        "R34_Plate_White",
+        "R34_Plate_JDMGreen",
+        "R34_Chrome"
+      ],
+      "bbox": {
+        "min": [
+          -0.56,
+          -2.271,
+          0.12
+        ],
+        "max": [
+          0.56,
+          -1.91217,
+          0.478
+        ],
+        "size": [
+          1.12,
+          0.35883,
+          0.358
+        ],
+        "center": [
+          0.0,
+          -2.09159,
+          0.299
+        ]
+      }
+    },
+    {
+      "name": "Taillights",
+      "vertices": 5680,
+      "edges": 10261,
+      "faces": 5008,
+      "triangles": 5008,
+      "materials": [
+        "R34_Taillight_Bezel",
+        "R34_Taillight_Red",
+        "R34_Taillight_Core",
+        "R34_Chrome",
+        "R34_GTR_Red",
+        "R34_Reverse_Light",
+        "R34_Turn_Signal"
+      ],
+      "bbox": {
+        "min": [
+          -0.91937,
+          -2.25108,
+          0.354
+        ],
+        "max": [
+          0.91937,
+          -1.61765,
+          0.93689
+        ],
+        "size": [
+          1.83873,
+          0.63343,
+          0.58289
+        ],
+        "center": [
+          -0.0,
+          -1.93437,
+          0.64545
+        ]
+      }
+    },
+    {
+      "name": "Wheel_FL",
+      "vertices": 6798,
+      "edges": 13064,
+      "faces": 6756,
+      "triangles": 6756,
+      "materials": [
+        "R34_Tire_Rubber",
+        "R34_Chrome",
+        "R34_Rim_HyperChrome",
+        "R34_Brake_Rotor",
+        "R34_Matte_Black"
+      ],
+      "bbox": {
+        "min": [
+          -0.86928,
+          1.049,
+          0.0
+        ],
+        "max": [
+          -0.61072,
+          1.701,
+          0.652
+        ],
+        "size": [
+          0.25856,
+          0.652,
+          0.652
+        ],
+        "center": [
+          -0.74,
+          1.375,
+          0.326
+        ]
+      }
+    },
+    {
+      "name": "Wheel_FR",
+      "vertices": 6798,
+      "edges": 13064,
+      "faces": 6756,
+      "triangles": 6756,
+      "materials": [
+        "R34_Tire_Rubber",
+        "R34_Chrome",
+        "R34_Rim_HyperChrome",
+        "R34_Brake_Rotor",
+        "R34_Matte_Black"
+      ],
+      "bbox": {
+        "min": [
+          0.61072,
+          1.049,
+          0.0
+        ],
+        "max": [
+          0.86928,
+          1.701,
+          0.652
+        ],
+        "size": [
+          0.25856,
+          0.652,
+          0.652
+        ],
+        "center": [
+          0.74,
+          1.375,
+          0.326
+        ]
+      }
+    },
+    {
+      "name": "Wheel_RL",
+      "vertices": 6798,
+      "edges": 13064,
+      "faces": 6756,
+      "triangles": 6756,
+      "materials": [
+        "R34_Tire_Rubber",
+        "R34_Chrome",
+        "R34_Rim_HyperChrome",
+        "R34_Brake_Rotor",
+        "R34_Matte_Black"
+      ],
+      "bbox": {
+        "min": [
+          -0.87928,
+          -1.616,
+          0.0
+        ],
+        "max": [
+          -0.62072,
+          -0.964,
+          0.652
+        ],
+        "size": [
+          0.25856,
+          0.652,
+          0.652
+        ],
+        "center": [
+          -0.75,
+          -1.29,
+          0.326
+        ]
+      }
+    },
+    {
+      "name": "Wheel_RR",
+      "vertices": 6798,
+      "edges": 13064,
+      "faces": 6756,
+      "triangles": 6756,
+      "materials": [
+        "R34_Tire_Rubber",
+        "R34_Chrome",
+        "R34_Rim_HyperChrome",
+        "R34_Brake_Rotor",
+        "R34_Matte_Black"
+      ],
+      "bbox": {
+        "min": [
+          0.62072,
+          -1.616,
+          0.0
+        ],
+        "max": [
+          0.87928,
+          -0.964,
+          0.652
+        ],
+        "size": [
+          0.25856,
+          0.652,
+          0.652
+        ],
+        "center": [
+          0.75,
+          -1.29,
+          0.326
+        ]
+      }
+    },
+    {
+      "name": "Window_Trim",
+      "vertices": 176,
+      "edges": 362,
+      "faces": 212,
+      "triangles": 212,
+      "materials": [
+        "R34_Rubber_Trim"
+      ],
+      "bbox": {
+        "min": [
+          -0.7152,
+          -1.06,
+          0.904
+        ],
+        "max": [
+          0.7152,
+          0.68,
+          1.32249
+        ],
+        "size": [
+          1.43041,
+          1.74,
+          0.41849
+        ],
+        "center": [
+          0.0,
+          -0.19,
+          1.11324
+        ]
+      }
+    }
+  ],
+  "hierarchy": [
+    {
+      "name": "Body_Shell",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.93063,
+          -2.26349,
+          0.09596
+        ],
+        "max": [
+          0.93063,
+          2.28103,
+          1.34364
+        ],
+        "size": [
+          1.86126,
+          4.54452,
+          1.24768
+        ],
+        "center": [
+          -0.0,
+          0.00877,
+          0.7198
+        ]
+      }
+    },
+    {
+      "name": "Brake_Calipers",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.77979,
+          -1.47874,
+          0.26843
+        ],
+        "max": [
+          0.77979,
+          1.30183,
+          0.46877
+        ],
+        "size": [
+          1.55958,
+          2.78057,
+          0.20034
+        ],
+        "center": [
+          0.0,
+          -0.08846,
+          0.3686
+        ]
+      }
+    },
+    {
+      "name": "Exhaust",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.5448,
+          -2.29284,
+          0.09634
+        ],
+        "max": [
+          -0.3352,
+          -1.80435,
+          0.28366
+        ],
+        "size": [
+          0.20961,
+          0.48849,
+          0.18732
+        ],
+        "center": [
+          -0.44,
+          -2.0486,
+          0.19
+        ]
+      }
+    },
+    {
+      "name": "Exterior_Details",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.58397,
+          -1.49418,
+          0.90915
+        ],
+        "max": [
+          0.58397,
+          0.88773,
+          1.10025
+        ],
+        "size": [
+          1.16795,
+          2.38192,
+          0.19109
+        ],
+        "center": [
+          0.0,
+          -0.30323,
+          1.0047
+        ]
+      }
+    },
+    {
+      "name": "Front_Bumper",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.91804,
+          -1.57232,
+          0.095
+        ],
+        "max": [
+          0.91804,
+          2.301,
+          0.82378
+        ],
+        "size": [
+          1.83608,
+          3.87332,
+          0.72878
+        ],
+        "center": [
+          0.0,
+          0.36434,
+          0.45939
+        ]
+      }
+    },
+    {
+      "name": "Glass",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.69971,
+          -1.5041,
+          0.89916
+        ],
+        "max": [
+          0.69971,
+          0.78843,
+          1.29199
+        ],
+        "size": [
+          1.39942,
+          2.29252,
+          0.39283
+        ],
+        "center": [
+          0.0,
+          -0.35783,
+          1.09557
+        ]
+      }
+    },
+    {
+      "name": "GT_Wing",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.798,
+          -2.09452,
+          0.94529
+        ],
+        "max": [
+          0.798,
+          -1.74,
+          1.335
+        ],
+        "size": [
+          1.596,
+          0.35452,
+          0.38971
+        ],
+        "center": [
+          0.0,
+          -1.91726,
+          1.14015
+        ]
+      }
+    },
+    {
+      "name": "Headlights",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.665,
+          2.12763,
+          0.57664
+        ],
+        "max": [
+          0.665,
+          2.23542,
+          0.68336
+        ],
+        "size": [
+          1.33,
+          0.10779,
+          0.10672
+        ],
+        "center": [
+          0.0,
+          2.18152,
+          0.63
+        ]
+      }
+    },
+    {
+      "name": "Interior",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.65,
+          -1.25515,
+          0.33107
+        ],
+        "max": [
+          0.65,
+          0.76,
+          1.253
+        ],
+        "size": [
+          1.3,
+          2.01515,
+          0.92193
+        ],
+        "center": [
+          0.0,
+          -0.24758,
+          0.79203
+        ]
+      }
+    },
+    {
+      "name": "Mirrors",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.96702,
+          0.60369,
+          0.91084
+        ],
+        "max": [
+          0.96702,
+          0.69812,
+          0.99576
+        ],
+        "size": [
+          1.93405,
+          0.09443,
+          0.08492
+        ],
+        "center": [
+          0.0,
+          0.6509,
+          0.9533
+        ]
+      }
+    },
+    {
+      "name": "Rear_Bumper",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.56,
+          -2.271,
+          0.12
+        ],
+        "max": [
+          0.56,
+          -1.91217,
+          0.478
+        ],
+        "size": [
+          1.12,
+          0.35883,
+          0.358
+        ],
+        "center": [
+          0.0,
+          -2.09159,
+          0.299
+        ]
+      }
+    },
+    {
+      "name": "Taillights",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.91937,
+          -2.25108,
+          0.354
+        ],
+        "max": [
+          0.91937,
+          -1.61765,
+          0.93689
+        ],
+        "size": [
+          1.83873,
+          0.63343,
+          0.58289
+        ],
+        "center": [
+          -0.0,
+          -1.93437,
+          0.64545
+        ]
+      }
+    },
+    {
+      "name": "Wheel_FL",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        -0.74,
+        1.375,
+        0.326
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.86928,
+          1.049,
+          0.0
+        ],
+        "max": [
+          -0.61072,
+          1.701,
+          0.652
+        ],
+        "size": [
+          0.25856,
+          0.652,
+          0.652
+        ],
+        "center": [
+          -0.74,
+          1.375,
+          0.326
+        ]
+      }
+    },
+    {
+      "name": "Wheel_FR",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.74,
+        1.375,
+        0.326
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.61072,
+          1.049,
+          0.0
+        ],
+        "max": [
+          0.86928,
+          1.701,
+          0.652
+        ],
+        "size": [
+          0.25856,
+          0.652,
+          0.652
+        ],
+        "center": [
+          0.74,
+          1.375,
+          0.326
+        ]
+      }
+    },
+    {
+      "name": "Wheel_RL",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        -0.75,
+        -1.29,
+        0.326
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.87928,
+          -1.616,
+          0.0
+        ],
+        "max": [
+          -0.62072,
+          -0.964,
+          0.652
+        ],
+        "size": [
+          0.25856,
+          0.652,
+          0.652
+        ],
+        "center": [
+          -0.75,
+          -1.29,
+          0.326
+        ]
+      }
+    },
+    {
+      "name": "Wheel_RR",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.75,
+        -1.29,
+        0.326
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          0.62072,
+          -1.616,
+          0.0
+        ],
+        "max": [
+          0.87928,
+          -0.964,
+          0.652
+        ],
+        "size": [
+          0.25856,
+          0.652,
+          0.652
+        ],
+        "center": [
+          0.75,
+          -1.29,
+          0.326
+        ]
+      }
+    },
+    {
+      "name": "Window_Trim",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bbox": {
+        "min": [
+          -0.7152,
+          -1.06,
+          0.904
+        ],
+        "max": [
+          0.7152,
+          0.68,
+          1.32249
+        ],
+        "size": [
+          1.43041,
+          1.74,
+          0.41849
+        ],
+        "center": [
+          0.0,
+          -0.19,
+          1.11324
+        ]
+      }
+    }
+  ]
+}

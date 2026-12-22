@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nissan Skyline GT-R R34 — Blender to Three.js</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #101418;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    canvas {
+      display: block;
+      width: 720px;
+      height: 1280px;
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 86px;
+      z-index: 10;
+    }
+    #subtitle {
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: rgba(242, 245, 248, 0.96);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
+    }
+    #headline-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .title-row {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: -1.4px;
+      line-height: 1.03;
+      color: #f6f7f9;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.52);
+    }
+    #blender-row {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #blender-strike {
+      position: absolute;
+      left: -14px;
+      right: -14px;
+      top: 50%;
+      height: 9px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff3b30, #ff5436);
+      box-shadow: 0 2px 16px rgba(255, 59, 48, 0.65);
+      transform-origin: left center;
+      transform: translateY(-50%) rotate(-5deg) scaleX(0);
+    }
+    #threejs-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    #badge {
+      margin-top: 24px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(226, 98, 54, 0.90), rgba(196, 72, 38, 0.88));
+      border: 1px solid rgba(255, 224, 200, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+      color: #fff7f0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+    }
+    .icon-svg {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="overlay">
+    <div id="subtitle">Nissan Skyline GT-R R34</div>
+    <div id="headline-wrap">
+      <div class="title-row" id="blender-row">
+        <svg class="icon-svg" viewBox="0 0 64 64" fill="none">
+          <circle cx="34" cy="36" r="16" stroke="#f5792a" stroke-width="6"/>
+          <circle cx="34" cy="36" r="6" fill="#265787"/>
+          <path d="M12 24L33 17C38 15 44 17 47 22" stroke="#f5792a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M12 39L22 33" stroke="#f5792a" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span>Blender</span>
+        <div id="blender-strike"></div>
+      </div>
+      <div class="title-row" id="threejs-row">
+        <svg class="icon-svg" viewBox="0 0 64 64" fill="none">
+          <polygon points="10,12 54,24 22,56" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
+          <polygon points="10,12 32,18 16,34" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="32,18 54,24 38,40" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="16,34 38,40 22,56" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="32,18 38,40 16,34" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+        <span>Three.js</span>
+      </div>
+    </div>
+    <div id="badge">100% Procedural 3D &bull; Real-Time WebGL</div>
+  </div>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

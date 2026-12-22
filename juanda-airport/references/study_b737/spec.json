@@ -1,0 +1,197 @@
+{
+  "source_file": "C:\\Mirza Personal\\3d-studio-lab\\juanda-airport\\references\\aircraft\\B737_nologo.glb",
+  "summary": {
+    "object_count": 1,
+    "mesh_count": 1,
+    "total_vertices": 2963,
+    "total_edges": 5230,
+    "total_faces": 2670,
+    "total_triangles": 2670,
+    "material_count": 1
+  },
+  "bounding_box": {
+    "min": [
+      -19.62512,
+      -17.86955,
+      -2.69205
+    ],
+    "max": [
+      18.24663,
+      17.86717,
+      9.18781
+    ],
+    "size": [
+      37.87175,
+      35.73672,
+      11.87986
+    ],
+    "center": [
+      -0.68925,
+      -0.00119,
+      3.24788
+    ]
+  },
+  "proportions": {
+    "width_to_height": 3.1879,
+    "depth_to_height": 3.0082,
+    "width_to_depth": 1.0597,
+    "normalized_xyz": [
+      1.0,
+      0.9436,
+      0.3137
+    ]
+  },
+  "materials": [
+    {
+      "name": "07 - Default",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "is_linked": true,
+          "links": [
+            {
+              "node_type": "TEX_IMAGE",
+              "node_name": "Image Texture",
+              "image": "b737_TEX"
+            }
+          ]
+        },
+        "Metallic": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.38636,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 3
+    }
+  ],
+  "meshes": [
+    {
+      "name": "B737",
+      "vertices": 2963,
+      "edges": 5230,
+      "faces": 2670,
+      "triangles": 2670,
+      "materials": [
+        "07 - Default"
+      ],
+      "bbox": {
+        "min": [
+          -19.62512,
+          -17.86955,
+          -2.69205
+        ],
+        "max": [
+          18.24663,
+          17.86717,
+          9.18781
+        ],
+        "size": [
+          37.87175,
+          35.73671,
+          11.87987
+        ],
+        "center": [
+          -0.68925,
+          -0.00119,
+          3.24788
+        ]
+      }
+    }
+  ],
+  "hierarchy": [
+    {
+      "name": "B737",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "bbox": {
+        "min": [
+          -19.62512,
+          -17.86955,
+          -2.69205
+        ],
+        "max": [
+          18.24663,
+          17.86717,
+          9.18781
+        ],
+        "size": [
+          37.87175,
+          35.73671,
+          11.87987
+        ],
+        "center": [
+          -0.68925,
+          -0.00119,
+          3.24788
+        ]
+      }
+    }
+  ]
+}

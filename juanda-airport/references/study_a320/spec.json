@@ -1,0 +1,197 @@
+{
+  "source_file": "C:\\Mirza Personal\\3d-studio-lab\\juanda-airport\\references\\aircraft\\A320_nologo.glb",
+  "summary": {
+    "object_count": 1,
+    "mesh_count": 1,
+    "total_vertices": 4628,
+    "total_edges": 9581,
+    "total_faces": 5229,
+    "total_triangles": 5229,
+    "material_count": 1
+  },
+  "bounding_box": {
+    "min": [
+      -21.89643,
+      -17.70194,
+      -2.82107
+    ],
+    "max": [
+      15.78497,
+      17.77678,
+      8.50104
+    ],
+    "size": [
+      37.6814,
+      35.47872,
+      11.32211
+    ],
+    "center": [
+      -3.05573,
+      0.03742,
+      2.83999
+    ]
+  },
+  "proportions": {
+    "width_to_height": 3.3281,
+    "depth_to_height": 3.1336,
+    "width_to_depth": 1.0621,
+    "normalized_xyz": [
+      1.0,
+      0.9415,
+      0.3005
+    ]
+  },
+  "materials": [
+    {
+      "name": "01 - Default",
+      "use_nodes": true,
+      "pbr": {
+        "Base Color": {
+          "default": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "is_linked": true,
+          "links": [
+            {
+              "node_type": "TEX_IMAGE",
+              "node_name": "Image Texture",
+              "image": "UV_1KLM_random01_no_logo"
+            }
+          ]
+        },
+        "Metallic": {
+          "default": 0.32727,
+          "is_linked": false
+        },
+        "Roughness": {
+          "default": 0.19494,
+          "is_linked": false
+        },
+        "IOR": {
+          "default": 1.5,
+          "is_linked": false
+        },
+        "Alpha": {
+          "default": 1.0,
+          "is_linked": false
+        },
+        "Specular IOR Level": {
+          "default": 0.5,
+          "is_linked": false
+        },
+        "Coat Weight": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Coat Roughness": {
+          "default": 0.03,
+          "is_linked": false
+        },
+        "Emission Color": {
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "is_linked": false
+        },
+        "Emission Strength": {
+          "default": 0.0,
+          "is_linked": false
+        },
+        "Normal": {
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "is_linked": false
+        }
+      },
+      "node_count": 3
+    }
+  ],
+  "meshes": [
+    {
+      "name": "airplane",
+      "vertices": 4628,
+      "edges": 9581,
+      "faces": 5229,
+      "triangles": 5229,
+      "materials": [
+        "01 - Default"
+      ],
+      "bbox": {
+        "min": [
+          -21.89643,
+          -17.70194,
+          -2.82107
+        ],
+        "max": [
+          15.78497,
+          17.77678,
+          8.50104
+        ],
+        "size": [
+          37.6814,
+          35.47871,
+          11.32211
+        ],
+        "center": [
+          -3.05573,
+          0.03742,
+          2.83998
+        ]
+      }
+    }
+  ],
+  "hierarchy": [
+    {
+      "name": "airplane",
+      "type": "MESH",
+      "parent": null,
+      "children": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.02794,
+        0.02794,
+        0.02794
+      ],
+      "bbox": {
+        "min": [
+          -21.89643,
+          -17.70194,
+          -2.82107
+        ],
+        "max": [
+          15.78497,
+          17.77678,
+          8.50104
+        ],
+        "size": [
+          37.6814,
+          35.47871,
+          11.32211
+        ],
+        "center": [
+          -3.05573,
+          0.03742,
+          2.83998
+        ]
+      }
+    }
+  ]
+}

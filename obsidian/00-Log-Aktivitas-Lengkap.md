@@ -1,0 +1,110 @@
+---
+title: Log Aktivitas Lengkap (Fase 0 – Final v3)
+tags:
+  - log
+  - changelog
+  - 3d-studio
+  - juanda
+created: 2026-12-22
+---
+
+# 00 — Log Aktivitas Lengkap
+
+Dokumen ini mencatat secara kronologis **semua hal yang telah dikerjakan** dari riset awal hingga video final Bandara Internasional Juanda v3 selesai diverifikasi.
+
+Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
+
+---
+
+## Ringkasan Timeline Pengerjaan
+
+| Fase | Fokus Utama | Output Kunci | Detail |
+| :---: | :--- | :--- | :--- |
+| **Fase 0** | Riset Paper, Repo & Inspeksi GLB | `docs/RESEARCH.md`, `tools/inspect_glb.py` | [[02-Riset-Paper-Repo-dan-Data-GIS]] |
+| **Fase 1** | Pemodelan & Video Skyline R34 + WALL-E | `skyline_r34.glb`, `walle.glb`, `skyline_r34_reel.mp4` | [[03-Proyek-Skyline-R34-dan-WALLE]] |
+| **Fase 2** | Riset Lengkap Bandara Juanda & AirNav ATC | 63 tile satelit + `z=19`, 1.311 elemen OSM, 28 foto | [[02-Riset-Paper-Repo-dan-Data-GIS]] |
+| **Fase 3** | Swarm 4 Sub-Agent Aset 3D Juanda | 10 file `.glb` + `airport_life.glb` | [[04-Proyek-Bandara-Juanda-3D-Assets]] |
+| **Fase 4** | Video Juanda v1 (24 detik) | `juanda_takeoff_reel.mp4` v1 (720 frame) | [[06-Scene-ThreeJS-Audio-dan-Evolusi-v1-v3]] |
+| **Fase 5** | Upgrade Kepadatan & Draft HTML v2 (32 detik) | `preview_frames_v2/`, `draft_storyboard.html` | [[06-Scene-ThreeJS-Audio-dan-Evolusi-v1-v3]] |
+| **Fase 6** | Upgrade v3: 4K Livery Resmi + Golden Morning | `b737_garuda.glb` 4K, `draft_storyboard_v3.html` | [[05-Garuda-B737-4K-Livery-dan-Geometri]] |
+| **Fase 7** | Fix Mesin CFM56 Bulat + Audio 32s + Render Final | `juanda_takeoff_reel.mp4` v3 (960 frame, `23,62 MB`) | [[05-Garuda-B737-4K-Livery-dan-Geometri]] |
+
+---
+
+## Rincian Aktivitas per Fase
+
+### Fase 0 — Riset Teknologi & Pipeline 3D-to-Video
+- Mengkaji 8 paper ilmiah 2023–2026 tentang *procedural 3D modeling* berbasis kode & *visual self-refinement*.
+- Mendata repo open-source (`infinigen`, `blender-mcp`, `Procedura`, `Remotion`, `Vawe`, dll.) dan sumber `.glb` bebas lisensi.
+- Membangun [inspect_glb.py](file:///C:/Mirza%20Personal/3d-studio-lab/tools/inspect_glb.py) untuk inspeksi otomatis dimensi, *triangle count*, material, dan render multi-sudut lewat Blender 5.2 headless.
+- Mempelajari `ferrari.glb` (`358.788` tris) dan `RobotExpressive.glb` (`3.314` tris) sebagai referensi struktur hirarki.
+
+### Fase 1 — Nissan Skyline GT-R R34 & WALL-E
+- Membuat skrip prosedural [build_r34.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/skyline_r34/build_r34.py) menghasilkan `skyline_r34.glb` (`4,29 MB`) dan `skyline_r34_clay.glb` (`3,48 MB`).
+- Membuat skrip prosedural [build_walle.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/walle/build_walle.py) menghasilkan `walle.glb` (`8,75 MB`).
+- Membangun scene Three.js 9:16 dua pass (Clay pastel → Beat drop `7.60s` → Hutan hujan basah reflektif), audio 126 BPM `20.000s`, dan merender [skyline_r34_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/skyline_r34_reel.mp4) (`600` frame, `17,84 MB`, `7,48 Mbps`).
+- Melakukan 3 kali polesan preview (framing, bloom threshold `0.90 → 2.25 → 3.0`, refleksi aspal 9-tap blur, motion blur 3 *sub-sample* fokus velg).
+
+### Fase 2 — Riset Mendalam Bandara Internasional Juanda (`WARR / SUB`)
+- Menarik data vektor **OpenStreetMap Overpass API**: `245` elemen awal → diperluas menjadi **`1.311` elemen** (`1.000` poligon bangunan + `22` taxiway bernomor `N1–N10`, `NP1–NP2`, `S1–S6`, `SP1–SP2`).
+- Mengunduh & menjahit **63 tile satelit Esri World Imagery** (`z=15` overview & 4× zoom `z=17` ~1,2 m/px), ditambah zoom sub-meter **`z=19` (~0,30 m/px)** tepat di atas Menara ATC 63 m dan `Gedung Radar`.
+- Mengumpulkan **28 foto referensi Wikimedia Commons** (`12` v1 + `16` v2) beserta atribusi `credits.json`.
+- Mengoreksi temuan penting: `Gedung Radar` bukan kubah radome bola putih, melainkan **gedung operasi abu-abu datar + menara kisi baja merah-putih**.
+- Mendokumentasikan standar marka/lampu **ICAO Annex 14** Runway 10/28 (`3.000 × 45 m`) dan frekuensi radio asli `WARR` (`ATIS 128.2`, `Ground 118.9/119.15`, `Tower 118.3/118.1`, `Approach 125.1`).
+- Mengunduh & menginspeksi `B737_nologo.glb` dan `A320_nologo.glb` (menemukan keduanya *single merged mesh*, sehingga pesawat hero wajib dibangun prosedural).
+
+### Fase 3 — Swarm Paralel 4 Sub-Agent (Aset 3D Juanda)
+1. **Terminals & Landmarks Engineer:** `terminal1_juanda.glb`, `terminal2_juanda.glb`, `juanda_landmarks.glb`, `gse_props.glb`.
+2. **AirNav ATC Tower & Radar Engineer:** `atc_tower_juanda.glb` (`63 m` / spire `70,58 m`), `gedung_radar.glb`, `south_smr_tower.glb`.
+3. **Garuda B737-800 Hero Aircraft Engineer:** `b737_garuda.glb` skala asli dengan origin pas di roda utama MLG, bilah CFM56 berputar, & roda *retract*.
+4. **Audio & Video Pipeline Engineer:** `make_juanda_audio.py`, `scene.html` (intro `Claude + Blender` dicoret → `Gemini Neon + Three.js`), dan `render_video.mjs`.
+
+### Fase 4 — Video Bandara Juanda v1 (24 detik)
+- Merakit 10 GLB ke Three.js dalam format 9:16 pagi cerah sedikit berawan Surabaya.
+- Memperbaiki framing 39,5 m B737-800, *swoop* kamera `6.2s`, awan cumulus, & finale `16.8–22.0s`.
+- Merender MP4 v1 (`720` frame, `24.000s`, `9,85 MB`) dan verifikasi `ffprobe`.
+
+### Fase 5 — Feedback Kepadatan & HTML Draft Storyboard v2 (32 detik)
+- Menanggapi feedback user (*"masih sepi, kurang orang, transisi terlalu singkat, minta HTML draft PNG dulu sebelum render"*):
+  - Membangun `airport_life.glb` (`1,02 MB`: marshaller berlengan gerak, teknisi, penumpang ber-koper, bus apron, follow-me car, traktor bagasi + gerobak, *belt loader*, catering hi-lift, GPU cart, taksi biru/MPV/SUV, gantry jalan, rambu `N5 | 28-10`, rumah kampung).
+  - Memperpanjang video jadi **`32.000s`**, menambahkan *scan-line wipe* cyan (`7.50–8.85s`) tepat di Terminal 1, dan memberi waktu ~9,5 detik untuk detail bangunan, boulevard, apron, dan ATC.
+  - Merender `16` PNG ke `preview_frames_v2/`, memperbaiki *edge* awan, lengkungan palem, plaza beton AirNav, posisi marshaller, dan sawah tergenang.
+  - Membuat `draft_storyboard.html` (lightbox interaktif) dan `draft_storyboard_inline.html` (dengan fix kontras CSS `.p-bldg` di mode terang).
+
+### Fase 6 — Upgrade v3: 4K Livery Resmi & Golden Morning `06:30 WIB`
+- Menjalankan 2 sub-agent paralel:
+  - **Track A (`b737_garuda.glb` 4K):** Unduh SVG resmi Wikimedia (`Garuda_Indonesia_Logo.svg`, `SkyTeam_logo.svg`, `Lion_Air.svg`, `Citilink_Logo.svg`), rasterisasi transparan via Chrome headless, ganti ekor menjadi **5 helai *Nature's Wing* penuh 4K** tanpa burung putih kecil di puncak, tambah normal map panel/rivet 4K, stensil `DANGER / JET INTAKE` un-mirrored, perbaiki hidung lancip B737-800, & buat paket tekstur 2K **Lion Air (`PK-LKP`)** + **Citilink (`PK-GQL`)**.
+  - **Track B (`scene.html`, `scene.js`, `render_video.mjs`):** `anisotropy 16x` pada semua GLB, pencahayaan Golden Morning `06:30 WIB`, *wireframe* arsitektur pada fase clay, lalu lintas taksi/MPV/bus & kanstin di boulevard, plaza AirNav (bendera berkibar, bundaran bunga, *Pos Satpam*, mobil dinas), kabel GPU & tug di apron, kloning B737 Lion/Citilink (`flipY = false`), sawah organik reflektif + palem di pematang + 2 klaster kampung + gunung, *heat shimmer* CFM56, landing light flare, jet-blast *micro-shake*, subtitle radio `TWR 118.3`, serta fix framing *Vr Rotate*.
+- Inspeksi visual 16 frame v3 lalu melakukan 1 putaran *micro-polish* (sawah tergenang tidak silau putih, kontras HUD di `31.0s`, kamera `GEAR UP` `28.9s`, staf AirNav berseragam putih tanpa koper, bunga bundaran organik).
+- Menyusun & menampilkan `draft_storyboard_v3_inline.html` + `draft_storyboard_v3.html`.
+
+### Fase 7 — Perbaikan Mesin Bulat, Audio 32s & Render Final MP4
+- Mengubah `cfm_cross_section` & `prof` pada [build_b737_garuda.py](file:///C:/Mirza%20Personal/3d-studio-lab/juanda-airport/models/build_b737_garuda.py) dari *flat-bottom* menjadi **lingkaran murni** (`r_z_bot == r_z_top == r_x`, radius maks `1,030 m`).
+- Meng-upgrade [make_juanda_audio.py](file:///C:/Mirza%20Personal/3d-studio-lab/juanda-airport/video/make_juanda_audio.py) dari `24.000s` menjadi **`32.000s` exact** (`1.536.000` sample @ `48 kHz` stereo, peak `-1.00 dBFS`, `0` clipping).
+- Rebuild `b737_garuda.glb` lewat Blender 5.2 dan inspeksi visual `engine_gear_closeup.png`, `front.png`, `side.png`.
+- Menjalankan render penuh **960 frame** (`node render_video.mjs`): selesai dalam **`1284.2s` (~21m 24s, rata-rata `1,33s/frame`)** menghasilkan [juanda_takeoff_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/juanda-airport/video/juanda_takeoff_reel.mp4) (`23,62 MB`).
+- Verifikasi akhir `ffprobe` + ekstraksi 6 frame MP4 (`8.1s`, `10.8s`, `15.6s`, `21.8s`, `26.4s`, `31.0s`) ke `mp4_verify_strip_v3.png` — seluruhnya bersih tanpa error.
+
+---
+
+## Inventaris File & Ukuran Eksak
+
+| Kategori | File | Ukuran |
+| :--- | :--- | :---: |
+| **Skyline R34** | `models/skyline_r34/skyline_r34.glb` | `4.290.244` B (`4,09 MB`) |
+| **Skyline Clay** | `models/skyline_r34/skyline_r34_clay.glb` | `3.482.496` B (`3,32 MB`) |
+| **WALL-E** | `models/walle/walle.glb` | `8.750.152` B (`8,34 MB`) |
+| **Video Skyline** | `video-skyline/skyline_r34_reel.mp4` | `18.710.968` B (`17,84 MB`) |
+| **Hero Garuda B737-800** | `juanda-airport/models/b737_garuda.glb` | `6.954.024` B (`6,63 MB`) |
+| **Terminal 1** | `juanda-airport/models/terminal1_juanda.glb` | `6.452.640` B (`6,15 MB`) |
+| **Terminal 2** | `juanda-airport/models/terminal2_juanda.glb` | `5.787.252` B (`5,52 MB`) |
+| **ATC Tower 63 m** | `juanda-airport/models/atc_tower_juanda.glb` | `4.265.652` B (`4,07 MB`) |
+| **Gedung Radar** | `juanda-airport/models/gedung_radar.glb` | `2.328.480` B (`2,22 MB`) |
+| **South SMR Tower** | `juanda-airport/models/south_smr_tower.glb` | `675.952` B (`660 KB`) |
+| **Landmarks** | `juanda-airport/models/juanda_landmarks.glb` | `9.832.896` B (`9,38 MB`) |
+| **GSE Props** | `juanda-airport/models/gse_props.glb` | `372.504` B (`364 KB`) |
+| **Airport Life** | `juanda-airport/models/airport_life.glb` | `1.016.048` B (`992 KB`) |
+| **Audio Juanda 32s** | `juanda-airport/video/audio.wav` | `6.144.044` B (`5,86 MB`) |
+| **Video Juanda Final v3** | `juanda-airport/video/juanda_takeoff_reel.mp4` | `24.771.081` B (`23,62 MB`) |
+| **Kode Scene Juanda** | `juanda-airport/video/scene.js` | `129.127` B |
+| **Kode Builder B737** | `juanda-airport/models/build_b737_garuda.py` | `120.998` B |

@@ -1,0 +1,297 @@
+{
+  "nodes": [
+    {
+      "id": "grp-research",
+      "type": "group",
+      "label": "1. Riset, Log & Data GIS",
+      "x": -800,
+      "y": -260,
+      "width": 360,
+      "height": 760,
+      "color": "5"
+    },
+    {
+      "id": "grp-blender",
+      "type": "group",
+      "label": "2. Aset 3D Blender 5.2 (bpy)",
+      "x": -340,
+      "y": -260,
+      "width": 360,
+      "height": 760,
+      "color": "4"
+    },
+    {
+      "id": "grp-scene",
+      "type": "group",
+      "label": "3. Scene Three.js & Audio",
+      "x": 120,
+      "y": -260,
+      "width": 360,
+      "height": 760,
+      "color": "3"
+    },
+    {
+      "id": "grp-qa",
+      "type": "group",
+      "label": "4. Render, QA & Lessons",
+      "x": 580,
+      "y": -260,
+      "width": 360,
+      "height": 760,
+      "color": "1"
+    },
+    {
+      "id": "node-home",
+      "type": "file",
+      "file": "Home.md",
+      "x": -110,
+      "y": -440,
+      "width": 300,
+      "height": 120,
+      "color": "6"
+    },
+    {
+      "id": "node-00",
+      "type": "file",
+      "file": "00-Log-Aktivitas-Lengkap.md",
+      "x": -770,
+      "y": -200,
+      "width": 300,
+      "height": 200
+    },
+    {
+      "id": "node-02",
+      "type": "file",
+      "file": "02-Riset-Paper-Repo-dan-Data-GIS.md",
+      "x": -770,
+      "y": 50,
+      "width": 300,
+      "height": 200
+    },
+    {
+      "id": "node-img-bp",
+      "type": "file",
+      "file": "attachments/juanda_detailed_blueprint.png",
+      "x": -770,
+      "y": 290,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "id": "node-03",
+      "type": "file",
+      "file": "03-Proyek-Skyline-R34-dan-WALLE.md",
+      "x": -310,
+      "y": -200,
+      "width": 300,
+      "height": 180
+    },
+    {
+      "id": "node-04",
+      "type": "file",
+      "file": "04-Proyek-Bandara-Juanda-3D-Assets.md",
+      "x": -310,
+      "y": 20,
+      "width": 300,
+      "height": 200
+    },
+    {
+      "id": "node-05",
+      "type": "file",
+      "file": "05-Garuda-B737-4K-Livery-dan-Geometri.md",
+      "x": -310,
+      "y": 260,
+      "width": 300,
+      "height": 210
+    },
+    {
+      "id": "node-01",
+      "type": "file",
+      "file": "01-Arsitektur-Pipeline-3D-Video.md",
+      "x": 150,
+      "y": -200,
+      "width": 300,
+      "height": 210
+    },
+    {
+      "id": "node-06",
+      "type": "file",
+      "file": "06-Scene-ThreeJS-Audio-dan-Evolusi-v1-v3.md",
+      "x": 150,
+      "y": 50,
+      "width": 300,
+      "height": 210
+    },
+    {
+      "id": "node-img-b737",
+      "type": "file",
+      "file": "attachments/b737_engine_closeup.png",
+      "x": 150,
+      "y": 300,
+      "width": 300,
+      "height": 170
+    },
+    {
+      "id": "node-07",
+      "type": "file",
+      "file": "07-Pelajaran-Teknis-dan-Troubleshooting.md",
+      "x": 610,
+      "y": -200,
+      "width": 300,
+      "height": 200
+    },
+    {
+      "id": "node-08",
+      "type": "file",
+      "file": "08-Panduan-Reproduksi-dan-Perintah.md",
+      "x": 610,
+      "y": 40,
+      "width": 300,
+      "height": 200
+    },
+    {
+      "id": "node-img-mp4",
+      "type": "file",
+      "file": "attachments/mp4_verify_strip_v3.png",
+      "x": 610,
+      "y": 280,
+      "width": 300,
+      "height": 190
+    },
+    {
+      "id": "grp-sop",
+      "type": "group",
+      "label": "5. SOP & Bedah Teknis Step-by-Step",
+      "x": -800,
+      "y": 560,
+      "width": 1740,
+      "height": 290,
+      "color": "6"
+    },
+    {
+      "id": "node-09",
+      "type": "file",
+      "file": "09-SOP-Alur-Kerja-dan-Cara-Membuat-dari-Nol.md",
+      "x": -720,
+      "y": 615,
+      "width": 480,
+      "height": 195
+    },
+    {
+      "id": "node-10",
+      "type": "file",
+      "file": "10-Bedah-Recreate-Video-Contoh-Skyline-R34.md",
+      "x": -170,
+      "y": 615,
+      "width": 480,
+      "height": 195
+    },
+    {
+      "id": "node-11",
+      "type": "file",
+      "file": "11-Bedah-Recreate-Video-Bandara-Juanda.md",
+      "x": 380,
+      "y": 615,
+      "width": 480,
+      "height": 195
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-home-00",
+      "fromNode": "node-home",
+      "fromSide": "left",
+      "toNode": "node-00",
+      "toSide": "top",
+      "label": "Kronologi"
+    },
+    {
+      "id": "e-home-01",
+      "fromNode": "node-home",
+      "fromSide": "bottom",
+      "toNode": "node-01",
+      "toSide": "top",
+      "label": "Arsitektur"
+    },
+    {
+      "id": "e-02-04",
+      "fromNode": "node-02",
+      "fromSide": "right",
+      "toNode": "node-04",
+      "toSide": "left",
+      "label": "GIS + Satelit z=19"
+    },
+    {
+      "id": "e-03-01",
+      "fromNode": "node-03",
+      "fromSide": "right",
+      "toNode": "node-01",
+      "toSide": "left",
+      "label": "Pipeline Proven"
+    },
+    {
+      "id": "e-04-06",
+      "fromNode": "node-04",
+      "fromSide": "right",
+      "toNode": "node-06",
+      "toSide": "left",
+      "label": "9 GLB Bandara"
+    },
+    {
+      "id": "e-05-06",
+      "fromNode": "node-05",
+      "fromSide": "right",
+      "toNode": "node-06",
+      "toSide": "left",
+      "label": "4K Hero + 2K Fleet"
+    },
+    {
+      "id": "e-01-07",
+      "fromNode": "node-01",
+      "fromSide": "right",
+      "toNode": "node-07",
+      "toSide": "left",
+      "label": "Gotchas"
+    },
+    {
+      "id": "e-06-08",
+      "fromNode": "node-06",
+      "fromSide": "right",
+      "toNode": "node-08",
+      "toSide": "left",
+      "label": "CLI Rebuild"
+    },
+    {
+      "id": "e-06-mp4",
+      "fromNode": "node-06",
+      "fromSide": "right",
+      "toNode": "node-img-mp4",
+      "toSide": "left",
+      "label": "960 Frame Final"
+    },
+    {
+      "id": "e-home-09",
+      "fromNode": "node-home",
+      "fromSide": "left",
+      "toNode": "node-09",
+      "toSide": "top",
+      "label": "SOP 7 Tahap"
+    },
+    {
+      "id": "e-03-10",
+      "fromNode": "node-03",
+      "fromSide": "bottom",
+      "toNode": "node-10",
+      "toSide": "top",
+      "label": "Bedah Recreate"
+    },
+    {
+      "id": "e-06-11",
+      "fromNode": "node-06",
+      "fromSide": "bottom",
+      "toNode": "node-11",
+      "toSide": "top",
+      "label": "Bedah Juanda v3"
+    }
+  ]
+}

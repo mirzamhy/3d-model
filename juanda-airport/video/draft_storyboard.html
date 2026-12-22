@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bandara Juanda (SUB) v2 — Draft Storyboard (32s • 16 PNG Frames)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0b1119;
+    color: #ecf3fa;
+    padding: 24px 28px 48px;
+  }
+  header { max-width: 1440px; margin: 0 auto 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+  h1 span { color: #4ceaff; }
+  .sub { color: #94a9be; font-size: 13px; }
+  .bar { max-width: 1440px; margin: 0 auto 22px; display: flex; height: 30px; border-radius: 10px; overflow: hidden; border: 1px solid #243344; font-size: 12px; font-weight: 700; }
+  .bar div { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: #131c27; border: 1px solid #223041; border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s; }
+  .card:hover { transform: translateY(-3px); border-color: #4ceaff; }
+  .img-wrap { position: relative; aspect-ratio: 9 / 16; background: #0d141c; }
+  .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ts { position: absolute; left: 10px; top: 10px; background: rgba(6,10,16,.82); color: #fff; padding: 3px 8px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; }
+  .pill { position: absolute; right: 10px; top: 10px; padding: 3px 8px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; }
+  .clay { background: #9aa7b8; color: #0c1218; }
+  .wipe { background: #38e8ff; color: #041820; }
+  .real { background: #1e78d6; color: #f4fbff; }
+  .info { padding: 12px 14px; }
+  .info h3 { font-size: 14px; margin-bottom: 4px; }
+  .info p { font-size: 12px; color: #9db0c4; line-height: 1.4; }
+  #lightbox { display: none; position: fixed; inset: 0; background: rgba(4,8,14,.92); z-index: 99; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 20px; }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-height: 82vh; border-radius: 10px; border: 1px solid #2c4157; }
+  #lb-cap { text-align: center; max-width: 600px; }
+  #lb-title { font-size: 16px; font-weight: 700; color: #54ecff; }
+  #lb-desc { font-size: 13px; color: #c4d4e4; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Bandara Internasional Juanda (SUB) v2 — <span>HTML Draft Storyboard</span></h1>
+    <div class="sub">32.0s &bull; 9:16 (720×1280) &bull; Klik gambar mana saja untuk zoom penuh sebelum render MP4</div>
+  </header>
+  <div class="bar">
+    <div style="width:23.4%;background:#3a4656">CLAY (0–7.5s)</div>
+    <div style="width:4.3%;background:#34e4ff;color:#051820">WIPE</div>
+    <div style="width:29.8%;background:#1c4e70">BUILDING, APRON &amp; ATC (8.9–18.4s)</div>
+    <div style="width:42.5%;background:#1d6d46">RWY 28 TAKEOFF &amp; SAWAH (18.4–32.0s)</div>
+  </div>
+  <div class="grid">
+    <div class="card" onclick="openBox('./preview_frames_v2/t_01p8s.png', '1.8s — Intro Overlay + T1', 'Sweep Terminal 1 clay, intro Gemini Neon + Three.js')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_01p8s.png" loading="lazy" alt="Intro Overlay + T1" />
+        <span class="ts">1.8s</span>
+        <span class="pill clay">CLAY</span>
+      </div>
+      <div class="info">
+        <h3>01. Intro Overlay + T1</h3>
+        <p>Sweep Terminal 1 clay, intro Gemini Neon + Three.js</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_04p8s.png', '4.8s — Orbit ATC Tower 63m', 'Crane orbit AirNav ATC &amp; pohon pastel')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_04p8s.png" loading="lazy" alt="Orbit ATC Tower 63m" />
+        <span class="ts">4.8s</span>
+        <span class="pill clay">CLAY</span>
+      </div>
+      <div class="info">
+        <h3>02. Orbit ATC Tower 63m</h3>
+        <p>Crane orbit AirNav ATC &amp; pohon pastel</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_07p0s.png', '7.0s — Lock-On T1 &amp; Apron', 'Hold detail Joglo, garbarata &amp; catering hi-lift')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_07p0s.png" loading="lazy" alt="Lock-On T1 &amp; Apron" />
+        <span class="ts">7.0s</span>
+        <span class="pill clay">CLAY</span>
+      </div>
+      <div class="info">
+        <h3>03. Lock-On T1 &amp; Apron</h3>
+        <p>Hold detail Joglo, garbarata &amp; catering hi-lift</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_08p1s.png', '8.1s — Wipe Clay → Real', 'Scan-line cyan Gemini Neon tepat di bangunan T1')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_08p1s.png" loading="lazy" alt="Wipe Clay → Real" />
+        <span class="ts">8.1s</span>
+        <span class="pill wipe">WIPE</span>
+      </div>
+      <div class="info">
+        <h3>04. Wipe Clay → Real</h3>
+        <p>Scan-line cyan Gemini Neon tepat di bangunan T1</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_09p5s.png', '9.5s — T1 Joglo &amp; Sign Juanda', 'Tekstur atap terakota, papan merah &amp; docked jets')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_09p5s.png" loading="lazy" alt="T1 Joglo &amp; Sign Juanda" />
+        <span class="ts">9.5s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>05. T1 Joglo &amp; Sign Juanda</h3>
+        <p>Tekstur atap terakota, papan merah &amp; docked jets</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_10p8s.png', '10.8s — Drop-Off &amp; Boulevard', 'Gantry T1, palem melengkung, penumpang &amp; radar')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_10p8s.png" loading="lazy" alt="Drop-Off &amp; Boulevard" />
+        <span class="ts">10.8s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>06. Drop-Off &amp; Boulevard</h3>
+        <p>Gantry T1, palem melengkung, penumpang &amp; radar</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_12p6s.png', '12.6s — North Apron &amp; Crew', 'Marshaller, GPU cart, teknisi &amp; Garuda B737')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_12p6s.png" loading="lazy" alt="North Apron &amp; Crew" />
+        <span class="ts">12.6s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>07. North Apron &amp; Crew</h3>
+        <p>Marshaller, GPU cart, teknisi &amp; Garuda B737</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_13p9s.png', '13.9s — Close-Up Marshaller', 'Stik nyala oranye, livery Garuda &amp; papan T1')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_13p9s.png" loading="lazy" alt="Close-Up Marshaller" />
+        <span class="ts">13.9s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>08. Close-Up Marshaller</h3>
+        <p>Stik nyala oranye, livery Garuda &amp; papan T1</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_15p6s.png', '15.6s — AirNav Base &amp; Plaza', 'Papan biru AirNav bersih, plaza &amp; palem rimbun')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_15p6s.png" loading="lazy" alt="AirNav Base &amp; Plaza" />
+        <span class="ts">15.6s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>09. AirNav Base &amp; Plaza</h3>
+        <p>Papan biru AirNav bersih, plaza &amp; palem rimbun</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_17p5s.png', '17.5s — VCR Cab &amp; Controllers', 'Kaca 16 sisi, radar SMR, petugas &amp; sawah')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_17p5s.png" loading="lazy" alt="VCR Cab &amp; Controllers" />
+        <span class="ts">17.5s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>10. VCR Cab &amp; Controllers</h3>
+        <p>Kaca 16 sisi, radar SMR, petugas &amp; sawah</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_19p4s.png', '19.4s — Line-Up RWY 28', 'TOGA spool, marka aspal &amp; bahu chevron kuning')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_19p4s.png" loading="lazy" alt="Line-Up RWY 28" />
+        <span class="ts">19.4s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>11. Line-Up RWY 28</h3>
+        <p>TOGA spool, marka aspal &amp; bahu chevron kuning</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_21p8s.png', '21.8s — Tarmac Engine Close-Up', 'CFM56, Garuda Indonesia &amp; shutter motion blur')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_21p8s.png" loading="lazy" alt="Tarmac Engine Close-Up" />
+        <span class="ts">21.8s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>12. Tarmac Engine Close-Up</h3>
+        <p>CFM56, Garuda Indonesia &amp; shutter motion blur</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_24p2s.png', '24.2s — Spotting Pan Juanda', 'Track melintasi T1 Joglo, apron &amp; tiang lampu')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_24p2s.png" loading="lazy" alt="Spotting Pan Juanda" />
+        <span class="ts">24.2s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>13. Spotting Pan Juanda</h3>
+        <p>Track melintasi T1 Joglo, apron &amp; tiang lampu</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_26p4s.png', '26.4s — Vr Rotate &amp; Liftoff', 'Hidung terangkat 9.8° di atas landasan pagi')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_26p4s.png" loading="lazy" alt="Vr Rotate &amp; Liftoff" />
+        <span class="ts">26.4s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>14. Vr Rotate &amp; Liftoff</h3>
+        <p>Hidung terangkat 9.8° di atas landasan pagi</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_28p9s.png', '28.9s — Gear Up &amp; Cargo Apron', 'Roda melipat, bayangan pesawat, kargo &amp; kampung')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_28p9s.png" loading="lazy" alt="Gear Up &amp; Cargo Apron" />
+        <span class="ts">28.9s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>15. Gear Up &amp; Cargo Apron</h3>
+        <p>Roda melipat, bayangan pesawat, kargo &amp; kampung</p>
+      </div>
+    </div>
+    <div class="card" onclick="openBox('./preview_frames_v2/t_31p0s.png', '31.0s — Sawah &amp; Morning Finale', 'Sawah tergenang/hijau/emas, pematang &amp; matahari')">
+      <div class="img-wrap">
+        <img src="./preview_frames_v2/t_31p0s.png" loading="lazy" alt="Sawah &amp; Morning Finale" />
+        <span class="ts">31.0s</span>
+        <span class="pill real">REAL</span>
+      </div>
+      <div class="info">
+        <h3>16. Sawah &amp; Morning Finale</h3>
+        <p>Sawah tergenang/hijau/emas, pematang &amp; matahari</p>
+      </div>
+    </div>
+  </div>
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lb-img" src="" alt="" />
+    <div id="lb-cap"><div id="lb-title"></div><div id="lb-desc"></div></div>
+  </div>
+  <script>
+    function openBox(src, title, desc) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-desc').textContent = desc;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
+  </script>
+</body>
+</html>

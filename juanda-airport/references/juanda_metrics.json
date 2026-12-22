@@ -1,0 +1,432 @@
+{
+  "source": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "origin_latlon": [
+    -7.379827,
+    112.786769
+  ],
+  "runway_true_heading_10_deg": 99.26,
+  "runway_true_heading_28_deg": 279.26,
+  "runway_osm_length_m": 3161.6,
+  "rotation_to_align_deg": 9.26,
+  "runways": [
+    {
+      "name": "10/28",
+      "width_tag": "45",
+      "surface": "asphalt",
+      "center_xy": [
+        -0.0,
+        -0.2
+      ],
+      "size_xy": [
+        3161.6,
+        0.4
+      ],
+      "min_xy": [
+        -1580.8,
+        -0.4
+      ],
+      "max_xy": [
+        1580.8,
+        0.0
+      ],
+      "point_count": 28
+    }
+  ],
+  "terminals": [
+    {
+      "name": "Terminal 2 Bandara Juanda",
+      "type": "node",
+      "aeroway": "terminal",
+      "building": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -1062.9,
+        -565.4
+      ],
+      "size_xy": [
+        0.0,
+        0.0
+      ],
+      "min_xy": [
+        -1062.9,
+        -565.4
+      ],
+      "max_xy": [
+        -1062.9,
+        -565.4
+      ],
+      "point_count": 1
+    },
+    {
+      "name": "Terminal 1 Bandara Juanda",
+      "type": "node",
+      "aeroway": "terminal",
+      "building": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        711.5,
+        697.1
+      ],
+      "size_xy": [
+        0.0,
+        0.0
+      ],
+      "min_xy": [
+        711.5,
+        697.1
+      ],
+      "max_xy": [
+        711.5,
+        697.1
+      ],
+      "point_count": 1
+    },
+    {
+      "name": "Terminal 1A Juanda",
+      "type": "node",
+      "aeroway": "terminal",
+      "building": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        1086.6,
+        715.1
+      ],
+      "size_xy": [
+        0.0,
+        0.0
+      ],
+      "min_xy": [
+        1086.6,
+        715.1
+      ],
+      "max_xy": [
+        1086.6,
+        715.1
+      ],
+      "point_count": 1
+    },
+    {
+      "name": "Terminal 1",
+      "type": "way",
+      "aeroway": "terminal",
+      "building": "transportation",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        843.5,
+        694.1
+      ],
+      "size_xy": [
+        800.3,
+        129.5
+      ],
+      "min_xy": [
+        443.4,
+        629.4
+      ],
+      "max_xy": [
+        1243.7,
+        758.9
+      ],
+      "point_count": 178
+    },
+    {
+      "name": "Kantor Proyek Perluasan Terminal 1",
+      "type": "way",
+      "aeroway": "",
+      "building": "yes",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        1167.3,
+        968.3
+      ],
+      "size_xy": [
+        32.6,
+        12.9
+      ],
+      "min_xy": [
+        1151.0,
+        961.9
+      ],
+      "max_xy": [
+        1183.6,
+        974.8
+      ],
+      "point_count": 5
+    }
+  ],
+  "towers": [
+    {
+      "name": "Juanda Tower Control",
+      "type": "node",
+      "aeroway": "",
+      "man_made": "tower",
+      "height": null,
+      "levels": null,
+      "latlon": [
+        -7.374128,
+        112.788091
+      ],
+      "center_xy": [
+        42.0,
+        649.6
+      ],
+      "size_xy": [
+        0.0,
+        0.0
+      ],
+      "min_xy": [
+        42.0,
+        649.6
+      ],
+      "max_xy": [
+        42.0,
+        649.6
+      ],
+      "point_count": 1
+    },
+    {
+      "name": "",
+      "type": "node",
+      "aeroway": "",
+      "man_made": "tower",
+      "height": null,
+      "levels": null,
+      "latlon": [
+        -7.374307,
+        112.800556
+      ],
+      "center_xy": [
+        1403.4,
+        851.3
+      ],
+      "size_xy": [
+        0.0,
+        0.0
+      ],
+      "min_xy": [
+        1403.4,
+        851.3
+      ],
+      "max_xy": [
+        1403.4,
+        851.3
+      ],
+      "point_count": 1
+    }
+  ],
+  "aprons": [
+    {
+      "name": "Navy Apron",
+      "surface": null,
+      "center_xy": [
+        460.6,
+        -574.8
+      ],
+      "size_xy": [
+        472.9,
+        158.6
+      ],
+      "min_xy": [
+        224.2,
+        -654.1
+      ],
+      "max_xy": [
+        697.1,
+        -495.5
+      ],
+      "point_count": 32
+    },
+    {
+      "name": "West Alarm Area",
+      "surface": null,
+      "center_xy": [
+        -1403.8,
+        -262.3
+      ],
+      "size_xy": [
+        286.1,
+        62.2
+      ],
+      "min_xy": [
+        -1546.8,
+        -293.4
+      ],
+      "max_xy": [
+        -1260.7,
+        -231.2
+      ],
+      "point_count": 6
+    },
+    {
+      "name": "Merpati Maintenance Center",
+      "surface": null,
+      "center_xy": [
+        -2109.9,
+        -251.2
+      ],
+      "size_xy": [
+        274.2,
+        142.0
+      ],
+      "min_xy": [
+        -2247.0,
+        -322.2
+      ],
+      "max_xy": [
+        -1972.8,
+        -180.1
+      ],
+      "point_count": 8
+    },
+    {
+      "name": "North Apron",
+      "surface": null,
+      "center_xy": [
+        703.6,
+        521.9
+      ],
+      "size_xy": [
+        1411.7,
+        154.2
+      ],
+      "min_xy": [
+        -2.3,
+        444.8
+      ],
+      "max_xy": [
+        1409.4,
+        599.0
+      ],
+      "point_count": 44
+    },
+    {
+      "name": "East Alarm Area",
+      "surface": null,
+      "center_xy": [
+        1445.9,
+        -245.1
+      ],
+      "size_xy": [
+        263.5,
+        48.8
+      ],
+      "min_xy": [
+        1314.2,
+        -269.5
+      ],
+      "max_xy": [
+        1577.6,
+        -220.7
+      ],
+      "point_count": 5
+    },
+    {
+      "name": "South Apron",
+      "surface": null,
+      "center_xy": [
+        -875.3,
+        -463.8
+      ],
+      "size_xy": [
+        844.1,
+        197.6
+      ],
+      "min_xy": [
+        -1297.4,
+        -562.6
+      ],
+      "max_xy": [
+        -453.3,
+        -365.0
+      ],
+      "point_count": 28
+    },
+    {
+      "name": "Navy Apron",
+      "surface": null,
+      "center_xy": [
+        -254.4,
+        -514.8
+      ],
+      "size_xy": [
+        417.1,
+        124.0
+      ],
+      "min_xy": [
+        -462.9,
+        -576.8
+      ],
+      "max_xy": [
+        -45.8,
+        -452.8
+      ],
+      "point_count": 16
+    },
+    {
+      "name": "Cargo Apron",
+      "surface": null,
+      "center_xy": [
+        -437.1,
+        360.7
+      ],
+      "size_xy": [
+        340.1,
+        122.4
+      ],
+      "min_xy": [
+        -607.1,
+        299.6
+      ],
+      "max_xy": [
+        -267.1,
+        421.9
+      ],
+      "point_count": 11
+    }
+  ],
+  "hangars": [
+    {
+      "name": "Merpati Maintenance Center",
+      "center_xy": [
+        -2082.9,
+        -367.7
+      ],
+      "size_xy": [
+        129.0,
+        89.8
+      ],
+      "min_xy": [
+        -2147.4,
+        -412.6
+      ],
+      "max_xy": [
+        -2018.4,
+        -322.8
+      ],
+      "point_count": 9
+    }
+  ],
+  "taxiway_count": 165,
+  "jetway_count": 0,
+  "parking_position_count": 0,
+  "gate_node_count": 3,
+  "element_counts": {
+    "tower": 2,
+    "gate": 3,
+    "terminal": 5,
+    "named": 23,
+    "runway": 1,
+    "apron": 8,
+    "taxiway": 165,
+    "aerodrome": 1,
+    "hangar": 1,
+    "yes": 2,
+    "service": 1,
+    "helipad": 33
+  }
+}

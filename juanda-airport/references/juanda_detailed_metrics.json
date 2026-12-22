@@ -1,0 +1,873 @@
+{
+  "source": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "origin_latlon": [
+    -7.379827,
+    112.786769
+  ],
+  "runway_true_heading_10_deg": 99.26,
+  "runway_osm_length_m": 3161.6,
+  "total_elements": 1311,
+  "building_count": 1000,
+  "named_buildings": [
+    {
+      "name": "Terminal 1",
+      "building": "transportation",
+      "aeroway": "terminal",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        843.5,
+        694.1
+      ],
+      "size_xy": [
+        800.3,
+        129.5
+      ],
+      "area_m2": 72087.0
+    },
+    {
+      "name": "Masjid At-Taqwa",
+      "building": "mosque",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        398.6,
+        794.5
+      ],
+      "size_xy": [
+        49.9,
+        51.4
+      ],
+      "area_m2": 1649.0
+    },
+    {
+      "name": "Gedung Empu Domestik",
+      "building": "warehouse",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -467.0,
+        556.1
+      ],
+      "size_xy": [
+        126.9,
+        21.4
+      ],
+      "area_m2": 2701.0
+    },
+    {
+      "name": "Gedung Maintenance",
+      "building": "warehouse",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -462.5,
+        655.4
+      ],
+      "size_xy": [
+        95.4,
+        18.6
+      ],
+      "area_m2": 1606.0
+    },
+    {
+      "name": "Merpati Maintenance Center",
+      "building": "hangar",
+      "aeroway": "hangar",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -2082.9,
+        -367.7
+      ],
+      "size_xy": [
+        129.0,
+        89.8
+      ],
+      "area_m2": 10812.0
+    },
+    {
+      "name": "Gedung Pengamanan",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -214.4,
+        640.8
+      ],
+      "size_xy": [
+        21.5,
+        44.0
+      ],
+      "area_m2": 718.0
+    },
+    {
+      "name": "Grha Satu",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": "2",
+      "center_xy": [
+        -48.5,
+        652.6
+      ],
+      "size_xy": [
+        29.1,
+        46.7
+      ],
+      "area_m2": 1116.0
+    },
+    {
+      "name": "BMKG Stasiun Meteorologi Kelas I Juanda Sidoarjo",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -622.5,
+        708.2
+      ],
+      "size_xy": [
+        23.3,
+        34.3
+      ],
+      "area_m2": 517.0
+    },
+    {
+      "name": "Gedung Observasi BMKG Stamet Juanda",
+      "building": "service",
+      "aeroway": "",
+      "height": null,
+      "levels": "1",
+      "center_xy": [
+        -609.1,
+        499.9
+      ],
+      "size_xy": [
+        24.1,
+        12.4
+      ],
+      "area_m2": 210.0
+    },
+    {
+      "name": "Otoritas Bandar Udara Wilayah III",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": "6",
+      "center_xy": [
+        129.2,
+        666.4
+      ],
+      "size_xy": [
+        52.6,
+        61.3
+      ],
+      "area_m2": 1676.0
+    },
+    {
+      "name": "Satgaspam TNI AL",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        764.1,
+        830.5
+      ],
+      "size_xy": [
+        10.8,
+        20.3
+      ],
+      "area_m2": 219.0
+    },
+    {
+      "name": "Gedung Radar",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        1389.6,
+        849.4
+      ],
+      "size_xy": [
+        33.9,
+        28.2
+      ],
+      "area_m2": 636.0
+    },
+    {
+      "name": "Grha Amukti Praja",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        1387.8,
+        666.7
+      ],
+      "size_xy": [
+        52.7,
+        97.6
+      ],
+      "area_m2": 1959.0
+    },
+    {
+      "name": "Kantor Proyek Perluasan Terminal 1",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        1167.3,
+        968.3
+      ],
+      "size_xy": [
+        32.6,
+        12.9
+      ],
+      "area_m2": 406.0
+    }
+  ],
+  "biggest_buildings": [
+    {
+      "name": "Terminal 1",
+      "building": "transportation",
+      "aeroway": "terminal",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        843.5,
+        694.1
+      ],
+      "size_xy": [
+        800.3,
+        129.5
+      ],
+      "area_m2": 72087.0
+    },
+    {
+      "name": "Merpati Maintenance Center",
+      "building": "hangar",
+      "aeroway": "hangar",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -2082.9,
+        -367.7
+      ],
+      "size_xy": [
+        129.0,
+        89.8
+      ],
+      "area_m2": 10812.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        166.0,
+        -638.3
+      ],
+      "size_xy": [
+        271.4,
+        34.0
+      ],
+      "area_m2": 6752.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -1607.4,
+        -434.3
+      ],
+      "size_xy": [
+        50.9,
+        124.3
+      ],
+      "area_m2": 6246.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        456.8,
+        -700.2
+      ],
+      "size_xy": [
+        74.8,
+        86.4
+      ],
+      "area_m2": 6143.0
+    },
+    {
+      "name": "",
+      "building": "warehouse",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -198.6,
+        478.9
+      ],
+      "size_xy": [
+        99.1,
+        61.2
+      ],
+      "area_m2": 5984.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        355.5,
+        -702.7
+      ],
+      "size_xy": [
+        73.6,
+        88.2
+      ],
+      "area_m2": 5648.0
+    },
+    {
+      "name": "",
+      "building": "warehouse",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -466.5,
+        483.2
+      ],
+      "size_xy": [
+        127.5,
+        44.8
+      ],
+      "area_m2": 5574.0
+    },
+    {
+      "name": "",
+      "building": "warehouse",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -313.0,
+        480.8
+      ],
+      "size_xy": [
+        101.0,
+        49.8
+      ],
+      "area_m2": 4946.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -1136.4,
+        -838.8
+      ],
+      "size_xy": [
+        97.3,
+        105.4
+      ],
+      "area_m2": 4276.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        604.1,
+        -635.1
+      ],
+      "size_xy": [
+        183.1,
+        20.3
+      ],
+      "area_m2": 3572.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -1754.3,
+        -507.6
+      ],
+      "size_xy": [
+        139.8,
+        23.5
+      ],
+      "area_m2": 3057.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -1768.2,
+        -458.5
+      ],
+      "size_xy": [
+        121.6,
+        28.5
+      ],
+      "area_m2": 3024.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": "3",
+      "center_xy": [
+        43.0,
+        646.7
+      ],
+      "size_xy": [
+        96.7,
+        47.4
+      ],
+      "area_m2": 2825.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -1450.7,
+        -861.8
+      ],
+      "size_xy": [
+        101.3,
+        94.6
+      ],
+      "area_m2": 2766.0
+    },
+    {
+      "name": "Gedung Empu Domestik",
+      "building": "warehouse",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -467.0,
+        556.1
+      ],
+      "size_xy": [
+        126.9,
+        21.4
+      ],
+      "area_m2": 2701.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -2110.8,
+        -458.8
+      ],
+      "size_xy": [
+        49.7,
+        47.8
+      ],
+      "area_m2": 2365.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -489.3,
+        -709.7
+      ],
+      "size_xy": [
+        46.1,
+        62.8
+      ],
+      "area_m2": 2318.0
+    }
+  ],
+  "t2_zone_buildings": [
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -489.3,
+        -709.7
+      ],
+      "size_xy": [
+        46.1,
+        62.8
+      ],
+      "area_m2": 2318.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -523.1,
+        -568.4
+      ],
+      "size_xy": [
+        68.5,
+        38.2
+      ],
+      "area_m2": 1949.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -641.6,
+        -569.0
+      ],
+      "size_xy": [
+        100.9,
+        33.2
+      ],
+      "area_m2": 1764.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -727.5,
+        -578.2
+      ],
+      "size_xy": [
+        63.7,
+        35.6
+      ],
+      "area_m2": 1671.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -1265.2,
+        -713.7
+      ],
+      "size_xy": [
+        86.6,
+        51.3
+      ],
+      "area_m2": 1436.0
+    },
+    {
+      "name": "",
+      "building": "yes",
+      "aeroway": "",
+      "height": null,
+      "levels": null,
+      "center_xy": [
+        -1258.6,
+        -793.8
+      ],
+      "size_xy": [
+        62.8,
+        12.5
+      ],
+      "area_m2": 714.0
+    }
+  ],
+  "towers": [
+    {
+      "name": "Juanda Tower Control",
+      "height": null,
+      "latlon": [
+        -7.374128,
+        112.788091
+      ],
+      "center_xy": [
+        42.0,
+        649.6
+      ],
+      "size_xy": [
+        0.0,
+        0.0
+      ],
+      "area_m2": 0.0
+    },
+    {
+      "name": "Tower",
+      "height": null,
+      "latlon": [
+        -7.374307,
+        112.800556
+      ],
+      "center_xy": [
+        1403.4,
+        851.3
+      ],
+      "size_xy": [
+        0.0,
+        0.0
+      ],
+      "area_m2": 0.0
+    }
+  ],
+  "aprons": [
+    {
+      "name": "Navy Apron",
+      "center_xy": [
+        460.6,
+        -574.8
+      ],
+      "size_xy": [
+        472.9,
+        158.6
+      ],
+      "area_m2": 52822.0
+    },
+    {
+      "name": "West Alarm Area",
+      "center_xy": [
+        -1403.8,
+        -262.3
+      ],
+      "size_xy": [
+        286.1,
+        62.2
+      ],
+      "area_m2": 15482.0
+    },
+    {
+      "name": "Merpati Maintenance Center",
+      "center_xy": [
+        -2109.9,
+        -251.2
+      ],
+      "size_xy": [
+        274.2,
+        142.0
+      ],
+      "area_m2": 37756.0
+    },
+    {
+      "name": "North Apron",
+      "center_xy": [
+        703.6,
+        521.9
+      ],
+      "size_xy": [
+        1411.7,
+        154.2
+      ],
+      "area_m2": 202371.0
+    },
+    {
+      "name": "East Alarm Area",
+      "center_xy": [
+        1445.9,
+        -245.1
+      ],
+      "size_xy": [
+        263.5,
+        48.8
+      ],
+      "area_m2": 11066.0
+    },
+    {
+      "name": "South Apron",
+      "center_xy": [
+        -875.3,
+        -463.8
+      ],
+      "size_xy": [
+        844.1,
+        197.6
+      ],
+      "area_m2": 110947.0
+    },
+    {
+      "name": "Navy Apron",
+      "center_xy": [
+        -254.4,
+        -514.8
+      ],
+      "size_xy": [
+        417.1,
+        124.0
+      ],
+      "area_m2": 35610.0
+    },
+    {
+      "name": "Cargo Apron",
+      "center_xy": [
+        -437.1,
+        360.7
+      ],
+      "size_xy": [
+        340.1,
+        122.4
+      ],
+      "area_m2": 41273.0
+    }
+  ],
+  "taxiway_refs": [
+    "N1",
+    "N10",
+    "N2",
+    "N3N",
+    "N3S",
+    "N4",
+    "N5N",
+    "N5S",
+    "N6",
+    "N7",
+    "N8",
+    "N9",
+    "NP1",
+    "NP2",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "SP1",
+    "SP2"
+  ],
+  "taxiway_label_xy": {
+    "SP1": [
+      -528.3,
+      -446.0
+    ],
+    "S4": [
+      792.8,
+      -211.1
+    ],
+    "S3": [
+      -2.9,
+      -104.4
+    ],
+    "SP2": [
+      -1212.8,
+      -209.9
+    ],
+    "S2": [
+      -748.9,
+      -95.9
+    ],
+    "S1": [
+      -1520.6,
+      -112.4
+    ],
+    "S5": [
+      1554.9,
+      -114.3
+    ],
+    "N7": [
+      1503.1,
+      98.9
+    ],
+    "NP2": [
+      446.7,
+      192.9
+    ],
+    "N3S": [
+      183.1,
+      28.5
+    ],
+    "N3N": [
+      190.8,
+      347.2
+    ],
+    "N2": [
+      -740.3,
+      120.5
+    ],
+    "N6": [
+      1191.1,
+      130.6
+    ],
+    "NP1": [
+      395.6,
+      393.7
+    ],
+    "N8": [
+      1386.8,
+      409.2
+    ],
+    "N1": [
+      -1470.4,
+      54.4
+    ],
+    "N5N": [
+      790.6,
+      390.2
+    ],
+    "N4": [
+      401.0,
+      252.3
+    ],
+    "N5S": [
+      749.1,
+      107.0
+    ],
+    "N10": [
+      -246.1,
+      307.2
+    ],
+    "N9": [
+      -621.4,
+      295.4
+    ],
+    "S6": [
+      -1179.7,
+      -225.2
+    ]
+  }
+}
