@@ -22,13 +22,13 @@ Kembali ke [[Home]] · Lihat [[01-Arsitektur-Pipeline-3D-Video]].
 | :--- | :--- | :--- | :---: | :--- |
 | **Skyline R34 Real** | [build_r34.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/skyline_r34/build_r34.py) | [skyline_r34.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/skyline_r34/skyline_r34.glb) | `4,09 MB` | Livery silver-biru 2F2F, pelat `BNR 34`, kaliper Brembo emas |
 | **Skyline R34 Clay** | idem | [skyline_r34_clay.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/skyline_r34/skyline_r34_clay.glb) | `3,32 MB` | Versi *clay pastel* untuk Pass 1 |
-| **WALL-E** | [build_walle.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/walle/build_walle.py) | [walle.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/walle/walle.glb) | `8,34 MB` | Model prosedural karakter robot siap dipakai di proyek video berikutnya |
+| **WALL-E** | [build_walle.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/walle/build_walle.py) | [walle.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/walle/walle.glb) | `8,34 MB` | Sudah ber-rig: 26 sendi, digerakkan lewat [walle_rig.js](file:///C:/Mirza%20Personal/3d-studio-lab/models/walle/walle_rig.js). Contoh pose: `rig_test.html` |
 
 ---
 
 ## 2. Video Final: `skyline_r34_reel.mp4` (`20.000s`, 9:16)
 
-- **File Output:** [skyline_r34_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/skyline_r34_reel.mp4) (`720×1280`, `30 fps`, `600` frame, `17,84 MB`, `7,48 Mbps`).
+- **File Output:** [skyline_r34_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/skyline_r34_reel.mp4) (`720×1280`, `30 fps`, `600` frame, `16,95 MB`, `7,11 Mbps`).
 - **Audio:** [audio.wav](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/audio.wav) — `20.000s`, peak `-1.00 dBFS`, 126 BPM (kick/snare/cowbell) + suara hujan + hum mesin RB26, dibuat lewat [make_audio.py](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/make_audio.py).
 
 ![[attachments/skyline_verify_strip.png]]

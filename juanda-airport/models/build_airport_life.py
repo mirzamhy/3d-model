@@ -1,7 +1,7 @@
 """
 build_airport_life.py
 Blender 5.2 (bpy + BLENDER_EEVEE) procedural builder for:
-  C:\\Mirza Personal\\3d-studio-lab\\juanda-airport\\models\\airport_life.glb
+  juanda-airport/models/airport_life.glb
 
 Conventions:
   - Front faces -Y in Blender -> +Z in glTF Y-up.

@@ -15,8 +15,8 @@ Vault Obsidian khusus ini mendokumentasikan **seluruh proses riset, pemodelan 3D
 
 > [!SUCCESS] Status Proyek Final
 > **2 video final 9:16** sudah selesai dirender & diverifikasi lewat `ffprobe` serta inspeksi visual frame hasil encode H.264 + AAC 48 kHz stereo:
-> 1. **Nissan Skyline GT-R R34** (`20.000s`, 600 frame, `17,84 MB`)
-> 2. **Bandara Internasional Juanda `WARR / SUB` v3 — 4K Livery** (`32.000s`, 960 frame, `23,62 MB`)
+> 1. **Nissan Skyline GT-R R34** (`20.000s`, 600 frame, `16,95 MB`)
+> 2. **Bandara Internasional Juanda `WARR / SUB` v3 — 4K Livery** (`32.000s`, 960 frame, `31,01 MB`)
 
 ![[attachments/mp4_verify_strip_v3.png]]
 
@@ -29,7 +29,7 @@ Vault Obsidian khusus ini mendokumentasikan **seluruh proses riset, pemodelan 3D
 | **File Video** | [skyline_r34_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/skyline_r34_reel.mp4) | [juanda_takeoff_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/juanda-airport/video/juanda_takeoff_reel.mp4) |
 | **Resolusi / FPS** | `720×1280` (9:16) @ `30 fps` | `720×1280` (9:16) @ `30 fps` |
 | **Total Frame / Durasi** | `600` frame / `20.000s` | `960` frame / `32.000s` |
-| **Ukuran / Bitrate** | `17,84 MB` (`~7,48 Mbps`) | `23,62 MB` (`~6,19 Mbps`) |
+| **Ukuran / Bitrate** | `16,95 MB` (`~7,11 Mbps`) | `31,01 MB` (`~8,13 Mbps`) |
 | **Audio** | AAC `48 kHz` stereo, 126 BPM + hujan + RB26 | AAC `48 kHz` stereo, 120 BPM + VHF `TWR 118.3` + CFM56 |
 | **Transisi Visual** | Cut *beat drop* `7.60s` (Clay → Hutan Hujan Basah) | *Scan-line wipe* cyan `7.50–8.85s` (Wireframe Clay → Pagi Emas `06:30 WIB`) |
 | **Kredit Intro** | `Blender → Three.js` | `Claude + Blender` (dicoret) → `Gemini Neon + Three.js` |
@@ -70,7 +70,7 @@ flowchart LR
 5. [[04-Proyek-Bandara-Juanda-3D-Assets]] — Swarm 4 sub-agent & breakdown 10 aset `.glb` Bandara Juanda (T1, T2, ATC AirNav 63 m, Radar, SMR, Landmarks, GSE, Life).
 6. [[05-Garuda-B737-4K-Livery-dan-Geometri]] — Deep-dive livery resmi 4K *Nature's Wing*, logo vektor Wikimedia, normal map 4K, stensil CFM56, Lion Air & Citilink 2K, dan fix mesin bulat.
 7. [[06-Scene-ThreeJS-Audio-dan-Evolusi-v1-v3]] — Evolusi Juanda v1 (24s) → v2 (32s Draft HTML) → v3 (Golden Morning + Living Airport), timeline 11 shot, & desain audio 32s.
-8. [[07-Pelajaran-Teknis-dan-Troubleshooting]] — Playbook 10 bug & solusi penting (`flipY`, `anisotropy 16x`, sumbu glTF, `clearcoat` sawah, bloom HDR, kontras CSS, dll).
+8. [[07-Pelajaran-Teknis-dan-Troubleshooting]] — Playbook 13 masalah & solusi penting (`flipY`, `anisotropy 16x`, sumbu glTF, `clearcoat` sawah, bloom HDR, kontras CSS, dll).
 9. [[08-Panduan-Reproduksi-dan-Perintah]] — Perintah PowerShell 5.1 siap pakai untuk rebuild model, audio, preview PNG, storyboard HTML, dan render MP4.
 
 > [!TIP] Tips Navigasi Obsidian

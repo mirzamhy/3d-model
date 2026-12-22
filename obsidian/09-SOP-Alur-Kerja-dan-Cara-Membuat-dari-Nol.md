@@ -129,7 +129,7 @@ Jangan pernah langsung render 600–960 frame (~15–21 menit)!
 
 1. Node.js meluncurkan Chrome headless (`--use-gl=angle --use-angle=d3d11`), mengunci viewport (`720×1280`), dan memanggil `window.seek(f / 30)` untuk setiap frame.
 2. Screenshot JPEG (`quality: 95`) di-*pipe* langsung ke `stdin` FFmpeg:
-   - Video: `libx264`, `-preset medium`, `-crf 17`, `-pix_fmt yuv420p`
+   - Video: `libx264`, `-preset medium`, `-crf 17`, lalu konversi ke `yuv420p` *limited range* BT.709
    - Audio: `aac`, `-b:a 192k`, `-shortest`, `-movflags +faststart`.
 3. **Verifikasi wajib setelah selesai:**
    - Cek `ffprobe`: durasi eksak, jumlah frame (`fps × durasi`), resolusi, `48000 Hz` stereo.
@@ -145,7 +145,7 @@ Jangan pernah langsung render 600–960 frame (~15–21 menit)!
 - [ ] `window.seek(t)` deterministik, `anisotropy = 16`, `flipY = false`, threshold bloom `>= 2.75`.
 - [ ] `audio.wav` durasi **identik** dengan `DURATION` di `scene.js` & `render_video.mjs`.
 - [ ] Preview PNG (`--preview`) & HTML draft storyboard sudah lulus inspeksi visual.
-- [ ] MP4 final lulus `ffprobe` + cek visual frame hasil encode.
+- [ ] MP4 final lulus `ffprobe` (`yuv420p`, `tv`, `bt709`) + cek visual frame hasil encode.
 
 Lanjut bedah studi kasus nyata:
 - [[10-Bedah-Recreate-Video-Contoh-Skyline-R34]]

@@ -92,7 +92,7 @@ Karena aset sangat kompleks, produksi dipecah ke **4 sub-agent paralel** dengan 
 
 ## 4. Langkah 4 — GLSL Diagonal Cyan Scan-line Wipe & Wireframe Clay
 
-Diambil langsung dari [juanda-airport/video/scene.js](file:///C:/Mirza%20Personal/3d-studio-lab/juanda-airport/video/scene.js) (`finalMat`, baris `130–148`):
+Diambil langsung dari [juanda-airport/video/scene.js](file:///C:/Mirza%20Personal/3d-studio-lab/juanda-airport/video/scene.js) (`finalMat`):
 
 ```glsl
 vec3 realCol = max(texture2D(tDiffuse, vUv).rgb, vec3(0.0));
@@ -117,7 +117,7 @@ col = acesFilm(col);
 
 ## 5. Langkah 5 — Fisika Takeoff Boeing 737-800 (`getAircraftState(t)`)
 
-Semua gerakan pesawat, roda, bilah fan, dan angka HUD dihitung deterministik dari `t` (baris `1351–1387`):
+Semua gerakan pesawat, roda, bilah fan, dan angka HUD dihitung deterministik dari `t` (fungsi `getAircraftState`):
 
 - **Fase Ground Roll (`18.40s – 26.20s`, `rollDur = 7.8s`, $u \in [0, 1]$):**
   $$v(u) = 76.0 \cdot u^{0.85} \text{ m/s} \quad (\approx 148\text{ KT})$$

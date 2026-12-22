@@ -6,9 +6,9 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const THREE_ROOT = 'C:\\Mirza Personal\\remotion-video\\node_modules\\three';
-const MODELS_ROOT = 'C:\\Mirza Personal\\3d-studio-lab\\juanda-airport\\models';
-const REF_AIRCRAFT_ROOT = 'C:\\Mirza Personal\\3d-studio-lab\\juanda-airport\\references\\aircraft';
+const THREE_ROOT = path.resolve(__dirname, '../../vendor/three');
+const MODELS_ROOT = path.resolve(__dirname, '../models');
+const REF_AIRCRAFT_ROOT = path.resolve(__dirname, '../references/aircraft');
 const CHROME_EXE = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
 const WIDTH = 720;
@@ -291,7 +291,12 @@ async function main() {
           '-c:v', 'libx264',
           '-preset', 'medium',
           '-crf', '17',
-          '-pix_fmt', 'yuv420p',
+          // Chrome JPEGs are full-range BT.601; players expect limited-range BT.709
+          '-vf', 'scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p',
+          '-color_range', 'tv',
+          '-colorspace', 'bt709',
+          '-color_primaries', 'bt709',
+          '-color_trc', 'bt709',
           '-c:a', 'aac',
           '-b:a', '192k',
           '-movflags', '+faststart',

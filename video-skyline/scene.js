@@ -1430,6 +1430,13 @@ function updateOverlay(t) {
 // DETERMINISTIC WORLD STATE UPDATE
 // ============================================================================
 function updateWorldForTime(t, isReal, wheelOnlyBlurDt = 0.0, showRain = true) {
+  // Camera first: spray sprites and rain below read camera.position
+  const cs = getCameraState(t);
+  camera.fov = cs.fov;
+  camera.position.set(cs.pos[0], cs.pos[1], cs.pos[2]);
+  camera.lookAt(cs.look[0], cs.look[1], cs.look[2]);
+  camera.updateProjectionMatrix();
+
   const dist = t * SPEED;
   const wheelAngle = -(dist + wheelOnlyBlurDt * SPEED * 2.4) / WHEEL_RADIUS;
 
@@ -1504,13 +1511,6 @@ function updateWorldForTime(t, isReal, wheelOnlyBlurDt = 0.0, showRain = true) {
       rainMesh.instanceMatrix.needsUpdate = true;
     }
   }
-
-  // Camera
-  const cs = getCameraState(t);
-  camera.fov = cs.fov;
-  camera.position.set(cs.pos[0], cs.pos[1], cs.pos[2]);
-  camera.lookAt(cs.look[0], cs.look[1], cs.look[2]);
-  camera.updateProjectionMatrix();
 }
 
 // ============================================================================

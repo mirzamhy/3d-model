@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Pose sheet for walle.glb. From the repo root: python -m http.server 8123
+     then open http://localhost:8123/models/walle/rig_test.html -->
+<meta charset="utf-8"><title>WALL-E rig test</title>
+<style>body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createWalleRig } from './walle_rig.js';
+const W = 440, H = 440;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W * 3, H * 2); renderer.setScissorTest(true); renderer.autoClear = false;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#8b93a0');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture;
+scene.add(new THREE.GridHelper(4, 16, '#555', '#777'));
+const gltf = await new GLTFLoader().loadAsync('./walle.glb');
+scene.add(gltf.scene);
+const rig = createWalleRig(gltf.scene);
+const front = [1.9, 1.35, 2.7], side = [3.4, 0.8, 0.2];
+const sheet = [
+  [front, {}, 0],
+  [front, { headYaw: 0.45, headRoll: 0.18, eyeTilt: -0.15, armR: { lift: 1.3, swing: 0.25, grip: -1 } }, 0],
+  [front, { headPitch: 0.35, eyeTilt: 0.28, bodyPitch: 0.04, armL: { lift: -0.4, grip: 1 }, armR: { lift: -0.4, grip: 1 } }, 0],
+  [front, { neckYaw: -0.5, headPitch: -0.3, armL: { slide: -0.3, lift: 0.5, twist: 1.2 }, armR: { slide: 0.08, lift: 0.2 } }, 0],
+  [side, {}, 0.028],
+  [side, { bodyPitch: -0.08 }, 5.0],
+];
+sheet.forEach(([eye, pose, dist], i) => {
+  rig.pose(pose); rig.drive(dist, dist);
+  const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 50);
+  cam.position.set(...eye); cam.lookAt(0, 0.72, 0);
+  const x = (i % 3) * W, y = (1 - Math.floor(i / 3)) * H;
+  renderer.setViewport(x, y, W, H); renderer.setScissor(x, y, W, H);
+  renderer.clear(); renderer.render(scene, cam);
+});
+document.title = 'READY';
+</script>

@@ -90,7 +90,7 @@ flowchart TD
 - Peak dinormalisasi tepat ke **`-1.00 dBFS`** (`0` *clipped samples*).
 
 ### 5. Encoding Final FFmpeg
-- Video: `libx264`, `-preset medium`, `-crf 17`, `-pix_fmt yuv420p` (kompatibel di IG Reels/TikTok/WhatsApp/player Windows).
+- Video: `libx264`, `-preset medium`, `-crf 17`, dikonversi ke `yuv420p` *limited range* BT.709 lewat `-vf scale=...` dan diberi tag warna (lihat [[07-Pelajaran-Teknis-dan-Troubleshooting]] no. 11).
 - Audio: `aac`, `-b:a 192k`, `-shortest`, `-movflags +faststart` agar video langsung bisa diputar streaming.
 
 > [!INFO] Kecepatan Render Lokal (Radeon 780M)

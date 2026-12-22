@@ -5,11 +5,11 @@ Usage:
     blender --factory-startup --background --python build_walle.py
 
 Outputs:
-    - C:\Mirza Personal\3d-studio-lab\models\walle\walle.glb
-    - C:\Mirza Personal\3d-studio-lab\models\walle\renders\front.png
-    - C:\Mirza Personal\3d-studio-lab\models\walle\renders\side.png
-    - C:\Mirza Personal\3d-studio-lab\models\walle\renders\three_quarter.png
-    - C:\Mirza Personal\3d-studio-lab\models\walle\renders\rear.png
+    - models/walle/walle.glb
+    - models/walle/renders/front.png
+    - models/walle/renders/side.png
+    - models/walle/renders/three_quarter.png
+    - models/walle/renders/rear.png
 """
 
 import hashlib
@@ -2267,6 +2267,93 @@ def finalize_walle_objects(walle_col):
             obj.select_set(False)
 
 
+def build_rig(walle_col):
+    """Parent every loose part under named joint empties without moving anything.
+
+    Tree: WALLE_Root > Tread_L/R > *_Spin_* rollers
+                     > Body_Pivot > Neck_Yaw > Head_Pivot > Eye_L/R_Pivot
+                                  > Arm_L/R_Slide > Arm_L/R_Shoulder > Hand_L/R_Wrist
+                                                  > Hand_L/R_Fingers + Hand_L/R_Thumb
+    Joints are driven from Three.js by walle_rig.js.
+    """
+    bpy.context.view_layer.update()
+    parts = {o.name: o for o in walle_col.objects}
+    world = {n: o.matrix_world.copy() for n, o in parts.items()}
+
+    def joint(name, loc, parent=None, rot_from=None, **props):
+        e = bpy.data.objects.new(name, None)
+        e.empty_display_size = 0.05
+        walle_col.objects.link(e)
+        rot = world[rot_from].to_quaternion() if rot_from else Matrix.Identity(3).to_quaternion()
+        world[name] = Matrix.Translation(Vector(loc)) @ rot.to_matrix().to_4x4()
+        e.parent = parent
+        e.matrix_basis = (world[parent.name].inverted() if parent else Matrix()) @ world[name]
+        for k, v in props.items():
+            e[k] = v
+        return e
+
+    def at(part):
+        return world[part].to_translation()
+
+    root = joint("WALLE_Root", (0, 0, 0))
+    body = joint("Body_Pivot", (0, 0, 0.30), root)
+    neck = joint("Neck_Yaw", (0.0, 0.04, 1.01), body)
+    head = joint("Head_Pivot", (0.0, -0.01, 1.37), neck)
+
+    # First matching prefix wins, so specific prefixes come before general ones.
+    rules = []
+    for s, sx in (("L", -1), ("R", 1)):
+        eye = joint(f"Eye_{s}_Pivot", (sx * 0.08, -0.04, 1.385), head)
+        slide = joint(f"Arm_{s}_Slide", at(f"Arm_{s}_ShoulderCarriage"), body)
+        shoulder = joint(f"Arm_{s}_Shoulder", at(f"Arm_{s}_ShoulderPivot"), slide)
+        wrist = joint(f"Hand_{s}_Wrist", at(f"Arm_{s}_WristCollar"), shoulder, f"Arm_{s}_WristCollar")
+        knuckles = (at(f"Hand_{s}_UpperKnuckle_0") + at(f"Hand_{s}_UpperKnuckle_1")) * 0.5
+        fingers = joint(f"Hand_{s}_Fingers", knuckles, wrist, f"Hand_{s}_UpperKnuckle_0")
+        thumb = joint(f"Hand_{s}_Thumb", at(f"Hand_{s}_ThumbKnuckle_0"), wrist, f"Hand_{s}_ThumbKnuckle_0")
+        tread = joint(f"Tread_{s}", (0, 0, 0), root)
+        for roller in ("FrontRoller", "RearSprocket", "TopRoller", "MidRoller"):
+            part = f"Tread_{s}_{roller}"
+            radius = max(max(abs(c[0]), abs(c[1])) for c in parts[part].bound_box)
+            spin = joint(f"Tread_{s}_Spin_{roller}", at(part), tread, radius=radius)
+            rules.append((part, spin))
+        rules += [
+            (f"Eye_{s}_", eye),
+            (f"Arm_{s}_Rail", body),
+            (f"Arm_{s}_SideRail", body),
+            (f"Arm_{s}_ShoulderCarriage", slide),
+            (f"Arm_{s}_WristCollar", wrist),
+            (f"Arm_{s}_", shoulder),
+            (f"Hand_{s}_Thumb", thumb),
+            (f"Hand_{s}_Palm", wrist),
+            (f"Hand_{s}_", fingers),
+            (f"Tread_{s}_", tread),
+        ]
+    rules += [
+        ("Tread_", root),
+        ("Head_", head),
+        ("Neck_CableGrommetTop", head),
+        ("Neck_", neck),
+        ("Body_", body),
+        ("Front_", body),
+        ("Rear_", body),
+        ("Side_", body),
+        ("Text_", body),
+    ]
+    for name, obj in parts.items():
+        parent = next((p for prefix, p in rules if name.startswith(prefix)), None)
+        if parent is None:
+            raise RuntimeError(f"No rig joint for part: {name}")
+        obj.parent = parent
+        obj.matrix_parent_inverse = Matrix()
+        obj.matrix_basis = world[parent.name].inverted() @ world[name]
+
+    bpy.context.view_layer.update()
+    drift = max((o.matrix_world.to_translation() - world[n].to_translation()).length for n, o in parts.items())
+    if drift > 1e-4:
+        raise RuntimeError(f"Rig moved parts by {drift:.6f} m")
+    print(f"Rig: {len(parts)} parts, {len(walle_col.objects) - len(parts)} joints, drift={drift:.2e} m")
+
+
 def export_walle_glb(walle_col, filepath):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")
@@ -2278,6 +2365,7 @@ def export_walle_glb(walle_col, filepath):
         use_selection=True,
         export_apply=True,
         export_materials="EXPORT",
+        export_extras=True,
     )
 
 
@@ -2384,6 +2472,7 @@ def main():
     build_neck_and_head(walle_col, mats)
 
     finalize_walle_objects(walle_col)
+    build_rig(walle_col)
     # Print world bounding box dimensions before export
     bpy.context.view_layer.update()
     deps = bpy.context.evaluated_depsgraph_get()

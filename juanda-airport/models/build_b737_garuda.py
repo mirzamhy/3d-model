@@ -10,10 +10,10 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix, Euler
 
-OUT_DIR = r"C:\Mirza Personal\3d-studio-lab\juanda-airport\models"
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 RENDER_DIR = os.path.join(OUT_DIR, "renders_b737")
 LIVERIES_DIR = os.path.join(OUT_DIR, "liveries")
-REF_LOGOS_DIR = r"C:\Mirza Personal\3d-studio-lab\juanda-airport\references\liveries"
+REF_LOGOS_DIR = os.path.join(os.path.dirname(OUT_DIR), "references", "liveries")
 GLB_PATH = os.path.join(OUT_DIR, "b737_garuda.glb")
 os.makedirs(RENDER_DIR, exist_ok=True)
 os.makedirs(LIVERIES_DIR, exist_ok=True)

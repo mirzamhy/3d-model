@@ -82,8 +82,19 @@ ffmpeg -y -v error -ss 21.8 -i $mp4 -frames:v 1 "C:\Mirza Personal\3d-studio-lab
 
 ---
 
-## 7. Daftar Ide Pengembangan Berikutnya (Opsional)
+## 7. Cek Pose WALL-E
+
+```powershell
+Set-Location "C:\Mirza Personal\3d-studio-lab"
+python -m http.server 8123 --bind 127.0.0.1
+```
+
+Buka `http://localhost:8123/models/walle/rig_test.html`. Kontrol sendinya dijelaskan di bagian atas `models/walle/walle_rig.js`.
+
+---
+
+## 8. Daftar Ide Pengembangan Berikutnya (Opsional)
 - [ ] Render versi **Full HD `1080×1920`** (tinggal ubah `WIDTH/HEIGHT` di `scene.js`, `scene.html`, & `render_video.mjs`).
 - [ ] Render versi **16:9 widescreen** sinematik plane-spotting.
 - [ ] Ganti audio dengan lagu eksternal `.mp3` atau tambah rekaman suara *callout* ATC asli (`TTS` + filter radio VHF `300–3000 Hz`).
-- [ ] Produksi reel berikutnya memakai model **[walle.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/walle/walle.glb)** (`8,34 MB`) yang sudah siap di folder `models/walle/`.
+- [ ] Produksi reel berikutnya memakai model **[walle.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/walle/walle.glb)** (`8,34 MB`) yang sudah ber-rig di folder `models/walle/`.

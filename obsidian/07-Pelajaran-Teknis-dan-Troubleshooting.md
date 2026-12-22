@@ -11,7 +11,7 @@ created: 2026-12-22
 
 # 07 — Pelajaran Teknis & Troubleshooting Playbook
 
-Kumpulan **10 bug nyata & solusi teruji** yang ditemui selama pengerjaan proyek Skyline R34 dan Bandara Juanda v1→v3.
+Kumpulan **13 masalah nyata & solusi teruji** yang ditemui selama pengerjaan proyek Skyline R34 dan Bandara Juanda v1→v3.
 
 Kembali ke [[Home]] · Lihat [[01-Arsitektur-Pipeline-3D-Video]].
 
@@ -59,5 +59,16 @@ Kembali ke [[Home]] · Lihat [[01-Arsitektur-Pipeline-3D-Video]].
 > 2. Render `--preview` 16 PNG Three.js (`~28 detik`)
 > 3. HTML Draft Storyboard untuk ACC visual user
 > 4. `ffprobe` + ekstraksi 6 frame langsung dari file MP4 hasil encode akhir.
+
+> [!WARNING] 11. Screenshot JPEG Chrome Itu *Full Range*
+> `-pix_fmt yuv420p` saja tetap menghasilkan `yuvj420p` *full range* BT.601. Banyak player dan platform membacanya sebagai *limited range*, sehingga kontras dan warna bergeser.
+> **Solusi:** `-vf scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p` ditambah tag `-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709`. Cek dengan `ffprobe`: harus `yuv420p`, `tv`, `bt709`.
+
+> [!WARNING] 12. Pindahkan Kamera Sebelum Objek yang Membaca `camera.position`
+> Di Skyline, percikan air dan hujan memakai `camera.position` sebelum kamera diperbarui, jadi selalu tertinggal satu frame. Hasil `seek(t)` ikut bergantung pada frame sebelumnya dan preview tidak sama dengan video final.
+> **Solusi:** perbarui kamera di awal `updateWorldForTime`. Tes: `seek(9.2)` setelah frame yang berbeda harus menghasilkan gambar yang persis sama.
+
+> [!TIP] 13. Path Relatif dan Three.js di Dalam Proyek
+> Three.js r178 ada di `vendor/three/`, dan semua skrip memakai path relatif terhadap lokasinya sendiri. Jangan menulis `C:\...` lagi di skrip.
 
 Lanjut ke: [[08-Panduan-Reproduksi-dan-Perintah]].

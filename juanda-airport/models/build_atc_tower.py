@@ -36,12 +36,7 @@ TEX_DIR = os.path.join(RENDER_DIR, "_textures")
 os.makedirs(RENDER_DIR, exist_ok=True)
 os.makedirs(TEX_DIR, exist_ok=True)
 
-SCRATCH_SMR_RENDER = (
-    r"C:\Users\mirza\.t3\userdata\providers\antigravity"
-    r"\e4d159578bfd4c4da9949167df4730be5445e9008f07cc8bcea17d4f34238ecc"
-    r"\antigravity-acp\brain\9c311b44-df71-4652-a7aa-a4aca5e01d96\scratch"
-    r"\south_smr_tower_check.png"
-)
+SMR_RENDER = os.path.join(RENDER_DIR, "south_smr_tower.png")
 
 # ---------------------------------------------------------------------------
 # Texture Generator (runs via system Python with Pillow if Blender lacks PIL)
@@ -1957,7 +1952,7 @@ def main():
 
     # Extra scratch render of AirNav sign & AOB front close-up to verify spelling/orientation
     render_view(
-        os.path.join(os.path.dirname(SCRATCH_SMR_RENDER), "atc_sign_check.png"),
+        os.path.join(RENDER_DIR, "atc_sign_check.png"),
         cam_pos=(0.0, -28.0, 5.2),
         target_pos=(0.0, -9.2, 4.8),
         lens=42,
@@ -1977,12 +1972,11 @@ def main():
     )
 
     # Extra scratch render to visually verify South SMR Radar Tower before reporting back
-    os.makedirs(os.path.dirname(SCRATCH_SMR_RENDER), exist_ok=True)
     set_collection_visible(atc_col, False)
     set_collection_visible(gr_col, False)
     set_collection_visible(smr_col, True)
     render_view(
-        SCRATCH_SMR_RENDER,
+        SMR_RENDER,
         cam_pos=(-16.0, -48.0, 13.0),
         target_pos=(0.0, 0.0, 16.0),
         lens=40,

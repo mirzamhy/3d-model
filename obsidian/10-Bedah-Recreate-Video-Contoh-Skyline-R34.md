@@ -11,7 +11,7 @@ created: 2026-12-22
 
 # 10 — Bedah Teknis: Cara Recreate Video Contoh IG (Skyline GT-R R34)
 
-Catatan ini membedah secara rinci **setiap trik teknis, shader GLSL, pemodelan `bpy`, koreografi 13 shot kamera, dan sinkronisasi audio** untuk merecreate video contoh IG (`aishift.id`) menjadi [skyline_r34_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/skyline_r34_reel.mp4) (`20.000s`, 600 frame, `17,84 MB`).
+Catatan ini membedah secara rinci **setiap trik teknis, shader GLSL, pemodelan `bpy`, koreografi 13 shot kamera, dan sinkronisasi audio** untuk merecreate video contoh IG (`aishift.id`) menjadi [skyline_r34_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/skyline_r34_reel.mp4) (`20.000s`, 600 frame, `16,95 MB`).
 
 Kembali ke [[Home]] · SOP Umum: [[09-SOP-Alur-Kerja-dan-Cara-Membuat-dari-Nol]] · Ringkasan proyek: [[03-Proyek-Skyline-R34-dan-WALLE]].
 
@@ -66,7 +66,7 @@ Daripada menggerakkan mobil sejauh ratusan meter (yang merusak presisi bayangan 
 
 ## 4. Langkah 3 — Custom GLSL Wet Asphalt `Reflector` Shader (`WetRoadShader`)
 
-Diambil langsung dari [video-skyline/scene.js](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/scene.js) (baris `450–589`):
+Diambil langsung dari [video-skyline/scene.js](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/scene.js) (`WetRoadShader`):
 - **Mengapa pakai *custom shader*?** `Reflector` bawaan Three.js hanya memantulkan cermin datar kaku & langsung menulis sRGB. Kita menimpanya dengan shader **Linear HDR** tanpa *internal tonemap*:
   1. **Puddle Mask & Tire Tracks:** `fbm` + `vnoise` digabung dua jalur ban kiri-kanan (`p.x ± 0.78`).
   2. **Rain Ripple Distortion:** gelombang tipis berbasis `uTime` & `zScroll`.
@@ -121,6 +121,6 @@ Daftar eksak dari `SHOTS` di [video-skyline/scene.js](file:///C:/Mirza%20Persona
 ## 7. Langkah 6 — Audio 126 BPM (`make_audio.py`) & Hasil Verifikasi
 
 - [make_audio.py](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/make_audio.py) menghasilkan [audio.wav](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/audio.wav) (`20.000s`, `48 kHz` stereo, peak `-1.00 dBFS`): drum *cowbell*/kick/snare 126 BPM + atmosfer hujan + dengung mesin RB26.
-- Video final [skyline_r34_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/skyline_r34_reel.mp4): `h264 720×1280 @ 30 fps`, `600` frame, `17,84 MB`, `7,48 Mbps`, AAC `48 kHz` stereo.
+- Video final [skyline_r34_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/video-skyline/skyline_r34_reel.mp4): `h264 720×1280 @ 30 fps`, `600` frame, `16,95 MB`, `7,11 Mbps`, AAC `48 kHz` stereo.
 
 Lanjut ke studi kasus kedua: [[11-Bedah-Recreate-Video-Bandara-Juanda]].

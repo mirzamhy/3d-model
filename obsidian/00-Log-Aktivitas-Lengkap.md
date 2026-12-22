@@ -85,6 +85,14 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 - Menjalankan render penuh **960 frame** (`node render_video.mjs`): selesai dalam **`1284.2s` (~21m 24s, rata-rata `1,33s/frame`)** menghasilkan [juanda_takeoff_reel.mp4](file:///C:/Mirza%20Personal/3d-studio-lab/juanda-airport/video/juanda_takeoff_reel.mp4) (`23,62 MB`).
 - Verifikasi akhir `ffprobe` + ekstraksi 6 frame MP4 (`8.1s`, `10.8s`, `15.6s`, `21.8s`, `26.4s`, `31.0s`) ke `mp4_verify_strip_v3.png` — seluruhnya bersih tanpa error.
 
+### Fase 8 — Perbaikan Fondasi (2026-12-22)
+- **Git:** repo lokal dibuat. Commit pertama menyimpan kondisi sebelum perbaikan.
+- **Three.js r178** disalin ke `vendor/three/`, jadi render tidak bergantung lagi pada folder `remotion-video`.
+- **Path relatif** di semua skrip. Diuji dengan build dan preview dari salinan proyek di folder lain.
+- **WALL-E ber-rig:** 518 bagian di bawah 26 sendi, bentuk diam sama dengan versi lama. Kontrolnya di `walle_rig.js`.
+- **Skyline dirender ulang:** arah percikan air tidak lagi tertinggal satu frame dari kamera.
+- **Warna kedua MP4** diubah dari *full range* BT.601 ke *limited range* BT.709. Juanda dikonversi dari MP4 lama (CRF 13), bukan dirender ulang.
+
 ---
 
 ## Inventaris File & Ukuran Eksak
@@ -93,8 +101,8 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 | :--- | :--- | :---: |
 | **Skyline R34** | `models/skyline_r34/skyline_r34.glb` | `4.290.244` B (`4,09 MB`) |
 | **Skyline Clay** | `models/skyline_r34/skyline_r34_clay.glb` | `3.482.496` B (`3,32 MB`) |
-| **WALL-E** | `models/walle/walle.glb` | `8.750.152` B (`8,34 MB`) |
-| **Video Skyline** | `video-skyline/skyline_r34_reel.mp4` | `18.710.968` B (`17,84 MB`) |
+| **WALL-E** | `models/walle/walle.glb` | `8.749.768` B (`8,34 MB`) |
+| **Video Skyline** | `video-skyline/skyline_r34_reel.mp4` | `17.774.838` B (`16,95 MB`) |
 | **Hero Garuda B737-800** | `juanda-airport/models/b737_garuda.glb` | `6.954.024` B (`6,63 MB`) |
 | **Terminal 1** | `juanda-airport/models/terminal1_juanda.glb` | `6.452.640` B (`6,15 MB`) |
 | **Terminal 2** | `juanda-airport/models/terminal2_juanda.glb` | `5.787.252` B (`5,52 MB`) |
@@ -105,6 +113,6 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 | **GSE Props** | `juanda-airport/models/gse_props.glb` | `372.504` B (`364 KB`) |
 | **Airport Life** | `juanda-airport/models/airport_life.glb` | `1.016.048` B (`992 KB`) |
 | **Audio Juanda 32s** | `juanda-airport/video/audio.wav` | `6.144.044` B (`5,86 MB`) |
-| **Video Juanda Final v3** | `juanda-airport/video/juanda_takeoff_reel.mp4` | `24.771.081` B (`23,62 MB`) |
+| **Video Juanda Final v3** | `juanda-airport/video/juanda_takeoff_reel.mp4` | `32.512.957` B (`31,01 MB`) |
 | **Kode Scene Juanda** | `juanda-airport/video/scene.js` | `129.127` B |
 | **Kode Builder B737** | `juanda-airport/models/build_b737_garuda.py` | `120.998` B |
