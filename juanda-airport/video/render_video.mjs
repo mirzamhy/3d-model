@@ -17,8 +17,24 @@ const FPS = 30;
 const DURATION = 32.0;
 const TOTAL_FRAMES = Math.round(FPS * DURATION); // 960 frames
 
-const PREVIEW_MODE = process.argv.includes('--preview');
-const PREVIEW_TIMES = [1.8, 4.8, 7.0, 8.1, 9.5, 10.8, 12.6, 13.9, 15.6, 17.5, 19.4, 21.8, 24.2, 26.4, 28.9, 31.0];
+// --preview renders every keyframe; --preview=9.5,24.2 renders only those times.
+// Any other argument stops here, so a typo can never start a full render.
+const ARGS = process.argv.slice(2);
+const PREVIEW_ARG = ARGS.find((a) => a === '--preview' || /^--preview=\d+(\.\d+)?(,\d+(\.\d+)?)*$/.test(a));
+// --frames=0-437 renders only that range, silent, to parts/; join the parts with ffmpeg concat + audio.wav.
+const RANGE_ARG = ARGS.find((a) => /^--frames=\d+-\d+$/.test(a));
+const [F_FROM, F_TO] = RANGE_ARG ? RANGE_ARG.split('=')[1].split('-').map(Number) : [0, TOTAL_FRAMES - 1];
+const UNKNOWN_ARGS = ARGS.filter((a) => a !== PREVIEW_ARG && a !== RANGE_ARG);
+if (UNKNOWN_ARGS.length) {
+  console.error(`Unknown argument: ${UNKNOWN_ARGS.join(' ')}`);
+  process.exit(1);
+}
+if (F_FROM > F_TO || F_TO >= TOTAL_FRAMES) {
+  console.error(`Bad frame range: ${F_FROM}-${F_TO}`);
+  process.exit(1);
+}
+const PREVIEW_MODE = Boolean(PREVIEW_ARG);
+const PREVIEW_TIMES = PREVIEW_ARG?.includes('=') ? PREVIEW_ARG.split('=')[1].split(',').map(Number) : [1.8, 4.8, 7.0, 8.1, 9.5, 10.8, 12.6, 13.9, 15.6, 17.5, 19.4, 21.8, 24.2, 26.4, 28.9, 31.0];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -260,14 +276,14 @@ async function main() {
     }
 
     if (PREVIEW_MODE) {
-      const outDir = path.join(__dirname, 'preview_frames_v3');
+      const outDir = path.join(__dirname, 'preview_frames_v4');
       fs.mkdirSync(outDir, { recursive: true });
       const tStart = performance.now();
       for (const tVal of PREVIEW_TIMES) {
         const tf0 = performance.now();
         await seekFrame(cdp, tVal, errors);
         const shot = await cdp.send('Page.captureScreenshot', { format: 'png' });
-        const name = `t_${tVal.toFixed(1).padStart(4, '0').replace('.', 'p')}s.png`;
+        const name = `t_${tVal.toFixed(Math.abs(tVal * 10 - Math.round(tVal * 10)) < 1e-6 ? 1 : 3).padStart(4, '0').replace('.', 'p')}s.png`;
         fs.writeFileSync(path.join(outDir, name), Buffer.from(shot.data, 'base64'));
         console.log(`Captured ${name} (${((performance.now() - tf0) / 1000).toFixed(2)}s)`);
       }
@@ -275,7 +291,12 @@ async function main() {
       console.log(`PREVIEW DONE: ${PREVIEW_TIMES.length} frames in ${total.toFixed(2)}s (avg ${(total / PREVIEW_TIMES.length).toFixed(2)}s/frame)`);
     } else {
       const audioPath = path.join(__dirname, 'audio.wav');
-      const outMp4 = path.join(__dirname, 'juanda_takeoff_reel.mp4');
+      const partsDir = path.join(__dirname, 'parts');
+      if (RANGE_ARG) fs.mkdirSync(partsDir, { recursive: true });
+      const outMp4 = RANGE_ARG
+        ? path.join(partsDir, `part_${String(F_FROM).padStart(3, '0')}.mp4`)
+        : path.join(__dirname, 'juanda_takeoff_reel.mp4');
+      const partMp4 = outMp4.replace(/\.mp4$/, '.part.mp4'); // renamed only when complete
       if (!fs.existsSync(audioPath)) {
         throw new Error('audio.wav missing — run python make_juanda_audio.py first');
       }
@@ -287,7 +308,7 @@ async function main() {
           '-vcodec', 'mjpeg',
           '-framerate', String(FPS),
           '-i', '-',
-          '-i', audioPath,
+          ...(RANGE_ARG ? [] : ['-i', audioPath]),
           '-c:v', 'libx264',
           '-preset', 'medium',
           '-crf', '17',
@@ -297,11 +318,10 @@ async function main() {
           '-colorspace', 'bt709',
           '-color_primaries', 'bt709',
           '-color_trc', 'bt709',
-          '-c:a', 'aac',
-          '-b:a', '192k',
+          ...(RANGE_ARG ? [] : ['-c:a', 'aac', '-b:a', '192k']),
           '-movflags', '+faststart',
           '-shortest',
-          outMp4,
+          partMp4,
         ],
         { stdio: ['pipe', 'ignore', 'pipe'] }
       );
@@ -315,7 +335,7 @@ async function main() {
       });
 
       const tStart = performance.now();
-      for (let f = 0; f < TOTAL_FRAMES; f++) {
+      for (let f = F_FROM; f <= F_TO; f++) {
         const tVal = f / FPS;
         await seekFrame(cdp, tVal, errors);
         const shot = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 95 });
@@ -323,15 +343,16 @@ async function main() {
         if (!ffmpegProc.stdin.write(buf)) {
           await new Promise((res) => ffmpegProc.stdin.once('drain', res));
         }
-        if ((f + 1) % 30 === 0 || f === TOTAL_FRAMES - 1) {
+        if ((f + 1) % 30 === 0 || f === F_TO) {
           const el = (performance.now() - tStart) / 1000;
-          const rate = el / (f + 1);
-          const eta = rate * (TOTAL_FRAMES - f - 1);
-          console.log(`Frame ${f + 1}/${TOTAL_FRAMES} (t=${tVal.toFixed(2)}s) | ${rate.toFixed(2)}s/frame | elapsed=${el.toFixed(1)}s | eta=${eta.toFixed(1)}s`);
+          const rate = el / (f - F_FROM + 1);
+          const eta = rate * (F_TO - f);
+          console.log(`Frame ${f + 1}/${F_TO + 1} (t=${tVal.toFixed(2)}s) | ${rate.toFixed(2)}s/frame | elapsed=${el.toFixed(1)}s | eta=${eta.toFixed(1)}s`);
         }
       }
       ffmpegProc.stdin.end();
       await ffDone;
+      fs.renameSync(partMp4, outMp4);
       const total = (performance.now() - tStart) / 1000;
       const sz = fs.statSync(outMp4).size;
       console.log(`RENDER DONE: ${outMp4} (${(sz / 1048576).toFixed(2)} MB) in ${total.toFixed(1)}s`);

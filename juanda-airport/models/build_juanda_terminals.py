@@ -948,10 +948,14 @@ class MeshBuilder:
             if finials and hxt > 0.6:
                 for sx in (-1.0, 1.0):
                     fx = cx + sx * (hxt + 0.15)
-                    # Sculpted curled Javanese crown finial silhouette
-                    self.add_box(fx, cy, zt + 0.92, 0.52, 0.48, 1.05, mat_trim, uv_scale=2.0)
-                    self.add_box(fx + sx * 0.26, cy, zt + 1.25, 0.52, 0.36, 0.62, mat_trim, uv_scale=2.0)
-                    self.add_cylinder((fx, cy, zt + 1.2), (fx, cy, zt + 2.05), 0.24, 0.05, 8, mat_trim)
+                    # Curled Javanese ridge horn: sweeps outward, then hooks back over the ridge
+                    pts = [(0.0, 0.35), (0.42, 0.62), (0.66, 1.05), (0.62, 1.52), (0.30, 1.80), (0.02, 1.70)]
+                    rad = [0.27, 0.25, 0.21, 0.16, 0.11, 0.05]
+                    for k in range(len(pts) - 1):
+                        (ax, az), (bx, bz) = pts[k], pts[k + 1]
+                        self.add_cylinder((fx + sx * ax, cy, zt + az), (fx + sx * bx, cy, zt + bz), rad[k], rad[k + 1], 8, mat_trim)
+                # Small crest in the middle of the ridge
+                self.add_cylinder((cx, cy, zt + 0.45), (cx, cy, zt + 1.45), 0.42, 0.06, 8, mat_trim)
 
     def add_garbarata(self, gx, gy_wall, airside_sign, mats, rot_ang=0.0, length=23.5):
         """
@@ -1141,13 +1145,16 @@ def build_terminal1(mats: dict):
     joglo = MeshBuilder("T1_Joglo_Roof")
     # Tiers bottom->top: flared wide skirt -> gentle concave sweep -> steep iconic brunjung crown -> ridge
     joglo_tiers = [
-        (37.5, 19.5, 16.95),
-        (29.5, 15.6, 18.85),
-        (21.5, 11.8, 20.65),
-        (14.8, 8.2, 22.15),
-        (10.6, 5.4, 25.05),
-        (7.8, 2.7, 27.90),
-        (6.4, 0.55, 29.85),
+        # Proportions measured on references/photos_v2/02_Airport_ext.jpg: ridge ~12% of the eave
+        # width, sharp break at ~30% width, total height ~27-31% of the eave width.
+        (38.5, 20.2, 16.95),
+        (35.0, 18.4, 17.75),
+        (23.0, 12.7, 21.35),
+        (11.8, 7.2, 25.10),
+        (9.3, 4.9, 28.60),
+        (7.3, 3.0, 32.00),
+        (5.8, 1.5, 35.20),
+        (4.9, 0.5, 37.60),
     ]
     joglo.add_hipped_tier(0.0, 3.5, joglo_tiers, mats["terracotta"], mats["ridge_dark"], uv_scale=4.2, add_ridges=True, finials=True)
     created.append(joglo.finalize())
@@ -1156,13 +1163,19 @@ def build_terminal1(mats: dict):
     lim = MeshBuilder("T1_Limasan_Roofs")
     for lx in (-124.0, -72.0, 72.0, 124.0):
         ltiers = [
-            (16.8, 14.5, 14.55),
-            (12.2, 10.6, 16.35),
-            (7.8, 6.8, 17.85),
-            (4.6, 3.4, 20.45),
-            (2.8, 0.45, 22.65),
+            (17.2, 14.8, 14.55),
+            (15.2, 13.0, 15.15),
+            (8.3, 7.2, 18.10),
+            (6.7, 4.4, 20.50),
+            (5.5, 2.1, 22.70),
+            (4.8, 0.45, 24.30),
         ]
         lim.add_hipped_tier(lx, 4.0, ltiers, mats["terracotta"], mats["ridge_dark"], uv_scale=4.0, add_ridges=True, finials=True)
+    # Smaller stepped roofs between and beyond the pavilions, set back so the roofline overlaps in layers
+    for lx, cy, k in ((-148.0, 7.0, 1.0), (-98.0, 9.0, 1.12), (98.0, 9.0, 1.12), (148.0, 7.0, 1.0)):
+        lim.add_box_bounds(lx - 9.0, lx + 9.0, cy - 7.5, cy + 7.5, 12.6, 14.4, mats["concrete_cream"], uv_scale=6.0)
+        stiers = [(11.0 * k, 9.2, 14.3), (5.6 * k, 4.8, 16.7), (4.2 * k, 2.4, 18.8), (3.3 * k, 0.45, 20.6 * (1.0 + (k - 1.0) * 0.4))]
+        lim.add_hipped_tier(lx, cy, stiers, mats["terracotta"], mats["ridge_dark"], uv_scale=4.0, add_ridges=True, finials=True)
     # Continuous low terracotta connecting wing roofs peeking behind the concourse fascia (02_Airport_ext.jpg)
     for wx in (-98.0, 98.0):
         wt = [(58.0, 8.8, 12.82), (55.5, 5.2, 14.65), (53.0, 0.45, 15.85)]
@@ -2165,6 +2178,9 @@ def main():
         tmp[1].rotation_euler = Euler((0.92, -0.15, 2.55), 'XYZ')
         tmp[2].rotation_euler = Euler((1.12, 0.0, -0.55), 'XYZ')
         render_cam(os.path.join(RENDER_DIR, "t1_3q.png"), loc=(182.0, 162.0, 44.0), target=(4.0, 10.0, 11.0), lens=32.0)
+
+        if "--only-t1" in sys.argv:
+            return
 
         # ---- 2. TERMINAL 2 ----
         clear_scene()

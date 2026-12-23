@@ -1,4 +1,34 @@
 __pycache__/
+*.pyc
+*.blend
 *.blend1
 node_modules/
+dist/
+_site/
+out/
+.DS_Store
+Thumbs.db
 obsidian/.obsidian/workspace*.json
+
+# Heavy rendered media & scratch frames (reproducible from scripts)
+*.mp4
+*.webm
+*.mov
+*.wav
+final-lap/parts/
+final-lap/parts_real/
+**/frames/
+**/preview_frames*/
+**/verify_frames/
+**/verify_frames*/
+**/render_frames*/
+projects/*/frame/*
+!projects/*/frame/README.md
+
+# Local lab experiments kept local-only
+dan-cooper/
+final-lap/
+models/rb20/
+models/rb33_verstappen/
+models/w11_hamilton/
+juanda-airport/video/preview_frames_v4/
