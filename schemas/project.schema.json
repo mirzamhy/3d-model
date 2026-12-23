@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/mirzamhy/clay2final/schemas/project.schema.json",
+  "title": "clay2final Project Specification",
+  "description": "Single-source timeline, camera, asset, and 3-mode render contract for clay2final (Previs -> Clay/Breakdown -> Final PBR).",
+  "type": "object",
+  "required": ["name", "version", "video", "asset", "shots"],
+  "properties": {
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "author": { "type": "string" },
+    "license": { "type": "string" },
+    "obsidianNote": { "type": "string" },
+    "folders": {
+      "type": "object",
+      "properties": {
+        "reference": { "type": "string" },
+        "model": { "type": "string" },
+        "video": { "type": "string" },
+        "frame": { "type": "string" }
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": ["width", "height", "fps", "duration"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 128 },
+        "height": { "type": "integer", "minimum": 128 },
+        "fps": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "previsScale": { "type": "number", "minimum": 0.25, "maximum": 1.0, "default": 0.5 }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "bpm": { "type": "number" },
+        "duration": { "type": "number" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["label", "glb"],
+      "properties": {
+        "label": { "type": "string" },
+        "glb": { "type": "string" },
+        "referenceModelId": { "type": "string" },
+        "source": { "type": "string", "enum": ["cc0", "repo", "local-only"] },
+        "normalizeSize": { "type": "number", "default": 3.8 },
+        "scale": { "type": "number", "default": 1.0 },
+        "rotationY": { "type": "number", "default": 0.0 },
+        "proxySize": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "proxyColor": { "type": "string", "default": "#56d698" }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "start", "end", "fov", "camStart", "camEnd", "targetStart", "targetEnd"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "mode": { "type": "string", "enum": ["previs", "clay", "breakdown", "final"] },
+          "pass": { "type": "string", "enum": ["wireframe", "zebra", "clay", "pastel", "mint", "matcap", "final"] },
+          "breakdown": { "type": "string", "enum": ["single", "2layer", "5band"] },
+          "leftPass": { "type": "string", "enum": ["wireframe", "zebra", "clay", "pastel", "mint", "matcap", "final"] },
+          "rightPass": { "type": "string", "enum": ["wireframe", "zebra", "clay", "pastel", "mint", "matcap", "final"] },
+          "wipeStart": { "type": "number", "minimum": 0, "maximum": 1 },
+          "wipeEnd": { "type": "number", "minimum": 0, "maximum": 1 },
+          "explodeStart": { "type": "number", "minimum": 0, "maximum": 1 },
+          "explodeEnd": { "type": "number", "minimum": 0, "maximum": 1 },
+          "fov": { "type": "number", "minimum": 10, "maximum": 120 },
+          "camStart": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "camEnd": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "targetStart": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "targetEnd": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "burnIn": { "type": "boolean", "default": true }
+        }
+      }
+    }
+  }
+}

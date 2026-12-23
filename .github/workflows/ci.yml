@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check CLI and Web Studio
+        shell: bash
+        run: |
+          node --check cli/clay2final.mjs
+          node --check cli/obsidian_bridge.mjs
+          node --check studio/app.js
+      - name: Verify CLI help & JSON schema fixture
+        shell: bash
+        run: |
+          node cli/clay2final.mjs --help
+          node -e "
+            const fs = require('fs');
+            const schema = JSON.parse(fs.readFileSync('schemas/project.schema.json','utf8'));
+            const proj = JSON.parse(fs.readFileSync('examples/showcase-reel/project.json','utf8'));
+            for (const k of schema.required) {
+              if (!(k in proj)) throw new Error('Missing required field: ' + k);
+            }
+            if (!Array.isArray(proj.shots) || proj.shots.length === 0) throw new Error('shots empty');
+            console.log('Schema & showcase project OK:', proj.name, proj.shots.length, 'shots');
+          "
+      - name: Regression test init, clean safety & catalog uniqueness
+        shell: bash
+        run: |
+          node -e "
+            const fs = require('fs'), os = require('os'), path = require('path');
+            const { spawnSync } = require('child_process');
+            const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'c2f-ci-'));
+            const run = (args) => spawnSync(process.execPath, ['cli/clay2final.mjs', ...args], { encoding: 'utf8' });
+            try {
+              const r1 = run(['init', tmp, '--template', 'car-reel']);
+              if (r1.status !== 0) throw new Error('init failed: ' + r1.stderr);
+              for (const f of ['project.json','reference/reference.md','model/build_proxy.py','model/build_hero.py','video/audio/make_audio.py','frame/README.md']) {
+                if (!fs.existsSync(path.join(tmp, f))) throw new Error('Missing ' + f);
+              }
+              if (run(['init', tmp, '--template', 'car-reel']).status === 0) throw new Error('Duplicate init must fail');
+              if (run(['init', tmp, '--template', 'car-reel', '--force']).status !== 0) throw new Error('init --force failed');
+              if (!fs.readdirSync(tmp).some((n) => n.startsWith('.backup-'))) throw new Error('Missing backup dir');
+              if (run(['init', path.join(tmp, 'bad'), '--template', 'invalid']).status === 0) throw new Error('Invalid template must fail');
+
+              // Clean safety fixture
+              fs.mkdirSync(path.join(tmp, 'reference/frames'), { recursive: true });
+              fs.writeFileSync(path.join(tmp, 'reference/frames/ref.png'), 'x');
+              fs.mkdirSync(path.join(tmp, 'model/parts'), { recursive: true });
+              fs.writeFileSync(path.join(tmp, 'model/parts/wheel.glb'), 'x');
+              fs.mkdirSync(path.join(tmp, 'out'), { recursive: true });
+              fs.writeFileSync(path.join(tmp, 'out/final.mp4'), 'x');
+              fs.writeFileSync(path.join(tmp, 'video/previs.mp4'), 'x');
+              const oldTime = new Date(Date.now() - 10000);
+              fs.utimesSync(path.join(tmp, 'video/previs.mp4'), oldTime, oldTime);
+              fs.writeFileSync(path.join(tmp, 'video/final.mp4'), 'x');
+              fs.writeFileSync(path.join(tmp, 'video/final_v2.mp4'), 'x');
+              fs.writeFileSync(path.join(tmp, 'video/audio/audio.wav'), 'x');
+              fs.writeFileSync(path.join(tmp, 'video/audio/licensed_song.wav'), 'x');
+              fs.writeFileSync(path.join(tmp, 'frame/test.png'), 'x');
+              fs.mkdirSync(path.join(tmp, 'blender/frames'), { recursive: true });
+              fs.writeFileSync(path.join(tmp, 'blender/frames/0001.jpg'), 'x');
+              fs.mkdirSync(path.join(tmp, 'preview_frames_keep'), { recursive: true });
+              fs.writeFileSync(path.join(tmp, 'preview_frames_keep/.c2fkeep'), '');
+              fs.writeFileSync(path.join(tmp, 'preview_frames_keep/t_01.png'), 'x');
+
+              const rc = run(['clean', tmp, '--apply', '--include-drafts']);
+              if (rc.status !== 0) throw new Error('clean failed: ' + rc.stderr);
+              for (const del of ['frame/test.png', 'video/previs.mp4', 'video/audio/audio.wav']) {
+                if (fs.existsSync(path.join(tmp, del))) throw new Error('Expected deleted: ' + del);
+              }
+              for (const keep of ['reference/frames/ref.png','model/parts/wheel.glb','out/final.mp4','video/final.mp4','video/final_v2.mp4','video/audio/licensed_song.wav','frame/README.md','blender/frames/0001.jpg','preview_frames_keep/t_01.png']) {
+                if (!fs.existsSync(path.join(tmp, keep))) throw new Error('Protected file deleted: ' + keep);
+              }
+
+              const cat = run(['catalog', '--json']);
+              if (cat.status !== 0) throw new Error('catalog failed: ' + cat.stderr);
+              const data = JSON.parse(cat.stdout);
+              const ids = data.models.map((m) => m.id.toLowerCase());
+              if (new Set(ids).size !== ids.length) throw new Error('Duplicate model IDs in catalog');
+              if (data.outPath !== null) throw new Error('catalog --json must be read-only by default');
+              console.log('CI regression OK:', data.modelCount, 'unique models');
+            } finally {
+              fs.rmSync(tmp, { recursive: true, force: true });
+            }
+          "

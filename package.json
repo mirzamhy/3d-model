@@ -1,0 +1,36 @@
+{
+  "name": "clay2final",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Open-source 3D animation production pipeline: Planning -> Previs Clay Playblast -> Class-A Multi-Pass QA -> Deterministic MP4 Render (Blender + Three.js + FFmpeg).",
+  "author": "Mirza Muhyidin <mirzamuhyidin.id@gmail.com>",
+  "keywords": [
+    "3d",
+    "animation",
+    "pipeline",
+    "blender",
+    "threejs",
+    "previs",
+    "clay",
+    "cgi",
+    "ffmpeg",
+    "glb",
+    "vfx"
+  ],
+  "bin": {
+    "clay2final": "./cli/clay2final.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "doctor": "node cli/clay2final.mjs doctor",
+    "studio": "node cli/clay2final.mjs studio",
+    "previs": "node cli/clay2final.mjs render examples/showcase-reel/project.json --mode previs",
+    "render:final": "node cli/clay2final.mjs render examples/showcase-reel/project.json --mode final",
+    "catalog": "node cli/clay2final.mjs catalog",
+    "clean:dry": "node cli/clay2final.mjs clean",
+    "check": "node cli/clay2final.mjs --help"
+  }
+}

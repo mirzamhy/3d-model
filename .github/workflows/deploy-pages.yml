@@ -1,0 +1,48 @@
+name: Deploy Web Studio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble lightweight static site bundle
+        run: |
+          rm -rf _site
+          mkdir -p _site/vendor/three/build _site/vendor/three/examples/jsm _site/references _site/examples _site/docs
+          cp index.html _site/
+          cp -r studio _site/
+          cp -r examples/showcase-reel _site/examples/
+          cp vendor/three/build/three.module.js vendor/three/build/three.core.js _site/vendor/three/build/
+          cp -r vendor/three/examples/jsm/controls vendor/three/examples/jsm/environments vendor/three/examples/jsm/loaders vendor/three/examples/jsm/utils _site/vendor/three/examples/jsm/
+          mkdir -p _site/vendor/three/examples/jsm/libs
+          cp -r vendor/three/examples/jsm/libs/draco _site/vendor/three/examples/jsm/libs/
+          cp references/ToyCar.glb references/RobotExpressive.glb _site/references/
+          if [ -d docs/assets ]; then cp -r docs/assets _site/docs/; fi
+          du -sh _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
