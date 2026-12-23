@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manekin</title>
+<link rel="icon" href="data:,">
+<!--
+  Serve the 3d-studio-lab folder over http and open /models/manekin/viewer.html
+  window.seek(t) freezes the current clip at t seconds, for renders. #polos_wanita/Jalan in the address opens that model and clip.
+  Design: a measuring bench. Plain warm grey so that only the shape is judged, DIN-style lettering as on drawings,
+  one green for whatever is switched on.
+-->
+<style>
+  :root { --kertas: #f4f2ed; --lantai: #d5d2ca; --tinta: #24221f; --redup: #5d5951; --garis: #c9c5bb; --aktif: #1d5a4a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; grid-template: 1fr auto / 272px 1fr; background: var(--lantai); color: var(--tinta); font: 15px/1.4 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; }
+  aside { grid-row: 1 / 3; background: var(--kertas); border-right: 1px solid var(--garis); padding: 20px 16px 16px; overflow-y: auto; scrollbar-width: thin; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0; line-height: 1.1; }
+  #ukuran { margin: 4px 0 20px; color: var(--redup); min-height: 21px; }
+  h2 { font-size: 14px; font-weight: 600; margin: 18px 0 4px; color: var(--redup); }
+  button, select { font: inherit; color: inherit; cursor: pointer; }
+  button { background: none; border: 1px solid transparent; border-radius: 4px; min-height: 36px; padding: 4px 10px; }
+  button:hover { background: #e6e2d9; }
+  button[aria-pressed="true"] { background: var(--aktif); color: #fff; }
+  :focus-visible { outline: 3px solid #b4561f; outline-offset: 1px; }
+  .baris { display: flex; border: 1px solid var(--garis); border-radius: 5px; padding: 2px; margin-bottom: 8px; }
+  .baris button { flex: 1 1 auto; padding: 4px 6px; white-space: nowrap; }
+  #klip button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; align-items: center; }
+  #klip span { font-variant-numeric: tabular-nums; opacity: .75; white-space: nowrap; }
+  main { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  canvas { position: absolute; inset: 0; display: block; touch-action: none; }
+  #pandang { position: absolute; top: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: calc(100% - 24px); }
+  #pandang .baris { background: var(--kertas); margin: 0; }
+  #pandang .baris button { padding: 4px 11px; }
+  #kabar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--kertas); border: 1px solid var(--garis); border-radius: 5px; padding: 14px 18px; max-width: min(440px, 88%); }
+  #kabar[hidden] { display: none; }
+  #kabar code { display: block; margin-top: 8px; font: 13px/1.5 Consolas, monospace; overflow-wrap: anywhere; }
+  footer { background: var(--kertas); border-top: 1px solid var(--garis); padding: 10px 16px; display: flex; gap: 14px; align-items: center; }
+  #putar { border-color: var(--garis); min-width: 84px; min-height: 40px; }
+  #waktu { flex: 1; min-width: 60px; height: 32px; accent-color: var(--aktif); }
+  #angka { font-variant-numeric: tabular-nums; min-width: 104px; text-align: right; }
+  select { background: none; border: 1px solid var(--garis); border-radius: 4px; min-height: 40px; padding: 0 6px; }
+  @media (max-width: 760px) {
+    body { grid-template: minmax(0, 1fr) auto minmax(0, 40%) / 100%; }
+    main { grid-row: 1; } footer { grid-row: 2; padding: 8px 12px; gap: 10px; border-bottom: 1px solid var(--garis); }
+    aside { grid-row: 3; border: 0; padding: 12px; }
+    h1 { font-size: 20px; display: inline; } #ukuran { display: inline; margin: 0 0 0 8px; }
+    .baris:first-of-type { margin-top: 10px; }
+    button, #klip button, #putar, select { min-height: 44px; }
+    #pandang .baris button { padding: 4px 8px; }
+  }
+</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<aside>
+  <h1>Manekin</h1>
+  <p id="ukuran"></p>
+  <div class="baris" id="jenis" role="group" aria-label="Jenis manekin">
+    <button data-v="stick">Stickman</button><button data-v="polos">Polos</button><button data-v="semi">Semi detail</button>
+  </div>
+  <div class="baris" id="badan" role="group" aria-label="Bentuk tubuh">
+    <button data-v="pria">Pria</button><button data-v="wanita">Wanita</button><button data-v="berdua">Berdua</button>
+  </div>
+  <nav id="klip" aria-label="Gerakan"></nav>
+</aside>
+<main>
+  <div id="pandang">
+    <div class="baris" id="arah" role="group" aria-label="Arah pandang">
+      <button data-v="depan">Depan</button><button data-v="serong">Serong</button><button data-v="samping">Samping</button><button data-v="belakang">Belakang</button>
+    </div>
+    <div class="baris" role="group" aria-label="Tampilan">
+      <button id="tulang" aria-pressed="false">Tulang</button><button id="jaring" aria-pressed="false">Jaring</button>
+    </div>
+  </div>
+  <div id="kabar" role="status">Memuat manekin</div>
+</main>
+<footer>
+  <button id="putar">Jeda</button>
+  <input id="waktu" type="range" min="0" max="1" step="any" value="0" aria-label="Waktu dalam gerakan">
+  <output id="angka"></output>
+  <select id="laju" aria-label="Kecepatan putar"><option value="0.1">0,1×</option><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option></select>
+</footer>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const el = id => document.getElementById(id), stage = document.querySelector('main');
+const GROUPS = [
+  ['Sehari-hari', ['Diam', 'Jalan', 'Lari', 'Duduk', 'Ambil_Barang', 'Melambai', 'Tepuk_Tangan', 'Genggam']],
+  ['Olahraga', ['Lompat', 'Jongkok', 'Push_Up', 'Pukulan', 'Tendangan', 'Lempar']],
+  ['Uji setiap sendi', ['Uji_Kepala', 'Uji_Lengan', 'Uji_Tangan', 'Uji_Badan', 'Uji_Kaki']],
+];
+const VIEWS = { depan: [0, .08, 1], serong: [.5, .13, 1], samping: [1, .06, 0], belakang: [0, .08, -1] };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = .8;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd5d2ca);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .42;
+const camera = new THREE.PerspectiveCamera(28, 1, .05, 60);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.maxDistance = 14; controls.minDistance = .4;
+const sun = new THREE.DirectionalLight(0xfff6ea, 2.3);
+sun.position.set(-2.6, 4.6, 3.4); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0003; sun.shadow.normalBias = .012;
+Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: .5, far: 12 });
+scene.add(sun);
+
+// A strip of floor per mannequin with a line every half metre; it runs back under the feet at the speed of the walk or run.
+const paint = document.createElement('canvas'); paint.width = 8; paint.height = 256;
+const ink = paint.getContext('2d');
+ink.fillStyle = '#c3bfb5'; ink.fillRect(0, 0, 8, 256); ink.fillStyle = '#a5a094'; ink.fillRect(0, 126, 8, 4);
+const LONG = 5, WIDE = 1.94;
+function strip() {
+  const map = new THREE.CanvasTexture(paint);
+  map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(1, LONG / .5);
+  map.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(WIDE, LONG), new THREE.MeshStandardMaterial({ map, roughness: .95 }));
+  m.rotation.x = -Math.PI / 2; m.receiveShadow = true;
+  return m;
+}
+
+const wood = new THREE.MeshStandardMaterial({ color: 0x8d7458, roughness: .7 });
+const solid = (w, h, d) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wood); m.castShadow = m.receiveShadow = true; return m; };
+function props(q) {
+  const g = new THREE.Group();
+  if (q.kursi) {
+    const { tinggi: h, depan: z, lebar: w, dalam: d } = q.kursi, leg = .035;
+    const seat = solid(w, .035, d); seat.position.set(0, h - .0175, z - d / 2); g.add(seat);
+    for (const x of [-1, 1]) for (const e of [leg / 2, d - leg / 2]) {
+      const l = solid(leg, h - .035, leg); l.position.set(x * (w - leg) / 2, (h - .035) / 2, z - e); g.add(l);
+    }
+  }
+  if (q.kotak) { g.box = solid(...q.kotak.ukuran); g.add(g.box); }
+  if (q.bola) {
+    g.ball = new THREE.Mesh(new THREE.SphereGeometry(q.bola.jari, 32, 20), new THREE.MeshStandardMaterial({ color: 0xb4561f, roughness: .6, transparent: true }));
+    g.ball.castShadow = true; g.add(g.ball);
+  }
+  return g;
+}
+
+let data, slots = [], loops = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, turn = 0;
+const now = { jenis: 'polos', badan: 'berdua', klip: 'Diam', t: 0, arah: 'serong' }, cache = {};
+const long = () => data.klip.find(k => k.nama === now.klip).detik;
+const load = name => cache[name] ??= new GLTFLoader().loadAsync(name + '.glb').then(({ scene: root, animations }) => {
+  const s = { name, group: new THREE.Group(), root, mixer: new THREE.AnimationMixer(root), clips: Object.fromEntries(animations.map(a => [a.name, a])), floor: strip() };
+  root.traverse(o => { if (o.isSkinnedMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; s.mesh = o; } });
+  s.bones = new THREE.SkeletonHelper(root);
+  s.bones.material.linewidth = 2;
+  s.group.add(root, s.floor);
+  return s;
+}).catch(e => { delete cache[name]; throw e; });
+
+function pose() {
+  const T = long(), f = now.t * data.fps;
+  for (const s of slots) {
+    s.action.time = Math.min(now.t, T - 1e-6);
+    s.mixer.update(0);
+    s.floor.material.map.offset.y = -(((s.q.lantai || 0) * (loops * T + now.t)) / .5) % 1;
+    const i = Math.min(Math.floor(f), Math.round(T * data.fps) - 1), at = (o, list) => o.position.fromArray(list[i]).lerp(new THREE.Vector3().fromArray(list[i + 1]), f - i);
+    if (s.q.kotak) at(s.things.box, s.q.kotak.pusat);
+    if (s.q.bola) {
+      const b = s.q.bola, away = i >= b.hilang - 1 && i < b.kembali;
+      s.things.ball.visible = !away;
+      if (!away) at(s.things.ball, b.pusat);
+      s.things.ball.material.opacity = f < b.hilang ? Math.min(1, (b.hilang - f) / 5) : Math.min(1, (f - b.kembali + 1) / 5);
+    }
+  }
+  el('waktu').value = now.t;
+  const n = v => v.toFixed(2).replace('.', ',');
+  el('angka').textContent = `${n(now.t)} / ${n(T)} dtk`;
+}
+
+/** Middle and size of what the joints pass through during the clip, so that every clip fits the view. */
+function reach() {
+  const box = new THREE.Box3(), p = new THREE.Vector3(), t = now.t;
+  for (let i = 0; i < 12; i++) {
+    now.t = long() * i / 12; pose(); scene.updateMatrixWorld(true);
+    for (const s of slots) for (const b of s.mesh.skeleton.bones) box.expandByPoint(b.getWorldPosition(p));
+  }
+  now.t = t;
+  return box.expandByScalar(.14);
+}
+function look(arah) {
+  if (arah) now.arah = arah;
+  const queue = slots.length > 1 && now.arah === 'samping';  // from the side the two stand one behind the other, so neither hides the other
+  slots.forEach((s, i) => {
+    const off = slots.length > 1 ? (i ? 1 : -1) : 0, long = queue ? 2.4 : LONG;
+    s.group.position.set(queue ? 0 : off, 0, queue ? -1.2 * off : 0);
+    s.floor.scale.y = long / LONG; s.floor.material.map.repeat.y = long / .5;
+  });
+  const box = reach(), mid = box.getCenter(new THREE.Vector3()), half = Math.tan(camera.fov * Math.PI / 360);
+  const v = new THREE.Vector3(...VIEWS[now.arah]).normalize(), side = new THREE.Vector3(0, 1, 0).cross(v).normalize(), up = v.clone().cross(side);
+  let far = 0;
+  for (let i = 0; i < 8; i++) {  // step back until all corners are in view
+    const c = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(mid);
+    far = Math.max(far, c.dot(v) + Math.max(Math.abs(c.dot(up)) / .86, Math.abs(c.dot(side)) / .96 / camera.aspect) / half);
+  }
+  controls.target.copy(mid);
+  camera.position.copy(mid).addScaledVector(v, far);
+  marks();
+}
+
+function marks() {
+  for (const k of ['jenis', 'badan', 'arah']) for (const b of el(k).children) b.setAttribute('aria-pressed', b.dataset.v === now[k]);
+  for (const b of el('klip').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === now.klip);
+  el('putar').textContent = playing ? 'Jeda' : 'Putar';
+}
+function say(text, code) {
+  el('kabar').hidden = !text; el('kabar').textContent = text || '';
+  if (code) { const c = document.createElement('code'); c.textContent = code; el('kabar').append(c); }
+}
+
+async function show(change = {}, keep = true) {
+  Object.assign(now, change);
+  const mine = ++turn, names = (now.badan === 'berdua' ? ['pria', 'wanita'] : [now.badan]).map(b => `${now.jenis}_${b}`);
+  marks();
+  const wait = setTimeout(() => mine === turn && say('Memuat manekin'), 150);
+  try {
+    const found = await Promise.all(names.map(load));
+    if (mine !== turn) return;
+    for (const s of slots) { scene.remove(s.group, s.bones); if (s.things) s.group.remove(s.things); }
+    slots = found;
+    slots.forEach(s => {
+      s.q = data.model[s.name].gerakan[now.klip];
+      s.things = props(s.q); s.group.add(s.things);
+      s.mixer.stopAllAction(); s.action = s.mixer.clipAction(s.clips[now.klip]); s.action.play();
+      s.bones.visible = el('tulang').getAttribute('aria-pressed') === 'true';
+      s.bones.material.depthTest = false;
+      s.mesh.material.wireframe = el('jaring').getAttribute('aria-pressed') === 'true';
+      scene.add(s.group, s.bones);
+    });
+    if (!keep) { now.t = 0; loops = 0; }
+    el('waktu').max = long();
+    el('ukuran').textContent = slots.map(s => `${(data.model[s.name].tinggi * 100).toFixed(0)} cm`).join(' dan ');
+    history.replaceState(null, '', `#${now.jenis}_${now.badan}/${now.klip}`);
+    look(); pose(); say('');
+    window.ready = true;
+  } catch (e) {
+    console.error(e);
+    if (mine === turn) say(`File ${names.join('.glb dan ')}.glb tidak bisa dimuat. Jalankan python buat.py di folder models/manekin, lalu muat ulang halaman ini.`);
+  } finally { clearTimeout(wait); }
+}
+
+window.seek = t => { playing = false; loops = 0; now.t = Math.min(Math.max(t, 0), long()); marks(); pose(); controls.update(); renderer.render(scene, camera); };
+window.show = show;
+window.look = look;
+
+for (const k of ['jenis', 'badan']) el(k).onclick = e => e.target.dataset.v && show({ [k]: e.target.dataset.v });
+el('arah').onclick = e => e.target.dataset.v && (look(e.target.dataset.v), pose());
+el('klip').onclick = e => { const b = e.target.closest('button'); if (b) show({ klip: b.dataset.v }, false); };
+for (const id of ['tulang', 'jaring']) el(id).onclick = e => {
+  const on = e.target.getAttribute('aria-pressed') !== 'true';
+  e.target.setAttribute('aria-pressed', on);
+  for (const s of slots) if (id === 'tulang') s.bones.visible = on; else s.mesh.material.wireframe = on;
+};
+el('putar').onclick = () => { playing = !playing; marks(); };
+el('waktu').oninput = e => { playing = false; now.t = +e.target.value; marks(); pose(); };
+addEventListener('keydown', e => {
+  if (!data || !slots.length || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('button, select')) return;
+  if (e.key === ' ') { e.preventDefault(); el('putar').click(); }
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step) { e.preventDefault(); playing = false; now.t = Math.min(Math.max((Math.round(now.t * data.fps) + step) / data.fps, 0), long()); marks(); pose(); }
+});
+new ResizeObserver(() => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (slots.length) { look(); pose(); }
+}).observe(stage);
+
+let last;
+renderer.setAnimationLoop(ms => {
+  const dt = Math.min((ms - (last ?? ms)) / 1000, .1); last = ms;
+  if (playing && slots.length) {
+    now.t += dt * +el('laju').value;
+    while (now.t >= long()) { now.t -= long(); loops++; }
+    pose();
+  }
+  controls.update(); renderer.render(scene, camera);
+});
+
+try {
+  const r = await fetch('gerakan.json');
+  if (!r.ok) throw new Error(r.status);
+  data = await r.json();
+  for (const [title, names] of GROUPS) {
+    const h = document.createElement('h2'); h.textContent = title; el('klip').append(h);
+    for (const n of names) {
+      const k = data.klip.find(q => q.nama === n), b = document.createElement('button'), s = document.createElement('span');
+      b.dataset.v = n; b.append(k.label.replace(/^Uji (.)/, (_, c) => c.toUpperCase())); s.textContent = `${k.detik.toFixed(1).replace('.', ',')} dtk`; b.append(s); el('klip').append(b);
+    }
+  }
+  const [, j, b, k] = location.hash.match(/^#(stick|polos|semi)_(pria|wanita|berdua)\/(\w+)$/) || [];
+  await show(j && data.klip.some(q => q.nama === k) ? { jenis: j, badan: b, klip: k } : {}, false);
+} catch (e) {
+  console.error(e);
+  say('Data gerakan tidak bisa dibaca. Halaman ini harus dibuka lewat server lokal. Jalankan perintah ini di folder 3d-studio-lab, lalu buka localhost:8093/models/manekin/viewer.html', 'python -m http.server 8093');
+}
+</script>
+</body>
+</html>

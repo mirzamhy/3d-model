@@ -1,0 +1,406 @@
+{
+ "satuan": "mm",
+ "sumber": "ANSUR II (2012 Anthropometric Survey of U.S. Army Personnel, NATICK/TR-15/007), data publik OPEN Lab Penn State, https://www.openlab.psu.edu/ansur2/",
+ "pria": "rata-rata 327 pria, tinggi 1730-1830 mm, BMI 20-24 (dari 4082)",
+ "wanita": "rata-rata 233 wanita, tinggi 1610-1710 mm, BMI 19-23 (dari 1986)",
+ "semua_pria": "rata-rata seluruh 4082 pria",
+ "semua_wanita": "rata-rata seluruh 1986 wanita",
+ "ukuran": {
+  "abdominalextensiondepthsitting": {
+   "pria": 216.8,
+   "wanita": 201.2,
+   "semua_pria": 254.7,
+   "semua_wanita": 229.7
+  },
+  "acromialheight": {
+   "pria": 1450.9,
+   "wanita": 1352.0,
+   "semua_pria": 1440.7,
+   "semua_wanita": 1335.1
+  },
+  "acromionradialelength": {
+   "pria": 338.2,
+   "wanita": 314.7,
+   "semua_pria": 335.2,
+   "semua_wanita": 311.2
+  },
+  "anklecircumference": {
+   "pria": 218.6,
+   "wanita": 208.6,
+   "semua_pria": 229.3,
+   "semua_wanita": 215.7
+  },
+  "axillaheight": {
+   "pria": 1346.7,
+   "wanita": 1260.1,
+   "semua_pria": 1329.1,
+   "semua_wanita": 1239.0
+  },
+  "balloffootcircumference": {
+   "pria": 246.0,
+   "wanita": 224.1,
+   "semua_pria": 252.0,
+   "semua_wanita": 228.1
+  },
+  "balloffootlength": {
+   "pria": 200.9,
+   "wanita": 181.8,
+   "semua_pria": 200.9,
+   "semua_wanita": 182.1
+  },
+  "biacromialbreadth": {
+   "pria": 410.1,
+   "wanita": 365.7,
+   "semua_pria": 415.7,
+   "semua_wanita": 365.3
+  },
+  "bicepscircumferenceflexed": {
+   "pria": 320.8,
+   "wanita": 276.0,
+   "semua_pria": 358.1,
+   "semua_wanita": 305.6
+  },
+  "bideltoidbreadth": {
+   "pria": 477.4,
+   "wanita": 426.5,
+   "semua_pria": 510.4,
+   "semua_wanita": 450.3
+  },
+  "bimalleolarbreadth": {
+   "pria": 73.7,
+   "wanita": 66.5,
+   "semua_pria": 74.8,
+   "semua_wanita": 67.0
+  },
+  "bizygomaticbreadth": {
+   "pria": 138.5,
+   "wanita": 131.2,
+   "semua_pria": 142.6,
+   "semua_wanita": 133.8
+  },
+  "buttockcircumference": {
+   "pria": 936.7,
+   "wanita": 952.7,
+   "semua_pria": 1019.5,
+   "semua_wanita": 1021.2
+  },
+  "buttockdepth": {
+   "pria": 216.5,
+   "wanita": 210.6,
+   "semua_pria": 245.8,
+   "semua_wanita": 232.9
+  },
+  "buttockheight": {
+   "pria": 903.3,
+   "wanita": 846.1,
+   "semua_pria": 887.9,
+   "semua_wanita": 833.7
+  },
+  "calfcircumference": {
+   "pria": 361.7,
+   "wanita": 351.6,
+   "semua_pria": 392.3,
+   "semua_wanita": 373.3
+  },
+  "cervicaleheight": {
+   "pria": 1530.4,
+   "wanita": 1416.7,
+   "semua_pria": 1517.3,
+   "semua_wanita": 1395.7
+  },
+  "chestbreadth": {
+   "pria": 275.6,
+   "wanita": 257.4,
+   "semua_pria": 289.4,
+   "semua_wanita": 269.3
+  },
+  "chestcircumference": {
+   "pria": 957.7,
+   "wanita": 872.2,
+   "semua_pria": 1058.7,
+   "semua_wanita": 946.9
+  },
+  "chestdepth": {
+   "pria": 223.6,
+   "wanita": 223.1,
+   "semua_pria": 253.8,
+   "semua_wanita": 247.4
+  },
+  "chestheight": {
+   "pria": 1307.3,
+   "wanita": 1194.6,
+   "semua_pria": 1291.1,
+   "semua_wanita": 1171.6
+  },
+  "crotchheight": {
+   "pria": 863.8,
+   "wanita": 800.1,
+   "semua_pria": 845.9,
+   "semua_wanita": 782.3
+  },
+  "earbreadth": {
+   "pria": 35.8,
+   "wanita": 33.0,
+   "semua_pria": 36.1,
+   "semua_wanita": 33.2
+  },
+  "earlength": {
+   "pria": 62.4,
+   "wanita": 58.7,
+   "semua_pria": 64.2,
+   "semua_wanita": 59.4
+  },
+  "earprotrusion": {
+   "pria": 23.0,
+   "wanita": 20.6,
+   "semua_pria": 23.2,
+   "semua_wanita": 20.4
+  },
+  "footbreadthhorizontal": {
+   "pria": 99.7,
+   "wanita": 91.0,
+   "semua_pria": 101.9,
+   "semua_wanita": 92.7
+  },
+  "footlength": {
+   "pria": 271.3,
+   "wanita": 246.6,
+   "semua_pria": 271.2,
+   "semua_wanita": 246.3
+  },
+  "forearmcircumferenceflexed": {
+   "pria": 289.4,
+   "wanita": 249.6,
+   "semua_pria": 310.1,
+   "semua_wanita": 264.1
+  },
+  "forearmhandlength": {
+   "pria": 484.0,
+   "wanita": 443.8,
+   "semua_pria": 480.2,
+   "semua_wanita": 439.9
+  },
+  "handbreadth": {
+   "pria": 86.6,
+   "wanita": 77.4,
+   "semua_pria": 88.3,
+   "semua_wanita": 78.2
+  },
+  "handcircumference": {
+   "pria": 207.1,
+   "wanita": 183.9,
+   "semua_pria": 212.3,
+   "semua_wanita": 186.6
+  },
+  "handlength": {
+   "pria": 193.9,
+   "wanita": 181.4,
+   "semua_pria": 193.3,
+   "semua_wanita": 181.1
+  },
+  "headbreadth": {
+   "pria": 152.0,
+   "wanita": 146.6,
+   "semua_pria": 154.3,
+   "semua_wanita": 147.8
+  },
+  "headcircumference": {
+   "pria": 567.9,
+   "wanita": 557.7,
+   "semua_pria": 574.4,
+   "semua_wanita": 561.1
+  },
+  "headlength": {
+   "pria": 198.2,
+   "wanita": 189.0,
+   "semua_pria": 199.5,
+   "semua_wanita": 189.8
+  },
+  "heelanklecircumference": {
+   "pria": 336.6,
+   "wanita": 305.5,
+   "semua_pria": 343.5,
+   "semua_wanita": 310.3
+  },
+  "heelbreadth": {
+   "pria": 69.7,
+   "wanita": 64.7,
+   "semua_pria": 72.5,
+   "semua_wanita": 67.2
+  },
+  "hipbreadth": {
+   "pria": 323.9,
+   "wanita": 333.2,
+   "semua_pria": 345.7,
+   "semua_wanita": 353.8
+  },
+  "iliocristaleheight": {
+   "pria": 1076.2,
+   "wanita": 1011.5,
+   "semua_pria": 1061.6,
+   "semua_wanita": 995.7
+  },
+  "interscyei": {
+   "pria": 403.9,
+   "wanita": 356.7,
+   "semua_pria": 430.9,
+   "semua_wanita": 373.4
+  },
+  "kneeheightmidpatella": {
+   "pria": 495.3,
+   "wanita": 455.7,
+   "semua_pria": 488.4,
+   "semua_wanita": 449.0
+  },
+  "lateralfemoralepicondyleheight": {
+   "pria": 498.7,
+   "wanita": 471.0,
+   "semua_pria": 491.7,
+   "semua_wanita": 465.9
+  },
+  "lateralmalleolusheight": {
+   "pria": 72.4,
+   "wanita": 63.4,
+   "semua_pria": 72.9,
+   "semua_wanita": 62.7
+  },
+  "lowerthighcircumference": {
+   "pria": 375.2,
+   "wanita": 370.2,
+   "semua_pria": 409.3,
+   "semua_wanita": 400.7
+  },
+  "mentonsellionlength": {
+   "pria": 121.3,
+   "wanita": 111.8,
+   "semua_pria": 122.6,
+   "semua_wanita": 113.1
+  },
+  "neckcircumference": {
+   "pria": 373.1,
+   "wanita": 315.2,
+   "semua_pria": 397.6,
+   "semua_wanita": 329.8
+  },
+  "neckcircumferencebase": {
+   "pria": 412.7,
+   "wanita": 359.8,
+   "semua_pria": 434.6,
+   "semua_wanita": 371.2
+  },
+  "palmlength": {
+   "pria": 116.5,
+   "wanita": 108.8,
+   "semua_pria": 116.5,
+   "semua_wanita": 108.7
+  },
+  "radialestylionlength": {
+   "pria": 271.1,
+   "wanita": 244.1,
+   "semua_pria": 267.9,
+   "semua_wanita": 241.3
+  },
+  "shouldercircumference": {
+   "pria": 1121.2,
+   "wanita": 994.6,
+   "semua_pria": 1178.6,
+   "semua_wanita": 1028.2
+  },
+  "shoulderlength": {
+   "pria": 151.6,
+   "wanita": 137.0,
+   "semua_pria": 149.8,
+   "semua_wanita": 135.4
+  },
+  "sittingheight": {
+   "pria": 924.5,
+   "wanita": 864.0,
+   "semua_pria": 918.3,
+   "semua_wanita": 856.6
+  },
+  "span": {
+   "pria": 1826.5,
+   "wanita": 1679.7,
+   "semua_pria": 1814.2,
+   "semua_wanita": 1660.3
+  },
+  "stature": {
+   "pria": 1775.5,
+   "wanita": 1650.9,
+   "semua_pria": 1756.2,
+   "semua_wanita": 1628.5
+  },
+  "suprasternaleheight": {
+   "pria": 1449.3,
+   "wanita": 1345.6,
+   "semua_pria": 1438.6,
+   "semua_wanita": 1329.7
+  },
+  "thighcircumference": {
+   "pria": 558.0,
+   "wanita": 562.7,
+   "semua_pria": 625.1,
+   "semua_wanita": 616.1
+  },
+  "tibialheight": {
+   "pria": 475.0,
+   "wanita": 445.0,
+   "semua_pria": 468.2,
+   "semua_wanita": 437.8
+  },
+  "tragiontopofhead": {
+   "pria": 130.8,
+   "wanita": 125.4,
+   "semua_pria": 131.1,
+   "semua_wanita": 126.5
+  },
+  "trochanterionheight": {
+   "pria": 916.3,
+   "wanita": 859.6,
+   "semua_pria": 900.9,
+   "semua_wanita": 845.4
+  },
+  "waistbacklength": {
+   "pria": 469.1,
+   "wanita": 420.3,
+   "semua_pria": 477.6,
+   "semua_wanita": 425.4
+  },
+  "waistbreadth": {
+   "pria": 289.3,
+   "wanita": 272.3,
+   "semua_pria": 326.4,
+   "semua_wanita": 299.9
+  },
+  "waistcircumference": {
+   "pria": 815.1,
+   "wanita": 770.3,
+   "semua_pria": 940.6,
+   "semua_wanita": 860.9
+  },
+  "waistdepth": {
+   "pria": 202.0,
+   "wanita": 185.4,
+   "semua_pria": 237.8,
+   "semua_wanita": 213.0
+  },
+  "waistheightomphalion": {
+   "pria": 1076.5,
+   "wanita": 1004.0,
+   "semua_pria": 1056.5,
+   "semua_wanita": 980.1
+  },
+  "wristcircumference": {
+   "pria": 170.7,
+   "wanita": 151.7,
+   "semua_pria": 175.9,
+   "semua_wanita": 154.8
+  },
+  "wristheight": {
+   "pria": 847.8,
+   "wanita": 801.7,
+   "semua_pria": 847.5,
+   "semua_wanita": 794.2
+  }
+ }
+}
