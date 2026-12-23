@@ -83,6 +83,11 @@ Gunakan teknik dari paper *Infinigen*, *MeshCoder*, dan *LL3M* (lihat [[02-Riset
    - Untuk proyek besar (seperti Juanda 10 `.glb`), bagi ke beberapa sub-agent independen (Terminal, ATC/Radar, Pesawat Hero, Scene/Audio) dengan **kontrak nama node & nama material yang dikunci di awal**.
 4. **Gerbang QA Blender:**
    - Setiap skrip wajib me-render `4–5` sudut studio (`BLENDER_EEVEE`), mencetak *triangle count*, *bbox*, dan memeriksa `min_z == 0.0000` sebelum ekspor.
+   - Jalankan pass diagnostik multi-layer lewat `tools/inspect_glb.py -- <file.glb> <out_dir> --all-passes` untuk menghasilkan **`--zebra`**, **`--clay`**, dan **`--wireframe`** sebelum lanjut ke tahap livery atau Three.js.
+
+> [!IMPORTANT] Upgrade Pipeline v2 (Dari Bedah 5 Video)
+> - **Mobil / Hard-Surface Hero:** Jangan pakai *monolithic loft 45k + Boolean cutters* (penyebab permukaan lembek & tanpa *shut line* pada bodi melengkung). Wajib ikuti **alur 8 tahap Class-A** (`Measure → Feature Curves → Sparse Quad Cage → SubD + Zebra QA → Cut Panels → Hollow Vents + Internals → Assemble → Calibrated PBR`) di [[18-Playbook-Prompt-dan-Pipeline-v2]].
+> - **Lingkungan Sinematik & Kota Nyata:** Pakai brief prompt 4 lapis (FG/MG/BG/Atmosfer) dan arsitektur **Dual-Mode OSM + NASA DEM + ESRI + Three.js** dari [[17-Bedah-5-Video-Referensi-3D-AI]].
 
 ---
 
@@ -150,3 +155,7 @@ Jangan pernah langsung render 600–960 frame (~15–21 menit)!
 Lanjut bedah studi kasus nyata:
 - [[10-Bedah-Recreate-Video-Contoh-Skyline-R34]]
 - [[11-Bedah-Recreate-Video-Bandara-Juanda]]
+- [[17-Bedah-5-Video-Referensi-3D-AI]]
+- [[18-Playbook-Prompt-dan-Pipeline-v2]]
+- [[19-Alur-Produksi-CGI-VFX-Blender-ThreeJS]]
+- [[21-Breakdown-Clay-MatCap-dan-Pass-CGI]]

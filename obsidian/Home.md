@@ -61,6 +61,12 @@ flowchart LR
 - [[09-SOP-Alur-Kerja-dan-Cara-Membuat-dari-Nol]] — **SOP lengkap 7 tahap** cara membuat video 3D prosedural dari nol sampai verifikasi MP4.
 - [[10-Bedah-Recreate-Video-Contoh-Skyline-R34]] — Bedah detail cara recreate video contoh IG (`wrapZ`, `WetRoadShader` 9-tap, 3 *sub-sample*, 13 shot kamera *camera-locked*).
 - [[11-Bedah-Recreate-Video-Bandara-Juanda]] — Bedah detail cara bangun video Bandara Juanda v3 (Web Mercator + OSM `+9.26°`, tabel koordinat, GLSL *cyan wipe*, fisika takeoff B737-800, animasi hidup deterministik).
+- [[18-Playbook-Prompt-dan-Pipeline-v2]] — **Playbook v2** (Class-A 8 tahap, template prompt 4 lapis, audit hyper-detail 7 standar, dan arsitektur Dual-Mode OSM City). Agent docs: [AGENTS.md](file:///C:/Mirza%20Personal/3d-studio-lab/AGENTS.md) · [SKILL.md](file:///C:/Mirza%20Personal/3d-studio-lab/.claude/skills/3d-studio-pipeline/SKILL.md).
+- [[19-Alur-Produksi-CGI-VFX-Blender-ThreeJS]] — **Pipeline CGI, Animasi & VFX ("ijo-ijo")** Blender 5.2 + Three.js r178: [cgi_multipass_render.py](file:///C:/Mirza%20Personal/3d-studio-lab/tools/cgi_multipass_render.py) · [vfx_compositor.py](file:///C:/Mirza%20Personal/3d-studio-lab/tools/vfx_compositor.py) · [three_greenscreen_stage](file:///C:/Mirza%20Personal/3d-studio-lab/tools/three_greenscreen_stage/index.html).
+- [[21-Breakdown-Clay-MatCap-dan-Pass-CGI]] — **Breakdown Clay, MatCap, Pastel/Mint Part-ID & Explode** Blender 5.2 + Three.js r178: [blender_cgi_breakdown.py](file:///C:/Mirza%20Personal/3d-studio-lab/tools/blender_cgi_breakdown.py) · [cgi_breakdown_stage](file:///C:/Mirza%20Personal/3d-studio-lab/tools/cgi_breakdown_stage/index.html).
+- **Produk Open-Source Siap Deploy (`clay2final`, MIT):** [README.md](file:///C:/Mirza%20Personal/3d-studio-lab/README.md) · [LICENSE](file:///C:/Mirza%20Personal/3d-studio-lab/LICENSE) · [cli/clay2final.mjs](file:///C:/Mirza%20Personal/3d-studio-lab/cli/clay2final.mjs) · [studio/](file:///C:/Mirza%20Personal/3d-studio-lab/studio/index.html).
+- [[22-Katalog-Model-3D-dan-Manajemen-Proyek]] — **Katalog Model 3D otomatis, standar folder proyek (`reference/model/video/frame`), dan audit retensi penyimpanan (`clean` / `catalog`)**.
+- [[20-Film-Dan-Cooper]] — film dokumenter 65 detik Dan Cooper (Blender EEVEE): berkas, cara render ulang, dan pelajarannya.
 
 ### Catatan Utama
 1. [[00-Log-Aktivitas-Lengkap]] — Daftar kronologis semua pekerjaan dari Fase 0 hingga render final v3 + daftar file & ukuran eksak.
@@ -72,6 +78,16 @@ flowchart LR
 7. [[06-Scene-ThreeJS-Audio-dan-Evolusi-v1-v3]] — Evolusi Juanda v1 (24s) → v2 (32s Draft HTML) → v3 (Golden Morning + Living Airport), timeline 11 shot, & desain audio 32s.
 8. [[07-Pelajaran-Teknis-dan-Troubleshooting]] — Playbook 13 masalah & solusi penting (`flipY`, `anisotropy 16x`, sumbu glTF, `clearcoat` sawah, bloom HDR, kontras CSS, dll).
 9. [[08-Panduan-Reproduksi-dan-Perintah]] — Perintah PowerShell 5.1 siap pakai untuk rebuild model, audio, preview PNG, storyboard HTML, dan render MP4.
+10. [[12-Proyek-F1-Red-Bull-RB20]] — Model F1 RB20 prosedural, pencocokan kamera dengan foto, livery, dan viewer Three.js (reel belum dibuat).
+11. [[13-Proyek-The-Final-Lap]] — reel 36 detik duel lap terakhir Abu Dhabi 2021 (folder `final-lap/`)
+12. [[14-Riset-Gaya-Sisi-Lain]] — riset gaya dokumenter diorama 3D
+13. [[15-Galeri-Gaya-3D]] — 14 gaya 3D dengan contoh gambar dari model sendiri
+14. [[16-Papan-Referensi]] — tempat foto acuan per model dan contoh gaya
+15. [[17-Bedah-5-Video-Referensi-3D-AI]] — bedah detail 5 video referensi (GT3 RS Opus 5.5 vs 5.6, Desert Nomad prompt diff, Koenigsegg One:1 1v1, Jakarta 3D OSM, Rome/Florence walkable city)
+16. [[18-Playbook-Prompt-dan-Pipeline-v2]] — playbook terapan prompt engineering, pipeline mobil Class-A, audit mikro, dan arsitektur kota 3D dual-mode
+17. [[19-Alur-Produksi-CGI-VFX-Blender-ThreeJS]] — alur produksi CGI, animasi, shadow catcher multi-pass Cycles HIP, dan compositing *green screen* ("ijo-ijo") Blender 5.2 + Three.js r178
+18. [[21-Breakdown-Clay-MatCap-dan-Pass-CGI]] — pass *clay*, *MatCap*, *pastel/mint-green part-ID*, *exploded assembly*, dan *5-band diagonal wipe* di Blender 5.2 + Three.js r178
+19. [[22-Katalog-Model-3D-dan-Manajemen-Proyek]] — katalog otomatis seluruh model `.glb`, standar pemfolderan proyek (`reference/model/video/frame`), kebijakan retensi 3-tier, dan integrasi `clay2final catalog` / `clean`
 
 > [!TIP] Tips Navigasi Obsidian
 > Buka **Graph View** (`Ctrl+G`) untuk melihat koneksi antar modul yang sudah diberi warna otomatis berdasarkan tag (`#moc`, `#pipeline`, `#juanda`, `#skyline`, `#livery`, `#troubleshooting`). Catatan baru otomatis tersimpan di folder `notes/`.

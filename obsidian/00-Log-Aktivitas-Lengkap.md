@@ -93,6 +93,57 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 - **Skyline dirender ulang:** arah percikan air tidak lagi tertinggal satu frame dari kamera.
 - **Warna kedua MP4** diubah dari *full range* BT.601 ke *limited range* BT.709. Juanda dikonversi dari MP4 lama (CRF 13), bukan dirender ulang.
 
+### Revisi v4 Juanda (MP4 sudah dirender)
+- **Warna & udara:** aspal abu-abu, rumput kusam, langit awan shader, kabut, atap cokelat, siluet kota (`buildSurabayaBackdrop`).
+- **Kendaraan:** `models/build_vehicles.py` membuat `vehicles.glb` (21 model). Nama objek yang sama menggantikan model kotak lama di `airport_life.glb` dan `gse_props.glb`.
+- **Penempatan:** belt loader dan katering menghadap pintu kanan pesawat, parkiran memakai `InstancedMesh`.
+- **Atap Terminal 1:** proporsi diukur dari `02_Airport_ext.jpg` (tinggi ~27% lebar, puncak ~13%), ditambah 4 atap samping. Bangun ulang T1 saja: `blender -b --factory-startup --python build_juanda_terminals.py -- --only-t1`.
+- **Detail tekstur:** `addSurfaceDetail` di `scene.js` menambah butiran, noda, retak, cat aus, bekas air hujan, dan genteng berbaris (jenis: concrete, asphalt, wall, roof, paint). Tiap lapisan memudar sebelum lebih kecil dari satu piksel supaya tidak berkedip. Kanvas apron digambar 3x lebih tajam.
+- **Render paralel:** `node render_video.mjs --frames=0-437` dan `--frames=438-959` ke `parts/`, lalu gabung dengan ffmpeg concat + `audio.wav`. Dua proses saja; RAM laptop hampir penuh.
+- **Label bawah dihapus** (lokasi, telemetri, radio ATC) atas permintaan user: video lebih bersih tanpa penjelasan di bawah.
+- **Preview sebagian:** `node render_video.mjs --preview=9.5,10.8`. Argumen salah ketik kini ditolak, dan MP4 lama baru diganti setelah render selesai.
+
+## Model F1 Red Bull RB20 (22 Desember 2026)
+
+- `models/rb20/`: model, livery, `rb20.glb` (8,33 MB), dan `viewer.html`. Detail di [[12-Proyek-F1-Red-Bull-RB20]].
+- Reel belum dibuat.
+
+## Bedah Swarm 5 Video Referensi & Upgrade Pipeline v2 (24 Desember 2026)
+
+- **Swarm 4 sub-agent** membedah 5 video referensi (GT3 RS Opus 5.5 vs 5.6, Desert Nomad prompt diff 5-pass, Koenigsegg One:1 1v1, Jakarta 3D City OSM/Three.js, dan Rome/Florence Walkable 3D City).
+- **Obsidian baru:** [[17-Bedah-5-Video-Referensi-3D-AI]] + [[18-Playbook-Prompt-dan-Pipeline-v2]] + 5 *contact sheet* berlabel di `obsidian/attachments/bedah-video/`.
+- **Agent docs & skill baru:** [AGENTS.md](file:///C:/Mirza%20Personal/3d-studio-lab/AGENTS.md) dan [.claude/skills/3d-studio-pipeline/SKILL.md](file:///C:/Mirza%20Personal/3d-studio-lab/.claude/skills/3d-studio-pipeline/SKILL.md).
+- **Upgrade tooling QA:** [inspect_glb.py](file:///C:/Mirza%20Personal/3d-studio-lab/tools/inspect_glb.py) diperluas dengan flag opsional `--zebra`, `--clay`, `--wireframe`, dan `--all-passes` (mode default tetap kompatibel).
+- **Update doc lama:** `09-SOP`, `16-Papan-Referensi`, `templates/Template-Referensi.md`, `Home.md`, dan `docs/RESEARCH.md` (Section 5).
+
+## Pipeline CGI, Animasi & VFX Green-Screen (Blender 5.2 + Three.js r178, 24 Desember 2026)
+
+- **Obsidian baru:** [[19-Alur-Produksi-CGI-VFX-Blender-ThreeJS]] + 2 *proof sheet* render asli di `obsidian/attachments/cgi-vfx/`.
+- **3 tool VFX/CGI reusable baru:**
+  - [cgi_multipass_render.py](file:///C:/Mirza%20Personal/3d-studio-lab/tools/cgi_multipass_render.py) (Cycles `HIP` AMD Radeon 780M shadow catcher + pass `beauty_rgba`, `ao`, `mist_depth`, `comp_over_bg`).
+  - [vfx_compositor.py](file:///C:/Mirza%20Personal/3d-studio-lab/tools/vfx_compositor.py) (headless Blender 5.2 `CompositorNodeKeying` + `ColorSpill` + Light-Wrap + `AlphaOver` + `Bloom`).
+  - [three_greenscreen_stage/](file:///C:/Mirza%20Personal/3d-studio-lab/tools/three_greenscreen_stage/index.html) (stage Three.js r178 real-time dengan shader YCbCr sRGB green-screen + despill + light-wrap + `ShadowMaterial`).
+- **Update doc & skill:** `AGENTS.md`, `.claude/skills/3d-studio-pipeline/SKILL.md` (Track E), `Home.md`, dan `09-SOP`.
+
+## Breakdown Clay, MatCap & Pastel/Mint-Green Part-ID CGI (24 Desember 2026)
+
+- **Obsidian baru:** [[21-Breakdown-Clay-MatCap-dan-Pass-CGI]] + 2 *proof sheet* di `obsidian/attachments/cgi-breakdown/`.
+- **2 tool breakdown baru:**
+  - [blender_cgi_breakdown.py](file:///C:/Mirza%20Personal/3d-studio-lab/tools/blender_cgi_breakdown.py) (Blender 5.2 headless: `Wireframe`, `Zebra`, `Grey Clay + AO`, `Pastel/Mint Part-ID Clay`, `Exploded`, `Final PBR`, dan `06_breakdown_wipe.png` diagonal 5-band).
+  - [cgi_breakdown_stage/](file:///C:/Mirza%20Personal/3d-studio-lab/tools/cgi_breakdown_stage/index.html) (Three.js r178 real-time studio: `5-Band`, `2-Layer Wipe`, `Single Pass`, 7 shader pass termasuk `Mint-Green` & `MatCap Sculpt`, plus slider `Explode Parts` dan `Auto-Animate Reel`).
+
+## Rilis Open-Source `clay2final` v1.0.0 — Ready to Deploy (24 Desember 2026)
+
+- **Lisensi & Repo Hygiene:** [LICENSE](file:///C:/Mirza%20Personal/3d-studio-lab/LICENSE) (MIT — Mirza Muhyidin), [THIRD_PARTY_NOTICES.md](file:///C:/Mirza%20Personal/3d-studio-lab/THIRD_PARTY_NOTICES.md), [README.md](file:///C:/Mirza%20Personal/3d-studio-lab/README.md), [CONTRIBUTING.md](file:///C:/Mirza%20Personal/3d-studio-lab/CONTRIBUTING.md), [package.json](file:///C:/Mirza%20Personal/3d-studio-lab/package.json), [vercel.json](file:///C:/Mirza%20Personal/3d-studio-lab/vercel.json), `.gitignore` (menjaga aset eksperimen lokal berat tetap aman di disk dan tidak ikut push).
+- **CLI Zero-Dependency:** [cli/clay2final.mjs](file:///C:/Mirza%20Personal/3d-studio-lab/cli/clay2final.mjs) (`doctor`, `init`, `studio`, `inspect`, `breakdown`, `render --mode previs|clay|final`, `verify`).
+- **Deployable Web Studio:** [studio/](file:///C:/Mirza%20Personal/3d-studio-lab/studio/index.html) + [examples/showcase-reel/](file:///C:/Mirza%20Personal/3d-studio-lab/examples/showcase-reel/project.json) + [schemas/project.schema.json](file:///C:/Mirza%20Personal/3d-studio-lab/schemas/project.schema.json) + GitHub Actions (`ci.yml` & `deploy-pages.yml`).
+
+## Standar Pemfolderan Proyek, Retensi Penyimpanan & Katalog Obsidian (24 Desember 2026)
+
+- **Struktur Proyek Baru (`clay2final init`):** Scaffolding standar `projects/<slug>/` berisi `reference/`, `model/`, `video/audio/`, `frame/` (aman dihapus), `project.json`, dan `README.md`, lengkap dengan opsi `--model <id-or-glb>` untuk memakai ulang model 3D dari katalog. Default output `clay2final render` otomatis masuk ke `video/<mode>.mp4` atau `frame/preview_<mode>/`, dengan flag opsional `--clean-frames` setelah render `final`.
+- **Manajemen Penyimpanan (`clay2final clean`):** Audit disk *dry-run* default dengan kebijakan retensi 3-Tier (Tier 1 wajib simpan, Tier 2 cache/frame/parts aman dihapus, Tier 3 draft MP4 & WAV opsional lewat `--include-drafts`).
+- **Jembatan Obsidian (`cli/obsidian_bridge.mjs` & `clay2final catalog`):** Indeks otomatis semua file `.glb` (ukuran, jumlah mesh/tris/material, bounding box, skrip builder, pratinjau visual, dan wikilink referensi) ke [[22-Katalog-Model-3D-dan-Manajemen-Proyek]] serta pembuatan catatan proyek otomatis di `obsidian/notes/Proyek-<slug>.md` saat menjalankan `clay2final init` di dalam repo.
+
 ---
 
 ## Inventaris File & Ukuran Eksak
