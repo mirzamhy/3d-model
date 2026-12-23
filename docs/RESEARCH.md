@@ -159,3 +159,21 @@ All three reference assets downloaded cleanly to `references/`:
 3. **Orient forward consistently (`-Y` vs `+Y`)** — document asset facing axis explicitly so `front.png` and `three_quarter.png` always match expectations.
 4. **Filter bone-shape / non-renderable meshes** before computing global bounding boxes or ground planes.
 5. **Blender 5.2 deprecation note:** Even *reading* `mat.use_nodes` / `world.use_nodes` emits Blender 6.0 `DeprecationWarning`s on Blender 5.2.1 LTS (assignment guards alone only suppress redundant writes).
+
+---
+
+## 5. Empirical Video Case Studies (Dec 2026): Class-A Automotive, Scene Prompting & Real-World 3D Cities
+
+Detailed Indonesian breakdowns and contact sheets are stored in [`obsidian/17-Bedah-5-Video-Referensi-3D-AI.md`](file:///C:/Mirza%20Personal/3d-studio-lab/obsidian/17-Bedah-5-Video-Referensi-3D-AI.md) and operationalized in [`obsidian/18-Playbook-Prompt-dan-Pipeline-v2.md`](file:///C:/Mirza%20Personal/3d-studio-lab/obsidian/18-Playbook-Prompt-dan-Pipeline-v2.md).
+
+| # | Case Study | Stack / Telemetry | Key Engineering Lesson |
+| :-: | :--- | :--- | :--- |
+| 1 | **Porsche 911 GT3 RS (992): Opus 5.5 vs 5.6** | Procedural Blender (5-step vs 8-step) | Monolithic 45k-vertex loft + destructive Booleans bake in lumpy normals and zero shut lines (`models/skyline_r34/build_r34.py` anti-pattern). Replace with **Multi-View Camera Solve → Feature Curves → Low-Poly Quad Control Cage → SubD + Zebra Continuity QA → Guide-Preserving Panel Split → Hollow Vents + Internals → Calibrated PBR**. |
+| 2 | **Desert Nomad: First vs Final Prompt** | `Opus 5.6 + Blender` (5-pass wipe) | Same model/engine; prompt structure drives the jump from blockout to film frame. Prescribe **4-layer staging** (FG micro-relief/props, MG kitbash anchor, BG monumental silhouette, low-angle backlit atmosphere + cloth physics/dust/AgX glare) and verify via **Wireframe → Clay/AO → Direct PBR → Volumetric** passes. |
+| 3 | **Koenigsegg One:1 1v1** | `6.3 Astra ULTRA` (`125,922` tok, `23m16s`, `$47.94`) vs `Opus 5.6 MAX` (`2,543,276` tok, `6h13m28s`, `$131.24`) | 20.2× token investment yields 7 micro-engineering differentiators: cut-through hollow vents with real mechanical backing, physical beveled panel shut lines, clearcoated UV-aligned 2×2 twill carbon, multi-layer lamp/engine enclosures, hero wheel/brake/actuator hardware, Class-A continuous seams, and smooth softbox highlight ribbons. Decompose hero builds into **per-subassembly close-up feedback loops**. |
+| 4 | **Jakarta 3D City** | `Claude Opus 5.6 + three.js + OpenStreetMap + Remotion + ElevenLabs` (`62.3s`, `48,378` buildings) | Deterministic frame-driven short film (zero interactive GUI) featuring georeferenced HUD (`WGS84 DMS`, `ALT`/`DEPTH` auto-switch, compass tape, `RX` cipher subtitles), **4 unified city shader modes** (Bundaran HI radial reveal, Melawai thermal contour map, SCBD vertical floor-slice X-Ray, Kota Tua blackout), half-res wet planar reflections, freezable 9k-drop rain, and a 3-stage MRT subway tunnel (operational / TBM ribs / CAD wireframe). |
+| 5 | **Walkable 3D City: Rome & Florence** | `Claude Code + Blender + Three.js` (`70,368` Rome bldgs, `29,270` trees, `5,716` hero bldgs in `1.5 km`, `6.4M` tris, `~96h` Claude / `2.5h` human / `~$29`; Florence `27,898` bldgs in `6s`) | Coordinate-parameterized 6-step city builder: **NASA DEM + OSM → extrude → neighbor height interpolation (fixes ~90% untagged footprints) → ESRI World Imagery canopy tree detection → hero-radius procedural detail → tiled Three.js runtime with 3-tier LOD, dynamic resolution scaling, `WASD` Fly/Walk + `[1]`–`[8]`/`[T]` presets**. *(Note: despite `#skill` in the filename, no `SKILL.md`, CLI, MCP config, or source code was displayed on screen.)* |
+
+**Tooling operationalized in `3d-studio-lab`:**
+- Upgraded [`tools/inspect_glb.py`](file:///C:/Mirza%20Personal/3d-studio-lab/tools/inspect_glb.py) with `--zebra`, `--clay`, `--wireframe`, and `--all-passes` diagnostic modes (backward-compatible default preserved).
+- Added [`AGENTS.md`](file:///C:/Mirza%20Personal/3d-studio-lab/AGENTS.md) and [`.claude/skills/3d-studio-pipeline/SKILL.md`](file:///C:/Mirza%20Personal/3d-studio-lab/.claude/skills/3d-studio-pipeline/SKILL.md) to codify reusable agent workflows across vehicles, 4-layer scenes, dual-mode OSM cities, and deterministic MP4 exports.

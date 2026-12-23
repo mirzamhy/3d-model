@@ -1,0 +1,18 @@
+// node tools/galeri-gaya/render.mjs [--model=walle] [--gaya=kartun,voxel]  -> obsidian/attachments/gaya/<gaya>_<model>.jpg
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), OUT = path.join(ROOT, 'obsidian/attachments/gaya');
+const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1].split(',');
+const CHROME = process.env.CHROME_EXE ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe', TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.writeHead(404).end(); r.writeHead(200, { 'content-type': TYPE[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'gaya-')), ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--use-gl=angle', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--no-first-run', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+let ws; try {
+  const port = await new Promise((r, x) => { let b = ''; ch.stderr.on('data', (d) => { b += d; const m = b.match(/127\.0\.0\.1:(\d+)\/devtools/); if (m) r(m[1]); }); ch.on('exit', () => x(new Error('Chrome berhenti: ' + b))); });
+  const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((p) => p.type === 'page'); ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r) => ws.addEventListener('open', r));
+  let id = 0; const wait = new Map(); ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) console.log('[halaman]', m.params.args.map((a) => a.value ?? a.description).join(' ').slice(0, 900)); if (m.method === 'Runtime.exceptionThrown') console.log('[error]', m.params.exceptionDetails.exception?.description); wait.get(m.id)?.(m); wait.delete(m.id); });
+  const send = (method, params = {}) => new Promise((r) => { wait.set(++id, r); ws.send(JSON.stringify({ id, method, params })); }), ev = async (expression) => { const m = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (m.result?.exceptionDetails) throw new Error(m.result.exceptionDetails.exception?.description); return m.result?.result?.value; };
+  await send('Runtime.enable'); await send('Page.navigate', { url: `http://127.0.0.1:${srv.address().port}/tools/galeri-gaya/index.html` });
+  for (let i = 0; !(await ev('!!window.__READY__')); i++) { if (i > 150) throw new Error('halaman tidak siap'); await new Promise((r) => setTimeout(r, 200)); }
+  const L = await ev('window.LIST'); fs.mkdirSync(OUT, { recursive: true });
+  for (const m of arg('model') ?? L.models) for (const g of arg('gaya') ?? L.styles) { const t = Date.now(), b = await ev(`grab(${JSON.stringify(m)},${JSON.stringify(g)})`); fs.writeFileSync(path.join(OUT, `${g}_${m}.jpg`), Buffer.from(b, 'base64')); console.log(`${g}_${m}`, ((Date.now() - t) / 1000).toFixed(1) + 's'); }
+} finally { ws?.close(); ch.kill(); srv.close(); await new Promise((r) => setTimeout(r, 500)); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} }

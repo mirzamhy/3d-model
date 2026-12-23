@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>3D Studio Lab — CGI Breakdown Stage (Wireframe · Zebra · Clay · Mint/Pastel · Final)</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1016; color: #eef2f7; }
+    canvas { display: block; }
+    #badge {
+      position: fixed; top: 14px; left: 16px;
+      padding: 6px 12px; border-radius: 6px;
+      background: rgba(12, 16, 24, 0.78); border: 1px solid rgba(255,255,255,0.14);
+      font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+      pointer-events: none;
+    }
+    #badge b { color: #5ce6a0; }
+    #bandLabels {
+      position: fixed; bottom: 14px; left: 16px; right: 286px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      pointer-events: none;
+    }
+    #bandLabels.hidden { display: none; }
+    #bandLabels span {
+      text-align: center; padding: 4px 6px; border-radius: 4px;
+      background: rgba(10, 14, 20, 0.72); border: 1px solid rgba(92, 230, 160, 0.28);
+      font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #d7e3f0;
+    }
+    #hud {
+      position: fixed; top: 14px; right: 16px; width: 258px;
+      padding: 12px 14px; border-radius: 10px;
+      background: rgba(14, 18, 26, 0.88); border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px); font-size: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    #hud.hidden { display: none; }
+    #hud h3 { margin: 0 0 2px 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #5ce6a0; }
+    .row { display: flex; flex-direction: column; gap: 3px; }
+    .row-inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    label { color: #b8c3d4; font-size: 11px; }
+    select, button {
+      width: 100%; padding: 5px 6px; border-radius: 5px;
+      background: #1a2130; color: #eef2f7; border: 1px solid #313c52; font-size: 11px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.active { background: #1d6b4c; border-color: #5ce6a0; color: #ecfdf5; }
+    input[type="range"] { width: 100%; accent-color: #5ce6a0; }
+    .val { color: #eef2f7; font-variant-numeric: tabular-nums; font-size: 11px; }
+    .hint { color: #8492a8; font-size: 10px; line-height: 1.35; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../vendor/three/build/three.module.js",
+        "three/addons/": "../../vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="badge">CGI Breakdown Studio · <b id="modeLabel">5-Band Full Wipe</b></div>
+  <div id="bandLabels">
+    <span>1 · Wireframe</span>
+    <span>2 · Zebra</span>
+    <span>3 · Grey Clay</span>
+    <span>4 · Pastel / Mint</span>
+    <span>5 · Final PBR</span>
+  </div>
+  <div id="hud">
+    <h3>Clay &amp; Pass Breakdown</h3>
+    <div class="row">
+      <label for="assetSelect">3D Asset (.glb)</label>
+      <select id="assetSelect">
+        <option value="ferrari">Ferrari 458 (references)</option>
+        <option value="skyline">Skyline R34 (models)</option>
+        <option value="walle">WALL-E (models)</option>
+        <option value="rb20">Red Bull RB20 (models)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="modeSelect">Breakdown Mode</label>
+      <select id="modeSelect">
+        <option value="5band">5-Band Full Breakdown Wipe</option>
+        <option value="2layer">2-Layer Interactive Wipe</option>
+        <option value="single">Single Layer Inspect</option>
+      </select>
+    </div>
+    <div class="two-col">
+      <div class="row">
+        <label for="leftPass">Left / Single</label>
+        <select id="leftPass">
+          <option value="wireframe">Wireframe</option>
+          <option value="zebra">Zebra</option>
+          <option value="clay">Grey Clay</option>
+          <option value="pastel">Pastel Part-ID</option>
+          <option value="mint" selected>Mint-Green Clay</option>
+          <option value="matcap">MatCap Sculpt</option>
+          <option value="final">Final PBR</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="rightPass">Right Pass</label>
+        <select id="rightPass">
+          <option value="wireframe">Wireframe</option>
+          <option value="zebra">Zebra</option>
+          <option value="clay">Grey Clay</option>
+          <option value="pastel">Pastel Part-ID</option>
+          <option value="mint">Mint-Green Clay</option>
+          <option value="matcap">MatCap Sculpt</option>
+          <option value="final" selected>Final PBR</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="row-inline"><label>Wipe Position</label><span id="wipeVal" class="val">50%</span></div>
+      <input id="wipeSlider" type="range" min="0" max="100" step="1" value="50" />
+    </div>
+    <div class="row">
+      <div class="row-inline"><label>Diagonal Tilt</label><span id="tiltVal" class="val">0.14</span></div>
+      <input id="tiltSlider" type="range" min="-0.35" max="0.35" step="0.01" value="0.14" />
+    </div>
+    <div class="row">
+      <div class="row-inline"><label>Explode Parts</label><span id="explodeVal" class="val">0%</span></div>
+      <input id="explodeSlider" type="range" min="0" max="100" step="1" value="0" />
+    </div>
+    <button id="reelBtn">Auto-Animate Reel: OFF</button>
+    <div class="row">
+      <label>Camera Presets</label>
+      <div class="btn-grid">
+        <button data-preset="1">[1] 3/4</button>
+        <button data-preset="2">[2] Side</button>
+        <button data-preset="3">[3] Frt</button>
+        <button data-preset="4">[4] Rear</button>
+      </div>
+    </div>
+    <div class="hint">Drag orbit · Scroll zoom · [H] hide HUD · [1–4] views</div>
+  </div>
+  <script type="module" src="./breakdown.js"></script>
+</body>
+</html>

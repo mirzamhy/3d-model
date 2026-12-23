@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>3D Studio Lab — Virtual Production &amp; Green-Screen Stage (Three.js r178)</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1016; color: #e8edf5; }
+    canvas { display: block; }
+    #badge {
+      position: fixed; top: 14px; left: 16px;
+      padding: 6px 12px; border-radius: 6px;
+      background: rgba(12, 16, 24, 0.78); border: 1px solid rgba(255,255,255,0.14);
+      font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+      pointer-events: none;
+    }
+    #badge b { color: #ffaa4c; }
+    #hud {
+      position: fixed; top: 14px; right: 16px; width: 256px;
+      padding: 12px 14px; border-radius: 10px;
+      background: rgba(14, 18, 26, 0.86); border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px); font-size: 12px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    #hud.hidden { display: none; }
+    #hud h3 { margin: 0 0 2px 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #7bd6ff; }
+    .row { display: flex; flex-direction: column; gap: 3px; }
+    .row-inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    label { color: #b8c3d4; font-size: 11px; }
+    select, button, input[type="file"] {
+      width: 100%; padding: 5px 7px; border-radius: 5px;
+      background: #1a2130; color: #e8edf5; border: 1px solid #313c52; font-size: 11px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.active { background: #1e6c45; border-color: #34d399; color: #ecfdf5; }
+    button.raw { background: #3b4a1e; border-color: #a3e635; color: #f7fee7; }
+    .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    input[type="range"] { width: 100%; accent-color: #38d2f0; }
+    .val { color: #e8edf5; font-variant-numeric: tabular-nums; font-size: 11px; }
+    .hint { color: #8492a8; font-size: 10px; line-height: 1.35; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../vendor/three/build/three.module.js",
+        "three/addons/": "../../vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="badge">Three.js r178 · <b id="modeLabel">Keyed + Despill + LightWrap</b></div>
+  <div id="hud">
+    <h3>VFX / Green-Screen Stage</h3>
+    <button id="toggleRawBtn" class="active">Mode: Keyed CGI Composite</button>
+    <div class="row">
+      <label for="assetSelect">3D Hero Asset (.glb)</label>
+      <select id="assetSelect">
+        <option value="ferrari">Ferrari 458 (references)</option>
+        <option value="skyline">Skyline R34 (models)</option>
+        <option value="walle">WALL-E (models)</option>
+        <option value="rb20">Red Bull RB20 (models)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="sourceSelect">Actor Plate Source</label>
+      <select id="sourceSelect">
+        <option value="demo">Built-in Green-Screen Demo Actor</option>
+        <option value="webcam">Live Webcam</option>
+      </select>
+      <input id="fileInput" type="file" accept="image/*,video/*" />
+    </div>
+    <div class="row">
+      <div class="row-inline"><label>Similarity</label><span id="simVal" class="val">0.24</span></div>
+      <input id="simSlider" type="range" min="0.05" max="0.75" step="0.01" value="0.24" />
+    </div>
+    <div class="row">
+      <div class="row-inline"><label>Smoothness</label><span id="smoothVal" class="val">0.09</span></div>
+      <input id="smoothSlider" type="range" min="0.01" max="0.35" step="0.01" value="0.09" />
+    </div>
+    <div class="row">
+      <div class="row-inline"><label>Despill</label><span id="despillVal" class="val">0.90</span></div>
+      <input id="despillSlider" type="range" min="0.0" max="1.0" step="0.02" value="0.90" />
+    </div>
+    <div class="row">
+      <div class="row-inline"><label>Light Wrap</label><span id="wrapVal" class="val">0.55</span></div>
+      <input id="wrapSlider" type="range" min="0.0" max="1.2" step="0.02" value="0.55" />
+    </div>
+    <div class="row-inline">
+      <label><input id="shadowToggle" type="checkbox" checked /> Shadow Catcher Floor</label>
+    </div>
+    <div class="row">
+      <label>Camera Presets</label>
+      <div class="btn-grid">
+        <button data-preset="1">[1] Hero</button>
+        <button data-preset="2">[2] Low</button>
+        <button data-preset="3">[3] Edge</button>
+      </div>
+    </div>
+    <div class="hint">Drag to orbit · Scroll to zoom · [H] toggle HUD · [1–3] presets</div>
+  </div>
+  <script type="module" src="./stage.js"></script>
+</body>
+</html>

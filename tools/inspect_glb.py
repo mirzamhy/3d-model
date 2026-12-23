@@ -2,7 +2,13 @@
 Reusable headless Blender 5.2 GLB inspection and multi-view rendering script.
 
 Usage:
-    blender --background --python inspect_glb.py -- <input.glb> <output_dir>
+    blender --background --python inspect_glb.py -- <input.glb> <output_dir> [flags]
+
+Optional flags:
+    --zebra              : Render procedural reflection zebra-stripe pass (*_zebra.png)
+    --clay               : Render matte clay + ambient occlusion pass (*_clay.png)
+    --wireframe          : Render crisp wireframe-on-shaded topology pass (*_wireframe.png)
+    --all-passes         : Render default PBR plus zebra, clay, and wireframe passes
 
 Outputs in <output_dir>:
     - spec.json          : Hierarchy, mesh counts, bounding boxes, proportions, and PBR material properties
@@ -10,6 +16,9 @@ Outputs in <output_dir>:
     - side.png           : Orthographic right-side view
     - rear.png           : Orthographic rear view
     - three_quarter.png  : Perspective 3/4 hero view
+    - *_zebra.png        : (optional) Class-A curvature reflection zebra check
+    - *_clay.png         : (optional) Untextured clay + AO cavity pass
+    - *_wireframe.png    : (optional) Wireframe-on-dark topology pass
 """
 
 import json
@@ -20,19 +29,35 @@ import bpy
 from mathutils import Vector
 
 
+VALID_FLAGS = {"--zebra", "--clay", "--wireframe", "--all-passes"}
+
+
 def parse_args():
     argv = sys.argv
+    usage = (
+        "Usage: blender --background --python inspect_glb.py -- "
+        "<input.glb> <output_dir> [--zebra] [--clay] [--wireframe] [--all-passes]"
+    )
     if "--" not in argv:
-        raise SystemExit(
-            "Usage: blender --background --python inspect_glb.py -- <input.glb> <output_dir>"
-        )
+        raise SystemExit(usage)
     idx = argv.index("--") + 1
     args = argv[idx:]
     if len(args) < 2:
-        raise SystemExit(
-            "Usage: blender --background --python inspect_glb.py -- <input.glb> <output_dir>"
-        )
-    return os.path.abspath(args[0]), os.path.abspath(args[1])
+        raise SystemExit(usage)
+
+    input_glb = os.path.abspath(args[0])
+    output_dir = os.path.abspath(args[1])
+    flags = args[2:]
+    unknown = [f for f in flags if f not in VALID_FLAGS]
+    if unknown:
+        raise SystemExit(f"Unknown flag(s): {' '.join(unknown)}\n{usage}")
+
+    flag_set = set(flags)
+    if "--all-passes" in flag_set:
+        passes = ["zebra", "clay", "wireframe"]
+    else:
+        passes = [p for p in ("zebra", "clay", "wireframe") if f"--{p}" in flag_set]
+    return input_glb, output_dir, passes
 
 
 def clear_scene():
@@ -293,14 +318,18 @@ def setup_studio(center, size, global_min):
     add_area_light("_RimLight", (-0.8, 2.8, 2.2), 95.0, (0.95, 0.97, 1.0), 1.6)
 
 
-def render_views(output_dir, center, size):
+def render_views(output_dir, center, size, suffix=""):
     scene = bpy.context.scene
     max_dim = max(size.x, size.y, size.z, 0.5)
     dist = max_dim * 3.0
 
-    cam_data = bpy.data.cameras.new("_InspectCam")
-    cam_obj = bpy.data.objects.new("_InspectCam", cam_data)
-    scene.collection.objects.link(cam_obj)
+    cam_obj = bpy.data.objects.get("_InspectCam")
+    if cam_obj is None:
+        cam_data = bpy.data.cameras.new("_InspectCam")
+        cam_obj = bpy.data.objects.new("_InspectCam", cam_data)
+        scene.collection.objects.link(cam_obj)
+    else:
+        cam_data = cam_obj.data
     scene.camera = cam_obj
 
     views = [
@@ -315,6 +344,7 @@ def render_views(output_dir, center, size):
         ),
     ]
 
+    file_suffix = f"_{suffix}" if suffix else ""
     rendered_paths = {}
     for name, offset, cam_type, ortho_scale in views:
         cam_data.type = cam_type
@@ -329,16 +359,214 @@ def render_views(output_dir, center, size):
         direction = center - cam_obj.location
         cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 
-        out_path = os.path.join(output_dir, f"{name}.png")
+        out_path = os.path.join(output_dir, f"{name}{file_suffix}.png")
         scene.render.filepath = out_path
         bpy.ops.render.render(write_still=True)
-        rendered_paths[name] = out_path
+        rendered_paths[f"{name}{file_suffix}"] = out_path
 
     return rendered_paths
 
 
+def make_zebra_material():
+    mat = bpy.data.materials.new("_InspectZebraMat")
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit = nt.nodes.new("ShaderNodeEmission")
+    emit.inputs["Strength"].default_value = 1.0
+
+    geom = nt.nodes.new("ShaderNodeNewGeometry")
+    refl = nt.nodes.new("ShaderNodeVectorMath")
+    refl.operation = "REFLECT"
+
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = 22.0
+
+    sine = nt.nodes.new("ShaderNodeMath")
+    sine.operation = "SINE"
+
+    mrange = nt.nodes.new("ShaderNodeMapRange")
+    mrange.clamp = True
+    mrange.inputs["From Min"].default_value = -0.10
+    mrange.inputs["From Max"].default_value = 0.10
+    mrange.inputs["To Min"].default_value = 0.0
+    mrange.inputs["To Max"].default_value = 1.0
+
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (0.015, 0.015, 0.02, 1.0)
+    ramp.color_ramp.elements[1].position = 1.0
+    ramp.color_ramp.elements[1].color = (0.96, 0.96, 0.98, 1.0)
+
+    nt.links.new(geom.outputs["Incoming"], refl.inputs[0])
+    nt.links.new(geom.outputs["Normal"], refl.inputs[1])
+    nt.links.new(refl.outputs["Vector"], sep.inputs["Vector"])
+    nt.links.new(sep.outputs["Z"], mul.inputs[0])
+    nt.links.new(mul.outputs["Value"], sine.inputs[0])
+    nt.links.new(sine.outputs["Value"], mrange.inputs["Value"])
+    nt.links.new(mrange.outputs["Result"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], emit.inputs["Color"])
+    nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
+def make_clay_material(max_dim):
+    mat = bpy.data.materials.new("_InspectClayMat")
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.68
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.25
+
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 16
+    ao.inputs["Distance"].default_value = max(max_dim * 0.25, 0.05)
+    ao.inputs["Color"].default_value = (0.72, 0.72, 0.74, 1.0)
+
+    # Darken crevices softly by ramping AO factor into clay brightness
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (0.20, 0.20, 0.22, 1.0)
+    ramp.color_ramp.elements[1].position = 1.0
+    ramp.color_ramp.elements[1].color = (0.74, 0.74, 0.76, 1.0)
+
+    nt.links.new(ao.outputs["AO"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
+
+
+def make_wireframe_material():
+    mat = bpy.data.materials.new("_InspectWireframeMat")
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+
+    dark = nt.nodes.new("ShaderNodeEmission")
+    dark.inputs["Color"].default_value = (0.008, 0.010, 0.015, 1.0)
+    dark.inputs["Strength"].default_value = 1.0
+
+    wire_col = nt.nodes.new("ShaderNodeEmission")
+    wire_col.inputs["Color"].default_value = (0.45, 0.85, 1.0, 1.0)
+    wire_col.inputs["Strength"].default_value = 1.05
+
+    wire = nt.nodes.new("ShaderNodeWireframe")
+    wire.use_pixel_size = True
+    wire.inputs["Size"].default_value = 0.65
+
+    nt.links.new(wire.outputs["Fac"], mix.inputs["Fac"])
+    nt.links.new(dark.outputs["Emission"], mix.inputs[1])
+    nt.links.new(wire_col.outputs["Emission"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return mat
+
+
+def snapshot_materials(mesh_objs):
+    saved = []
+    for obj in mesh_objs:
+        slots = [slot.material for slot in obj.material_slots]
+        saved.append((obj, slots, len(obj.data.materials)))
+    return saved
+
+
+def apply_override_material(mesh_objs, override_mat):
+    for obj in mesh_objs:
+        if len(obj.material_slots) == 0:
+            obj.data.materials.append(override_mat)
+        else:
+            for slot in obj.material_slots:
+                slot.link = "OBJECT"
+                slot.material = override_mat
+
+
+def restore_materials(saved):
+    for obj, slots, orig_len in saved:
+        if orig_len == 0:
+            obj.data.materials.clear()
+        else:
+            for i, slot in enumerate(obj.material_slots):
+                if i < len(slots):
+                    slot.material = slots[i]
+                    slot.link = "DATA"
+
+
+def render_diagnostic_passes(output_dir, center, size, imported_objects, passes):
+    if not passes:
+        return {}
+    scene = bpy.context.scene
+    max_dim = max(size.x, size.y, size.z, 0.5)
+    mesh_objs = [
+        o for o in imported_objects
+        if o.type == "MESH" and o.data and not o.name.startswith("_Inspect")
+    ]
+    floor = bpy.data.objects.get("_InspectFloor")
+    orig_view_transform = scene.view_settings.view_transform
+    orig_exposure = scene.view_settings.exposure
+    orig_floor_hide = floor.hide_render if floor else False
+    bg = scene.world.node_tree.nodes.get("Background") if scene.world and scene.world.node_tree else None
+    orig_bg_col = tuple(bg.inputs["Color"].default_value) if bg else None
+    orig_bg_str = bg.inputs["Strength"].default_value if bg else None
+    saved = snapshot_materials(mesh_objs)
+    rendered_all = {}
+
+    try:
+        for pass_name in passes:
+            if pass_name == "zebra":
+                mat = make_zebra_material()
+                scene.view_settings.view_transform = "Standard"
+                scene.view_settings.exposure = 0.0
+                if bg:
+                    bg.inputs["Color"].default_value = (0.02, 0.025, 0.035, 1.0)
+                    bg.inputs["Strength"].default_value = 1.0
+                if floor:
+                    floor.hide_render = True
+            elif pass_name == "clay":
+                mat = make_clay_material(max_dim)
+                scene.view_settings.view_transform = orig_view_transform
+                scene.view_settings.exposure = orig_exposure
+                if bg:
+                    bg.inputs["Color"].default_value = orig_bg_col
+                    bg.inputs["Strength"].default_value = orig_bg_str
+                if floor:
+                    floor.hide_render = orig_floor_hide
+            elif pass_name == "wireframe":
+                mat = make_wireframe_material()
+                scene.view_settings.view_transform = "Standard"
+                scene.view_settings.exposure = 0.0
+                if bg:
+                    bg.inputs["Color"].default_value = (0.015, 0.018, 0.025, 1.0)
+                    bg.inputs["Strength"].default_value = 1.0
+                if floor:
+                    floor.hide_render = True
+            else:
+                continue
+
+            apply_override_material(mesh_objs, mat)
+            rendered_all.update(render_views(output_dir, center, size, suffix=pass_name))
+            restore_materials(saved)
+    finally:
+        restore_materials(saved)
+        scene.view_settings.view_transform = orig_view_transform
+        scene.view_settings.exposure = orig_exposure
+        if bg:
+            bg.inputs["Color"].default_value = orig_bg_col
+            bg.inputs["Strength"].default_value = orig_bg_str
+        if floor:
+            floor.hide_render = orig_floor_hide
+
+    return rendered_all
+
+
 def main():
-    input_glb, output_dir = parse_args()
+    input_glb, output_dir, passes = parse_args()
     if not os.path.isfile(input_glb):
         raise FileNotFoundError(f"Input GLB not found: {input_glb}")
     os.makedirs(output_dir, exist_ok=True)
@@ -358,6 +586,9 @@ def main():
     configure_render_engine(bpy.context.scene)
     setup_studio(center, size, global_min)
     rendered = render_views(output_dir, center, size)
+    rendered.update(
+        render_diagnostic_passes(output_dir, center, size, imported_objects, passes)
+    )
 
     print(f"Wrote spec: {spec_path}")
     for k, v in rendered.items():
