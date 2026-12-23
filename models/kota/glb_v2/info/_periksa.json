@@ -1,0 +1,1496 @@
+{
+"glb_v2/gedung/apartemen_detail.glb": {
+"waktu": 1798106835.7623465,
+"tri": 114198,
+"temuan": []
+},
+"glb_v2/jalan/bundaran_detail.glb": {
+"waktu": 1798106864.2093558,
+"tri": 90046,
+"temuan": []
+},
+"glb_v2/gedung/rusun_detail.glb": {
+"waktu": 1798106837.019215,
+"tri": 92623,
+"temuan": []
+},
+"glb_v2/gedung/menara_setback_detail.glb": {
+"waktu": 1798106833.416042,
+"tri": 83375,
+"temuan": []
+},
+"glb_v2/gedung/gedung_kolonial_detail.glb": {
+"waktu": 1798106852.094176,
+"tri": 71536,
+"temuan": []
+},
+"glb_v2/gedung/stasiun_detail.glb": {
+"waktu": 1798106853.5085504,
+"tri": 40749,
+"temuan": []
+},
+"glb_v2/jalan/persimpangan_detail.glb": {
+"waktu": 1798106862.5939205,
+"tri": 46928,
+"temuan": []
+},
+"glb_v2/gedung/menara_kaca_detail.glb": {
+"waktu": 1798106832.1671364,
+"tri": 49334,
+"temuan": []
+},
+"glb_v2/kendaraan/bus_gandeng_detail.glb": {
+"waktu": 1798106816.3639317,
+"tri": 142525,
+"temuan": []
+},
+"glb_v2/jalan/rel_perlintasan_detail.glb": {
+"waktu": 1798106868.615552,
+"tri": 12648,
+"temuan": []
+},
+"glb_v2/alam/sawah_detail.glb": {
+"waktu": 1798106191.4765093,
+"tri": 57569,
+"temuan": []
+},
+"glb_v2/gedung/spbu_detail.glb": {
+"waktu": 1798106843.4718564,
+"tri": 28513,
+"temuan": []
+},
+"glb_v2/gedung/masjid_detail.glb": {
+"waktu": 1798106847.408805,
+"tri": 47443,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_kontainer_detail.glb": {
+"waktu": 1798106196.389496,
+"tri": 92800,
+"temuan": []
+},
+"glb_v2/kendaraan/truk_kontainer_detail.glb": {
+"waktu": 1798107047.0327334,
+"tri": 118179,
+"temuan": []
+},
+"glb_v2/gedung/pasar_detail.glb": {
+"waktu": 1798106845.0874119,
+"tri": 39689,
+"temuan": []
+},
+"glb_v2/gedung/sekolah_detail.glb": {
+"waktu": 1798106849.6732843,
+"tri": 36320,
+"temuan": []
+},
+"glb_v2/jalan/jalan_kota_detail.glb": {
+"waktu": 1798106861.545712,
+"tri": 33960,
+"temuan": []
+},
+"glb_v2/kendaraan/bus_kota_detail.glb": {
+"waktu": 1798106810.2940912,
+"tri": 102167,
+"temuan": []
+},
+"glb_v2/rumah/rumah_joglo_detail.glb": {
+"waktu": 1798106859.7256434,
+"tri": 25154,
+"temuan": []
+},
+"glb_v2/gedung/rumah_sakit_detail.glb": {
+"waktu": 1798106850.6442645,
+"tri": 24410,
+"temuan": []
+},
+"glb_v2/gedung/hotel_detail.glb": {
+"waktu": 1798106838.022022,
+"tri": 35616,
+"temuan": []
+},
+"glb_v2/gedung/gereja_detail.glb": {
+"waktu": 1798106848.522283,
+"tri": 13517,
+"temuan": []
+},
+"glb_v2/gedung/mal_detail.glb": {
+"waktu": 1798106839.1139114,
+"tri": 30385,
+"temuan": []
+},
+"glb_v2/rumah/rumah_minimalis_detail.glb": {
+"waktu": 1798106856.330244,
+"tri": 7550,
+"temuan": []
+},
+"glb_v2/gedung/ruko_detail.glb": {
+"waktu": 1798106840.1244836,
+"tri": 23597,
+"temuan": []
+},
+"glb_v2/kendaraan/ambulans_detail.glb": {
+"waktu": 1798107053.053165,
+"tri": 102398,
+"temuan": []
+},
+"glb_v2/jalan/jalan_desa_detail.glb": {
+"waktu": 1798106865.7904198,
+"tri": 8212,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_suv_detail.glb": {
+"waktu": 1798107049.0176528,
+"tri": 100554,
+"temuan": []
+},
+"glb_v2/gedung/balai_desa_detail.glb": {
+"waktu": 1798106854.4863498,
+"tri": 19807,
+"temuan": []
+},
+"glb_v2/rumah/rumah_tipe36_detail.glb": {
+"waktu": 1798106857.3742175,
+"tri": 6742,
+"temuan": []
+},
+"glb_v2/gedung/minimarket_detail.glb": {
+"waktu": 1798106842.0998294,
+"tri": 13159,
+"temuan": []
+},
+"glb_v2/gedung/apartemen_semi.glb": {
+"waktu": 1798106834.8288715,
+"tri": 50778,
+"temuan": []
+},
+"glb_v2/gedung/pos_ronda_detail.glb": {
+"waktu": 1798106855.3562367,
+"tri": 3390,
+"temuan": []
+},
+"glb_v2/rumah/rumah_kampung_detail.glb": {
+"waktu": 1798106858.644503,
+"tri": 10122,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_mpv_detail.glb": {
+"waktu": 1798107049.7483184,
+"tri": 88166,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_taksi_detail.glb": {
+"waktu": 1798107050.78684,
+"tri": 84264,
+"temuan": []
+},
+"glb_v2/gedung/gedung_parkir_detail.glb": {
+"waktu": 1798106840.9562626,
+"tri": 13742,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_polisi_detail.glb": {
+"waktu": 1798107051.649719,
+"tri": 83876,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_sedan_detail.glb": {
+"waktu": 1798107048.214079,
+"tri": 83482,
+"temuan": []
+},
+"glb_v2/kendaraan/truk_boks_detail.glb": {
+"waktu": 1798106802.3216686,
+"tri": 71876,
+"temuan": []
+},
+"glb_v2/kendaraan/krl_detail.glb": {
+"waktu": 1798106819.7094028,
+"tri": 75658,
+"temuan": []
+},
+"glb_v2/jalan/trotoar_detail.glb": {
+"waktu": 1798106864.7971246,
+"tri": 6922,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_city_detail.glb": {
+"waktu": 1798107047.1470156,
+"tri": 77652,
+"temuan": []
+},
+"glb_v2/gedung/gedung_kantor_detail.glb": {
+"waktu": 1798106834.23801,
+"tri": 17547,
+"temuan": []
+},
+"glb_v2/jalan/jembatan_detail.glb": {
+"waktu": 1798106866.4187095,
+"tri": 15596,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_feri_detail.glb": {
+"waktu": 1798106197.8729396,
+"tri": 60738,
+"temuan": []
+},
+"glb_v2/kendaraan/mrt_detail.glb": {
+"waktu": 1798106822.4737678,
+"tri": 72266,
+"temuan": []
+},
+"glb_v2/kendaraan/bajaj_detail.glb": {
+"waktu": 1798106830.1768043,
+"tri": 80360,
+"temuan": []
+},
+"glb_v2/gedung/gudang_detail.glb": {
+"waktu": 1798106846.049373,
+"tri": 11501,
+"temuan": []
+},
+"glb_v2/kendaraan/angkot_detail.glb": {
+"waktu": 1798107047.9504974,
+"tri": 73206,
+"temuan": []
+},
+"glb_v2/gedung/menara_setback_semi.glb": {
+"waktu": 1798106832.7022898,
+"tri": 39159,
+"temuan": []
+},
+"glb_v2/alam/bambu_detail.glb": {
+"waktu": 1798107096.1086235,
+"tri": 64408,
+"temuan": []
+},
+"glb_v2/perabot/gapura_detail.glb": {
+"waktu": 1798106185.6735673,
+"tri": 5376,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_pikap_detail.glb": {
+"waktu": 1798106800.3151445,
+"tri": 55306,
+"temuan": []
+},
+"glb_v2/alam/pohon_peneduh_detail.glb": {
+"waktu": 1798106186.5873833,
+"tri": 31190,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_sport_detail.glb": {
+"waktu": 1798106825.4093862,
+"tri": 55011,
+"temuan": []
+},
+"glb_v2/rumah/rumah_panggung_detail.glb": {
+"waktu": 1798106860.5317595,
+"tri": 7832,
+"temuan": []
+},
+"glb_v2/gedung/menara_kaca_semi.glb": {
+"waktu": 1798106831.571094,
+"tri": 25490,
+"temuan": []
+},
+"glb_v2/alam/lumbung_detail.glb": {
+"waktu": 1798106192.757815,
+"tri": 3972,
+"temuan": []
+},
+"glb_v2/gedung/gedung_kolonial_semi.glb": {
+"waktu": 1798106851.2388053,
+"tri": 26432,
+"temuan": []
+},
+"glb_v2/jalan/jpo_detail.glb": {
+"waktu": 1798106867.2722254,
+"tri": 16404,
+"temuan": []
+},
+"glb_v2/gedung/rusun_semi.glb": {
+"waktu": 1798106836.1910853,
+"tri": 26371,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_bebek_detail.glb": {
+"waktu": 1798106824.389094,
+"tri": 46770,
+"temuan": []
+},
+"glb_v2/kendaraan/truk_kontainer_semi.glb": {
+"waktu": 1798107044.6770465,
+"tri": 40956,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_matik_detail.glb": {
+"waktu": 1798106823.3951466,
+"tri": 47140,
+"temuan": []
+},
+"glb_v2/kendaraan/bus_gandeng_semi.glb": {
+"waktu": 1798106811.999041,
+"tri": 41451,
+"temuan": []
+},
+"glb_v2/gedung/pasar_semi.glb": {
+"waktu": 1798106844.210856,
+"tri": 20325,
+"temuan": []
+},
+"glb_v2/gedung/hotel_semi.glb": {
+"waktu": 1798106837.500597,
+"tri": 24408,
+"temuan": []
+},
+"glb_v2/perabot/halte_detail.glb": {
+"waktu": 1798106870.6087384,
+"tri": 3382,
+"temuan": []
+},
+"glb_v2/pelabuhan/pinisi_detail.glb": {
+"waktu": 1798106201.0129128,
+"tri": 24444,
+"temuan": []
+},
+"glb_v2/alam/sumur_detail.glb": {
+"waktu": 1798106194.0818946,
+"tri": 2530,
+"temuan": []
+},
+"glb_v2/alam/sawah_semi.glb": {
+"waktu": 1798106190.3790045,
+"tri": 21062,
+"temuan": []
+},
+"glb_v2/kendaraan/becak_detail.glb": {
+"waktu": 1798106827.0009692,
+"tri": 37586,
+"temuan": []
+},
+"glb_v2/perabot/warung_detail.glb": {
+"waktu": 1798106184.8985214,
+"tri": 9283,
+"temuan": []
+},
+"glb_v2/kendaraan/bus_kota_semi.glb": {
+"waktu": 1798106806.7367349,
+"tri": 30953,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_feri_semi.glb": {
+"waktu": 1798106197.200697,
+"tri": 23432,
+"temuan": []
+},
+"glb_v2/gedung/stasiun_semi.glb": {
+"waktu": 1798106852.6715305,
+"tri": 17828,
+"temuan": []
+},
+"glb_v2/gedung/masjid_semi.glb": {
+"waktu": 1798106846.7070982,
+"tri": 22491,
+"temuan": []
+},
+"glb_v2/kendaraan/truk_boks_semi.glb": {
+"waktu": 1798106801.0776231,
+"tri": 27040,
+"temuan": []
+},
+"glb_v2/kendaraan/ambulans_semi.glb": {
+"waktu": 1798107048.9175556,
+"tri": 31802,
+"temuan": []
+},
+"glb_v2/gedung/spbu_semi.glb": {
+"waktu": 1798106842.717477,
+"tri": 16661,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_kontainer_semi.glb": {
+"waktu": 1798106195.4446068,
+"tri": 17688,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_tunda_detail.glb": {
+"waktu": 1798106198.959324,
+"tri": 25944,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_suv_semi.glb": {
+"waktu": 1798107045.3874369,
+"tri": 28964,
+"temuan": []
+},
+"glb_v2/kendaraan/bajaj_semi.glb": {
+"waktu": 1798106827.92724,
+"tri": 25990,
+"temuan": []
+},
+"glb_v2/kendaraan/krl_semi.glb": {
+"waktu": 1798106817.5261562,
+"tri": 24966,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_taksi_semi.glb": {
+"waktu": 1798107048.1599455,
+"tri": 25436,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_polisi_semi.glb": {
+"waktu": 1798107049.1378644,
+"tri": 25408,
+"temuan": []
+},
+"glb_v2/gedung/sekolah_semi.glb": {
+"waktu": 1798106849.059829,
+"tri": 13997,
+"temuan": []
+},
+"glb_v2/gedung/gedung_kantor_semi.glb": {
+"waktu": 1798106833.8229225,
+"tri": 14095,
+"temuan": []
+},
+"glb_v2/kendaraan/angkot_semi.glb": {
+"waktu": 1798107044.685525,
+"tri": 24636,
+"temuan": []
+},
+"glb_v2/gedung/rumah_sakit_semi.glb": {
+"waktu": 1798106850.1478634,
+"tri": 14458,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_mpv_semi.glb": {
+"waktu": 1798107046.8147626,
+"tri": 25400,
+"temuan": []
+},
+"glb_v2/alam/gubuk_detail.glb": {
+"waktu": 1798106192.0749452,
+"tri": 7842,
+"temuan": []
+},
+"glb_v2/perabot/papan_iklan_detail.glb": {
+"waktu": 1798106183.0369666,
+"tri": 7305,
+"temuan": []
+},
+"glb_v2/kendaraan/sepeda_detail.glb": {
+"waktu": 1798106826.1420474,
+"tri": 23230,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_sedan_semi.glb": {
+"waktu": 1798107045.3768792,
+"tri": 24376,
+"temuan": []
+},
+"glb_v2/kendaraan/mrt_semi.glb": {
+"waktu": 1798106820.5942502,
+"tri": 22786,
+"temuan": []
+},
+"glb_v2/gedung/ruko_semi.glb": {
+"waktu": 1798106839.5903602,
+"tri": 12387,
+"temuan": []
+},
+"glb_v2/gedung/pasar_sederhana.glb": {
+"waktu": 1798106843.755562,
+"tri": 10492,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_pikap_semi.glb": {
+"waktu": 1798106799.3803117,
+"tri": 21142,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_city_semi.glb": {
+"waktu": 1798107044.4015396,
+"tri": 22850,
+"temuan": []
+},
+"glb_v2/pelabuhan/mercusuar_detail.glb": {
+"waktu": 1798106204.4861999,
+"tri": 9376,
+"temuan": []
+},
+"glb_v2/perabot/rambu_detail.glb": {
+"waktu": 1798106871.618201,
+"tri": 6931,
+"temuan": []
+},
+"glb_v2/gedung/mal_semi.glb": {
+"waktu": 1798106838.5542018,
+"tri": 12253,
+"temuan": []
+},
+"glb_v2/pelabuhan/perahu_nelayan_detail.glb": {
+"waktu": 1798106199.8392348,
+"tri": 7894,
+"temuan": []
+},
+"glb_v2/alam/pisang_detail.glb": {
+"waktu": 1798107044.222514,
+"tri": 13424,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_sport_semi.glb": {
+"waktu": 1798106824.9122174,
+"tri": 17524,
+"temuan": []
+},
+"glb_v2/pelabuhan/dermaga_detail.glb": {
+"waktu": 1798106205.0273757,
+"tri": 5232,
+"temuan": []
+},
+"glb_v2/gedung/gedung_parkir_semi.glb": {
+"waktu": 1798106840.5122652,
+"tri": 9182,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_bebek_semi.glb": {
+"waktu": 1798106823.8991852,
+"tri": 15852,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_matik_semi.glb": {
+"waktu": 1798106822.9587276,
+"tri": 15708,
+"temuan": []
+},
+"glb_v2/perabot/bangku_detail.glb": {
+"waktu": 1798106872.1439414,
+"tri": 4768,
+"temuan": []
+},
+"glb_v2/perabot/gerobak_detail.glb": {
+"waktu": 1798106184.1051161,
+"tri": 13394,
+"temuan": []
+},
+"glb_v2/jalan/jpo_semi.glb": {
+"waktu": 1798106866.848147,
+"tri": 8564,
+"temuan": []
+},
+"glb_v2/pelabuhan/derek_sts_detail.glb": {
+"waktu": 1798106201.8882525,
+"tri": 12562,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_tunda_semi.glb": {
+"waktu": 1798106198.5154912,
+"tri": 11082,
+"temuan": []
+},
+"glb_v2/pelabuhan/derek_rtg_detail.glb": {
+"waktu": 1798107043.9682543,
+"tri": 23630,
+"temuan": []
+},
+"glb_v2/alam/jembatan_bambu_detail.glb": {
+"waktu": 1798106193.363206,
+"tri": 11540,
+"temuan": []
+},
+"glb_v2/kendaraan/becak_semi.glb": {
+"waktu": 1798106826.607802,
+"tri": 13480,
+"temuan": []
+},
+"glb_v2/gedung/minimarket_semi.glb": {
+"waktu": 1798106841.444819,
+"tri": 7175,
+"temuan": []
+},
+"glb_v2/jalan/bundaran_semi.glb": {
+"waktu": 1798106863.2029414,
+"tri": 10240,
+"temuan": []
+},
+"glb_v2/perabot/tiang_listrik_detail.glb": {
+"waktu": 1798106182.2664042,
+"tri": 3460,
+"temuan": []
+},
+"glb_v2/alam/kelapa_detail.glb": {
+"waktu": 1798106187.238098,
+"tri": 11778,
+"temuan": []
+},
+"glb_v2/gedung/gereja_semi.glb": {
+"waktu": 1798106847.8679395,
+"tri": 7594,
+"temuan": []
+},
+"glb_v2/pelabuhan/kontainer_20_detail.glb": {
+"waktu": 1798106830.9780757,
+"tri": 6478,
+"temuan": []
+},
+"glb_v2/pelabuhan/forklift_detail.glb": {
+"waktu": 1798106731.806821,
+"tri": 9882,
+"temuan": []
+},
+"glb_v2/gedung/gudang_semi.glb": {
+"waktu": 1798106845.6475325,
+"tri": 6335,
+"temuan": []
+},
+"glb_v2/gedung/apartemen_sederhana.glb": {
+"waktu": 1798106834.4297664,
+"tri": 5744,
+"temuan": []
+},
+"glb_v2/pelabuhan/kontainer_detail.glb": {
+"waktu": 1798106830.5709026,
+"tri": 6396,
+"temuan": []
+},
+"glb_v2/pelabuhan/reach_stacker_detail.glb": {
+"waktu": 1798106732.0827591,
+"tri": 16718,
+"temuan": []
+},
+"glb_v2/perabot/gerobak_semi.glb": {
+"waktu": 1798106183.8141909,
+"tri": 7034,
+"temuan": []
+},
+"glb_v2/gedung/masjid_sederhana.glb": {
+"waktu": 1798106846.316998,
+"tri": 6597,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_kontainer_sederhana.glb": {
+"waktu": 1798106194.9640996,
+"tri": 5572,
+"temuan": []
+},
+"glb_v2/perabot/papan_iklan_semi.glb": {
+"waktu": 1798106182.7595384,
+"tri": 6425,
+"temuan": []
+},
+"glb_v2/kendaraan/truk_kontainer_sederhana.glb": {
+"waktu": 1798107043.6697803,
+"tri": 9706,
+"temuan": []
+},
+"glb_v2/alam/palem_raja_detail.glb": {
+"waktu": 1798106187.7877777,
+"tri": 7288,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_feri_sederhana.glb": {
+"waktu": 1798106196.691431,
+"tri": 5538,
+"temuan": []
+},
+"glb_v2/kendaraan/sepeda_semi.glb": {
+"waktu": 1798106825.8471465,
+"tri": 8846,
+"temuan": []
+},
+"glb_v2/kendaraan/bus_gandeng_sederhana.glb": {
+"waktu": 1798106810.8491611,
+"tri": 9506,
+"temuan": []
+},
+"glb_v2/pelabuhan/pinisi_semi.glb": {
+"waktu": 1798106200.4274404,
+"tri": 6884,
+"temuan": []
+},
+"glb_v2/perabot/warung_semi.glb": {
+"waktu": 1798106184.505609,
+"tri": 6453,
+"temuan": []
+},
+"glb_v2/pelabuhan/derek_sts_semi.glb": {
+"waktu": 1798106201.5362856,
+"tri": 6902,
+"temuan": []
+},
+"glb_v2/perabot/papan_iklan_sederhana.glb": {
+"waktu": 1798106182.5050437,
+"tri": 5529,
+"temuan": []
+},
+"glb_v2/rumah/rumah_joglo_semi.glb": {
+"waktu": 1798106859.0758312,
+"tri": 4853,
+"temuan": []
+},
+"glb_v2/jalan/rel_perlintasan_semi.glb": {
+"waktu": 1798106867.8632526,
+"tri": 4327,
+"temuan": []
+},
+"glb_v2/jalan/jembatan_semi.glb": {
+"waktu": 1798106866.1000762,
+"tri": 3864,
+"temuan": []
+},
+"glb_v2/gedung/balai_desa_semi.glb": {
+"waktu": 1798106853.9969318,
+"tri": 4661,
+"temuan": []
+},
+"glb_v2/perabot/lampu_lalin_detail.glb": {
+"waktu": 1798106869.37121,
+"tri": 7631,
+"temuan": []
+},
+"glb_v2/rumah/rumah_panggung_semi.glb": {
+"waktu": 1798106860.0974803,
+"tri": 4348,
+"temuan": []
+},
+"glb_v2/gedung/rusun_sederhana.glb": {
+"waktu": 1798106835.918382,
+"tri": 3586,
+"temuan": []
+},
+"glb_v2/perabot/rambu_semi.glb": {
+"waktu": 1798106871.2368915,
+"tri": 4707,
+"temuan": []
+},
+"glb_v2/alam/sawah_sederhana.glb": {
+"waktu": 1798106189.908511,
+"tri": 4033,
+"temuan": []
+},
+"glb_v2/rumah/rumah_minimalis_semi.glb": {
+"waktu": 1798106855.740334,
+"tri": 3777,
+"temuan": []
+},
+"glb_v2/jalan/jpo_sederhana.glb": {
+"waktu": 1798106866.5886767,
+"tri": 3412,
+"temuan": []
+},
+"glb_v2/kendaraan/bus_kota_sederhana.glb": {
+"waktu": 1798106805.6149,
+"tri": 5952,
+"temuan": []
+},
+"glb_v2/gedung/menara_setback_sederhana.glb": {
+"waktu": 1798106832.3267083,
+"tri": 3082,
+"temuan": []
+},
+"glb_v2/gedung/sekolah_sederhana.glb": {
+"waktu": 1798106848.7145293,
+"tri": 3049,
+"temuan": []
+},
+"glb_v2/rumah/rumah_kampung_semi.glb": {
+"waktu": 1798106857.9816208,
+"tri": 3401,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_sport_sederhana.glb": {
+"waktu": 1798106824.6011405,
+"tri": 4266,
+"temuan": []
+},
+"glb_v2/kendaraan/krl_sederhana.glb": {
+"waktu": 1798106816.7811704,
+"tri": 5292,
+"temuan": []
+},
+"glb_v2/pelabuhan/reach_stacker_semi.glb": {
+"waktu": 1798106731.8466804,
+"tri": 6242,
+"temuan": []
+},
+"glb_v2/kendaraan/truk_boks_sederhana.glb": {
+"waktu": 1798106800.5466669,
+"tri": 5260,
+"temuan": []
+},
+"glb_v2/pelabuhan/kapal_tunda_sederhana.glb": {
+"waktu": 1798106198.145035,
+"tri": 3360,
+"temuan": []
+},
+"glb_v2/jalan/jalan_kota_semi.glb": {
+"waktu": 1798106860.942407,
+"tri": 4692,
+"temuan": []
+},
+"glb_v2/alam/traktor_tangan_detail.glb": {
+"waktu": 1798106205.5483303,
+"tri": 5096,
+"temuan": []
+},
+"glb_v2/pelabuhan/derek_rtg_semi.glb": {
+"waktu": 1798107043.6697803,
+"tri": 7170,
+"temuan": []
+},
+"glb_v2/gedung/spbu_sederhana.glb": {
+"waktu": 1798106842.308479,
+"tri": 3013,
+"temuan": []
+},
+"glb_v2/perabot/gapura_semi.glb": {
+"waktu": 1798106185.2716854,
+"tri": 3063,
+"temuan": []
+},
+"glb_v2/alam/pohon_peneduh_semi.glb": {
+"waktu": 1798106186.051113,
+"tri": 4762,
+"temuan": []
+},
+"glb_v2/perabot/rambu_sederhana.glb": {
+"waktu": 1798106870.8718727,
+"tri": 3107,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_bebek_sederhana.glb": {
+"waktu": 1798106823.592332,
+"tri": 3756,
+"temuan": []
+},
+"glb_v2/perabot/tempat_sampah_detail.glb": {
+"waktu": 1798106872.697993,
+"tri": 3238,
+"temuan": []
+},
+"glb_v2/kendaraan/becak_sederhana.glb": {
+"waktu": 1798106826.3436282,
+"tri": 4024,
+"temuan": []
+},
+"glb_v2/pelabuhan/dermaga_semi.glb": {
+"waktu": 1798106204.8043106,
+"tri": 3240,
+"temuan": []
+},
+"glb_v2/gedung/stasiun_sederhana.glb": {
+"waktu": 1798106852.3173428,
+"tri": 2725,
+"temuan": []
+},
+"glb_v2/pelabuhan/forklift_semi.glb": {
+"waktu": 1798106731.5626352,
+"tri": 4410,
+"temuan": []
+},
+"glb_v2/gedung/gedung_parkir_sederhana.glb": {
+"waktu": 1798106840.2830307,
+"tri": 2684,
+"temuan": []
+},
+"glb_v2/kendaraan/motor_matik_sederhana.glb": {
+"waktu": 1798106822.6648526,
+"tri": 3560,
+"temuan": []
+},
+"glb_v2/perabot/halte_semi.glb": {
+"waktu": 1798106870.1778493,
+"tri": 2918,
+"temuan": []
+},
+"glb_v2/pelabuhan/kontainer_20_semi.glb": {
+"waktu": 1798106830.814697,
+"tri": 2786,
+"temuan": []
+},
+"glb_v2/pelabuhan/kontainer_semi.glb": {
+"waktu": 1798106830.3999114,
+"tri": 2872,
+"temuan": []
+},
+"glb_v2/pelabuhan/perahu_nelayan_semi.glb": {
+"waktu": 1798106199.4667373,
+"tri": 3804,
+"temuan": []
+},
+"glb_v2/pelabuhan/mercusuar_semi.glb": {
+"waktu": 1798106204.220248,
+"tri": 3816,
+"temuan": []
+},
+"glb_v2/gedung/menara_kaca_sederhana.glb": {
+"waktu": 1798106831.270989,
+"tri": 2106,
+"temuan": []
+},
+"glb_v2/perabot/gapura_sederhana.glb": {
+"waktu": 1798106185.0728056,
+"tri": 2550,
+"temuan": []
+},
+"glb_v2/perabot/lampu_lalin_semi.glb": {
+"waktu": 1798106869.055379,
+"tri": 3703,
+"temuan": []
+},
+"glb_v2/gedung/gedung_kolonial_sederhana.glb": {
+"waktu": 1798106850.8502035,
+"tri": 2741,
+"temuan": []
+},
+"glb_v2/perabot/hidran_detail.glb": {
+"waktu": 1798106183.4239762,
+"tri": 3528,
+"temuan": []
+},
+"glb_v2/jalan/persimpangan_semi.glb": {
+"waktu": 1798106861.9320831,
+"tri": 2864,
+"temuan": []
+},
+"glb_v2/alam/pisang_semi.glb": {
+"waktu": 1798107043.630122,
+"tri": 2840,
+"temuan": []
+},
+"glb_v2/kendaraan/mrt_sederhana.glb": {
+"waktu": 1798106820.0227718,
+"tri": 4292,
+"temuan": []
+},
+"glb_v2/gedung/rumah_sakit_sederhana.glb": {
+"waktu": 1798106849.8700895,
+"tri": 2099,
+"temuan": []
+},
+"glb_v2/alam/bambu_semi.glb": {
+"waktu": 1798107043.64733,
+"tri": 2600,
+"temuan": []
+},
+"glb_v2/alam/jembatan_bambu_semi.glb": {
+"waktu": 1798106193.0657456,
+"tri": 2716,
+"temuan": []
+},
+"glb_v2/kendaraan/sepeda_sederhana.glb": {
+"waktu": 1798106825.5833478,
+"tri": 2660,
+"temuan": []
+},
+"glb_v2/rumah/rumah_tipe36_semi.glb": {
+"waktu": 1798106856.7944033,
+"tri": 2286,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_suv_sederhana.glb": {
+"waktu": 1798107044.3708591,
+"tri": 3686,
+"temuan": []
+},
+"glb_v2/kendaraan/ambulans_sederhana.glb": {
+"waktu": 1798107047.6326904,
+"tri": 3612,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_polisi_sederhana.glb": {
+"waktu": 1798107048.31414,
+"tri": 3596,
+"temuan": []
+},
+"glb_v2/kendaraan/bajaj_sederhana.glb": {
+"waktu": 1798106827.3015897,
+"tri": 3408,
+"temuan": []
+},
+"glb_v2/gedung/gudang_sederhana.glb": {
+"waktu": 1798106845.348778,
+"tri": 2048,
+"temuan": []
+},
+"glb_v2/jalan/jembatan_sederhana.glb": {
+"waktu": 1798106865.939216,
+"tri": 1800,
+"temuan": []
+},
+"glb_v2/jalan/jalan_desa_semi.glb": {
+"waktu": 1798106865.1700616,
+"tri": 2360,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_pikap_sederhana.glb": {
+"waktu": 1798106798.958468,
+"tri": 3286,
+"temuan": []
+},
+"glb_v2/gedung/balai_desa_sederhana.glb": {
+"waktu": 1798106853.7589405,
+"tri": 1821,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_taksi_sederhana.glb": {
+"waktu": 1798107047.3526347,
+"tri": 3508,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_mpv_sederhana.glb": {
+"waktu": 1798107046.0321004,
+"tri": 3518,
+"temuan": []
+},
+"glb_v2/pelabuhan/dermaga_sederhana.glb": {
+"waktu": 1798106204.645628,
+"tri": 1936,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_city_sederhana.glb": {
+"waktu": 1798107043.6191094,
+"tri": 3476,
+"temuan": []
+},
+"glb_v2/alam/traktor_tangan_semi.glb": {
+"waktu": 1798106205.357607,
+"tri": 2664,
+"temuan": []
+},
+"glb_v2/kendaraan/mobil_sedan_sederhana.glb": {
+"waktu": 1798107044.5837202,
+"tri": 3452,
+"temuan": []
+},
+"glb_v2/gedung/pos_ronda_semi.glb": {
+"waktu": 1798106854.8803952,
+"tri": 1798,
+"temuan": []
+},
+"glb_v2/pelabuhan/pinisi_sederhana.glb": {
+"waktu": 1798106200.1105042,
+"tri": 2112,
+"temuan": []
+},
+"glb_v2/jalan/bundaran_sederhana.glb": {
+"waktu": 1798106862.883835,
+"tri": 2274,
+"temuan": []
+},
+"glb_v2/jalan/rel_perlintasan_sederhana.glb": {
+"waktu": 1798106867.5474029,
+"tri": 1412,
+"temuan": []
+},
+"glb_v2/kendaraan/angkot_sederhana.glb": {
+"waktu": 1798107043.6661613,
+"tri": 3267,
+"temuan": []
+},
+"glb_v2/pelabuhan/derek_sts_sederhana.glb": {
+"waktu": 1798106201.2668617,
+"tri": 3236,
+"temuan": []
+},
+"glb_v2/gedung/minimarket_sederhana.glb": {
+"waktu": 1798106841.1481354,
+"tri": 1804,
+"temuan": []
+},
+"glb_v2/perabot/tiang_listrik_semi.glb": {
+"waktu": 1798106873.0098867,
+"tri": 2112,
+"temuan": []
+},
+"glb_v2/gedung/gereja_sederhana.glb": {
+"waktu": 1798106847.5991726,
+"tri": 1503,
+"temuan": []
+},
+"glb_v2/alam/lumbung_semi.glb": {
+"waktu": 1798106192.4108143,
+"tri": 2092,
+"temuan": []
+},
+"glb_v2/alam/orang_sawah_detail.glb": {
+"waktu": 1798106194.5784519,
+"tri": 2350,
+"temuan": []
+},
+"glb_v2/rumah/rumah_panggung_sederhana.glb": {
+"waktu": 1798106859.8899562,
+"tri": 1322,
+"temuan": []
+},
+"glb_v2/alam/gubuk_semi.glb": {
+"waktu": 1798106191.7903924,
+"tri": 1668,
+"temuan": []
+},
+"glb_v2/gedung/hotel_sederhana.glb": {
+"waktu": 1798106837.1782722,
+"tri": 1188,
+"temuan": []
+},
+"glb_v2/pelabuhan/mercusuar_sederhana.glb": {
+"waktu": 1798106204.0152738,
+"tri": 1477,
+"temuan": []
+},
+"glb_v2/gedung/pos_ronda_sederhana.glb": {
+"waktu": 1798106854.640811,
+"tri": 1194,
+"temuan": []
+},
+"glb_v2/pelabuhan/reach_stacker_sederhana.glb": {
+"waktu": 1798106731.6171572,
+"tri": 2580,
+"temuan": []
+},
+"glb_v2/gedung/mal_sederhana.glb": {
+"waktu": 1798106838.231125,
+"tri": 972,
+"temuan": []
+},
+"glb_v2/perabot/hidran_semi.glb": {
+"waktu": 1798106183.279159,
+"tri": 1836,
+"temuan": []
+},
+"glb_v2/gedung/ruko_sederhana.glb": {
+"waktu": 1798106839.2689557,
+"tri": 1046,
+"temuan": []
+},
+"glb_v2/pelabuhan/forklift_sederhana.glb": {
+"waktu": 1798106731.3537672,
+"tri": 1748,
+"temuan": []
+},
+"glb_v2/pelabuhan/derek_rtg_sederhana.glb": {
+"waktu": 1798107043.4424312,
+"tri": 3104,
+"temuan": []
+},
+"glb_v2/perabot/tempat_sampah_semi.glb": {
+"waktu": 1798106872.4813113,
+"tri": 1416,
+"temuan": []
+},
+"glb_v2/rumah/rumah_joglo_sederhana.glb": {
+"waktu": 1798106858.846494,
+"tri": 930,
+"temuan": []
+},
+"glb_v2/perabot/gerobak_sederhana.glb": {
+"waktu": 1798106183.5811076,
+"tri": 1184,
+"temuan": []
+},
+"glb_v2/perabot/lampu_jalan_detail.glb": {
+"waktu": 1798106869.7914186,
+"tri": 2040,
+"temuan": []
+},
+"glb_v2/gedung/gedung_kantor_sederhana.glb": {
+"waktu": 1798106833.5447555,
+"tri": 1048,
+"temuan": []
+},
+"glb_v2/alam/traktor_tangan_sederhana.glb": {
+"waktu": 1798106205.1901937,
+"tri": 1208,
+"temuan": []
+},
+"glb_v2/rumah/rumah_minimalis_sederhana.glb": {
+"waktu": 1798106855.5175784,
+"tri": 730,
+"temuan": []
+},
+"glb_v2/perabot/bangku_semi.glb": {
+"waktu": 1798106871.906521,
+"tri": 1304,
+"temuan": []
+},
+"glb_v2/alam/pisang_sederhana.glb": {
+"waktu": 1798107043.3745883,
+"tri": 1068,
+"temuan": []
+},
+"glb_v2/perabot/lampu_lalin_sederhana.glb": {
+"waktu": 1798106868.812719,
+"tri": 944,
+"temuan": []
+},
+"glb_v2/alam/bambu_sederhana.glb": {
+"waktu": 1798107043.3269167,
+"tri": 1062,
+"temuan": []
+},
+"glb_v2/alam/kelapa_semi.glb": {
+"waktu": 1798106186.898285,
+"tri": 1520,
+"temuan": []
+},
+"glb_v2/alam/lumbung_sederhana.glb": {
+"waktu": 1798106192.2357852,
+"tri": 908,
+"temuan": []
+},
+"glb_v2/alam/sumur_semi.glb": {
+"waktu": 1798106193.7223282,
+"tri": 1117,
+"temuan": []
+},
+"glb_v2/pelabuhan/perahu_nelayan_sederhana.glb": {
+"waktu": 1798106199.1895463,
+"tri": 758,
+"temuan": []
+},
+"glb_v2/jalan/trotoar_semi.glb": {
+"waktu": 1798106864.4591482,
+"tri": 790,
+"temuan": []
+},
+"glb_v2/perabot/tempat_sampah_sederhana.glb": {
+"waktu": 1798106872.308685,
+"tri": 792,
+"temuan": []
+},
+"glb_v2/jalan/persimpangan_sederhana.glb": {
+"waktu": 1798106861.7170005,
+"tri": 876,
+"temuan": []
+},
+"glb_v2/alam/orang_sawah_semi.glb": {
+"waktu": 1798106194.3812046,
+"tri": 998,
+"temuan": []
+},
+"glb_v2/perabot/lampu_jalan_semi.glb": {
+"waktu": 1798106869.6462862,
+"tri": 944,
+"temuan": []
+},
+"glb_v2/rumah/rumah_kampung_sederhana.glb": {
+"waktu": 1798106857.6303637,
+"tri": 530,
+"temuan": []
+},
+"glb_v2/rumah/rumah_tipe36_sederhana.glb": {
+"waktu": 1798106856.538798,
+"tri": 418,
+"temuan": []
+},
+"glb_v2/perabot/halte_sederhana.glb": {
+"waktu": 1798106869.9423604,
+"tri": 500,
+"temuan": []
+},
+"glb_v2/alam/sumur_sederhana.glb": {
+"waktu": 1798106193.5358593,
+"tri": 598,
+"temuan": []
+},
+"glb_v2/alam/jembatan_bambu_sederhana.glb": {
+"waktu": 1798106192.8933773,
+"tri": 678,
+"temuan": []
+},
+"glb_v2/alam/gubuk_sederhana.glb": {
+"waktu": 1798106191.6196992,
+"tri": 576,
+"temuan": []
+},
+"glb_v2/alam/pohon_peneduh_sederhana.glb": {
+"waktu": 1798106185.86799,
+"tri": 512,
+"temuan": []
+},
+"glb_v2/alam/palem_raja_semi.glb": {
+"waktu": 1798106187.5226338,
+"tri": 740,
+"temuan": []
+},
+"glb_v2/perabot/hidran_sederhana.glb": {
+"waktu": 1798106183.150219,
+"tri": 560,
+"temuan": []
+},
+"glb_v2/jalan/jalan_desa_sederhana.glb": {
+"waktu": 1798106864.9498868,
+"tri": 470,
+"temuan": []
+},
+"glb_v2/jalan/trotoar_sederhana.glb": {
+"waktu": 1798106864.3283675,
+"tri": 324,
+"temuan": []
+},
+"glb_v2/perabot/warung_sederhana.glb": {
+"waktu": 1798106184.2331867,
+"tri": 288,
+"temuan": []
+},
+"glb_v2/alam/kelapa_sederhana.glb": {
+"waktu": 1798106186.7396517,
+"tri": 380,
+"temuan": []
+},
+"glb_v2/pelabuhan/kontainer_sederhana.glb": {
+"waktu": 1798106830.2666452,
+"tri": 300,
+"temuan": []
+},
+"glb_v2/alam/orang_sawah_sederhana.glb": {
+"waktu": 1798106194.231943,
+"tri": 320,
+"temuan": []
+},
+"glb_v2/alam/palem_raja_sederhana.glb": {
+"waktu": 1798106187.3830128,
+"tri": 319,
+"temuan": []
+},
+"glb_v2/pelabuhan/kontainer_20_sederhana.glb": {
+"waktu": 1798106830.672127,
+"tri": 228,
+"temuan": []
+},
+"glb_v2/jalan/jalan_kota_sederhana.glb": {
+"waktu": 1798106860.7149837,
+"tri": 134,
+"temuan": []
+},
+"glb_v2/perabot/bangku_sederhana.glb": {
+"waktu": 1798106871.742414,
+"tri": 268,
+"temuan": []
+},
+"glb_v2/perabot/tiang_listrik_sederhana.glb": {
+"waktu": 1798106872.8280635,
+"tri": 153,
+"temuan": []
+},
+"glb_v2/perabot/lampu_jalan_sederhana.glb": {
+"waktu": 1798106869.503905,
+"tri": 238,
+"temuan": []
+},
+"glb_v2/orang/pengendara_detail.glb": {
+"waktu": 1798107007.044796,
+"tri": 87044,
+"temuan": [
+[
+"tanah",
+"z terendah -0.010 m"
+],
+[
+"melayang",
+"Badan_Isi.006/OR_Biru celah 1.59 m, ukuran [0.78, 1.66, 1.66] di [0.0, 0.33, 0.96]"
+]
+]
+},
+"glb_v2/orang/pengemudi_detail.glb": {
+"waktu": 1798107007.141608,
+"tri": 93798,
+"temuan": [
+[
+"tanah",
+"z terendah +0.327 m"
+],
+[
+"melayang",
+"Badan_Isi.005/OR_Putih celah 9.00 m, ukuran [0.52, 2.96, 2.05] di [0.34, 1.11, 1.35]"
+]
+]
+},
+"glb_v2/orang/pejalan_detail.glb": {
+"waktu": 1798107006.5951123,
+"tri": 71884,
+"temuan": []
+},
+"glb_v2/orang/pengemudi_semi.glb": {
+"waktu": 1798107006.0382302,
+"tri": 32868,
+"temuan": [
+[
+"tanah",
+"z terendah +0.327 m"
+],
+[
+"melayang",
+"Badan_Isi.005/OR_Putih celah 9.00 m, ukuran [0.52, 2.96, 2.05] di [0.34, 1.11, 1.35]"
+]
+]
+},
+"glb_v2/orang/pengendara_semi.glb": {
+"waktu": 1798107005.9427788,
+"tri": 30800,
+"temuan": [
+[
+"tanah",
+"z terendah -0.010 m"
+],
+[
+"melayang",
+"Badan_Isi.006/OR_Biru celah 1.59 m, ukuran [0.77, 1.66, 1.66] di [0.0, 0.33, 0.96]"
+]
+]
+},
+"glb_v2/orang/pejalan_semi.glb": {
+"waktu": 1798107005.7003136,
+"tri": 25360,
+"temuan": []
+},
+"glb_v2/orang/pengemudi_sederhana.glb": {
+"waktu": 1798107005.2238326,
+"tri": 8172,
+"temuan": [
+[
+"tanah",
+"z terendah +0.327 m"
+],
+[
+"melayang",
+"Badan_Isi.005/OR_Putih celah 9.00 m, ukuran [0.52, 2.97, 2.05] di [0.34, 1.11, 1.35]"
+]
+]
+},
+"glb_v2/orang/pengendara_sederhana.glb": {
+"waktu": 1798107005.138583,
+"tri": 7764,
+"temuan": [
+[
+"tanah",
+"z terendah -0.010 m"
+],
+[
+"melayang",
+"Badan_Isi.006/OR_Biru celah 1.19 m, ukuran [0.77, 1.67, 1.66] di [0.0, 0.33, 0.96]"
+]
+]
+},
+"glb_v2/alam/kerbau_detail.glb": {
+"waktu": 1798106441.887154,
+"tri": 15748,
+"temuan": []
+},
+"glb_v2/orang/pejalan_sederhana.glb": {
+"waktu": 1798107005.0424187,
+"tri": 6098,
+"temuan": []
+},
+"glb_v2/alam/kerbau_semi.glb": {
+"waktu": 1798106441.5420208,
+"tri": 5096,
+"temuan": []
+},
+"glb_v2/alam/kerbau_sederhana.glb": {
+"waktu": 1798106441.2575068,
+"tri": 1278,
+"temuan": []
+}
+}

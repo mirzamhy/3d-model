@@ -1,0 +1,28 @@
+[
+ {
+  "file": "01.jpg",
+  "title": "File:Traktor tangan.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Traktor_tangan.jpg",
+  "artist": "Ardhan Febriansyah",
+  "license": "CC BY-SA 4.0",
+  "description": "Seseorang sedang mengoperasikan sebuah traktor tangan di sebidang sawah di Jember, Jawa Timur",
+  "query": "traktor tangan",
+  "asli": [
+   1536,
+   2048
+  ]
+ },
+ {
+  "file": "02.jpg",
+  "title": "File:Roteco Supertriss 430 walking tractor with trailer.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Roteco_Supertriss_430_walking_tractor_with_trailer.jpg",
+  "artist": "IES MANUEL GARCÍA BARROS A ESTRADA- PONTEVEDRA",
+  "license": "CC BY-SA 2.0",
+  "description": "Roteco Supertriss 430 walking tractor with Agrostrada trailer.",
+  "query": "walking tractor",
+  "asli": [
+   4000,
+   3000
+  ]
+ }
+]

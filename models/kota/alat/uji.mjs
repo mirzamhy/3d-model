@@ -1,0 +1,7 @@
+// node models/kota/alat/uji.mjs [kelompok ...] [--tingkat=detail,semi,sederhana] : uji fungsi pada GLB hasil ekspor.
+import fs from 'node:fs'; import path from 'node:path'; import { buka, AKAR } from './peramban.mjs';
+const a = process.argv.slice(2), tk = (a.find((x) => x.startsWith('--tingkat='))?.slice(10) ?? 'detail').split(','), g = a.filter((x) => !x.startsWith('--')), K = g.length ? g : ['mobil1', 'mobil2', 'setir', 'kereta', 'orang', 'kapal', 'derek', 'lain'];
+const arsip = path.join(AKAR, 'models/kota/glb_v2/info/uji_fungsi.json'); let n = 0, lulus = 0; const semua = {};
+const tugas = tk.flatMap((t) => K.map((k) => [k, t]));
+await Promise.all([0, 1].map(async () => { const h = await buka('models/kota/alat/uji.html', { lebar: 320, tinggi: 200 }); try { while (tugas.length) { const [k, t] = tugas.shift(); let r; try { r = await h.jalankan(`window.uji(${JSON.stringify(k)},${JSON.stringify(t)})`); } catch (e) { console.log('GALAT', k, t, String(e.message).slice(0, 300)); continue; } semua[k + '|' + t] = r; for (const q of r) { n++; if (q.lulus) lulus++; if (!q.lulus) console.log('GAGAL', q.benda, '|', q.uji, '|', q.nilai, '| batas', q.batas, q.ket ? '| ' + q.ket : ''); } } } finally { await h.tutup(); } }));
+const lama = fs.existsSync(arsip) ? JSON.parse(fs.readFileSync(arsip, 'utf8')) : {}; fs.writeFileSync(arsip, JSON.stringify({ ...lama, ...semua }, null, 1)); console.log(`${lulus} dari ${n} uji lulus`);
