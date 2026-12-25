@@ -1,0 +1,2093 @@
+{
+  "source_host": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "origin_latlon": [
+    -7.266296,
+    112.785965
+  ],
+  "campus_polygon_name": "Kampus C Universitas Airlangga",
+  "campus_bounds_m": {
+    "center_xy": [
+      0.0,
+      0.0
+    ],
+    "size_xy": [
+      808.8,
+      1007.8
+    ],
+    "min_xy": [
+      -404.4,
+      -503.9
+    ],
+    "max_xy": [
+      404.4,
+      503.9
+    ],
+    "area_m2": 612835.4
+  },
+  "summary": {
+    "total_osm_elements": 2841,
+    "campus_area_buildings": 431,
+    "strict_inside_buildings": 56,
+    "named_buildings": 34,
+    "water_features": 6,
+    "green_features": 16,
+    "parking_lots": 10,
+    "gates": 9,
+    "named_pois": 17
+  },
+  "named_buildings": [
+    {
+      "id": 4103083,
+      "name": "Fakultas Sains dan Teknologi",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.266018,
+        112.783554
+      ],
+      "center_xy": [
+        -266.9,
+        37.4
+      ],
+      "size_xy": [
+        111.7,
+        134.5
+      ],
+      "min_xy": [
+        -322.8,
+        -29.8
+      ],
+      "max_xy": [
+        -211.1,
+        104.7
+      ],
+      "area_m2": 9585.6
+    },
+    {
+      "id": 119517918,
+      "name": "Airlangga Convention Center",
+      "building": "yes",
+      "levels": "2",
+      "height": null,
+      "amenity": "conference_centre",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.264583,
+        112.783829
+      ],
+      "center_xy": [
+        -236.0,
+        192.2
+      ],
+      "size_xy": [
+        109.0,
+        95.5
+      ],
+      "min_xy": [
+        -290.5,
+        144.5
+      ],
+      "max_xy": [
+        -181.5,
+        240.0
+      ],
+      "area_m2": 6878.5
+    },
+    {
+      "id": 6928371,
+      "name": "Fakultas Kesehatan Masyarakat",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.267451,
+        112.783463
+      ],
+      "center_xy": [
+        -288.9,
+        -121.7
+      ],
+      "size_xy": [
+        90.6,
+        92.5
+      ],
+      "min_xy": [
+        -334.2,
+        -168.0
+      ],
+      "max_xy": [
+        -243.6,
+        -75.5
+      ],
+      "area_m2": 6445.4
+    },
+    {
+      "id": 4103113,
+      "name": "Fakultas Kedokteran Hewan",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.270017,
+        112.787471
+      ],
+      "center_xy": [
+        167.2,
+        -412.0
+      ],
+      "size_xy": [
+        111.7,
+        76.4
+      ],
+      "min_xy": [
+        111.3,
+        -450.2
+      ],
+      "max_xy": [
+        223.0,
+        -373.8
+      ],
+      "area_m2": 5927.0
+    },
+    {
+      "id": 4454735,
+      "name": "Lembaga Penyakit Tropis",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.269705,
+        112.786143
+      ],
+      "center_xy": [
+        20.3,
+        -383.1
+      ],
+      "size_xy": [
+        87.1,
+        88.8
+      ],
+      "min_xy": [
+        -23.3,
+        -427.6
+      ],
+      "max_xy": [
+        63.9,
+        -338.7
+      ],
+      "area_m2": 5911.9
+    },
+    {
+      "id": 257897278,
+      "name": "Rumah Sakit Universitas Airlangga",
+      "building": "hospital",
+      "levels": "7",
+      "height": null,
+      "amenity": "hospital",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.269729,
+        112.785059
+      ],
+      "center_xy": [
+        -108.8,
+        -382.3
+      ],
+      "size_xy": [
+        147.1,
+        84.3
+      ],
+      "min_xy": [
+        -182.4,
+        -424.4
+      ],
+      "max_xy": [
+        -35.3,
+        -340.2
+      ],
+      "area_m2": 5423.1
+    },
+    {
+      "id": 1372589516,
+      "name": "Gedung Workshop",
+      "building": "university",
+      "levels": "1",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.266642,
+        112.786097
+      ],
+      "center_xy": [
+        27.3,
+        -37.7
+      ],
+      "size_xy": [
+        172.8,
+        37.7
+      ],
+      "min_xy": [
+        -59.1,
+        -56.6
+      ],
+      "max_xy": [
+        113.7,
+        -18.9
+      ],
+      "area_m2": 4236.4
+    },
+    {
+      "id": 6675952,
+      "name": "Gedung Kahuripan",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.267906,
+        112.784913
+      ],
+      "center_xy": [
+        -118.6,
+        -181.2
+      ],
+      "size_xy": [
+        82.4,
+        82.1
+      ],
+      "min_xy": [
+        -159.8,
+        -222.3
+      ],
+      "max_xy": [
+        -77.4,
+        -140.1
+      ],
+      "area_m2": 3619.5
+    },
+    {
+      "id": 320182744,
+      "name": "Rumah Sakit Khusus Infeksi",
+      "building": "hospital",
+      "levels": "7",
+      "height": null,
+      "amenity": "hospital",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.270047,
+        112.786419
+      ],
+      "center_xy": [
+        39.9,
+        -404.4
+      ],
+      "size_xy": [
+        128.3,
+        96.8
+      ],
+      "min_xy": [
+        -24.3,
+        -452.8
+      ],
+      "max_xy": [
+        104.0,
+        -356.1
+      ],
+      "area_m2": 3521.7
+    },
+    {
+      "id": 119517919,
+      "name": "Gedung Rektorat Universitas Airlangga",
+      "building": "university",
+      "levels": "6",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.268491,
+        112.784084
+      ],
+      "center_xy": [
+        -194.1,
+        -236.1
+      ],
+      "size_xy": [
+        78.1,
+        75.1
+      ],
+      "min_xy": [
+        -233.1,
+        -273.7
+      ],
+      "max_xy": [
+        -155.1,
+        -198.5
+      ],
+      "area_m2": 3239.8
+    },
+    {
+      "id": 787881109,
+      "name": "Fakultas Keperawatan",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.269401,
+        112.785063
+      ],
+      "center_xy": [
+        -104.0,
+        -352.0
+      ],
+      "size_xy": [
+        95.7,
+        78.5
+      ],
+      "min_xy": [
+        -151.8,
+        -391.2
+      ],
+      "max_xy": [
+        -56.1,
+        -312.7
+      ],
+      "area_m2": 3061.1
+    },
+    {
+      "id": 637955485,
+      "name": "Fakultas Farmasi",
+      "building": "university",
+      "levels": "10",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.266648,
+        112.784631
+      ],
+      "center_xy": [
+        -142.7,
+        -44.4
+      ],
+      "size_xy": [
+        58.7,
+        52.0
+      ],
+      "min_xy": [
+        -172.1,
+        -70.5
+      ],
+      "max_xy": [
+        -113.3,
+        -18.4
+      ],
+      "area_m2": 2376.6
+    },
+    {
+      "id": 1018163516,
+      "name": "Gedung Kuliah Bersama NANO",
+      "building": "university",
+      "levels": "10",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.265556,
+        112.784855
+      ],
+      "center_xy": [
+        -117.9,
+        77.1
+      ],
+      "size_xy": [
+        58.7,
+        52.0
+      ],
+      "min_xy": [
+        -147.3,
+        51.0
+      ],
+      "max_xy": [
+        -88.6,
+        103.1
+      ],
+      "area_m2": 2376.1
+    },
+    {
+      "id": 6675953,
+      "name": "Student Center",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.267363,
+        112.784631
+      ],
+      "center_xy": [
+        -146.7,
+        -114.5
+      ],
+      "size_xy": [
+        60.4,
+        51.7
+      ],
+      "min_xy": [
+        -176.9,
+        -140.4
+      ],
+      "max_xy": [
+        -116.5,
+        -88.7
+      ],
+      "area_m2": 2261.2
+    },
+    {
+      "id": 307257841,
+      "name": "GOR Kampus C",
+      "building": "yes",
+      "levels": null,
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.265023,
+        112.784871
+      ],
+      "center_xy": [
+        -120.6,
+        135.5
+      ],
+      "size_xy": [
+        52.5,
+        42.7
+      ],
+      "min_xy": [
+        -146.8,
+        114.2
+      ],
+      "max_xy": [
+        -94.4,
+        156.8
+      ],
+      "area_m2": 1754.3
+    },
+    {
+      "id": 684891922,
+      "name": "Plaza Airlangga",
+      "building": "yes",
+      "levels": null,
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.263867,
+        112.783496
+      ],
+      "center_xy": [
+        -268.6,
+        268.9
+      ],
+      "size_xy": [
+        57.5,
+        41.3
+      ],
+      "min_xy": [
+        -297.3,
+        248.2
+      ],
+      "max_xy": [
+        -239.9,
+        289.6
+      ],
+      "area_m2": 1746.4
+    },
+    {
+      "id": 309150873,
+      "name": "Asrama Putra",
+      "building": "dormitory",
+      "levels": "5",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.270355,
+        112.789107
+      ],
+      "center_xy": [
+        348.0,
+        -458.6
+      ],
+      "size_xy": [
+        34.2,
+        66.5
+      ],
+      "min_xy": [
+        330.9,
+        -491.8
+      ],
+      "max_xy": [
+        365.1,
+        -425.3
+      ],
+      "area_m2": 1445.7
+    },
+    {
+      "id": 1372589506,
+      "name": "Parkir Bus Flash",
+      "building": "yes",
+      "levels": null,
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.266719,
+        112.78933
+      ],
+      "center_xy": [
+        374.2,
+        -52.2
+      ],
+      "size_xy": [
+        28.2,
+        49.9
+      ],
+      "min_xy": [
+        360.0,
+        -77.1
+      ],
+      "max_xy": [
+        388.3,
+        -27.2
+      ],
+      "area_m2": 1323.8
+    },
+    {
+      "id": 307261117,
+      "name": "Rumah Sakit Hewan",
+      "building": "university",
+      "levels": null,
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.270077,
+        112.788242
+      ],
+      "center_xy": [
+        251.8,
+        -422.2
+      ],
+      "size_xy": [
+        54.6,
+        39.9
+      ],
+      "min_xy": [
+        224.5,
+        -442.2
+      ],
+      "max_xy": [
+        279.1,
+        -402.3
+      ],
+      "area_m2": 1323.7
+    },
+    {
+      "id": 307257844,
+      "name": "Airlangga University Press",
+      "building": "yes",
+      "levels": "2",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.266218,
+        112.784833
+      ],
+      "center_xy": [
+        -127.4,
+        6.1
+      ],
+      "size_xy": [
+        32.0,
+        51.0
+      ],
+      "min_xy": [
+        -143.4,
+        -19.5
+      ],
+      "max_xy": [
+        -111.3,
+        31.6
+      ],
+      "area_m2": 1197.5
+    },
+    {
+      "id": 1018163514,
+      "name": "Rumah Sakit Hewan Pendidikan Universitas Airlangga",
+      "building": "yes",
+      "levels": "3",
+      "height": null,
+      "amenity": "veterinary",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.270335,
+        112.788114
+      ],
+      "center_xy": [
+        238.6,
+        -452.3
+      ],
+      "size_xy": [
+        49.8,
+        31.6
+      ],
+      "min_xy": [
+        213.6,
+        -468.1
+      ],
+      "max_xy": [
+        263.5,
+        -436.5
+      ],
+      "area_m2": 1191.0
+    },
+    {
+      "id": 1018163517,
+      "name": "Asrama Putri",
+      "building": "dormitory",
+      "levels": "10",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.266859,
+        112.787864
+      ],
+      "center_xy": [
+        205.7,
+        -62.0
+      ],
+      "size_xy": [
+        67.7,
+        19.4
+      ],
+      "min_xy": [
+        171.8,
+        -71.7
+      ],
+      "max_xy": [
+        239.6,
+        -52.3
+      ],
+      "area_m2": 988.8
+    },
+    {
+      "id": 684891932,
+      "name": "Asrama Putri Airlangga",
+      "building": "dormitory",
+      "levels": "10",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.266801,
+        112.78866
+      ],
+      "center_xy": [
+        301.6,
+        -56.9
+      ],
+      "size_xy": [
+        67.7,
+        19.2
+      ],
+      "min_xy": [
+        267.8,
+        -66.5
+      ],
+      "max_xy": [
+        335.5,
+        -47.3
+      ],
+      "area_m2": 988.8
+    },
+    {
+      "id": 448247734,
+      "name": "Universitas Terbuka Surabaya",
+      "building": "university",
+      "levels": "1",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.26421,
+        112.78487
+      ],
+      "center_xy": [
+        -114.0,
+        229.2
+      ],
+      "size_xy": [
+        32.1,
+        40.5
+      ],
+      "min_xy": [
+        -130.0,
+        209.0
+      ],
+      "max_xy": [
+        -97.9,
+        249.5
+      ],
+      "area_m2": 958.5
+    },
+    {
+      "id": 320182741,
+      "name": "Airlangga Food Corner",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.26869,
+        112.785659
+      ],
+      "center_xy": [
+        -29.8,
+        -264.6
+      ],
+      "size_xy": [
+        39.8,
+        31.0
+      ],
+      "min_xy": [
+        -49.7,
+        -280.1
+      ],
+      "max_xy": [
+        -9.9,
+        -249.1
+      ],
+      "area_m2": 938.2
+    },
+    {
+      "id": 435198451,
+      "name": "Masjid Ulul 'Azmi Unair",
+      "building": "mosque",
+      "levels": "3",
+      "height": null,
+      "amenity": "place_of_worship",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.268127,
+        112.783124
+      ],
+      "center_xy": [
+        -312.9,
+        -206.0
+      ],
+      "size_xy": [
+        35.8,
+        37.2
+      ],
+      "min_xy": [
+        -330.8,
+        -224.6
+      ],
+      "max_xy": [
+        -295.0,
+        -187.4
+      ],
+      "area_m2": 874.4
+    },
+    {
+      "id": 320182746,
+      "name": "Gedung Amerta",
+      "building": "yes",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.268178,
+        112.784496
+      ],
+      "center_xy": [
+        -158.2,
+        -208.2
+      ],
+      "size_xy": [
+        40.6,
+        37.9
+      ],
+      "min_xy": [
+        -178.5,
+        -227.2
+      ],
+      "max_xy": [
+        -137.9,
+        -189.2
+      ],
+      "area_m2": 764.4
+    },
+    {
+      "id": 307257847,
+      "name": "Perpustakaan Kampus C",
+      "building": "university",
+      "levels": "2",
+      "height": null,
+      "amenity": "library",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.268224,
+        112.785257
+      ],
+      "center_xy": [
+        -72.7,
+        -218.9
+      ],
+      "size_xy": [
+        40.1,
+        33.6
+      ],
+      "min_xy": [
+        -92.7,
+        -235.7
+      ],
+      "max_xy": [
+        -52.7,
+        -202.1
+      ],
+      "area_m2": 697.3
+    },
+    {
+      "id": 1018163501,
+      "name": "Airlangga Eatery",
+      "building": "yes",
+      "levels": "1",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.268358,
+        112.784992
+      ],
+      "center_xy": [
+        -110.1,
+        -231.7
+      ],
+      "size_xy": [
+        30.4,
+        26.8
+      ],
+      "min_xy": [
+        -125.3,
+        -245.1
+      ],
+      "max_xy": [
+        -94.9,
+        -218.3
+      ],
+      "area_m2": 566.5
+    },
+    {
+      "id": 307261120,
+      "name": "Fakultas Perikanan dan Kelautan",
+      "building": "university",
+      "levels": "3",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.270059,
+        112.788679
+      ],
+      "center_xy": [
+        303.3,
+        -420.9
+      ],
+      "size_xy": [
+        39.5,
+        20.1
+      ],
+      "min_xy": [
+        283.5,
+        -431.0
+      ],
+      "max_xy": [
+        323.0,
+        -410.9
+      ],
+      "area_m2": 532.3
+    },
+    {
+      "id": 320182740,
+      "name": "Gedung C",
+      "building": "university",
+      "levels": "9",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.270405,
+        112.7889
+      ],
+      "center_xy": [
+        326.0,
+        -454.2
+      ],
+      "size_xy": [
+        19.1,
+        37.4
+      ],
+      "min_xy": [
+        316.4,
+        -472.9
+      ],
+      "max_xy": [
+        335.6,
+        -435.5
+      ],
+      "area_m2": 490.8
+    },
+    {
+      "id": 448247872,
+      "name": "Masjid Saifunnur",
+      "building": "mosque",
+      "levels": "1",
+      "height": null,
+      "amenity": "place_of_worship",
+      "inside_campus_poly": false,
+      "latlon": [
+        -7.26356,
+        112.783626
+      ],
+      "center_xy": [
+        -256.5,
+        302.6
+      ],
+      "size_xy": [
+        17.4,
+        19.2
+      ],
+      "min_xy": [
+        -265.2,
+        293.0
+      ],
+      "max_xy": [
+        -247.8,
+        312.2
+      ],
+      "area_m2": 321.9
+    },
+    {
+      "id": 307261122,
+      "name": "Masjid FKH",
+      "building": "mosque",
+      "levels": null,
+      "height": null,
+      "amenity": "place_of_worship",
+      "inside_campus_poly": true,
+      "latlon": [
+        -7.270232,
+        112.786917
+      ],
+      "center_xy": [
+        106.2,
+        -440.1
+      ],
+      "size_xy": [
+        15.4,
+        18.4
+      ],
+      "min_xy": [
+        98.5,
+        -449.3
+      ],
+      "max_xy": [
+        113.8,
+        -430.9
+      ],
+      "area_m2": 230.5
+    },
+    {
+      "id": 448248046,
+      "name": "UPTD Bina Pengelolaan Sekolah Surabaya II",
+      "building": "government_office",
+      "levels": "1",
+      "height": null,
+      "amenity": "",
+      "inside_campus_poly": false,
+      "latlon": [
+        -7.262969,
+        112.785425
+      ],
+      "center_xy": [
+        -57.6,
+        371.5
+      ],
+      "size_xy": [
+        23.1,
+        11.9
+      ],
+      "min_xy": [
+        -69.1,
+        365.6
+      ],
+      "max_xy": [
+        -46.0,
+        377.5
+      ],
+      "area_m2": 194.9
+    }
+  ],
+  "water_features": [
+    {
+      "id": 307257836,
+      "name": "Danau Cinta UNAIR",
+      "is_poly": true,
+      "center_xy": [
+        -308.4,
+        -319.3
+      ],
+      "size_xy": [
+        127.7,
+        150.2
+      ],
+      "min_xy": [
+        -372.2,
+        -394.4
+      ],
+      "max_xy": [
+        -244.5,
+        -244.2
+      ],
+      "area_m2": 13051.0
+    },
+    {
+      "id": 320182738,
+      "name": "water",
+      "is_poly": true,
+      "center_xy": [
+        297.4,
+        -473.5
+      ],
+      "size_xy": [
+        33.8,
+        29.2
+      ],
+      "min_xy": [
+        280.5,
+        -488.1
+      ],
+      "max_xy": [
+        314.3,
+        -458.8
+      ],
+      "area_m2": 724.0
+    },
+    {
+      "id": 822523621,
+      "name": "stream",
+      "is_poly": false,
+      "center_xy": [
+        -319.8,
+        330.4
+      ],
+      "size_xy": [
+        45.3,
+        4.5
+      ],
+      "min_xy": [
+        -342.5,
+        328.2
+      ],
+      "max_xy": [
+        -297.2,
+        332.7
+      ],
+      "area_m2": 0.0
+    },
+    {
+      "id": 1243451869,
+      "name": "water",
+      "is_poly": true,
+      "center_xy": [
+        353.8,
+        -378.4
+      ],
+      "size_xy": [
+        13.0,
+        13.2
+      ],
+      "min_xy": [
+        347.3,
+        -384.9
+      ],
+      "max_xy": [
+        360.3,
+        -371.8
+      ],
+      "area_m2": 119.5
+    },
+    {
+      "id": 1243451870,
+      "name": "water",
+      "is_poly": true,
+      "center_xy": [
+        366.9,
+        -381.7
+      ],
+      "size_xy": [
+        10.4,
+        12.6
+      ],
+      "min_xy": [
+        361.7,
+        -388.0
+      ],
+      "max_xy": [
+        372.1,
+        -375.4
+      ],
+      "area_m2": 90.1
+    },
+    {
+      "id": 1243451871,
+      "name": "water",
+      "is_poly": true,
+      "center_xy": [
+        339.3,
+        -375.0
+      ],
+      "size_xy": [
+        13.0,
+        13.2
+      ],
+      "min_xy": [
+        332.8,
+        -381.6
+      ],
+      "max_xy": [
+        345.8,
+        -368.5
+      ],
+      "area_m2": 119.5
+    }
+  ],
+  "green_features": [
+    {
+      "id": 307257839,
+      "name": "park",
+      "kind": "park",
+      "center_xy": [
+        -270.5,
+        35.4
+      ],
+      "size_xy": [
+        40.4,
+        72.0
+      ],
+      "min_xy": [
+        -290.7,
+        -0.6
+      ],
+      "max_xy": [
+        -250.3,
+        71.4
+      ],
+      "area_m2": 1527.7
+    },
+    {
+      "id": 307257845,
+      "name": "park",
+      "kind": "park",
+      "center_xy": [
+        -145.0,
+        -115.4
+      ],
+      "size_xy": [
+        23.0,
+        20.6
+      ],
+      "min_xy": [
+        -156.5,
+        -125.7
+      ],
+      "max_xy": [
+        -133.5,
+        -105.1
+      ],
+      "area_m2": 234.4
+    },
+    {
+      "id": 307257846,
+      "name": "park",
+      "kind": "park",
+      "center_xy": [
+        -291.9,
+        -121.2
+      ],
+      "size_xy": [
+        47.7,
+        59.0
+      ],
+      "min_xy": [
+        -315.7,
+        -150.7
+      ],
+      "max_xy": [
+        -268.1,
+        -91.7
+      ],
+      "area_m2": 1957.1
+    },
+    {
+      "id": 307261116,
+      "name": "park",
+      "kind": "park",
+      "center_xy": [
+        161.0,
+        -417.1
+      ],
+      "size_xy": [
+        53.3,
+        30.7
+      ],
+      "min_xy": [
+        134.4,
+        -432.4
+      ],
+      "max_xy": [
+        187.7,
+        -401.7
+      ],
+      "area_m2": 1093.0
+    },
+    {
+      "id": 320182737,
+      "name": "park",
+      "kind": "park",
+      "center_xy": [
+        22.0,
+        -386.6
+      ],
+      "size_xy": [
+        54.9,
+        47.6
+      ],
+      "min_xy": [
+        -5.4,
+        -410.4
+      ],
+      "max_xy": [
+        49.4,
+        -362.8
+      ],
+      "area_m2": 2099.7
+    },
+    {
+      "id": 320182739,
+      "name": "park",
+      "kind": "park",
+      "center_xy": [
+        -115.2,
+        -180.6
+      ],
+      "size_xy": [
+        23.4,
+        23.4
+      ],
+      "min_xy": [
+        -126.9,
+        -192.3
+      ],
+      "max_xy": [
+        -103.5,
+        -168.9
+      ],
+      "area_m2": 281.2
+    },
+    {
+      "id": 446966004,
+      "name": "Lapangan Volly",
+      "kind": "pitch",
+      "center_xy": [
+        -178.1,
+        -147.6
+      ],
+      "size_xy": [
+        8.9,
+        17.0
+      ],
+      "min_xy": [
+        -182.6,
+        -156.1
+      ],
+      "max_xy": [
+        -173.7,
+        -139.1
+      ],
+      "area_m2": 151.7
+    },
+    {
+      "id": 449479305,
+      "name": "GOR Kampus C",
+      "kind": "sports_centre",
+      "center_xy": [
+        -110.0,
+        185.6
+      ],
+      "size_xy": [
+        31.4,
+        44.4
+      ],
+      "min_xy": [
+        -125.7,
+        163.4
+      ],
+      "max_xy": [
+        -94.3,
+        207.8
+      ],
+      "area_m2": 1057.4
+    },
+    {
+      "id": 684891912,
+      "name": "grass",
+      "kind": "grass",
+      "center_xy": [
+        -253.5,
+        -253.3
+      ],
+      "size_xy": [
+        27.6,
+        32.5
+      ],
+      "min_xy": [
+        -267.3,
+        -269.6
+      ],
+      "max_xy": [
+        -239.7,
+        -237.1
+      ],
+      "area_m2": 317.3
+    },
+    {
+      "id": 684891914,
+      "name": "grass",
+      "kind": "grass",
+      "center_xy": [
+        -229.4,
+        -287.1
+      ],
+      "size_xy": [
+        28.9,
+        36.4
+      ],
+      "min_xy": [
+        -243.9,
+        -305.3
+      ],
+      "max_xy": [
+        -215.0,
+        -268.9
+      ],
+      "area_m2": 342.7
+    },
+    {
+      "id": 1018163521,
+      "name": "pitch",
+      "kind": "pitch",
+      "center_xy": [
+        48.9,
+        -236.3
+      ],
+      "size_xy": [
+        26.5,
+        35.5
+      ],
+      "min_xy": [
+        35.6,
+        -254.1
+      ],
+      "max_xy": [
+        62.2,
+        -218.6
+      ],
+      "area_m2": 711.3
+    },
+    {
+      "id": 1018163522,
+      "name": "pitch",
+      "kind": "pitch",
+      "center_xy": [
+        24.5,
+        -228.6
+      ],
+      "size_xy": [
+        20.6,
+        32.0
+      ],
+      "min_xy": [
+        14.3,
+        -244.6
+      ],
+      "max_xy": [
+        34.8,
+        -212.5
+      ],
+      "area_m2": 484.9
+    },
+    {
+      "id": 1018163523,
+      "name": "pitch",
+      "kind": "pitch",
+      "center_xy": [
+        -0.1,
+        -224.3
+      ],
+      "size_xy": [
+        22.8,
+        31.6
+      ],
+      "min_xy": [
+        -11.5,
+        -240.1
+      ],
+      "max_xy": [
+        11.3,
+        -208.5
+      ],
+      "area_m2": 530.0
+    },
+    {
+      "id": 1093029933,
+      "name": "park",
+      "kind": "park",
+      "center_xy": [
+        -374.5,
+        210.2
+      ],
+      "size_xy": [
+        81.0,
+        123.9
+      ],
+      "min_xy": [
+        -415.0,
+        148.3
+      ],
+      "max_xy": [
+        -334.0,
+        272.1
+      ],
+      "area_m2": 6627.5
+    },
+    {
+      "id": 1243451876,
+      "name": "pitch",
+      "kind": "pitch",
+      "center_xy": [
+        72.9,
+        -243.8
+      ],
+      "size_xy": [
+        19.4,
+        26.0
+      ],
+      "min_xy": [
+        63.3,
+        -256.8
+      ],
+      "max_xy": [
+        82.6,
+        -230.8
+      ],
+      "area_m2": 379.2
+    },
+    {
+      "id": 1372589504,
+      "name": "pitch",
+      "kind": "pitch",
+      "center_xy": [
+        -134.6,
+        189.4
+      ],
+      "size_xy": [
+        24.0,
+        33.3
+      ],
+      "min_xy": [
+        -146.6,
+        172.8
+      ],
+      "max_xy": [
+        -122.6,
+        206.1
+      ],
+      "area_m2": 606.8
+    }
+  ],
+  "parking_features": [
+    {
+      "id": 581429353,
+      "name": "Parking",
+      "center_xy": [
+        -41.8,
+        26.0
+      ],
+      "size_xy": [
+        101.3,
+        20.9
+      ],
+      "min_xy": [
+        -92.4,
+        15.6
+      ],
+      "max_xy": [
+        8.9,
+        36.4
+      ],
+      "area_m2": 1580.4
+    },
+    {
+      "id": 933226686,
+      "name": "Parking",
+      "center_xy": [
+        -134.6,
+        -428.1
+      ],
+      "size_xy": [
+        132.4,
+        37.3
+      ],
+      "min_xy": [
+        -200.8,
+        -446.8
+      ],
+      "max_xy": [
+        -68.4,
+        -409.5
+      ],
+      "area_m2": 2802.3
+    },
+    {
+      "id": 944099109,
+      "name": "Parking",
+      "center_xy": [
+        -112.4,
+        301.4
+      ],
+      "size_xy": [
+        67.3,
+        101.2
+      ],
+      "min_xy": [
+        -146.1,
+        250.7
+      ],
+      "max_xy": [
+        -78.7,
+        352.0
+      ],
+      "area_m2": 4626.8
+    },
+    {
+      "id": 1372589496,
+      "name": "Parking",
+      "center_xy": [
+        -6.8,
+        -151.4
+      ],
+      "size_xy": [
+        194.6,
+        32.1
+      ],
+      "min_xy": [
+        -104.1,
+        -167.5
+      ],
+      "max_xy": [
+        90.5,
+        -135.3
+      ],
+      "area_m2": 2364.8
+    },
+    {
+      "id": 1372589514,
+      "name": "Parking",
+      "center_xy": [
+        -53.8,
+        59.5
+      ],
+      "size_xy": [
+        63.2,
+        18.0
+      ],
+      "min_xy": [
+        -85.4,
+        50.5
+      ],
+      "max_xy": [
+        -22.2,
+        68.5
+      ],
+      "area_m2": 1015.3
+    },
+    {
+      "id": 1372589515,
+      "name": "Parking",
+      "center_xy": [
+        -30.6,
+        89.2
+      ],
+      "size_xy": [
+        103.7,
+        26.4
+      ],
+      "min_xy": [
+        -82.5,
+        76.0
+      ],
+      "max_xy": [
+        21.2,
+        102.3
+      ],
+      "area_m2": 2419.2
+    },
+    {
+      "id": 1453957995,
+      "name": "Parking",
+      "center_xy": [
+        -68.5,
+        -29.0
+      ],
+      "size_xy": [
+        21.0,
+        30.8
+      ],
+      "min_xy": [
+        -79.1,
+        -44.4
+      ],
+      "max_xy": [
+        -58.0,
+        -13.6
+      ],
+      "area_m2": 526.8
+    },
+    {
+      "id": 1453957998,
+      "name": "Parking",
+      "center_xy": [
+        -90.0,
+        -22.6
+      ],
+      "size_xy": [
+        21.9,
+        38.1
+      ],
+      "min_xy": [
+        -101.0,
+        -41.6
+      ],
+      "max_xy": [
+        -79.1,
+        -3.5
+      ],
+      "area_m2": 653.4
+    },
+    {
+      "id": 1472084845,
+      "name": "Parking",
+      "center_xy": [
+        -221.6,
+        93.3
+      ],
+      "size_xy": [
+        65.6,
+        37.7
+      ],
+      "min_xy": [
+        -254.5,
+        74.4
+      ],
+      "max_xy": [
+        -188.8,
+        112.1
+      ],
+      "area_m2": 1484.9
+    },
+    {
+      "id": 1472084846,
+      "name": "Parking",
+      "center_xy": [
+        162.1,
+        -335.6
+      ],
+      "size_xy": [
+        323.6,
+        90.8
+      ],
+      "min_xy": [
+        0.3,
+        -381.0
+      ],
+      "max_xy": [
+        324.0,
+        -290.2
+      ],
+      "area_m2": 4411.4
+    }
+  ],
+  "gates": [
+    {
+      "id": 6417769176,
+      "name": "gate",
+      "xy": [
+        173.6,
+        -563.4
+      ],
+      "latlon": [
+        -7.271357,
+        112.787537
+      ]
+    },
+    {
+      "id": 6868799931,
+      "name": "gate",
+      "xy": [
+        -372.5,
+        -47.9
+      ],
+      "latlon": [
+        -7.266725,
+        112.782592
+      ]
+    },
+    {
+      "id": 7059191584,
+      "name": "gate",
+      "xy": [
+        434.3,
+        -518.5
+      ],
+      "latlon": [
+        -7.270954,
+        112.789897
+      ]
+    },
+    {
+      "id": 7262811901,
+      "name": "gate",
+      "xy": [
+        -41.3,
+        -451.3
+      ],
+      "latlon": [
+        -7.27035,
+        112.785591
+      ]
+    },
+    {
+      "id": 9198692591,
+      "name": "gate",
+      "xy": [
+        -317.2,
+        132.7
+      ],
+      "latlon": [
+        -7.265103,
+        112.783092
+      ]
+    },
+    {
+      "id": 9198692592,
+      "name": "gate",
+      "xy": [
+        -316.2,
+        142.9
+      ],
+      "latlon": [
+        -7.265012,
+        112.783102
+      ]
+    },
+    {
+      "id": 9391031019,
+      "name": "gate",
+      "xy": [
+        -347.6,
+        -366.8
+      ],
+      "latlon": [
+        -7.269591,
+        112.782817
+      ]
+    },
+    {
+      "id": 9391031020,
+      "name": "gate",
+      "xy": [
+        -365.4,
+        -343.3
+      ],
+      "latlon": [
+        -7.26938,
+        112.782656
+      ]
+    },
+    {
+      "id": 11509893894,
+      "name": "gate",
+      "xy": [
+        90.5,
+        -468.1
+      ],
+      "latlon": [
+        -7.270501,
+        112.786784
+      ]
+    }
+  ],
+  "named_pois": [
+    {
+      "id": 4473248888,
+      "name": "Kampus C",
+      "amenity": "",
+      "xy": [
+        -197.8,
+        -153.1
+      ],
+      "latlon": [
+        -7.267671,
+        112.784174
+      ]
+    },
+    {
+      "id": 5565101379,
+      "name": "Mulyorejo",
+      "amenity": "",
+      "xy": [
+        -278.8,
+        -515.9
+      ],
+      "latlon": [
+        -7.27093,
+        112.78344
+      ]
+    },
+    {
+      "id": 7116324986,
+      "name": "Alang-Alang Zero Waste Store",
+      "amenity": "convenience",
+      "xy": [
+        -350.1,
+        379.0
+      ],
+      "latlon": [
+        -7.262891,
+        112.782795
+      ]
+    },
+    {
+      "id": 10792453029,
+      "name": "Unair 2",
+      "amenity": "",
+      "xy": [
+        -377.2,
+        -292.1
+      ],
+      "latlon": [
+        -7.26892,
+        112.782549
+      ]
+    },
+    {
+      "id": 10792453030,
+      "name": "Mulyorejo 2",
+      "amenity": "",
+      "xy": [
+        -298.7,
+        266.6
+      ],
+      "latlon": [
+        -7.263901,
+        112.783259
+      ]
+    },
+    {
+      "id": 10792453031,
+      "name": "Unair 1",
+      "amenity": "",
+      "xy": [
+        -415.1,
+        -309.2
+      ],
+      "latlon": [
+        -7.269073,
+        112.782206
+      ]
+    },
+    {
+      "id": 12365081201,
+      "name": "RS Unair",
+      "amenity": "",
+      "xy": [
+        -54.7,
+        -453.7
+      ],
+      "latlon": [
+        -7.270371,
+        112.78547
+      ]
+    },
+    {
+      "id": 12365081207,
+      "name": "Dharmahusada Regency",
+      "amenity": "",
+      "xy": [
+        170.7,
+        -508.4
+      ],
+      "latlon": [
+        -7.270863,
+        112.787511
+      ]
+    },
+    {
+      "id": 12365081210,
+      "name": "Airlangga Convenction Center",
+      "amenity": "",
+      "xy": [
+        -348.1,
+        146.9
+      ],
+      "latlon": [
+        -7.264976,
+        112.782813
+      ]
+    },
+    {
+      "id": 12365081212,
+      "name": "Unair Kampus C",
+      "amenity": "",
+      "xy": [
+        -245.7,
+        -455.5
+      ],
+      "latlon": [
+        -7.270387,
+        112.78374
+      ]
+    },
+    {
+      "id": 12381909607,
+      "name": "Sutorejo Barat",
+      "amenity": "",
+      "xy": [
+        353.9,
+        -506.2
+      ],
+      "latlon": [
+        -7.270842,
+        112.789169
+      ]
+    },
+    {
+      "id": 13128233202,
+      "name": "Pemberhentian Bus Flash UNAIR",
+      "amenity": "bus_station",
+      "xy": [
+        -88.2,
+        -10.0
+      ],
+      "latlon": [
+        -7.266386,
+        112.785166
+      ]
+    },
+    {
+      "id": 13128246701,
+      "name": "Airlangga Coffe",
+      "amenity": "restaurant",
+      "xy": [
+        -30.7,
+        -263.4
+      ],
+      "latlon": [
+        -7.268662,
+        112.785686
+      ]
+    },
+    {
+      "id": 13128246801,
+      "name": "Kantin Gor Kampus C",
+      "amenity": "restaurant",
+      "xy": [
+        -110.1,
+        185.7
+      ],
+      "latlon": [
+        -7.264627,
+        112.784968
+      ]
+    },
+    {
+      "id": 13334273876,
+      "name": "FamilyMart",
+      "amenity": "convenience",
+      "xy": [
+        -214.7,
+        158.0
+      ],
+      "latlon": [
+        -7.264876,
+        112.78402
+      ]
+    },
+    {
+      "id": 13436634894,
+      "name": "Atm Center RS Universitas Airlangga",
+      "amenity": "atm",
+      "xy": [
+        -72.4,
+        -419.3
+      ],
+      "latlon": [
+        -7.270062,
+        112.785309
+      ]
+    },
+    {
+      "id": 14310395514,
+      "name": "FTMM",
+      "amenity": "university",
+      "xy": [
+        -150.1,
+        74.9
+      ],
+      "latlon": [
+        -7.265623,
+        112.784605
+      ]
+    }
+  ]
+}

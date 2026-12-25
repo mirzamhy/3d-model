@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ACC UNAIR — Gate 1 Reference Board</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--foreground);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .board {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    width: 100%;
+  }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-foreground, var(--foreground));
+  }
+  .sec-title .badge {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--info, var(--primary));
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 8px 10px;
+  }
+  .metric .k {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, var(--foreground));
+  }
+  .metric .v {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-top: 1px;
+  }
+  .metric .s {
+    font-size: 10px;
+    color: var(--muted-foreground, var(--foreground));
+  }
+  .split-sat {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 9px;
+    align-items: start;
+  }
+  .stack-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius, 8px);
+    border: 1px solid var(--border);
+  }
+  .figure figcaption {
+    font-size: 10.5px;
+    color: var(--muted-foreground, var(--foreground));
+  }
+  .figure figcaption strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  @media (max-width: 560px) {
+    .split-sat { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="metrics">
+    <div class="metric">
+      <div class="k">Bentuk Atap Utama</div>
+      <div class="v">5 Sisi (Pentagon)</div>
+      <div class="s">Sudut 72.0° · 5 medali UNAIR</div>
+    </div>
+    <div class="metric">
+      <div class="k">Footprint OSM</div>
+      <div class="v">109.0 × 95.5 m</div>
+      <div class="s">way 119517918 · 6,878.5 m²</div>
+    </div>
+    <div class="metric">
+      <div class="k">Satelit &amp; Foto</div>
+      <div class="v">z=20 · 49/49</div>
+      <div class="s">0.148 m/px · 17 foto Sarpras</div>
+    </div>
+    <div class="metric">
+      <div class="k">Video Diaudit</div>
+      <div class="v">6 Tier-1 + 2 Lokal</div>
+      <div class="s">22 frame tajam ACC diekstrak</div>
+    </div>
+  </div>
+
+  <div class="sec-title">
+    <span>Atap 5 Sisi (Segilima) · Satelit ©2026 vs Drone Konstruksi Agu 2024</span>
+    <span class="badge">Koreksi Kritis Gate 1</span>
+  </div>
+  <figure class="figure">
+    <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/sheets/roof_geometry_audit.jpg" alt="Perbandingan atap pentagon ACC 2026 vs Agu 2024">
+    <figcaption><strong>Kiri:</strong> Google Satellite z=20 ©2026 (renovasi selesai — 5 rusuk putih, 5 medali UNAIR, ornamen diamond keliling, 2 kanopi SW, sayap Timur 3-bay, skylight SE 2×4). <strong>Kanan:</strong> UNAIRTV Drone (<code>2024-08-06 02:23</code>) saat sayap SW, SE &amp; Timur masih rangka konstruksi.</figcaption>
+  </figure>
+
+  <div class="sec-title">
+    <span>Overlay Poligon OSM 48-Titik &amp; Sudut Drone</span>
+    <span class="badge">acc03_x4AGuZXXnoY (2024-08-06)</span>
+  </div>
+  <div class="split-sat">
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/sat_z20_acc_osm_overlay.jpg" alt="Overlay poligon OSM ACC dan Plaza Airlangga">
+      <figcaption><strong>Overlay OSM:</strong> ACC (<code>way 119517918</code>, cyan) &amp; Plaza Airlangga (<code>way 684891922</code>, kuning) di atas satelit z=20 ©2026.</figcaption>
+    </figure>
+    <div class="stack-right">
+      <figure class="figure">
+        <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/04_drone_2024_acc_sw_merr.jpg" alt="Drone pendekatan MERR SW ACC">
+        <figcaption><strong>Drone SW / MERR (<code>00:48</code>):</strong> Akses langsung Jl. Ir. H. Soekarno &amp; rangka 2 kanopi SW.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/02_drone_2024_acc_plaza_west.jpg" alt="Drone Barat Plaza Airlangga dan kanopi drop-off VIP">
+        <figcaption><strong>Drone Barat (<code>00:25</code>):</strong> Kanopi kaca VIP ber-apron diamond menghadap Plaza Airlangga.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sec-title">
+    <span>Close-Up Fasad, Portal, Chevron, Storefront &amp; Finial Puncak</span>
+    <span class="badge">vid1 (Des 2024) · vid3 (Des 2025)</span>
+  </div>
+  <div class="grid-3">
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/01_drone_2024_acc_wide_oblique.jpg" alt="Drone oblique luas ACC">
+      <figcaption><strong>Drone Oblique (<code>00:19</code>):</strong> Proporsi atap piramida segilima &amp; finial (klip arsip pra-2024).</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/17_vid1_2024_acc_angled_portal_sign.jpg" alt="Portal masuk utama SE ACC">
+      <figcaption><strong>Portal Utama SE (<code>vid1 01:42</code>):</strong> Huruf timbul, medali perunggu, skylight &amp; lampu sorot.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/22_vid3_2025_acc_glass_entrance.jpg" alt="Pintu kaca granit hitam VIP Barat">
+      <figcaption><strong>Portal VIP Barat (<code>vid3 01:31</code>):</strong> Bingkai granit hitam &amp; 3 stiker logo UNAIR.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/26_vid3_2025_acc_chevron_relief_panel.jpg" alt="Panel relief chevron dan 3 tie-rod kanopi">
+      <figcaption><strong>Relief Chevron (<code>vid3 01:49</code>):</strong> Panel 3D 6-kolom + 3 tie-rod baja kanopi kaca.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/25_vid3_2025_acc_wing_corner_pentagon_peak.jpg" alt="Sudut sayap 2 lantai, louver AC, dan finial puncak">
+      <figcaption><strong>Sayap 2L &amp; Finial (<code>vid3 01:46</code>):</strong> ACP, 4 louver AC, tangga monyet &amp; finial 5-tingkat.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/23_vid3_2025_acc_unair_store_bsi.jpg" alt="UNAIR Store dan BSI di bawah atap ACC">
+      <figcaption><strong>Storefront SW (<code>vid3 01:40</code>):</strong> <em>UNAIR STORE</em> &amp; <em>BSI</em> di bawah atap segilima.</figcaption>
+    </figure>
+  </div>
+
+  <div class="sec-title">
+    <span>Lobi Amfiteater &amp; Hall Baru Renovasi 2024</span>
+    <span class="badge">vid3 (Des 2025) · Ditsarpras News 141</span>
+  </div>
+  <div class="grid-3">
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/best_frames/27_vid3_2025_acc_amphitheater_stairs.jpg" alt="Tangga amfiteater lobi SE ACC">
+      <figcaption><strong>Tangga Amfiteater (<code>vid3 01:55</code>):</strong> 6 trap bangku kayu, 2 medali UNAIR &amp; skylight 2×4.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/sarpras_photos/news141_04.jpg" alt="Hall baru gelombang biru kayu ACC 2024">
+      <figcaption><strong>Hall Baru 2024 (<code>news/141</code>):</strong> Auditorium dinding gelombang biru–kayu.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="C:/Mirza Personal/3d-studio-lab/unair-kampus-c/references/acc/sarpras_photos/news141_06.jpg" alt="Hall akustik kisi kayu vertikal ACC 2024">
+      <figcaption><strong>Hall Akustik (<code>news/141</code>):</strong> Dinding kisi kayu vertikal &amp; jendela kisi luar.</figcaption>
+    </figure>
+  </div>
+</div>
+</body>
+</html>
