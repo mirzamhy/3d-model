@@ -137,3 +137,36 @@ for _id, _s in _TAMBAH.items():
         DAFTAR[_id] = (DAFTAR[_id][0], [*_s, *[x for x in DAFTAR[_id][1] if not x.startswith("k:")]])
     else:
         print("id tidak dikenal:", _id)
+
+# Putaran kedua: kategori yang sudah dipastikan ada isinya (24 Des 2026), didahulukan.
+_PASTI = {
+    "dermaga": ["k:Mooring bollards*6", "k:Port of Tanjung Priok*7", "k:Piers in Indonesia*5"], "jembatan": ["k:Bridges in Jakarta*7", "k:Suramadu Bridge*5", "k:Bridges in Indonesia*6"],
+    "kelapa": ["k:Coconut trees in Indonesia*9"], "pisang": ["k:Banana trees*8", "k:Musa × paradisiaca*4"], "palem_raja": ["k:Roystonea regia*9"], "sumur": ["k:Water wells*9"],
+    "orang_sawah": ["k:Scarecrows*7", "k:Scarecrows in Indonesia*5"], "gubuk": ["k:Saung*6", "k:Huts in Indonesia*6"], "warung": ["k:Warung*8", "k:Food stalls in Indonesia*5"],
+    "gedung_kantor": ["k:Office buildings in Indonesia*9", "k:Office buildings in Jakarta*6"], "pasar": ["k:Markets in Indonesia*8", "k:Markets in Jakarta*7"], "truk_kontainer": ["k:Semi-trailer trucks*7", "k:Trucks in Indonesia*8"],
+    "lampu_jalan": ["k:Street lights in Indonesia*9", "k:Street lights*4"], "papan_iklan": ["k:Billboards in Indonesia*9", "k:Billboards*7"], "gudang": ["k:Warehouses in Indonesia*8", "k:Warehouses*8"],
+    "rumah_minimalis": ["k:Houses in Indonesia*9", "k:Housing in Indonesia*7"], "rumah_tipe36": ["k:Housing in Indonesia*10", "k:Houses in Java*6"], "rumah_kampung": ["k:Houses in Java*8"], "rumah_joglo": ["k:Joglo*9"],
+    "jalan_kota": ["k:Streets in Jakarta*9", "k:Streets in Yogyakarta*5"], "menara_setback": ["k:Skyscrapers in Surabaya*3", "k:Art Deco skyscrapers*9"], "rumah_sakit": ["k:Hospitals in Indonesia*10"], "mal": ["k:Shopping malls in Jakarta*9"], "masjid": ["k:Mosques in East Java*9"],
+}
+for _id, _s in _PASTI.items():
+    DAFTAR[_id] = (DAFTAR[_id][0], [*_s, *[x for x in DAFTAR[_id][1] if x not in _s]])
+
+# Putaran ketiga: subkategori untuk lima objek yang sesudah dikurasi masih di bawah 10 foto.
+_TIGA = {
+    "rumah_tipe36": ["k:Public Housing in Indonesia*9", "k:Residential buildings in Indonesia*6", "k:Bungalows in Indonesia*5"],
+    "rumah_minimalis": ["k:Villas in Indonesia*9", "k:Bungalows in Indonesia*5", "k:Modernist houses*6"],
+    "rumah_sakit": ["k:Hospitals in Surabaya*9", "k:Siloam Hospitals*6", "k:Mitra Keluarga*5"],
+    "pasar": ["k:Market halls in Indonesia*7", "k:Markets in Java*9", "k:Market stalls in Indonesia*6"],
+    "truk_kontainer": ["k:Twelve-wheeled truck rigs*12", "k:Container trucks*6", "k:Semi-trailer trucks in Indonesia*5"],
+}
+for _id, _s in _TIGA.items():
+    DAFTAR[_id] = (DAFTAR[_id][0], [*_s, *[x for x in DAFTAR[_id][1] if x not in _s]])
+
+# Putaran keempat: foto perumahan yang judulnya sudah dicek satu per satu.
+_EMPAT = {
+    "rumah_tipe36": ["intitle:\"Perumahan City Land Sumber\"*5", "intitle:\"Perumahan City Land Cirebon\"*5", "intitle:perumahan*12", "k:Houses in Bogor*5"],
+    "rumah_minimalis": ["k:Houses in Bandung*8", "k:Houses in East Java*6", "k:Minimalist architecture*3"],
+}
+for _id, _s in _EMPAT.items():
+    DAFTAR[_id] = (DAFTAR[_id][0], [*_s, *[x for x in DAFTAR[_id][1] if x not in _s]])
+DAFTAR["rumah_tipe36"] = (DAFTAR["rumah_tipe36"][0], ["intitle:\"rumah sederhana\"*12", "rumah subsidi*3", *DAFTAR["rumah_tipe36"][1]])

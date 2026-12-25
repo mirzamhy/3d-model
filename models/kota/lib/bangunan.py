@@ -200,7 +200,7 @@ def jendela(t, w, h, d=0.12, bagi=(2, 1), kusen="BG_Kusen", kaca="BG_Kaca", k=0.
     """Satuan jendela: x -w/2..w/2, y 0..h, muka dinding di z = 0, kaca di z = -d. tirai = bagian atas yang tertutup tirai."""
     g, x0, x1 = Geo(), -w / 2, w / 2
     if t == SEDERHANA:
-        return g.bidang((x0, 0, 0.02), (x1, 0, 0.02), (x1, h, 0.02), (x0, h, 0.02), kaca)
+        return g.bidang((x0, 0, 0.05), (x1, 0, 0.05), (x1, h, 0.05), (x0, h, 0.05), kaca)
     ht = h * (1 - tirai)
     g.bidang((x0, 0, -d), (x1, 0, -d), (x1, ht, -d), (x0, ht, -d), kaca)
     if tirai:
@@ -229,7 +229,7 @@ def pintu(t, w, h, d=0.14, daun=1, mat="BG_Kayu", kusen="BG_Kusen", kaca=None, g
     """Pintu kayu/kaca pada bukaan. kaca = material bila berpanel kaca."""
     g, x0, x1, k = Geo(), -w / 2, w / 2, 0.06
     if t == SEDERHANA:
-        return g.bidang((x0, 0, 0.02), (x1, 0, 0.02), (x1, h, 0.02), (x0, h, 0.02), kaca or mat)
+        return g.bidang((x0, 0, 0.05), (x1, 0, 0.05), (x1, h, 0.05), (x0, h, 0.05), kaca or mat)
     bingkai(g, x0, -k, x1, h, k, -d + 0.07, 0.07, kusen)
     lw = (w - 2 * k) / daun
     for i in range(daun):
@@ -251,7 +251,7 @@ def rolling(t, w, h, d=0.10, mat="BG_Logam", kotak="BG_Logam_Gelap", buka=0.0, g
     g, x0, x1 = Geo(), -w / 2, w / 2
     y0 = h * buka
     if t == SEDERHANA:
-        return g.bidang((x0, y0, 0.02), (x1, y0, 0.02), (x1, h, 0.02), (x0, h, 0.02), mat)
+        return g.bidang((x0, y0, 0.05), (x1, y0, 0.05), (x1, h, 0.05), (x0, h, 0.05), mat)
     n = max(2, int((h - 0.25 - y0) / pilih(t, 1, 0.22, 0.085)))
     y = np.linspace(y0, h - 0.25, n + 1)
     p = []

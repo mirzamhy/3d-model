@@ -9,13 +9,14 @@ import numpy as np
 from rakit import *
 from roda_dua import kemudi, setang, spatbor_motor
 
-bahan("KT_Kanvas", "#23272b", 0.82)
+bahan("KT_Kanvas", "#23272b", 0.85, tekstur="kanvas", ubin=0.25, timbul=0.65)
 bahan("KT_Jok_Bajaj", "#1d1f22", 0.7)
 bahan("KT_Stiker", "#f7f8f8", 0.45)
 _bundar = lambda x, z, r, n=16: [(x + r * math.cos(a), z + r * math.sin(a)) for a in np.linspace(0, TAU, n, endpoint=False)]
 
 BAJAJ = dict(
     sumbu=(1.0, -1.0), lengkung_di=(-1.0,), lengkung=0.262, belok=50, massa=390, flare=0.016, sel=(None, 0.075, 0.030), sel_dalam=0.12, kolong=False, dalam_semi=True,
+    cat_logam=0.20, cat_kasar=0.18,
     roda=dict(r=0.203, lebar=0.10, velg=0.112, jejak=1.14), tengah=0.25, tepi_kaca=0.20,
     badan=dict(d=(1.000, 0.27, 0.045), b=(-1.335, 0.50, 0.025), sisi=(0.80, 0.63, 0.45, 0.22, -0.05, -0.35, -0.65, -0.90, -1.08, -1.24), lebar=[(0.80, 0.505), (0.63, 0.580), (0.45, 0.622), (0.2, 0.636), (-1.0, 0.638), (-1.24, 0.622)]),
     baris=[

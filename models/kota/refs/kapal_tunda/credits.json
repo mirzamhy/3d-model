@@ -115,5 +115,44 @@
    3412,
    2134
   ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:Kapal Tarik Sungai Kapuas Kubu Raya.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Kapal_Tarik_Sungai_Kapuas_Kubu_Raya.jpg",
+  "artist": "Zhilal Darma",
+  "license": "CC BY-SA 4.0",
+  "description": "Kapal Tarik Sungai Kapuas Kubu Raya",
+  "query": "k:Tugboats of Indonesia",
+  "asli": [
+   3000,
+   4000
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Volshebnik tugboat 2012 G1.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Volshebnik_tugboat_2012_G1.jpg",
+  "artist": "George Chernilevsky",
+  "license": "CC BY 4.0",
+  "description": "The tugboat Volshebnik in Sevastopol Bay.",
+  "query": "tugboat Indonesia",
+  "asli": [
+   4200,
+   2400
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:2025-05-24 01 Tugboat, CHARLES H. CATES IV - MMSI 316005724.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:2025-05-24_01_Tugboat,_CHARLES_H._CATES_IV_-_MMSI_316005724.jpg",
+  "artist": "Gordon Leggett",
+  "license": "CC BY 4.0",
+  "description": "Seaspan ULC tugboat, CHARLES H. CATES IV - MMSI 316005724, at Ogden Point, BC Canada on May 24, 2025. Behind is the cruise ship, DISCOVERY PRINCESS - IMO 983746",
+  "query": "tugboat Indonesia",
+  "asli": [
+   6000,
+   4000
+  ]
  }
 ]

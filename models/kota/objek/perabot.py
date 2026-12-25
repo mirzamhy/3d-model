@@ -7,7 +7,7 @@ for n_, w_, k_, l_, *x_ in (
     ("PJ_Porselen", "#6b3e2b", 0.18, 0.0), ("PJ_Karat", "#8a6a4c", 0.8, 0.2), ("PJ_Lensa_Merah", "#4d1310", 0.2, 0.0), ("PJ_Lensa_Kuning", "#523f0e", 0.2, 0.0),
     ("PJ_Lensa_Hijau", "#0f3d25", 0.2, 0.0), ("PJ_Aluminium", "#c9cfd2", 0.32, 0.8), ("PJ_Oranye", "#e8792a", 0.55, 0.0), ("PJ_Krem", "#f3e2bd", 0.7, 0.0),
     ("PJ_Cokelat", "#5d3421", 0.6, 0.0), ("PJ_Plastik_Biru", "#2f86c8", 0.45, 0.0), ("PJ_Plastik_Merah", "#d9402e", 0.45, 0.0), ("PJ_Nasi", "#f7f3e6", 0.8, 0.0),
-    ("PJ_Melon", "#7fbf3b", 0.45, 0.0), ("PJ_Kuah", "#a9753a", 0.25, 0.0), ("PJ_Emas", "#d9a93a", 0.3, 0.7), ("PJ_Bata_Merah", "#a8452f", 0.85, 0.0)):
+    ("PJ_Melon", "#7fbf3b", 0.45, 0.0), ("PJ_Kuah", "#a9753a", 0.25, 0.0), ("PJ_Emas", "#e8b93c", 0.35, 0.2), ("PJ_Bata_Merah", "#a8452f", 0.85, 0.0)):
     bahan(n_, w_, k_, l_)
 bahan("PJ_Nyala_Merah", "#ff2417", 0.4, pijar=3.0)
 bahan("PJ_Nyala_Kuning", "#ffb716", 0.4, pijar=3.0)

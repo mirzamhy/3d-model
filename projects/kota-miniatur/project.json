@@ -1,0 +1,414 @@
+{
+ "name": "Kota Miniatur",
+ "version": "1.0.0",
+ "license": "CC0-1.0",
+ "obsidianNote": "obsidian/notes/Proyek-kota-miniatur.md",
+ "folders": {
+  "reference": "./reference",
+  "model": "./model",
+  "video": "./video",
+  "frame": "./frame"
+ },
+ "video": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 48,
+  "previsScale": 0.5
+ },
+ "audio": {
+  "path": "./video/audio/audio.wav",
+  "duration": 48
+ },
+ "asset": {
+  "label": "Koleksi aset kota (101 objek)",
+  "glb": "../../models/kota/glb_v2/gedung/stasiun_semi.glb",
+  "source": "repo"
+ },
+ "shots": [
+  {
+   "id": "K1",
+   "peta": "kota",
+   "name": "Kota kecil dan stasiunnya",
+   "mode": "final",
+   "start": 0,
+   "end": 4,
+   "mulai": 36,
+   "akhir": 40,
+   "fov": 28,
+   "camStart": [
+    -210,
+    150,
+    250
+   ],
+   "camEnd": [
+    -160,
+    136,
+    276
+   ],
+   "targetStart": [
+    0,
+    2,
+    4
+   ],
+   "targetEnd": [
+    0,
+    2,
+    4
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "K2",
+   "peta": "kota",
+   "name": "Alun-alun stasiun",
+   "mode": "final",
+   "start": 4,
+   "end": 8,
+   "mulai": 40,
+   "akhir": 44,
+   "fov": 42,
+   "camStart": [
+    -26,
+    7.2,
+    56
+   ],
+   "camEnd": [
+    -4,
+    8,
+    57
+   ],
+   "targetStart": [
+    -7,
+    6,
+    18
+   ],
+   "targetEnd": [
+    0,
+    6.5,
+    14
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "K3",
+   "peta": "kota",
+   "name": "Perlintasan kereta",
+   "mode": "final",
+   "start": 8,
+   "end": 12,
+   "mulai": 44,
+   "akhir": 48,
+   "fov": 42,
+   "camStart": [
+    -92,
+    12,
+    30
+   ],
+   "camEnd": [
+    -86,
+    10,
+    26
+   ],
+   "targetStart": [
+    -60,
+    1.5,
+    -7
+   ],
+   "targetEnd": [
+    -62,
+    1.5,
+    -6
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "P1",
+   "peta": "perkotaan",
+   "name": "Pusat perkotaan",
+   "mode": "final",
+   "start": 12,
+   "end": 16,
+   "mulai": 56,
+   "akhir": 60,
+   "fov": 32,
+   "camStart": [
+    -230,
+    190,
+    330
+   ],
+   "camEnd": [
+    -180,
+    178,
+    352
+   ],
+   "targetStart": [
+    0,
+    34,
+    -24
+   ],
+   "targetEnd": [
+    0,
+    34,
+    -24
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "P2",
+   "peta": "perkotaan",
+   "name": "Bundaran",
+   "mode": "final",
+   "start": 16,
+   "end": 20,
+   "mulai": 62,
+   "akhir": 66,
+   "fov": 40,
+   "camStart": [
+    26,
+    20,
+    34
+   ],
+   "camEnd": [
+    34,
+    17,
+    20
+   ],
+   "targetStart": [
+    -3,
+    2.5,
+    -1
+   ],
+   "targetEnd": [
+    -3,
+    2.5,
+    -1
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "P3",
+   "peta": "perkotaan",
+   "name": "Jalur layang MRT",
+   "mode": "final",
+   "start": 20,
+   "end": 24,
+   "mulai": 77,
+   "akhir": 81,
+   "fov": 44,
+   "camStart": [
+    -22,
+    20,
+    -60
+   ],
+   "camEnd": [
+    -10,
+    19,
+    -59
+   ],
+   "targetStart": [
+    -66,
+    14,
+    -108
+   ],
+   "targetEnd": [
+    -52,
+    13,
+    -104
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "H1",
+   "peta": "pelabuhan",
+   "name": "Pelabuhan peti kemas",
+   "mode": "final",
+   "start": 24,
+   "end": 28,
+   "mulai": 4,
+   "akhir": 8,
+   "fov": 30,
+   "camStart": [
+    -170,
+    92,
+    230
+   ],
+   "camEnd": [
+    -128,
+    84,
+    246
+   ],
+   "targetStart": [
+    0,
+    6,
+    -14
+   ],
+   "targetEnd": [
+    0,
+    6,
+    -14
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "H2",
+   "peta": "pelabuhan",
+   "name": "Dermaga dan derek",
+   "mode": "final",
+   "start": 28,
+   "end": 32,
+   "mulai": 8,
+   "akhir": 12,
+   "fov": 36,
+   "camStart": [
+    62,
+    7,
+    -19
+   ],
+   "camEnd": [
+    50,
+    8,
+    -18.6
+   ],
+   "targetStart": [
+    -10,
+    10,
+    -9
+   ],
+   "targetEnd": [
+    -14,
+    10,
+    -9
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "H3",
+   "peta": "pelabuhan",
+   "name": "Kapal di kolam pelabuhan",
+   "mode": "final",
+   "start": 32,
+   "end": 36,
+   "mulai": 12,
+   "akhir": 16,
+   "fov": 38,
+   "camStart": [
+    62,
+    7,
+    92.5
+   ],
+   "camEnd": [
+    50,
+    7.5,
+    93
+   ],
+   "targetStart": [
+    -16,
+    8,
+    44
+   ],
+   "targetEnd": [
+    -18,
+    8,
+    42
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "D1",
+   "peta": "pedesaan",
+   "name": "Desa di tepi sungai",
+   "mode": "final",
+   "start": 36,
+   "end": 40,
+   "mulai": 20,
+   "akhir": 24,
+   "fov": 32,
+   "camStart": [
+    -124,
+    82,
+    200
+   ],
+   "camEnd": [
+    -84,
+    76,
+    210
+   ],
+   "targetStart": [
+    2,
+    3,
+    -6
+   ],
+   "targetEnd": [
+    2,
+    3,
+    -6
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "D2",
+   "peta": "pedesaan",
+   "name": "Jalan masuk desa",
+   "mode": "final",
+   "start": 40,
+   "end": 44,
+   "mulai": 24,
+   "akhir": 28,
+   "fov": 40,
+   "camStart": [
+    -41,
+    10,
+    76
+   ],
+   "camEnd": [
+    -39,
+    8.8,
+    70
+   ],
+   "targetStart": [
+    -34,
+    3,
+    20
+   ],
+   "targetEnd": [
+    -33,
+    3,
+    16
+   ],
+   "burnIn": false
+  },
+  {
+   "id": "D3",
+   "peta": "pedesaan",
+   "name": "Sawah bertingkat",
+   "mode": "final",
+   "start": 44,
+   "end": 48,
+   "mulai": 28,
+   "akhir": 32,
+   "fov": 38,
+   "camStart": [
+    20,
+    14,
+    62
+   ],
+   "camEnd": [
+    32,
+    11,
+    55
+   ],
+   "targetStart": [
+    57,
+    1,
+    22
+   ],
+   "targetEnd": [
+    60,
+    1,
+    18
+   ],
+   "burnIn": false
+  }
+ ]
+}

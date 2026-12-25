@@ -46,7 +46,7 @@ CITY = dict(
                          pita=[(lambda V: V[:, 2] - 0.755, "KT_Lampu_Mundur", "lampu"), (lambda V: V[:, 2] - 0.795, "KT_Lampu_Sein", "sein")])],
     gril=[dict(depan=[(0.0, 0.60), (0.36, 0.63), (0.37, 0.70), (0.0, 0.715)], simetris=True, r=0.02, bilah=2, mat_bilah="KT_Krom", tebal=0.016, dalam=0.04),
           dict(depan=[(0.0, 0.26), (0.44, 0.27), (0.50, 0.38), (0.0, 0.395)], simetris=True, r=0.03, bilah=3, dalam=0.05),
-          dict(depan=[(0.57, 0.31), (0.72, 0.33), (0.70, 0.43), (0.60, 0.40)], r=0.02, dalam=0.02)],
+          dict(depan=[(0.57, 0.31), (0.72, 0.33), (0.70, 0.43), (0.60, 0.40)], r=0.02, dalam=0.02, kabut=(0.645, 0.365, 0.036))],
     celah=[dict(samping=[(-0.335, 1.425), (-0.335, 0.285), (0.66, 0.272), (0.74, 0.32), (0.80, 0.50), (0.835, 0.75), (0.82, 0.90), (0.98, 0.875), (0.86, 1.02), (0.62, 1.175), (0.40, 1.29), (0.18, 1.375), (-0.05, 1.415)], r=0.03),
            dict(samping=[(-0.335, 1.425), (-0.335, 0.285), (-0.78, 0.295), (-0.88, 0.38), (-1.02, 0.58), (-1.17, 0.70), (-1.215, 0.80), (-1.225, 1.085), (-1.13, 1.23), (-1.0, 1.36), (-0.8, 1.41), (-0.55, 1.425)], r=0.03),
            dict(atas=[(0.0, 1.13), (0.55, 1.05), (0.66, 0.95), (0.70, 1.2), (0.655, 1.5), (0.50, 1.86), (0.0, 1.90)], simetris=True, r=0.05, batas=(lambda V: 0.71 - V[:, 2],)),
@@ -55,6 +55,7 @@ CITY = dict(
            dict(samping=[(-1.30, 0.60), (-1.46, 0.70), (-2.3, 0.565), (-2.3, 0.0), (-1.30, 0.0)], r=0)],
     gagang=[(-0.17, 0.815), (-1.02, 0.905)], spion=((0.86, 0.74, 0.985), (0.2, 0.1, 0.13)), sein_samping=(0.92, 0.665),
     pelat_depan=(0.46, 0.008), pelat_belakang=(0.66, 0.008), nomor="L 1207 KT",
+    cat_logam=0.45, cat_kasar=0.16, warna_kaliper="#b82328", lencana_depan=(0.665, "oval", 1.1), lencana_belakang=(0.94, "oval", 0.95),
     wiper=[((0.05, 1.02), (-0.46, 1.07)), ((0.50, 1.0), (0.02, 1.065))], antena=(-1.0, 1.465),
     dalam=dict(lantai=0.30, y=(-1.45, 0.95), jok=[(-0.08, 2, 0.48), (-0.88, 2, 0.6)], dasbor=(0.52, 0.93, 0.68)),
 )
@@ -105,7 +106,7 @@ MPV = dict(
                          pita=[(lambda V: V[:, 2] - 0.93, "KT_Lampu_Mundur", "lampu"), (lambda V: V[:, 2] - 0.985, "KT_Lampu_Sein", "sein")])],
     gril=[dict(depan=[(0.0, 0.775), (0.36, 0.79), (0.38, 0.855), (0.0, 0.875)], simetris=True, r=0.02, bilah=2, mat_bilah="KT_Krom", tebal=0.016, dalam=0.04),
           dict(depan=[(0.0, 0.335), (0.42, 0.345), (0.52, 0.47), (0.44, 0.63), (0.0, 0.655)], simetris=True, r=0.035, bilah=5, tebal=0.014, dalam=0.06),
-          dict(depan=[(0.60, 0.37), (0.745, 0.41), (0.715, 0.52), (0.62, 0.49)], r=0.022, dalam=0.02)],
+          dict(depan=[(0.60, 0.37), (0.745, 0.41), (0.715, 0.52), (0.62, 0.49)], r=0.022, dalam=0.02, kabut=(0.675, 0.45, 0.036))],
     celah=[dict(samping=[(-0.085, 1.525), (-0.095, 0.325), (0.78, 0.315), (0.88, 0.40), (0.925, 0.62), (0.945, 0.85), (0.94, 1.0), (1.05, 0.975), (0.88, 1.145), (0.62, 1.31), (0.35, 1.435), (0.12, 1.51)], r=0.03),
            dict(samping=[(-0.085, 1.525), (-0.095, 0.325), (-0.86, 0.335), (-0.96, 0.44), (-1.08, 0.66), (-1.165, 0.80), (-1.17, 1.12), (-1.085, 1.38), (-1.01, 1.575), (-0.6, 1.572)], r=0.03),
            dict(atas=[(0.0, 1.24), (0.55, 1.15), (0.66, 1.05), (0.695, 1.3), (0.645, 1.62), (0.48, 1.95), (0.0, 2.0)], simetris=True, r=0.05, batas=(lambda V: 0.83 - V[:, 2],)),
@@ -114,6 +115,7 @@ MPV = dict(
            dict(samping=[(-1.40, 0.70), (-1.62, 0.79), (-2.7, 0.60), (-2.7, 0.0), (-1.40, 0.0)], r=0)],
     gagang=[(0.10, 0.905), (-0.95, 0.985)], spion=((0.85, 0.83, 1.09), (0.2, 0.1, 0.135)), sein_samping=(1.09, 0.80),
     pelat_depan=(0.50, 0.012), pelat_belakang=(0.77, 0.008), nomor="L 1355 KM",
+    cat_logam=0.48, cat_kasar=0.16, warna_kaliper="#9aa0a6", sirip=True, lencana_depan=(0.828, "oval", 1.15), lencana_belakang=(1.04, "oval", 1.0),
     wiper=[((0.05, 1.095), (-0.46, 1.145)), ((0.50, 1.075), (0.02, 1.14))], antena=(-1.45, 1.655),
     dalam=dict(lantai=0.36, y=(-1.85, 1.05), jok=[(0.0, 2, 0.48), (-0.80, 3, 0.42), (-1.40, 2, 0.5)], tinggi_jok=0.5, sandar=12, dasbor=(0.60, 1.01, 0.67)),
 )
@@ -158,7 +160,7 @@ SEDAN = dict(
                          pita=[(lambda V: V[:, 2] - 0.805, "KT_Lampu_Mundur", "lampu"), (lambda V: 0.72 - V[:, 0], "KT_Lampu_Sein", "sein")])],
     gril=[dict(depan=[(0.0, 0.595), (0.35, 0.625), (0.375, 0.70), (0.0, 0.725)], simetris=True, r=0.02, bilah=3, mat_bilah="KT_Plastik", tebal=0.012, dalam=0.04, bingkai="KT_Krom", lebar_bingkai=0.013),
           dict(depan=[(0.0, 0.265), (0.42, 0.275), (0.49, 0.39), (0.0, 0.415)], simetris=True, r=0.03, bilah=3, dalam=0.05),
-          dict(depan=[(0.57, 0.31), (0.715, 0.335), (0.69, 0.43), (0.59, 0.40)], r=0.02, dalam=0.02)],
+          dict(depan=[(0.57, 0.31), (0.715, 0.335), (0.69, 0.43), (0.59, 0.40)], r=0.02, dalam=0.02, kabut=(0.645, 0.365, 0.036))],
     celah=[dict(samping=[(-0.20, 1.375), (-0.205, 0.285), (0.72, 0.272), (0.82, 0.35), (0.885, 0.55), (0.915, 0.75), (0.905, 0.895), (1.02, 0.868), (0.89, 0.965), (0.63, 1.105), (0.33, 1.272), (0.08, 1.36)], r=0.03),
            dict(samping=[(-0.20, 1.375), (-0.205, 0.285), (-0.80, 0.295), (-0.90, 0.38), (-1.03, 0.58), (-1.17, 0.74), (-1.22, 0.85), (-1.215, 1.02), (-1.08, 1.16), (-0.93, 1.30), (-0.78, 1.36), (-0.55, 1.378)], r=0.03),
            dict(atas=[(0.0, 1.20), (0.55, 1.12), (0.68, 1.01), (0.71, 1.28), (0.665, 1.56), (0.50, 1.93), (0.0, 1.98)], simetris=True, r=0.05, batas=(lambda V: 0.735 - V[:, 2],)),
@@ -167,6 +169,7 @@ SEDAN = dict(
            dict(samping=[(-1.35, 0.63), (-1.62, 0.76), (-1.94, 0.755), (-2.9, 0.655), (-2.9, 0.0), (-1.35, 0.0)], r=0)],
     gagang=[(-0.03, 0.80), (-1.0, 0.865)], spion=((0.865, 0.80, 0.98), (0.2, 0.1, 0.13)), sein_samping=(1.03, 0.69),
     pelat_depan=(0.47, 0.008), pelat_belakang=(0.79, 0.008), nomor="L 1468 KS",
+    cat_logam=0.50, cat_kasar=0.16, warna_kaliper="#c49a3a", sirip=True, lencana_depan=(0.66, "perisai", 1.15), lencana_belakang=(0.99, "perisai", 0.95),
     wiper=[((0.05, 1.0), (-0.46, 1.05)), ((0.50, 0.985), (0.02, 1.045))], antena=(-0.86, 1.405),
     dalam=dict(lantai=0.31, y=(-1.35, 1.0), jok=[(-0.02, 2, 0.48), (-0.74, 3, 0.42)], tinggi_jok=0.47, sandar=12, dasbor=(0.55, 0.92, 0.68)),
 )
@@ -213,7 +216,7 @@ SUV = dict(
                          pita=[(lambda V: V[:, 2] - 1.135, "KT_Lampu_Mundur", "lampu"), (lambda V: np.maximum(V[:, 2] - 1.18, 0.7 - V[:, 0]), "KT_Lampu_Sein", "sein")])],
     gril=[dict(depan=[(0.0, 0.70), (0.36, 0.705), (0.43, 0.84), (0.47, 1.0), (0.0, 1.035)], simetris=True, r=0.03, bilah=5, tebal=0.016, dalam=0.07, bingkai="KT_Krom", lebar_bingkai=0.02),
           dict(depan=[(0.0, 0.455), (0.50, 0.465), (0.55, 0.57), (0.0, 0.585)], simetris=True, r=0.03, bilah=2, dalam=0.05),
-          dict(depan=[(0.62, 0.55), (0.80, 0.585), (0.77, 0.72), (0.65, 0.685)], r=0.025, dalam=0.025)],
+          dict(depan=[(0.62, 0.55), (0.80, 0.585), (0.77, 0.72), (0.65, 0.685)], r=0.025, dalam=0.025, kabut=(0.71, 0.625, 0.044))],
     trim=[dict(samping=np.vstack([lengkung_roda(1.3725, 0.385, 0.50, n=40)]), r=0, naik=0.008, sederhana=False),
           dict(samping=np.vstack([lengkung_roda(-1.3725, 0.385, 0.50, n=40)]), r=0, naik=0.008, sederhana=False),
           dict(samping=[(1.0, 0.0), (1.0, 0.50), (-1.0, 0.50), (-1.0, 0.0)], r=0, mat="KT_Plastik"),
@@ -227,6 +230,7 @@ SUV = dict(
            dict(samping=[(-1.5, 0.92), (-1.9, 1.04), (-3.0, 0.78), (-3.0, 0.0), (-1.5, 0.0)], r=0)],
     gagang=[(0.02, 1.095), (-1.03, 1.125)], spion=((0.93, 0.74, 1.335), (0.23, 0.12, 0.165)), sein_samping=None,
     pelat_depan=(0.645, 0.012), pelat_belakang=(0.92, 0.008), nomor="L 1722 KV", z_kolong=0.44,
+    cat_logam=0.45, cat_kasar=0.16, warna_kaliper="#b82328", sirip=True, lencana_depan=(0.90, "perisai", 1.35), lencana_belakang=(1.20, "perisai", 1.1),
     wiper=[((0.05, 1.295), (-0.5, 1.345)), ((0.54, 1.275), (0.02, 1.34))], antena=(-1.72, 1.765),
     dalam=dict(lantai=0.58, y=(-2.15, 1.05), jok=[(-0.05, 2, 0.5), (-0.92, 3, 0.45), (-1.62, 2, 0.5)], tinggi_jok=0.5, sandar=12, dasbor=(0.58, 1.215, 0.74)),
 )
@@ -253,7 +257,7 @@ def mobil_taksi(t):
                 q = Geo().tulisan("TAKSI", (0, 0, 0), 0.05, "KT_Tinta", 0.003, "-xz" if s > 0 else "xz", 0.01)
                 o._tulisan = getattr(o, "_tulisan", []) + [(q, (0, -0.1 + s * 0.052, float(z) + 0.055))]
     bahan("KT_Lampu_Taksi", "#fff3cf", 0.4, pijar=0.35)
-    s = {**SEDAN, "warna_pelat": "kuning", "nomor": "L 1010 KT"}
+    s = {**SEDAN, "warna_pelat": "kuning", "nomor": "L 1010 KT", "cat_logam": 0.18, "cat_kasar": 0.18, "warna_kaliper": "#9aa0a6"}
     o = rakit(s, t, "Mobil_Taksi", "#1f7fc4", atap)
     if t:
         g = Geo()
@@ -272,7 +276,7 @@ def mobil_polisi(t):
     bahan("KT_Rotator_Merah", "#d81b28", 0.2, pijar=1.5)
     bahan("KT_Pita", "#1f4fa8", 0.35)
     z = float(nilai(SEDAN["atap"]["tengah"], -0.12))
-    s = {**SEDAN, "trim": [dict(samping=[(1.30, 0.60), (1.0, 0.70), (-1.5, 0.80), (-1.9, 0.76), (-1.5, 0.66), (1.0, 0.56)], r=0, mat="KT_Pita")], "nomor": "110 KT", "warna_pelat": "kuning"}
+    s = {**SEDAN, "trim": [dict(samping=[(1.30, 0.60), (1.0, 0.70), (-1.5, 0.80), (-1.9, 0.76), (-1.5, 0.66), (1.0, 0.56)], r=0, mat="KT_Pita")], "nomor": "110 KT", "warna_pelat": "kuning", "cat_logam": 0.18, "cat_kasar": 0.18, "warna_kaliper": "#9aa0a6"}
     o = rakit(s, t, "Mobil_Polisi", "#f1f3f5")
     g = Geo()
     g.kotak((0, -0.12, z + 0.03), (1.0, 0.16, 0.04), "KT_Plastik", 0.01 if t else 0)

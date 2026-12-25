@@ -28,6 +28,9 @@ def spreader(t, L=12.0, mat="AB_Kuning"):
             for x in (-0.8, 0.8):
                 g.silinder((x - 0.10, y, 1.02), (x + 0.10, y, 1.02), 0.24, "AB_Abu", pilih(t, 0, 12, 24))
         g.balok((-0.5, -0.4, 0.82), (0.5, 0.4, 1.3), "AB_Abu", b)
+    else:  # rumah puli polos, tempat tali menempel
+        for y in (-1.2, 1.2):
+            g.balok((-0.95, y - 0.2, 0.82), (0.95, y + 0.2, 1.04), "AB_Abu")
     return g
 
 

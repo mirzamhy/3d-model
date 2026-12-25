@@ -78,16 +78,68 @@
   ]
  },
  {
-  "file": "15.jpg",
-  "title": "File:Yonge Street August 2017 04.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Yonge_Street_August_2017_04.jpg",
-  "artist": "Arild Vågen",
+  "file": "16.jpg",
+  "title": "File:Bassura Mall.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bassura_Mall.jpg",
+  "artist": "Chongkian",
   "license": "CC BY-SA 4.0",
-  "description": "Yonge Street, Toronto.",
-  "query": "shopping centre exterior Indonesia",
+  "description": "Bassura Mall, South Cipinang Besar, Jatinegara, East Jakarta, Indonesia",
+  "query": "k:Shopping malls in Jakarta",
   "asli": [
-   4008,
-   2676
+   1664,
+   1248
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:01 Tampak Gedung DTC dari Stasiun Wonokromo.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:01_Tampak_Gedung_DTC_dari_Stasiun_Wonokromo.jpg",
+  "artist": "id:User:Mujionomaruf",
+  "license": "CC BY-SA 4.0",
+  "description": "Tampak Gedung DTC dari Stasiun Wonokromo",
+  "query": "k:Shopping malls in Surabaya",
+  "asli": [
+   4160,
+   1872
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Cilandak Mall, Cilandak KKO - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Cilandak_Mall,_Cilandak_KKO_-_panoramio.jpg",
+  "artist": "Nur Cholis",
+  "license": "CC BY-SA 3.0",
+  "description": "Cilandak Mall, Cilandak KKO",
+  "query": "k:Shopping malls in Jakarta",
+  "asli": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:DJI 0153 - North Jakarta.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:DJI_0153_-_North_Jakarta.jpg",
+  "artist": "IndoDroneMan",
+  "license": "CC BY-SA 4.0",
+  "description": "Jakarta",
+  "query": "k:Shopping malls in Jakarta",
+  "asli": [
+   8064,
+   6048
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:Glodok - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Glodok_-_panoramio.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "description": "Glodok",
+  "query": "k:Shopping malls in Jakarta",
+  "asli": [
+   3872,
+   2592
   ]
  }
 ]

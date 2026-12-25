@@ -78,19 +78,6 @@
   ]
  },
  {
-  "file": "09.jpg",
-  "title": "File:Curved modern apartment building with glass stairwell tower.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Curved_modern_apartment_building_with_glass_stairwell_tower.jpg",
-  "artist": "Wiki.cullin",
-  "license": "CC0",
-  "description": "Low-angle view showing the exterior architectural details of a contemporary multi-family residential building. The structure features a sweeping curved façade w",
-  "query": "residential tower balconies facade",
-  "asli": [
-   2048,
-   1536
-  ]
- },
- {
   "file": "10.jpg",
   "title": "File:Apartemen Ascott - panoramio.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Apartemen_Ascott_-_panoramio.jpg",
@@ -114,6 +101,84 @@
   "asli": [
    5568,
    3712
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:Apartemen Block UBM - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Apartemen_Block_UBM_-_panoramio.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "description": "Apartemen Block UBM",
+  "query": "k:Apartment buildings in Jakarta",
+  "asli": [
+   3045,
+   2592
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:St. Moritz Apartment - The Royal Suite Tower.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:St._Moritz_Apartment_-_The_Royal_Suite_Tower.jpg",
+  "artist": "Saipul bakrie",
+  "license": "CC BY-SA 4.0",
+  "description": "St. Moritz Apartment - The Royal Suite Tower adalah apartemen di kawasan CBD Puri Indah, Jakarta Barat",
+  "query": "apartment tower Jakarta",
+  "asli": [
+   3096,
+   4128
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:Apartemen Cempaka Mas - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Apartemen_Cempaka_Mas_-_panoramio.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "description": "Apartemen Cempaka Mas",
+  "query": "k:Apartment buildings in Jakarta",
+  "asli": [
+   4452,
+   2461
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:Apartemen Eksekutif Sultan, Menara 1 - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Apartemen_Eksekutif_Sultan,_Menara_1_-_panoramio.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "description": "Apartemen Eksekutif Sultan, Menara 1",
+  "query": "k:Apartment buildings in Jakarta",
+  "asli": [
+   2481,
+   3706
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Apartemen Eksekutif Sultan, Menara 2 - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Apartemen_Eksekutif_Sultan,_Menara_2_-_panoramio.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "description": "Apartemen Eksekutif Sultan, Menara 2",
+  "query": "k:Apartment buildings in Jakarta",
+  "asli": [
+   2592,
+   3872
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:Apartemen Fountain Palace - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Apartemen_Fountain_Palace_-_panoramio.jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "description": "Apartemen Fountain Palace",
+  "query": "k:Apartment buildings in Jakarta",
+  "asli": [
+   2134,
+   3310
   ]
  }
 ]

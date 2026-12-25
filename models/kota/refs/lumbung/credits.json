@@ -13,19 +13,6 @@
   ]
  },
  {
-  "file": "02.jpg",
-  "title": "File:Etelä-Pohjanmaan museo vilja-aitta.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Etel%C3%A4-Pohjanmaan_museo_vilja-aitta.jpg",
-  "artist": "PtG",
-  "license": "CC BY-SA 4.0",
-  "description": "This is a photo of a monument in Finland identified by the ID 'Southern Ostrobothnia Provincial Museum' (Q18346680)",
-  "query": "lumbung padi",
-  "asli": [
-   6016,
-   4000
-  ]
- },
- {
   "file": "03.jpg",
   "title": "File:Tradisional House of Sasak Lombok.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Tradisional_House_of_Sasak_Lombok.jpg",
@@ -49,32 +36,6 @@
   "asli": [
    700,
    525
-  ]
- },
- {
-  "file": "05.jpg",
-  "title": "File:Lumbung Padi Gadingrejo, Pringsewu, Lampung.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Lumbung_Padi_Gadingrejo,_Pringsewu,_Lampung.jpg",
-  "artist": "Hadi Johar Prakoso",
-  "license": "CC BY-SA 4.0",
-  "description": "Areal sawah Gadingrejo terletak di desa Krandegan kecamatan Gadingrejo, Kabupaten Pringsewu Provinsi lampung, berjarak sekitar 26 kilometer dari Ibukota Bandar ",
-  "query": "lumbung padi",
-  "asli": [
-   1567,
-   1045
-  ]
- },
- {
-  "file": "06.jpg",
-  "title": "File:Traditional Sasak Village Sade rice barn mice cannot climb.JPG",
-  "url": "https://commons.wikimedia.org/wiki/File:Traditional_Sasak_Village_Sade_rice_barn_mice_cannot_climb.JPG",
-  "artist": "Midori",
-  "license": "CC BY 3.0",
-  "description": "Rats cannot climb this wooden disc below the main body of the granary. Rice barn at traditional Sasak Village Desa Sade, Lombok, Indonesia.",
-  "query": "lumbung Lombok",
-  "asli": [
-   3616,
-   2712
   ]
  },
  {
@@ -179,19 +140,6 @@
   "asli": [
    3000,
    4000
-  ]
- },
- {
-  "file": "15.jpg",
-  "title": "File:Wikilatih Wikisource Indonesia 1.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Wikilatih_Wikisource_Indonesia_1.jpg",
-  "artist": "Quraeni",
-  "license": "CC BY-SA 4.0",
-  "description": "Wikilatih Wikisource Indonesia di Lombok, berkolaborasi dengan Perpustakaan Lembah Hijau dan Perpustakaan Lumbung Literasi Desa Karang Sidemen.",
-  "query": "lumbung Lombok",
-  "asli": [
-   4160,
-   2340
   ]
  }
 ]

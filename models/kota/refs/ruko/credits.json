@@ -78,19 +78,6 @@
   ]
  },
  {
-  "file": "09.jpg",
-  "title": "File:Ruko Cempaka Mas-2.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Ruko_Cempaka_Mas-2.jpg",
-  "artist": "Indonesiagood",
-  "license": "CC BY 4.0",
-  "description": "Ruko Cempaka Mas merupakan kompleks pertokoan yang berada di dekat Cempaka Mas Regency. Area ruko ini merupakan salah satu denyut nadi perekonomian masyarakat J",
-  "query": "pertokoan ruko jalan",
-  "asli": [
-   3264,
-   2448
-  ]
- },
- {
   "file": "10.jpg",
   "title": "File:Chinese kamp te Padang.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Chinese_kamp_te_Padang.jpg",
@@ -114,6 +101,58 @@
   "asli": [
    1892,
    1304
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:COLLECTIE TROPENMUSEUM Batavia Kongsi besar TMnr 10014889.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Batavia_Kongsi_besar_TMnr_10014889.jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "CC BY-SA 3.0",
+  "description": "Negatief. Batavia, Kongsi besar",
+  "query": "k:Shophouses in Indonesia",
+  "asli": [
+   700,
+   313
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:1 Ann Siang Hill, Singapore - 199805.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:1_Ann_Siang_Hill,_Singapore_-_199805.jpg",
+  "artist": "Botaurus",
+  "license": "Public domain",
+  "description": "1 Ann Siang Hill , an old Chinese shophouse in Telok Ayer , Singapore. Telok Ayer was the area in Singapore which Sir Stamford Raffles assigned to Chinese immig",
+  "query": "k:Shophouses in Singapore",
+  "asli": [
+   1024,
+   702
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:City Place Gurun - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:City_Place_Gurun_-_panoramio.jpg",
+  "artist": "arches",
+  "license": "CC BY-SA 3.0",
+  "description": "City Place Gurun",
+  "query": "k:Shophouses in Malaysia",
+  "asli": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:Doctor( LEONG ) The Heritage White House - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Doctor(_LEONG_)_The_Heritage_White_House_-_panoramio.jpg",
+  "artist": "arches",
+  "license": "CC BY-SA 3.0",
+  "description": "Doctor The Heritage White House",
+  "query": "k:Shophouses in Malaysia",
+  "asli": [
+   1843,
+   1382
   ]
  }
 ]

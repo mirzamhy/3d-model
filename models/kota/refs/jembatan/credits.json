@@ -50,5 +50,83 @@
    3300,
    2200
   ]
+ },
+ {
+  "file": "10.jpg",
+  "title": "File:Beneath the Coronado bridge.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Beneath_the_Coronado_bridge.jpg",
+  "artist": "Rsparks3",
+  "license": "CC0",
+  "description": "A view from underneath the Coronado bridge as seen from Coronado island in San Diego CA",
+  "query": "k:Girder bridges",
+  "asli": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "file": "11.jpg",
+  "title": "File:Jembatan KA Cincim (1), 2019.jpeg",
+  "url": "https://commons.wikimedia.org/wiki/File:Jembatan_KA_Cincim_(1),_2019.jpeg",
+  "artist": "Firdaus Cahya Firnanda",
+  "license": "CC BY-SA 4.0",
+  "description": "Bekas jembatan kereta api Cincim yang berada di atas Sungai Bengawan Solo yang menghubungkan Stasiun Babat sampai Stasiun Tuban dan Merakurak yang telah dinonak",
+  "query": "k:Bridges in Java",
+  "asli": [
+   4023,
+   2263
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:Jembatan KA Cincim (2), 2019.jpeg",
+  "url": "https://commons.wikimedia.org/wiki/File:Jembatan_KA_Cincim_(2),_2019.jpeg",
+  "artist": "Firdaus Cahya Firnanda",
+  "license": "CC BY-SA 4.0",
+  "description": "Bekas jembatan kereta api Cincim yang berada di atas Sungai Bengawan Solo yang menghubungkan Stasiun Babat sampai Stasiun Tuban dan Merakurak yang telah dinonak",
+  "query": "k:Bridges in Java",
+  "asli": [
+   4160,
+   2340
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Akses Halte Pasar Santa (2024).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Akses_Halte_Pasar_Santa_(2024).jpg",
+  "artist": "Medelam",
+  "license": "CC BY-SA 4.0",
+  "description": "Akses Halte Pasar Santa (2024)",
+  "query": "k:Bridges in Jakarta",
+  "asli": [
+   1280,
+   960
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:\"Jembatan lalove palu.jpg\".jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:%22Jembatan_lalove_palu.jpg%22.jpg",
+  "artist": "Nurdiansyah46",
+  "license": "CC BY-SA 4.0",
+  "description": "jembatan yang sangat unik dan membentang di sungai palu. jembatan ini juga dibawahnya ada makanan jajanan dan wahana permainan anak anak.",
+  "query": "k:Bridges in Indonesia",
+  "asli": [
+   833,
+   616
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:Akses Halte Transjakarta Rawa Barat.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Akses_Halte_Transjakarta_Rawa_Barat.jpg",
+  "artist": "Medelam",
+  "license": "CC BY-SA 4.0",
+  "description": "Akses Halte Transjakarta Rawa Barat",
+  "query": "k:Bridges in Jakarta",
+  "asli": [
+   4608,
+   3456
+  ]
  }
 ]

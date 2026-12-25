@@ -52,19 +52,6 @@
   ]
  },
  {
-  "file": "06.jpg",
-  "title": "File:Saling Sapa Petugas Kereta Api.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Saling_Sapa_Petugas_Kereta_Api.jpg",
-  "artist": "Ma'sum Arifin",
-  "license": "CC BY-SA 4.0",
-  "description": "gambaran menjaga tradisi saling sapa, saling menghormati sesama pegawai kereta api. di gambar tersebut menunjukkan seorang penjaga palang pintu rel yang melamba",
-  "query": "palang pintu kereta",
-  "asli": [
-   3373,
-   4475
-  ]
- },
- {
   "file": "07.jpg",
   "title": "File:Petugas Penjaga Pintu Perlintasan Kereta Api Yang Sedang Bertugas Di Pintu Perlintasan Kereta Api Di Pejagoan Sruweng Kebumen.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Petugas_Penjaga_Pintu_Perlintasan_Kereta_Api_Yang_Sedang_Bertugas_Di_Pintu_Perlintasan_Kereta_Api_Di_Pejagoan_Sruweng_Kebumen.jpg",
@@ -114,6 +101,58 @@
   "asli": [
    2592,
    1944
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:Brockenbahn at level crossing with Hirtenstieg 2022-04-05 01.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Brockenbahn_at_level_crossing_with_Hirtenstieg_2022-04-05_01.jpg",
+  "artist": "Leonhard Lenz",
+  "license": "CC0",
+  "description": "Brockenbahn at level crossing with the Hirtenstieg with snow.",
+  "query": "level crossing Indonesia",
+  "asli": [
+   8384,
+   5612
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:CC 201 83 09 288 17 08 2021.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:CC_201_83_09_288_17_08_2021.jpg",
+  "artist": "Muhamad Dhauvir Arkan 8348",
+  "license": "CC BY-SA 4.0",
+  "description": "KA 288 Sri Tanjung ditarik CC 201 47 (CC 201 83 09) SDT melintas langsung Stasiun Sembung.",
+  "query": "k:Level crossings in Indonesia",
+  "asli": [
+   4160,
+   2352
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:Perlintasan Kereta Api di Kalideres Jakarta.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Perlintasan_Kereta_Api_di_Kalideres_Jakarta.jpg",
+  "artist": "AntaraTV",
+  "license": "CC BY 3.0",
+  "description": "ANTARA - Penjabat Gubernur DKI Jakarta Heru Budi Hartono, Senin (27/2), meninjau titik kemacetan di pintu perlintasan kereta Stasiun Kalideres, Jakarta Barat. U",
+  "query": "perlintasan kereta api",
+  "asli": [
+   1366,
+   768
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:2018-02-13 (607) Pedestrian level crossing by Strail at Bahnhof Mauthausen.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:2018-02-13_(607)_Pedestrian_level_crossing_by_Strail_at_Bahnhof_Mauthausen.jpg",
+  "artist": "GT1976",
+  "license": "CC BY-SA 4.0",
+  "description": "Pedestrian level crossinga from Strail at Bahnhof Mauthausen",
+  "query": "level crossing Indonesia",
+  "asli": [
+   4608,
+   3456
   ]
  }
 ]

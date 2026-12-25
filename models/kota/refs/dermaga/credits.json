@@ -39,19 +39,6 @@
   ]
  },
  {
-  "file": "07.jpg",
-  "title": "File:Dermaga Pelabuhan Kelotok, Kubu Raya.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Dermaga_Pelabuhan_Kelotok,_Kubu_Raya.jpg",
-  "artist": "Zhilal Darma",
-  "license": "CC BY-SA 4.0",
-  "description": "Dermaga Pelabuhan Kelotok di salah satu Desa di Kabupaten Kubu Raya",
-  "query": "dermaga pelabuhan",
-  "asli": [
-   3000,
-   4000
-  ]
- },
- {
   "file": "10.jpg",
   "title": "File:Laghall Quay site, River Nith. Dumfries. Old cannon used as a mooring bollard.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Laghall_Quay_site,_River_Nith._Dumfries._Old_cannon_used_as_a_mooring_bollard.jpg",
@@ -62,6 +49,110 @@
   "asli": [
    4120,
    2740
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:Aahus port container terminal.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:Aahus_port_container_terminal.JPG",
+  "artist": "Jan Pešula",
+  "license": "CC0",
+  "description": "Manipulation with containers in a port of Åhus , Sweden.",
+  "query": "k:Container terminals",
+  "asli": [
+   4320,
+   3240
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:Aarhus container terminal.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Aarhus_container_terminal.jpg",
+  "artist": "Guillaume Baviere, Flickr",
+  "license": "CC BY 2.0",
+  "description": "Aarhus container terminal",
+  "query": "k:Container terminals",
+  "asli": [
+   4752,
+   3168
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:(Cutout) Mariner Knot (26101359).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:(Cutout)_Mariner_Knot_(26101359).jpg",
+  "artist": "Diego Torres Silvestre from Sao Paulo, Brazil",
+  "license": "CC BY 2.0",
+  "description": "Balsa com destino a Cananéia.",
+  "query": "k:Mooring bollards",
+  "asli": [
+   1024,
+   768
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:Bridge on the beach.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bridge_on_the_beach.jpg",
+  "artist": "Nocomentapapun",
+  "license": "CC BY-SA 4.0",
+  "description": "This wooden pier is located on Simelu Island. These are usually made from mangrove trees.",
+  "query": "k:Piers in Indonesia",
+  "asli": [
+   6000,
+   3816
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:006 Gorch Fock 1933 Poller.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:006_Gorch_Fock_1933_Poller.JPG",
+  "artist": "Sven Wolter - mediaeclipse.de/photo",
+  "license": "CC BY-SA 3.0 de",
+  "description": "Gorch Fock (1933) Poller zum Festmachen des Schiffs",
+  "query": "k:Mooring bollards",
+  "asli": [
+   1000,
+   718
+  ]
+ },
+ {
+  "file": "22.jpg",
+  "title": "File:Cirebon Caraka Jaya Niaga III - 36.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Cirebon_Caraka_Jaya_Niaga_III_-_36.jpg",
+  "artist": "Niels Johannes",
+  "license": "CC BY-SA 4.0",
+  "description": "General cargo ship Cirebon Caraka Jaya Niaga III - 36 at Tanjung Priok (Jakarta), Indonesia, 7 April 2006",
+  "query": "k:Port of Tanjung Priok",
+  "asli": [
+   1976,
+   1308
+  ]
+ },
+ {
+  "file": "24.jpg",
+  "title": "File:11 Barbara Krahulik Valletta hawser rope 090917.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:11_Barbara_Krahulik_Valletta_hawser_rope_090917.jpg",
+  "artist": "NAC",
+  "license": "CC BY-SA 4.0",
+  "description": "Hawser rope of MS \"Barbara Krahulik\" in Valletta.",
+  "query": "k:Mooring bollards",
+  "asli": [
+   2048,
+   1365
+  ]
+ },
+ {
+  "file": "26.jpg",
+  "title": "File:Dermaga kecil.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Dermaga_kecil.jpg",
+  "artist": "Cocakolam",
+  "license": "CC BY-SA 4.0",
+  "description": "Dermaga kecil di Belitung biasa digunakan untuk merapatnya perahu transportasi antar pulau.",
+  "query": "k:Piers in Indonesia",
+  "asli": [
+   1400,
+   2100
   ]
  }
 ]

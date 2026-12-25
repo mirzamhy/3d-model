@@ -1,18 +1,5 @@
 [
  {
-  "file": "01.jpg",
-  "title": "File:Kantor telepon Surabaya Utara, 2025 (01).jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Kantor_telepon_Surabaya_Utara,_2025_(01).jpg",
-  "artist": "Bahnfrend",
-  "license": "CC BY-SA 4.0",
-  "description": "The telephone office (also known as Kantor Telkom Garuda , and formerly as Kantor Tilpun Utara and Kantor telepon Surabaya Utara ) in northern Surabaya, Indones",
-  "query": "office building Surabaya",
-  "asli": [
-   3670,
-   2054
-  ]
- },
- {
   "file": "02.jpg",
   "title": "File:Mid-Continent Tower, 4th Street and Boston Avenue, Tulsa, OK.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Mid-Continent_Tower,_4th_Street_and_Boston_Avenue,_Tulsa,_OK.jpg",
@@ -52,16 +39,94 @@
   ]
  },
  {
-  "file": "15.jpg",
-  "title": "File:Gedung filateli di kantor pos Pasarbaru.JPG",
-  "url": "https://commons.wikimedia.org/wiki/File:Gedung_filateli_di_kantor_pos_Pasarbaru.JPG",
-  "artist": "Masgatotkaca",
-  "license": "CC BY-SA 3.0",
-  "description": "Gedung filateli di kantor pos Pasarbaru",
-  "query": "gedung kantor Jakarta",
+  "file": "17.jpg",
+  "title": "File:20211024094530 IMG 3135.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:20211024094530_IMG_3135.jpg",
+  "artist": "Cindychryst",
+  "license": "CC BY-SA 4.0",
+  "description": "Gedung PIDI 4.0",
+  "query": "k:Office buildings in Indonesia",
   "asli": [
-   1600,
-   1200
+   6000,
+   4000
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:ASKRINDO - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:ASKRINDO_-_panoramio.jpg",
+  "artist": "Akhmad Fauzi",
+  "license": "CC BY 3.0",
+  "description": "ASKRINDO",
+  "query": "k:Office buildings in Jakarta",
+  "asli": [
+   2587,
+   1940
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:Astragraphia - panoramio (1).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Astragraphia_-_panoramio_(1).jpg",
+  "artist": "musnahterinjak",
+  "license": "CC BY-SA 3.0",
+  "description": "Astragraphia",
+  "query": "k:Office buildings in Jakarta",
+  "asli": [
+   2851,
+   2148
+  ]
+ },
+ {
+  "file": "23.jpg",
+  "title": "File:Astragraphia - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Astragraphia_-_panoramio.jpg",
+  "artist": "Akhmad Fauzi",
+  "license": "CC BY 3.0",
+  "description": "Astragraphia",
+  "query": "k:Office buildings in Jakarta",
+  "asli": [
+   2587,
+   1940
+  ]
+ },
+ {
+  "file": "25.jpg",
+  "title": "File:Bank Bumi Daya Building, Jakarta Dec. 2012.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bank_Bumi_Daya_Building,_Jakarta_Dec._2012.jpg",
+  "artist": "Sabung.hamster",
+  "license": "CC BY-SA 3.0",
+  "description": "One of few colonial era office building still in use: Bank Mandiri, Jakarta Kota branch, designed jointly by Ir. J.F.L. Blankenberg and Wolff Schoemaker in 1920",
+  "query": "k:Office buildings in Jakarta",
+  "asli": [
+   3872,
+   2592
+  ]
+ },
+ {
+  "file": "27.jpg",
+  "title": "File:Bank Mandiri Kantor Pusat Pertamina.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bank_Mandiri_Kantor_Pusat_Pertamina.jpg",
+  "artist": "Gunawan Kartapranata",
+  "license": "CC BY-SA 3.0",
+  "description": "The Bank Mandiri office in the Pertamina headquarter complex, Central Jakarta.",
+  "query": "k:Office buildings in Jakarta",
+  "asli": [
+   2268,
+   1884
+  ]
+ },
+ {
+  "file": "29.jpg",
+  "title": "File:BCA Milenia - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:BCA_Milenia_-_panoramio.jpg",
+  "artist": "Akhmad Fauzi",
+  "license": "CC BY 3.0",
+  "description": "BCA Milenia",
+  "query": "k:Office buildings in Jakarta",
+  "asli": [
+   1940,
+   2587
   ]
  }
 ]

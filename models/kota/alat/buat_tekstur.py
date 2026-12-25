@@ -265,13 +265,141 @@ def keramik():
     simpan("keramik", abu((0.93 + 0.008 * awan(n, 3, 2)) * (0.72 + 0.28 * t)), 0.0015 * t, 1.2, 0.7)
 
 
+def ban_tapak():
+    """Tapak ban otomotif: u (x) searah putar roda, v (y) melintang lebar ban."""
+    n = 512
+    y, x = np.mgrid[0:n, 0:n] / n
+    grain = 0.025 * bising(n, 140, 41) + 0.015 * awan(n, 8, 42)
+    # 4 alur air membujur sejajar arah gulir (x)
+    alur = np.zeros((n, n))
+    for cy, w in ((0.24, 0.022), (0.40, 0.020), (0.60, 0.020), (0.76, 0.022)):
+        alur = np.maximum(alur, np.clip(1.0 - (np.abs(y - cy) / w) ** 4, 0, 1))
+    # blok chevron & sipe miring simetris terhadap garis tengah (y = 0,5)
+    ph = (x * 8.0 + np.abs(y - 0.5) * 2.6) % 1.0
+    celah_x = np.clip(1.0 - (np.minimum(ph, 1.0 - ph) / 0.055) ** 3, 0, 1) * (alur < 0.5)
+    bahu = np.clip((np.abs(y - 0.5) - 0.28) / 0.14, 0, 1)
+    ph2 = (x * 16.0 - np.abs(y - 0.5) * 1.4) % 1.0
+    sipe = np.clip(1.0 - (np.minimum(ph2, 1.0 - ph2) / 0.032) ** 2, 0, 1) * (0.4 + 0.6 * bahu) * (alur < 0.4)
+    dalam = np.clip(alur + celah_x * 0.85 + sipe * 0.42, 0, 1)
+    v = 0.125 + grain * 0.4 - 0.068 * dalam
+    col = np.stack([v * 0.98, v * 1.0, v * 1.06], -1)
+    h = 0.008 * (1.0 - dalam) + 0.0006 * grain
+    simpan("ban_tapak", col, h, 0.42, 0.9)
+
+
+def ban_sisi():
+    """Dinding samping ban radial berpusat di (0.5, 0.5), r = 1 di tepi luar tapak."""
+    from PIL import ImageDraw, ImageFont
+    n = 512
+    yy, xx = np.mgrid[0:n, 0:n]
+    dx = (xx - n / 2 + 0.5) / (n / 2)
+    dy = -(yy - n / 2 + 0.5) / (n / 2)
+    r = np.hypot(dx, dy)
+    ang = np.arctan2(dy, dx)
+    grain = 0.015 * bising(n, 110, 43)
+    h = np.zeros((n, n))
+    # cincin cetakan halus dekat bibir pelek & bahu
+    for cr, wr, kh in ((0.61, 0.010, 0.0012), (0.64, 0.008, 0.0010), (0.90, 0.010, 0.0012), (0.94, 0.008, 0.0010)):
+        ring = np.exp(-((r - cr) / wr) ** 2)
+        h += kh * ring
+    # garis radial bahu
+    sipe = np.clip(np.cos(ang * 48.0), 0, 1) * np.clip((r - 0.91) / 0.04, 0, 1) * (r < 0.995)
+    h += 0.0014 * sipe
+    # teks timbul radial KOTA RADIAL / 205/55 R16
+    im_txt = Image.new("L", (n, n), 0)
+    try:
+        fnt = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 19)
+    except OSError:
+        fnt = ImageFont.load_default()
+    frases = (("KOTA RADIAL", 0.0), ("205/55 R16", 180.0), ("ALL SEASON", 90.0), ("TREADWEAR", 270.0))
+    rad_px = 0.77 * (n / 2)
+    for teks, a0 in frases:
+        span = len(teks) * 6.8
+        for idx, ch in enumerate(teks):
+            a_deg = a0 + span / 2 - idx * 6.8
+            a_rad = np.radians(a_deg)
+            ch_im = Image.new("L", (28, 28), 0)
+            ImageDraw.Draw(ch_im).text((14, 14), ch, fill=255, font=fnt, anchor="mm")
+            rot = ch_im.rotate(a_deg - 90.0, resample=Image.BICUBIC, expand=True)
+            px = int(n / 2 + rad_px * np.cos(a_rad) - rot.width / 2)
+            py = int(n / 2 - rad_px * np.sin(a_rad) - rot.height / 2)
+            im_txt.paste(rot, (px, py), rot)
+    tmask = np.asarray(im_txt, float) / 255.0
+    base = 0.105 + grain * 0.4 + 0.015 * np.exp(-((r - 0.64) / 0.012) ** 2) + 0.012 * sipe
+    base += 0.24 * tmask
+    col = np.stack([base * 0.98, base, base * 1.06], -1)
+    h += 0.0018 * tmask
+    simpan("ban_sisi", col, h, 0.65, 0.75)
+
+
+def cakram_rem():
+    """Cakram rem baja berlubang & beralur radial berpusat di (0.5, 0.5)."""
+    n = 512
+    yy, xx = np.mgrid[0:n, 0:n]
+    dx = (xx - n / 2 + 0.5) / (n / 2)
+    dy = -(yy - n / 2 + 0.5) / (n / 2)
+    r = np.hypot(dx, dy)
+    ang = np.arctan2(dy, dx)
+    # goresan bubut konsentris
+    lathe = 0.04 * np.sin(r * 240.0) + 0.025 * np.sin(r * 520.0)
+    hat = np.clip((0.50 - r) / 0.03, 0, 1)
+    rim_out = np.clip((r - 0.96) / 0.02, 0, 1)
+    # 6 alur melengkung
+    s_ang = (ang + (r - 0.55) * 1.15) * 6.0
+    slot = np.clip(1.0 - (np.abs(np.sin(s_ang * 0.5)) * r / 0.012) ** 2, 0, 1) * (r > 0.56) * (r < 0.93)
+    # lubang bor berselang-seling di antara alur (tidak saling menabrak)
+    holes = np.zeros((n, n))
+    for k in range(6):
+        a0 = k * np.pi / 3.0 + np.pi / 6.0
+        for j, rr in enumerate((0.63, 0.72, 0.81, 0.89)):
+            a = a0 - (rr - 0.55) * 1.15
+            hx, hy = rr * np.cos(a), rr * np.sin(a)
+            d = np.hypot(dx - hx, dy - hy)
+            holes = np.maximum(holes, np.clip(1.0 - (d / 0.021) ** 4, 0, 1))
+    gelap = np.clip(slot * 0.85 + holes * 0.95, 0, 1)
+    v = (0.72 + lathe) * (1.0 - hat * 0.70) * (1.0 - rim_out * 0.25) * (1.0 - gelap * 0.88)
+    col = np.stack([v * 0.99, v * 1.0, v * 1.03], -1)
+    h = 0.004 * (1.0 - gelap) + 0.0004 * lathe
+    simpan("cakram_rem", col, h, 0.34, 0.75)
+
+
+def kisi_gril():
+    """Jaring gril sarang lebah / ketupat tersambung untuk kisi udara & bumper."""
+    n = 512
+    y, x = np.mgrid[0:n, 0:n] / n
+    nx, ny = 10.0, 18.0
+    u, v = x * nx, y * ny
+    d = np.minimum(np.abs(((u + v) % 1.0) - 0.5), np.abs(((u - v) % 1.0) - 0.5))
+    rib = np.clip((0.125 - d) / 0.035, 0, 1)
+    rad = 0.035 * (0.5 + 0.5 * np.sin(y * 84.0 * np.pi)) * (1.0 - rib)
+    val = 0.035 + 0.165 * rib + rad
+    col = np.stack([val * 0.97, val * 1.0, val * 1.06], -1)
+    h = 0.008 * rib
+    simpan("kisi_gril", col, h, 0.24, 1.0)
+
+
+def kanvas():
+    """Tenunan kanvas tebal untuk atap bajaj, becak, dan sisipan jok kain."""
+    n = 512
+    y, x = np.mgrid[0:n, 0:n] / n
+    k = 64
+    wx = np.sin(x * k * 2 * np.pi)
+    wy = np.sin(y * k * 2 * np.pi)
+    chk = ((np.floor(x * k).astype(int) + np.floor(y * k).astype(int)) % 2) * 2 - 1
+    h = 0.0012 * (np.where(chk > 0, wx, wy) * 0.7 + np.where(chk > 0, wy, wx) * 0.25) + 0.0005 * awan(n, 6, 51)
+    v = 0.18 + 0.032 * np.where(chk > 0, wx, wy) + 0.015 * awan(n, 4, 52)
+    col = np.stack([v * 0.97, v * 0.99, v * 1.05], -1)
+    simpan("kanvas", col, h, 0.25, 0.7)
+
+
 def jalan(nama):
     globals()[nama]()
 
 
 if __name__ == "__main__":
     KELUAR.mkdir(exist_ok=True)
-    semua = [aspal, beton, plester, bata, genteng, genteng_kecil, genteng_tua, seng, rumput, paving, ubin, kayu, gedek, tanah, kerikil, batu_kali, rumbia, keramik]
+    semua = [aspal, beton, plester, bata, genteng, genteng_kecil, genteng_tua, seng, rumput, paving, ubin, kayu, gedek, tanah, kerikil, batu_kali, rumbia, keramik,
+             ban_tapak, ban_sisi, cakram_rem, kisi_gril, kanvas]
     with Pool(4) as pool:
         pool.map(jalan, [f.__name__ for f in semua if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]], chunksize=1)
     F = [f.__name__ for f in semua if (KELUAR / f"{f.__name__}_d.jpg").exists()]

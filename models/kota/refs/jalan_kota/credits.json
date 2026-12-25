@@ -13,19 +13,6 @@
   ]
  },
  {
-  "file": "06.jpg",
-  "title": "File:Toward Jalan Raya Surabaya-Malang from Air Terjun Gunung Baung, Purwodadi, Pasuruan - panoramio.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Toward_Jalan_Raya_Surabaya-Malang_from_Air_Terjun_Gunung_Baung,_Purwodadi,_Pasuruan_-_panoramio.jpg",
-  "artist": "sugeng widodo",
-  "license": "CC BY-SA 3.0",
-  "description": "Toward Jalan Raya Surabaya-Malang from Air Terjun Gunung Baung, Purwodadi, Pasuruan",
-  "query": "jalan raya Surabaya",
-  "asli": [
-   1600,
-   1200
-  ]
- },
- {
   "file": "08.jpg",
   "title": "File:JalanJenderalSudirmanJakarta.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:JalanJenderalSudirmanJakarta.jpg",
@@ -36,19 +23,6 @@
   "asli": [
    1024,
    1536
-  ]
- },
- {
-  "file": "09.jpg",
-  "title": "File:Jalan Ahmad Yani dan Jalan Raya Waru.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Jalan_Ahmad_Yani_dan_Jalan_Raya_Waru.jpg",
-  "artist": "Ya, saya inBaliTimur",
-  "license": "CC BY-SA 2.0",
-  "description": "Jalan Ahmad Yani",
-  "query": "jalan raya Surabaya",
-  "asli": [
-   2410,
-   3437
   ]
  },
  {
@@ -75,6 +49,84 @@
   "asli": [
    4000,
    3000
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:BADAN KEPEGAWAIAN DAERAH, DAERAH ISTIMEWA YOGYAKARTA - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:BADAN_KEPEGAWAIAN_DAERAH,_DAERAH_ISTIMEWA_YOGYAKARTA_-_panoramio.jpg",
+  "artist": "Yoyo Karsianto",
+  "license": "CC BY 3.0",
+  "description": "BADAN KEPEGAWAIAN DAERAH, DAERAH ISTIMEWA YOGYAKARTA",
+  "query": "k:Streets in Yogyakarta",
+  "asli": [
+   1641,
+   1199
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:11 Halte Lapangan Hoki Dharmawangsa (Suroboyo Bus).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:11_Halte_Lapangan_Hoki_Dharmawangsa_(Suroboyo_Bus).jpg",
+  "artist": "id:User:Mujionomaruf",
+  "license": "CC BY-SA 4.0",
+  "description": "Halte Lapangan Hoki Dharmawangsa",
+  "query": "k:Streets in Surabaya",
+  "asli": [
+   4160,
+   1872
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:3 in 1-sudirman.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:3_in_1-sudirman.jpg",
+  "artist": "Serenity",
+  "license": "CC BY-SA 3.0",
+  "description": "3 in 1 - Jakarta road rule",
+  "query": "k:Streets in Jakarta",
+  "asli": [
+   632,
+   480
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:East view gubeng kertajaya 7H - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:East_view_gubeng_kertajaya_7H_-_panoramio.jpg",
+  "artist": "antonov0002",
+  "license": "CC BY 3.0",
+  "description": "east view gubeng kertajaya 7H",
+  "query": "k:Streets in Surabaya",
+  "asli": [
+   1632,
+   1224
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:A cleary landscape.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:A_cleary_landscape.jpg",
+  "artist": "anindya.sasri",
+  "license": "CC BY-SA 4.0",
+  "description": "A clearly landscape, because decreased pollution in Jakarta, Indonesia while COVID-19 Pandemic.",
+  "query": "k:Streets in Jakarta",
+  "asli": [
+   4896,
+   3264
+  ]
+ },
+ {
+  "file": "22.jpg",
+  "title": "File:A view to Jalan A.A. Kali Pasir, Cikini, Menteng, Central Jakarta, Indonesia - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:A_view_to_Jalan_A.A._Kali_Pasir,_Cikini,_Menteng,_Central_Jakarta,_Indonesia_-_panoramio.jpg",
+  "artist": "Mokhammad Misdianto",
+  "license": "CC BY-SA 3.0",
+  "description": "A view to Jalan A.A. Kali Pasir, Cikini, Menteng, Central Jakarta, Indonesia",
+  "query": "k:Streets in Jakarta",
+  "asli": [
+   3072,
+   2304
   ]
  }
 ]

@@ -102,5 +102,57 @@
    7003,
    5252
   ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:Major intersection in the evening - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Major_intersection_in_the_evening_-_panoramio.jpg",
+  "artist": "michiel1972",
+  "license": "CC BY-SA 3.0",
+  "description": "Jakarta, major intersection in the evening. Corner Jalan Kartini Raja and Gunung Sahara Selatan",
+  "query": "intersection Jakarta",
+  "asli": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Sarinah Intersection.jpeg",
+  "url": "https://commons.wikimedia.org/wiki/File:Sarinah_Intersection.jpeg",
+  "artist": "The original uploader was Applaused at English Wikipedia .",
+  "license": "CC BY-SA 4.0",
+  "description": "Sarinah Intersection",
+  "query": "intersection Jakarta",
+  "asli": [
+   1279,
+   1600
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:SCBD Jakarta.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:SCBD_Jakarta.jpg",
+  "artist": "Rantemario",
+  "license": "CC BY-SA 4.0",
+  "description": "Sudirman Central Business District , Jakarta , Indonesia .",
+  "query": "intersection Jakarta",
+  "asli": [
+   4160,
+   3120
+  ]
+ },
+ {
+  "file": "22.jpg",
+  "title": "File:Perjalanan Jakarta.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Perjalanan_Jakarta.jpg",
+  "artist": "GrldKln",
+  "license": "CC BY-SA 4.0",
+  "description": "Waktu sore hari ketika jalanan ramai oleh pekerja yang sedang pulang.",
+  "query": "intersection Jakarta",
+  "asli": [
+   4000,
+   6000
+  ]
  }
 ]

@@ -1,18 +1,5 @@
 [
  {
-  "file": "03.jpg",
-  "title": "File:Roundabout interchange.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Roundabout_interchange.jpg",
-  "artist": "Petar Milošević",
-  "license": "CC BY-SA 4.0",
-  "description": "Roundabout interchange in Belgrade, Serbia ( blvd. Arsenija Čarnojevića - Španski borci street) also called I-roundabout",
-  "query": "roundabout aerial",
-  "asli": [
-   5280,
-   3956
-  ]
- },
- {
   "file": "06.jpg",
   "title": "File:Putrajaya roundabout aerial view.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Putrajaya_roundabout_aerial_view.jpg",
@@ -49,6 +36,110 @@
   "asli": [
    6016,
    4016
+  ]
+ },
+ {
+  "file": "13.jpg",
+  "title": "File:Awan Mendung Di Kebumen Jateng Indonesia 3 Okt 2022.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Awan_Mendung_Di_Kebumen_Jateng_Indonesia_3_Okt_2022.jpg",
+  "artist": "SATELIT BM",
+  "license": "CC BY-SA 4.0",
+  "description": "Awan Mendung Di Kebumen Jateng Indonesia 3 Okt 2022",
+  "query": "k:Roundabouts in Indonesia",
+  "asli": [
+   3264,
+   2448
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:\"Rainbow Roundabout\" - Improbability Series (7 of 9).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:%22Rainbow_Roundabout%22_-_Improbability_Series_(7_of_9).jpg",
+  "artist": "Marty Portier",
+  "license": "CC BY-SA 2.0",
+  "description": "Rainbow Roundabout Inspired by Peter Funch",
+  "query": "k:Aerial photographs of roundabouts",
+  "asli": [
+   1024,
+   683
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:Aerial photograph of Mostar, 1997.JPEG",
+  "url": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Mostar,_1997.JPEG",
+  "artist": "Cesar Rodriquez, U.S. Air Force",
+  "license": "Public domain",
+  "description": "1997: Aerial photograph of Mostar.",
+  "query": "k:Aerial photographs of roundabouts",
+  "asli": [
+   1524,
+   1012
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:Bundaran 0 KM Balikpapan.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bundaran_0_KM_Balikpapan.jpg",
+  "artist": "Ezagren ( bicara / talk )",
+  "license": "Attribution",
+  "description": "Roundabout Rapak.",
+  "query": "k:Roundabouts in Indonesia",
+  "asli": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Aerial photographs of Qom, 29 March 2018 (13970109000106636579121884042019 53483).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Aerial_photographs_of_Qom,_29_March_2018_(13970109000106636579121884042019_53483).jpg",
+  "artist": "Mahdi Jafari",
+  "license": "CC BY 4.0",
+  "description": "Aerial photographs of Qom, 29 March 2018 (during Nowruz 2018), see full gallery",
+  "query": "k:Aerial photographs of roundabouts",
+  "asli": [
+   1050,
+   641
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:Bundaran Ampah.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bundaran_Ampah.jpg",
+  "artist": "Ezagren ( bicara / talk )",
+  "license": "Attribution",
+  "description": "Ampah roundabout in Central Dusun, East Barito Regency, Central Kalimantan, Indonesia.",
+  "query": "k:Roundabouts in Indonesia",
+  "asli": [
+   6000,
+   4000
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:Aerial view of roundabout on OR 57 in Forest Grove (49894716506).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_roundabout_on_OR_57_in_Forest_Grove_(49894716506).jpg",
+  "artist": "Oregon Department of Transportation",
+  "license": "CC BY 2.0",
+  "description": "Roundabouts on OR 47 in Forest Grove",
+  "query": "k:Aerial photographs of roundabouts",
+  "asli": [
+   5472,
+   3648
+  ]
+ },
+ {
+  "file": "23.jpg",
+  "title": "File:BSB 08 2012 rondabout 4384.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:BSB_08_2012_rondabout_4384.JPG",
+  "artist": "Mariordo (Mario Roberto Duran Ortiz)",
+  "license": "CC BY-SA 3.0",
+  "description": "Rondabout in downtown Brasilia, D.F., Brazil",
+  "query": "k:Aerial photographs of roundabouts",
+  "asli": [
+   2400,
+   1600
   ]
  }
 ]

@@ -8,7 +8,7 @@ import numpy as np
 
 from roda_dua import *
 
-bahan("KT_Kanvas_Hitam", "#1d2126", 0.85, dua_sisi=True)
+bahan("KT_Kanvas_Hitam", "#1d2126", 0.85, dua_sisi=True, tekstur="kanvas", ubin=0.25, timbul=0.65)
 bahan("KT_Rotan", "#8a5a30", 0.8)
 bahan("KT_Tapak_Krem", "#cdb48a", 0.8)
 
@@ -52,7 +52,7 @@ def sadel(g, t, c, mat="KT_Jok_Hitam", s=1.0):
 
 
 def sepeda(t, warna="#8e1f4d"):
-    bahan("KT_Cat", warna, 0.26, 0.0, pernis=1.0)
+    bahan("KT_Cat", warna, 0.18, 0.38, pernis=1.0)
     r, wb = 0.345, 1.12
     yf, yr = wb / 2, -wb / 2
     akar = simpul("Sepeda", None, jarak_sumbu=wb, jari_roda=r, massa=18, belok_maks=60, caster=22, trail=0.062, gir_depan=44, gir_belakang=18, lebar=0.62)
@@ -98,7 +98,9 @@ def sepeda(t, warna="#8e1f4d"):
     spatbor_motor(k, (yf, r), r + 0.018, 38, 196, 0.028, "KT_Plastik", t, 0.012, 0.002, 0.2)
     k.gabung(Geo().bola((0, 0, 0), (0.030, 0.040, 0.030), "KT_Krom", pilih(t, 8, 14, 22), pilih(t, 4, 7, 11)), geser=(0, 0.440, 0.735))
     if t:
-        k.bubut([(0.029, 0), (0.030, 0.004), (0.0, 0.010)], "KT_Lampu_Mati", 18, (0, 0.462, 0.735), (0, 1, 0))
+        k.bubut([(0.029, 0), (0.030, 0.004), (0.0, 0.010)], "KT_LED_DRL" if t == DETAIL else "KT_Lampu_Mati", 18, (0, 0.462, 0.735), (0, 1, 0))
+        if t == DETAIL:
+            k.bubut([(0.029, 0.005), (0.024, 0.014), (0.0, 0.018)], "KT_Lensa", 18, (0, 0.462, 0.735), (0, 1, 0))
         k.pipa(kurva([(0.10, 0.345, 0.99), (0.05, 0.42, 0.93), (0.02, 0.41, 0.78)], 4), 0.0025, "KT_Karet", 5)
         k.silinder((-0.055, 0.334, 1.012), (-0.055, 0.334, 1.035), 0.022, "KT_Krom", 16, tumpul=0.006)
         for s in (1, -1):
@@ -154,7 +156,7 @@ def kap_becak(k, t, n):
 
 def becak(t, warna="#d8641f"):
     """Bak penumpang dan dua roda depan menyatu pada simpul Steer; pengayuh duduk di rangka belakang."""
-    bahan("KT_Cat", warna, 0.3, 0.0, pernis=0.8)
+    bahan("KT_Cat", warna, 0.18, 0.28, pernis=1.0)
     r, wb, jj = 0.345, 1.32, 0.94
     yf, yr, py = 0.62, 0.62 - wb, 0.50
     akar = simpul("Becak", None, jarak_sumbu=wb, jejak=jj, jari_roda=r, massa=95, belok_maks=45, gir_depan=48, gir_belakang=22, poros_belok=py, lebar=1.08)

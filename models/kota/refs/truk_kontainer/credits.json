@@ -89,5 +89,83 @@
    6000,
    4000
   ]
+ },
+ {
+  "file": "13.jpg",
+  "title": "File:07-11-1947 02099 Vrachtwagen Zijlstra (14950046230).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:07-11-1947_02099_Vrachtwagen_Zijlstra_(14950046230).jpg",
+  "artist": "IISG",
+  "license": "CC BY-SA 2.0",
+  "description": "Vrachtwagen van de firma Zijlstra voor levensmiddelen, koffie en thee, 11 juli 1947 Foto Ben van Meerendonk / AHF, collectie IISG, Amsterdam",
+  "query": "k:Semi-trailer trucks",
+  "asli": [
+   1600,
+   1178
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:20' B-train.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:20%27_B-train.jpg",
+  "artist": "Wikideas1",
+  "license": "CC0",
+  "description": "B-Train container double 20 footer",
+  "query": "k:Semi-trailer trucks",
+  "asli": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:\"Josh - Daisy\" A County Away..jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:%22Josh_-_Daisy%22_A_County_Away..jpg",
+  "artist": "Barry Lewis",
+  "license": "CC BY 2.0",
+  "description": "W. G. D. Rogers & Sons of Bodmin Cornwall represented by this well cared for Mercedes Actros, Reg. No. WK59 MCV \"Josh Daisy\" leaving the Port of Teignmouth afte",
+  "query": "k:Twelve-wheeled truck rigs",
+  "asli": [
+   2716,
+   2012
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:2017-03-29 Truck Spotting @ The Bp Garage on the A17 A59 Direction Moerdijk-Holland - Henk Vlot.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:2017-03-29_Truck_Spotting_@_The_Bp_Garage_on_the_A17_A59_Direction_Moerdijk-Holland_-_Henk_Vlot.jpg",
+  "artist": "Rab,Driver of P300NJB @Grampian Continental..",
+  "license": "CC BY 2.0",
+  "description": "Henk Vlot",
+  "query": "k:Container trucks",
+  "asli": [
+   5821,
+   3821
+  ]
+ },
+ {
+  "file": "24.jpg",
+  "title": "File:2000 Foden truck with tipper trailer, 3 February 2009.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:2000_Foden_truck_with_tipper_trailer,_3_February_2009.jpg",
+  "artist": "bilbobagweed",
+  "license": "CC BY 2.0",
+  "description": "FODEN",
+  "query": "k:Twelve-wheeled truck rigs",
+  "asli": [
+   1024,
+   671
+  ]
+ },
+ {
+  "file": "25.jpg",
+  "title": "File:Astwa Białystok container trucks 1.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Astwa_Bia%C5%82ystok_container_trucks_1.jpg",
+  "artist": "Henryk Borawski",
+  "license": "CC BY-SA 3.0",
+  "description": "Container trucks, ASTWA Białystok",
+  "query": "k:Container trucks",
+  "asli": [
+   4000,
+   3000
+  ]
  }
 ]

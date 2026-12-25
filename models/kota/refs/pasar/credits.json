@@ -13,19 +13,6 @@
   ]
  },
  {
-  "file": "06.jpg",
-  "title": "File:Pasar Bunga Kayoon, Surabaya.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Pasar_Bunga_Kayoon,_Surabaya.jpg",
-  "artist": "Wadaihangit",
-  "license": "CC BY-SA 4.0",
-  "description": "Pasar Bunga Kayoon di Surabaya",
-  "query": "k:Markets in Surabaya",
-  "asli": [
-   4000,
-   3000
-  ]
- },
- {
   "file": "09.jpg",
   "title": "File:Bringharjo Market Yogyakarta - Pasar Bringharjo Jogja (2025) - img 04.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Bringharjo_Market_Yogyakarta_-_Pasar_Bringharjo_Jogja_(2025)_-_img_04.jpg",
@@ -62,6 +49,110 @@
   "asli": [
    4032,
    3024
+  ]
+ },
+ {
+  "file": "12.jpg",
+  "title": "File:71-403 Denpassar market, Bali 1971 (51247835890).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:71-403_Denpassar_market,_Bali_1971_(51247835890).jpg",
+  "artist": "wilford peloquin",
+  "license": "CC BY 2.0",
+  "description": "71-403 Denpassar market, Bali 1971",
+  "query": "k:Markets in Indonesia",
+  "asli": [
+   1802,
+   1474
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:71-403a Denpassar Market, Bali 1971 (51247543089).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:71-403a_Denpassar_Market,_Bali_1971_(51247543089).jpg",
+  "artist": "wilford peloquin",
+  "license": "CC BY 2.0",
+  "description": "71-403a Denpassar Market, Bali 1971",
+  "query": "k:Markets in Indonesia",
+  "asli": [
+   1110,
+   1776
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:COLLECTIE TROPENMUSEUM Maandagmarkt (pasar senen) te Batavia Java TMnr 10002466.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Maandagmarkt_(pasar_senen)_te_Batavia_Java_TMnr_10002466.jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "CC BY-SA 3.0",
+  "description": "Repronegatief. Maandagmarkt (pasar senen) te Batavia, Java",
+  "query": "k:Markets in Jakarta",
+  "asli": [
+   512,
+   700
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:COLLECTIE TROPENMUSEUM Overdekte markt in aanbouw op Pasar Senen TMnr 20018018.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Overdekte_markt_in_aanbouw_op_Pasar_Senen_TMnr_20018018.jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "CC BY-SA 3.0",
+  "description": "Market hall under construction at Pasar Senen",
+  "query": "k:Markets in Jakarta",
+  "asli": [
+   700,
+   690
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:Glodok in 2006 with a sign forbidding Falun Gong.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Glodok_in_2006_with_a_sign_forbidding_Falun_Gong.jpg",
+  "artist": "Daimond at en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "description": "This 2006 photo of Glodok shows a sign forbidding Falun Gong.",
+  "query": "k:Markets in Jakarta",
+  "asli": [
+   1632,
+   1224
+  ]
+ },
+ {
+  "file": "22.jpg",
+  "title": "File:Badung market 2019.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Badung_market_2019.jpg",
+  "artist": "Deva Pramana",
+  "license": "CC BY-SA 4.0",
+  "description": "Badung Market in Denpasar after renovation",
+  "query": "k:Market halls in Indonesia",
+  "asli": [
+   1230,
+   1640
+  ]
+ },
+ {
+  "file": "25.jpg",
+  "title": "File:Banyuasri market.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Banyuasri_market.jpg",
+  "artist": "DayakSibiriak",
+  "license": "CC BY-SA 4.0",
+  "description": "The market of the urban village of Banyuasri, Singaraja, Bali",
+  "query": "k:Market halls in Indonesia",
+  "asli": [
+   2984,
+   1676
+  ]
+ },
+ {
+  "file": "27.jpg",
+  "title": "File:Bali market 5.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:Bali_market_5.JPG",
+  "artist": "Schnobby",
+  "license": "CC BY-SA 3.0",
+  "description": "Balinese market",
+  "query": "k:Market stalls in Indonesia",
+  "asli": [
+   4176,
+   2784
   ]
  }
 ]

@@ -11,32 +11,46 @@ from kit import *
 from kulit import Kulit, kisi_halus, normal_kisi
 
 # ------------------------------------------------------------------ material kendaraan
-bahan("KT_Cat", "#c81e2b", 0.26, 0.0, pernis=1.0)
-bahan("KT_Cat_Dua", "#eef0f2", 0.28, 0.0, pernis=1.0)
-bahan("KT_Cat_Dalam", "#3a3d40", 0.6)
-bahan("KT_Plastik", "#1c1e20", 0.55)
+bahan("KT_Cat", "#c81e2b", 0.18, 0.18, pernis=1.0)
+bahan("KT_Cat_Dua", "#eef0f2", 0.22, 0.14, pernis=1.0)
+bahan("KT_Cat_Dalam", "#34373b", 0.55)
+bahan("KT_Plastik", "#1d2024", 0.46)
+bahan("KT_Piano", "#0b0d10", 0.04, 0.05, pernis=1.0)
 bahan("KT_Karet", "#0a0b0c", 0.9)
 bahan("KT_Ban", "#17181a", 0.82)
-bahan("KT_Velg", "#c9cdd1", 0.3, 0.85)
-bahan("KT_Velg_Gelap", "#33373b", 0.4, 0.7)
-bahan("KT_Krom", "#e9ebed", 0.1, 1.0)
-bahan("KT_Baja", "#8d9297", 0.45, 0.8)
-bahan("KT_Besi_Hitam", "#24272a", 0.6, 0.3)
-bahan("KT_Kaca_Gelap", "#0e1519", 0.05)
-bahan("KT_Kaca_Mobil", "#0b1114", 0.03, alpha=0.62, dua_sisi=True)
-bahan("KT_Lensa", "#c9d6de", 0.02, alpha=0.1)
-bahan("KT_Lampu", "#fff8e6", 0.25, pijar=1.2)
-bahan("KT_Lampu_Mati", "#cfd9df", 0.12)
-bahan("KT_Lampu_Merah", "#b3101a", 0.16, pijar=0.25)
-bahan("KT_Lampu_Sein", "#f28a1c", 0.18, pijar=0.2)
-bahan("KT_Lampu_Mundur", "#f3f5f7", 0.15)
-bahan("KT_Reflektor", "#dfe3e6", 0.12, 1.0)
-bahan("KT_Interior", "#2b2d30", 0.8)
-bahan("KT_Jok", "#55504a", 0.85)
-bahan("KT_Plat", "#f4f4f2", 0.5)
-bahan("KT_Plat_Hitam", "#121314", 0.5)
-bahan("KT_Plat_Kuning", "#f2c016", 0.5)
-bahan("KT_Tinta", "#101112", 0.6)
+bahan("KT_Ban_Tapak", "#17181a", 0.82, tekstur="ban_tapak", ubin=0.42, timbul=0.90)
+bahan("KT_Ban_Sisi", "#17181a", 0.76, tekstur="ban_sisi", ubin=0.65, timbul=0.75)
+bahan("KT_Cakram", "#a4aab0", 0.26, 0.88, tekstur="cakram_rem", ubin=0.34, timbul=0.70)
+bahan("KT_Kisi_Gril", "#181a1e", 0.45, 0.20, tekstur="kisi_gril", ubin=0.24, timbul=0.85)
+bahan("KT_Velg", "#d4d8dc", 0.22, 0.92, pernis=0.5)
+bahan("KT_Velg_Gelap", "#2a2e33", 0.34, 0.78)
+bahan("KT_Kaliper", "#b82328", 0.26, 0.45, pernis=0.8)
+bahan("KT_Krom", "#edf0f2", 0.07, 1.0)
+bahan("KT_Baja", "#93989d", 0.38, 0.86)
+bahan("KT_Besi_Hitam", "#222529", 0.55, 0.35)
+bahan("KT_Kaca_Gelap", "#0b1217", 0.03, 0.08, pernis=1.0)
+bahan("KT_Kaca_Mobil", "#091318", 0.015, 0.08, alpha=0.48, pernis=1.0, dua_sisi=True)
+bahan("KT_Lensa", "#dce8f0", 0.01, 0.05, alpha=0.18, pernis=1.0)
+bahan("KT_Lensa_Merah", "#6b050b", 0.015, 0.04, alpha=0.54, pernis=1.0)
+bahan("KT_Lampu", "#fff8e6", 0.22, pijar=1.4)
+bahan("KT_LED_DRL", "#f5fbff", 0.10, pijar=2.2)
+bahan("KT_LED_Merah", "#b80812", 0.14, pijar=0.55)
+bahan("KT_Lampu_Mati", "#d4dee4", 0.10, 0.25)
+bahan("KT_Lampu_Merah", "#b3101a", 0.14, pijar=0.32)
+bahan("KT_Lampu_Sein", "#f58f1a", 0.15, pijar=0.30)
+bahan("KT_Lampu_Mundur", "#f3f5f7", 0.12, 0.1)
+bahan("KT_Reflektor", "#e3e7ea", 0.08, 1.0)
+bahan("KT_Reflektor_Merah", "#d81b22", 0.14, 0.25, pijar=0.18)
+bahan("KT_Reflektor_Putih", "#f4f6f8", 0.14, 0.25, pijar=0.14)
+bahan("KT_Interior", "#26282c", 0.78)
+bahan("KT_Jok", "#4f4a45", 0.85)
+bahan("KT_Jok_Tengah", "#3d3f44", 0.88, tekstur="kanvas", ubin=0.18, timbul=0.35)
+bahan("KT_Layar", "#2a86d8", 0.14, pijar=0.45)
+bahan("KT_Layar_Panel", "#e6f4ff", 0.18, pijar=0.55)
+bahan("KT_Plat", "#f4f4f2", 0.45)
+bahan("KT_Plat_Hitam", "#121314", 0.48)
+bahan("KT_Plat_Kuning", "#f2c016", 0.45)
+bahan("KT_Tinta", "#101112", 0.55)
 
 
 def nilai(v, y):
@@ -154,29 +168,38 @@ def roda_mobil(t, r, lebar, r_velg, jari=5, gaya="ganda", mat_velg="KT_Velg", si
     X = (1, 0, 0)
     if t == SEDERHANA:
         g.bubut([(r_velg, -w), (r * 0.97, -w), (r, -w * 0.6), (r, w * 0.6), (r * 0.97, w), (r_velg, w)], "KT_Ban", n, sumbu=X)
-        g.bubut([(r_velg, w), (r_velg * 0.9, w * 0.72), (0, w * 0.72)], "KT_Besi_Hitam" if gaya != "kaleng" else mat_velg, n, sumbu=X)
-        b = [(w * 0.8, q * math.sin(a), q * math.cos(a)) for i in range(jari * 2) for q, a in [((r_velg * 0.96, r_velg * 0.36)[i % 2], i * math.pi / jari)]]
-        g.tambah([(w * 0.86, 0, 0), *b], [(0, (i + 1) % len(b) + 1, i + 1) for i in range(len(b))], mat_velg)
+        g.bubut([(r_velg, w), (r_velg * 0.9, w * 0.72), (0, w * 0.72)], mat_velg, n, sumbu=X)
+        if gaya != "kaleng":  # velg cakram polos dengan jendela gelap di antara palang lebar
+            for i in range(jari):
+                a = (i + 0.5) * 2 * math.pi / jari
+                d = math.pi / jari
+                g.tambah([(w * 0.73, q * math.sin(a + e * d), q * math.cos(a + e * d)) for q, e in ((r_velg * 0.36, 0.30), (r_velg * 0.36, -0.30), (r_velg * 0.80, -0.62), (r_velg * 0.84, 0), (r_velg * 0.80, 0.62))], [(4, 3, 2, 1, 0)], "KT_Besi_Hitam")
         g.bubut([(0, -w), (r_velg, -w)], "KT_Besi_Hitam", n, sumbu=X)
         return (g.pantul() if sisi < 0 else g), rem
-    # ban: dinding samping menggembung, telapak beralur
-    alur = [] if t == SEMI else [-0.45, 0.0, 0.45]
-    tap = [(r - 0.012, -w * 0.9), (r - 0.0015, -w * 0.72), (r, -w * 0.62)]
-    for a in alur:
-        tap += [(r, w * (a - 0.055)), (r - 0.007, w * (a - 0.04)), (r - 0.007, w * (a + 0.04)), (r, w * (a + 0.055))]
-    tap += [(r, w * 0.62), (r - 0.0015, w * 0.72), (r - 0.012, w * 0.9)]
+    # ban: dinding samping menggembung, telapak bertekstur radial & chevron di DETAIL
     h = r - r_velg
-    prof = [(r_velg - 0.004, -w * 0.78), (r_velg + 0.006, -w * 0.9), (r_velg + h * 0.35, -w * 1.02), (r_velg + h * 0.62, -w * 1.0)] + tap + [(r_velg + h * 0.62, w), (r_velg + h * 0.35, w * 1.02), (r_velg + 0.006, w * 0.9), (r_velg - 0.004, w * 0.78)]
-    g.bubut(prof, "KT_Ban", n, sumbu=X)
-    if t == DETAIL:  # alur melintang pada bahu telapak
-        k = 32
-        b = Geo().kotak((w * 0.8, 0, r - 0.0075), (w * 0.24, 0.006, 0.012), "KT_Karet")
-        b.kotak((-w * 0.8, 0.008, r - 0.0075), (w * 0.24, 0.006, 0.012), "KT_Karet")
-        g.ulang(b, np.zeros((k, 3)), [putar(a * 360 / k) for a in range(k)])
-    # pelek: tabung, bibir, jari-jari
+    if t == DETAIL:
+        side_in = [(r_velg - 0.004, -w * 0.78), (r_velg + 0.006, -w * 0.90), (r_velg + h * 0.35, -w * 1.02), (r_velg + h * 0.62, -w * 1.0), (r - 0.012, -w * 0.90)]
+        tread = [(r - 0.012, -w * 0.90), (r - 0.0015, -w * 0.72), (r, -w * 0.62), (r, -w * 0.25), (r, 0.0), (r, w * 0.25), (r, w * 0.62), (r - 0.0015, w * 0.72), (r - 0.012, w * 0.90)]
+        side_out = [(r - 0.012, w * 0.90), (r_velg + h * 0.62, w * 1.0), (r_velg + h * 0.35, w * 1.02), (r_velg + 0.006, w * 0.90), (r_velg - 0.004, w * 0.78)]
+        g.bubut(side_in, "KT_Ban_Sisi", n, sumbu=X, uv="sisi")
+        g.bubut(tread, "KT_Ban_Tapak", n, sumbu=X, uv="putar", ulang_u=6.0)
+        g.bubut(side_out, "KT_Ban_Sisi", n, sumbu=X, uv="sisi")
+    else:
+        tap = [(r - 0.012, -w * 0.9), (r - 0.0015, -w * 0.72), (r, -w * 0.62), (r, w * 0.62), (r - 0.0015, w * 0.72), (r - 0.012, w * 0.9)]
+        prof = [(r_velg - 0.004, -w * 0.78), (r_velg + 0.006, -w * 0.9), (r_velg + h * 0.35, -w * 1.02), (r_velg + h * 0.62, -w * 1.0)] + tap + [(r_velg + h * 0.62, w), (r_velg + h * 0.35, w * 1.02), (r_velg + 0.006, w * 0.9), (r_velg - 0.004, w * 0.78)]
+        g.bubut(prof, "KT_Ban", n, sumbu=X)
+    # pelek: tabung dalam gelap + bibir luar cerah two-tone
     rv, d = r_velg, w * 0.62
-    g.bubut([(rv - 0.002, -w * 0.8), (rv - 0.02, -w * 0.7), (rv - 0.03, w * 0.3), (rv - 0.022, w * 0.62), (rv - 0.006, w * 0.72), (rv, w * 0.8), (rv + 0.004, w * 0.86), (rv - 0.004, w * 0.86), (rv - 0.012, w * 0.78)], mat_velg, n, sumbu=X)
-    g.bubut([(rv - 0.012, w * 0.78), (rv - 0.03, w * 0.55), (rv - 0.04, w * 0.2)], mat_velg, n, sumbu=X)
+    if t == DETAIL:
+        g.bubut([(rv - 0.002, -w * 0.8), (rv - 0.02, -w * 0.7), (rv - 0.03, w * 0.3), (rv - 0.022, w * 0.56)], "KT_Velg_Gelap", n, sumbu=X)
+        g.bubut([(rv - 0.022, w * 0.56), (rv - 0.006, w * 0.72), (rv, w * 0.8), (rv + 0.004, w * 0.86), (rv - 0.004, w * 0.86), (rv - 0.012, w * 0.78), (rv - 0.03, w * 0.55), (rv - 0.04, w * 0.2)], mat_velg, n, sumbu=X)
+        # pentil ban
+        g.silinder((w * 0.62, 0.0, rv - 0.004), (w * 0.66, 0.0, rv - 0.022), 0.0042, "KT_Karet", 8)
+        g.silinder((w * 0.66, 0.0, rv - 0.022), (w * 0.675, 0.0, rv - 0.028), 0.0052, "KT_Krom", 8)
+    else:
+        g.bubut([(rv - 0.002, -w * 0.8), (rv - 0.02, -w * 0.7), (rv - 0.03, w * 0.3), (rv - 0.022, w * 0.62), (rv - 0.006, w * 0.72), (rv, w * 0.8), (rv + 0.004, w * 0.86), (rv - 0.004, w * 0.86), (rv - 0.012, w * 0.78)], mat_velg, n, sumbu=X)
+        g.bubut([(rv - 0.012, w * 0.78), (rv - 0.03, w * 0.55), (rv - 0.04, w * 0.2)], mat_velg, n, sumbu=X)
     rh = rv * 0.26
     if gaya == "kaleng":  # pelek besi berlubang
         g.bubut([(rv - 0.03, w * 0.35), (rv * 0.8, w * 0.6), (rv * 0.62, w * 0.42), (rv * 0.45, w * 0.36), (rv * 0.3, w * 0.5), (0, w * 0.5)], mat_velg, n, sumbu=X)
@@ -203,16 +226,23 @@ def roda_mobil(t, r, lebar, r_velg, jari=5, gaya="ganda", mat_velg="KT_Velg", si
             sp.gabung(jari2(0, 0, 0.034, 0.026))
         g.ulang(sp, np.zeros((jari, 3)), [putar(-a * 360 / jari) for a in range(jari)])
         if t == DETAIL:
-            baut = Geo().silinder((w * 0.5, 0, rh * 0.62), (w * 0.66, 0, rh * 0.62), 0.0085, "KT_Baja", 6)
+            baut = Geo().silinder((w * 0.5, 0, rh * 0.62), (w * 0.66, 0, rh * 0.62), 0.009, "KT_Krom", 6)
             g.ulang(baut, np.zeros((5, 3)), [putar(a * 72) for a in range(5)])
-            g.silinder((w * 0.55, 0, 0), (w * 0.7, 0, 0), rh * 0.36, "KT_Plastik", 20, tumpul=0.003)
-    # rem cakram (berputar) dan kaliper (diam)
-    g.bubut([(0, w * 0.0), (rv * 0.66, w * 0.0), (rv * 0.66, w * 0.12), (0, w * 0.12)], "KT_Baja", pilih(t, 10, 20, 40), sumbu=X)
+            g.silinder((w * 0.55, 0, 0), (w * 0.70, 0, 0), rh * 0.36, "KT_Piano", 24, tumpul=0.003)
+            g.bubut([(rh * 0.38, w * 0.69), (rh * 0.38, w * 0.712), (rh * 0.30, w * 0.712), (rh * 0.30, w * 0.69)], "KT_Krom", 24, sumbu=X)
+    # rem cakram (berputar) dan kaliper berdetail (diam)
     if t == DETAIL:
-        a = np.radians(np.linspace(-32, 32, 9))
-        P = [[(x, q * math.sin(b), q * math.cos(b)) for q, x in ((rv * 0.46, w * 0.22), (rv * 0.72, w * 0.22), (rv * 0.74, w * 0.06), (rv * 0.72, -w * 0.12), (rv * 0.46, -w * 0.12))] for b in a]
-        rem.kisi(np.array(P), "KT_Besi_Hitam", balik=False)
-        rem.tambah(np.array(P[0]), [(0, 1, 2, 3, 4)], "KT_Besi_Hitam").tambah(np.array(P[-1]), [(4, 3, 2, 1, 0)], "KT_Besi_Hitam")
+        g.bubut([(0, w * 0.0), (rv * 0.70, w * 0.0), (rv * 0.70, w * 0.08), (rv * 0.36, w * 0.08), (rv * 0.36, w * 0.12), (0, w * 0.12)], "KT_Cakram", 36, sumbu=X, uv="sisi")
+        a = np.radians(np.linspace(-34, 34, 9))
+        P = [[(x, q * math.sin(b), q * math.cos(b)) for q, x in ((rv * 0.46, w * 0.24), (rv * 0.73, w * 0.24), (rv * 0.76, w * 0.06), (rv * 0.73, -w * 0.12), (rv * 0.46, -w * 0.12))] for b in a]
+        rem.kisi(np.array(P), "KT_Kaliper", balik=False)
+        rem.tambah(np.array(P[0]), [(0, 1, 2, 3, 4)], "KT_Kaliper").tambah(np.array(P[-1]), [(4, 3, 2, 1, 0)], "KT_Kaliper")
+        for s_deg in (-16, 16):
+            sb = math.radians(s_deg)
+            rem.silinder((w * 0.22, rv * 0.60 * math.sin(sb), rv * 0.60 * math.cos(sb)), (w * 0.285, rv * 0.60 * math.sin(sb), rv * 0.60 * math.cos(sb)), rv * 0.075, "KT_Kaliper", 10, tumpul=0.004)
+        rem.kotak((w * 0.08, 0.0, rv * 0.56), (w * 0.18, rv * 0.34, rv * 0.12), "KT_Besi_Hitam", 0.004)
+    else:
+        g.bubut([(0, w * 0.0), (rv * 0.66, w * 0.0), (rv * 0.66, w * 0.12), (0, w * 0.12)], "KT_Baja", pilih(t, 10, 20, 40), sumbu=X)
     if sisi < 0:
         for q in (g, rem):
             if q.V:
@@ -220,6 +250,11 @@ def roda_mobil(t, r, lebar, r_velg, jari=5, gaya="ganda", mat_velg="KT_Velg", si
                 V = q.V[0].copy()
                 q.V[0] = V * [-1, 1, 1]
                 q.balik()
+                if q is g and len(q.M[0]):
+                    f_idx = np.repeat(np.arange(len(q.T[0])), q.T[0])
+                    m_sisi = q.M[0][f_idx] == "KT_Ban_Sisi"
+                    if m_sisi.any():
+                        q.U[0][m_sisi, 0] = 1.0 - q.U[0][m_sisi, 0]
     return g, rem
 
 
@@ -232,19 +267,18 @@ def roda_truk(t, r, lebar, r_velg, ganda=False, sisi=1, mat="KT_Velg", celah=0.0
         h = r - r_velg
         if t == SEDERHANA:
             pr = [(r_velg, c - w), (r * 0.97, c - w), (r, c - w * 0.7), (r, c + w * 0.7), (r * 0.97, c + w), (r_velg, c + w)]
+            g.bubut(pr, "KT_Ban", n, sumbu=X)
+        elif t == DETAIL:
+            si = [(r_velg - 0.005, c - w * 0.8), (r_velg + 0.008, c - w * 0.92), (r_velg + h * 0.4, c - w * 1.02), (r_velg + h * 0.7, c - w), (r - 0.02, c - w * 0.94)]
+            tr = [(r - 0.02, c - w * 0.94), (r, c - w * 0.78), (r, c - w * 0.28), (r, c), (r, c + w * 0.28), (r, c + w * 0.78), (r - 0.02, c + w * 0.94)]
+            so = [(r - 0.02, c + w * 0.94), (r_velg + h * 0.7, c + w), (r_velg + h * 0.4, c + w * 1.02), (r_velg + 0.008, c + w * 0.92), (r_velg - 0.005, c + w * 0.8)]
+            g.bubut(si, "KT_Ban_Sisi", n, sumbu=X, uv="sisi")
+            g.bubut(tr, "KT_Ban_Tapak", n, sumbu=X, uv="putar", ulang_u=8.0)
+            g.bubut(so, "KT_Ban_Sisi", n, sumbu=X, uv="sisi")
         else:
-            alur = [] if t == SEMI else [-0.42, 0, 0.42]
-            tap = [(r - 0.02, c - w * 0.94), (r, c - w * 0.78)]
-            for a in alur:
-                tap += [(r, c + w * (a - 0.06)), (r - 0.012, c + w * (a - 0.035)), (r - 0.012, c + w * (a + 0.035)), (r, c + w * (a + 0.06))]
-            tap += [(r, c + w * 0.78), (r - 0.02, c + w * 0.94)]
+            tap = [(r - 0.02, c - w * 0.94), (r, c - w * 0.78), (r, c + w * 0.78), (r - 0.02, c + w * 0.94)]
             pr = [(r_velg - 0.005, c - w * 0.8), (r_velg + 0.008, c - w * 0.92), (r_velg + h * 0.4, c - w * 1.02), (r_velg + h * 0.7, c - w)] + tap + [(r_velg + h * 0.7, c + w), (r_velg + h * 0.4, c + w * 1.02), (r_velg + 0.008, c + w * 0.92), (r_velg - 0.005, c + w * 0.8)]
-        g.bubut(pr, "KT_Ban", n, sumbu=X)
-        if t == DETAIL:
-            b = Geo()
-            for sx in (-1, 1):
-                b.kotak((c + sx * w * 0.86, 0, r - 0.0125), (w * 0.2, 0.012, 0.02), "KT_Karet")
-            g.ulang(b, np.zeros((32, 3)), [putar(a * 360 / 32) for a in range(32)])
+            g.bubut(pr, "KT_Ban", n, sumbu=X)
         g.bubut([(r_velg - 0.003, c - w * 0.82), (r_velg - 0.03, c - w * 0.7), (r_velg - 0.035, c + w * 0.55), (r_velg - 0.012, c + w * 0.78), (r_velg + 0.004, c + w * 0.92), (r_velg - 0.006, c + w * 0.92), (r_velg - 0.02, c + w * 0.76)], mat, n, sumbu=X)
     c, d = pusat[-1], w
     rv = r_velg
@@ -261,9 +295,19 @@ def roda_truk(t, r, lebar, r_velg, ganda=False, sisi=1, mat="KT_Velg", celah=0.0
         lb = Geo().silinder((xm + 0.004, 0, rv * xb), (xm + 0.035 if not ganda else xm + 0.03, 0, rv * xb), rv * 0.075, "KT_Karet", 8 if t == SEMI else 12)
         g.ulang(lb, np.zeros((k, 3)), [putar(a * 36) for a in range(k)])
         if t == DETAIL:
-            mu = Geo().silinder((c + d * (0.76 if not ganda else -0.62), 0, rv * 0.42 if not ganda else rv * 0.55), (c + d * (0.76 if not ganda else -0.62) + 0.03, 0, rv * 0.42 if not ganda else rv * 0.55), rv * 0.045, "KT_Baja", 6)
+            xh = c + d * (0.76 if not ganda else -0.62)
+            mu = Geo().silinder((xh, 0, rv * 0.42 if not ganda else rv * 0.55), (xh + 0.03, 0, rv * 0.42 if not ganda else rv * 0.55), rv * 0.048, "KT_Krom", 6)
             g.ulang(mu, np.zeros((k, 3)), [putar(a * 36 + 18) for a in range(k)])
-    return (g if sisi > 0 else g.pantul()), Geo()
+            if not ganda:
+                g.bubut([(rv * 0.30, c + d * 1.12), (rv * 0.30, c + d * 1.16), (rv * 0.24, c + d * 1.16), (rv * 0.24, c + d * 1.12)], "KT_Krom", 24, sumbu=X)
+    if sisi < 0:
+        g = g.pantul()
+        if g.V and len(g.M[0]):
+            f_idx = np.repeat(np.arange(len(g.T[0])), g.T[0])
+            m_sisi = g.M[0][f_idx] == "KT_Ban_Sisi"
+            if m_sisi.any():
+                g.U[0][m_sisi, 0] = 1.0 - g.U[0][m_sisi, 0]
+    return g, Geo()
 
 
 def pasang_roda_truk(induk, t, poros, r, lebar, r_velg, setir=("F",), mat="KT_Velg"):
@@ -311,11 +355,52 @@ def pasang_roda(induk, t, poros, jejak, r, lebar, r_velg, setir=True, kaliper=Tr
 
 
 # ------------------------------------------------------------------ bagian kecil
+def lencana(g, o, arah, z, gaya="oval", skala=1.0, naik=0.008):
+    """Lencana krom geometris orisinal (bukan logo merek) menempel rata di garis tengah kulit utuh."""
+    C0 = o.P[0] if arah > 0 else o.P[-1]
+    i0, i1 = int(np.argmin(C0[:, 2])), int(np.argmax(C0[:, 2])) + 1
+    prof = C0[i0:i1] if i0 < i1 else C0[i1 - 1:i0 + 1][::-1]
+    y0 = float(np.interp(z, prof[:, 2], prof[:, 1]))
+    y_out = y0 + arah * naik
+    ang = np.linspace(0, TAU, 24, endpoint=False)
+    q = Geo()
+    if gaya == "perisai":
+        hw, hh = 0.036 * skala, 0.040 * skala
+        out_p = np.array([(-hw * 0.65, hh), (hw * 0.65, hh), (hw, hh * 0.15), (0.0, -hh), (-hw, hh * 0.15)])
+        in_p = out_p * 0.78
+        q.lempeng(out_p, 0.0, 0.006, "KT_Krom", "xz", lubang=[in_p[::-1]])
+        q.lempeng(in_p, 0.0, 0.0035, "KT_Piano", "xz")
+        q.kotak((0, 0.005, 0.0), (0.009 * skala, 0.005, hh * 1.4), "KT_Krom")
+    elif gaya == "kotak":
+        hw, hh = 0.056 * skala, 0.030 * skala
+        out_p = bulat(kotak2(hw * 2, hh * 2), hh * 0.45, 3)
+        in_p = out_p * 0.80
+        q.lempeng(out_p, 0.0, 0.006, "KT_Krom", "xz", lubang=[in_p[::-1]])
+        q.lempeng(in_p, 0.0, 0.0035, "KT_Piano", "xz")
+        for dx in (-0.016 * skala, 0.016 * skala):
+            q.kotak((dx, 0.005, 0.0), (0.010 * skala, 0.005, hh * 1.15), "KT_Krom", R=(0, 18, 0))
+    else:
+        rx, rz = 0.048 * skala, 0.030 * skala
+        out_p = np.c_[np.cos(ang) * rx, np.sin(ang) * rz]
+        in_p = np.c_[np.cos(ang) * rx * 0.78, np.sin(ang) * rz * 0.76]
+        q.lempeng(out_p, 0.0, 0.006, "KT_Krom", "xz", lubang=[in_p[::-1]])
+        q.lempeng(in_p, 0.0, 0.0035, "KT_Piano", "xz")
+        q.kotak((0, 0.005, 0.0), (rx * 1.65, 0.005, rz * 0.24), "KT_Krom")
+        q.kotak((0, 0.005, 0.0), (rx * 0.26, 0.005, rz * 1.10), "KT_Krom")
+    if arah < 0:
+        q.ubah(putar(0, 0, 180))
+    g.gabung(q, geser=(0.0, y_out, z))
+
+
 def pelat(g, c, arah, t, warna="hitam", teks="L 1234 KT", lebar=0.43, tinggi=0.135):
     """Pelat nomor. arah +1 = menghadap depan (+Y), -1 = belakang."""
     dasar, huruf = {"putih": ("KT_Plat", "KT_Tinta"), "hitam": ("KT_Plat_Hitam", "KT_Plat"), "kuning": ("KT_Plat_Kuning", "KT_Tinta")}[warna]
+    if t == DETAIL:
+        g.kotak((c[0], c[1] - arah * 0.002, c[2]), (lebar + 0.022, 0.010, tinggi + 0.020), "KT_Plastik", 0.006)
     g.kotak(c, (lebar, 0.008, tinggi), dasar, 0.003 if t else 0)
     if t == DETAIL:
+        for sx in (-1, 1):
+            g.silinder((c[0] + sx * lebar * 0.34, c[1] + arah * 0.003, c[2] + tinggi * 0.26), (c[0] + sx * lebar * 0.34, c[1] + arah * 0.0065, c[2] + tinggi * 0.26), 0.0045, "KT_Krom", 8)
         q = Geo().tulisan(teks, (0, 0, 0), tinggi * 0.44, huruf, 0.0015, "-xz" if arah > 0 else "xz", 0.012, lebar * 0.86)
         g.gabung(q, geser=(c[0], c[1] + arah * 0.004, c[2] + tinggi * 0.06))
         q = Geo().tulisan("09 29", (0, 0, 0), tinggi * 0.15, huruf, 0.0015, "-xz" if arah > 0 else "xz", 0.012)
@@ -331,8 +416,14 @@ def jok(g, c, lebar=0.5, t=DETAIL, mat="KT_Jok", sandar=14, tinggi=0.6):
     r = 0.045 if t == DETAIL else 0.03
     sg = 2 if t == DETAIL else 1
     g.kotak((x, y, z + 0.2), (lebar, 0.5, 0.15), mat, r, sg, (4, 0, 0))
+    if t == DETAIL:
+        g.kotak((x, y + 0.01, z + 0.268), (lebar * 0.56, 0.38, 0.025), "KT_Jok_Tengah", 0.01, 1, (4, 0, 0))
     R = putar(sandar, 0, 0)
     q = Geo().kotak((0, 0, tinggi / 2), (lebar * 0.96, 0.13, tinggi), mat, r, sg)
+    if t == DETAIL:
+        q.kotak((0, 0.056, tinggi * 0.48), (lebar * 0.52, 0.026, tinggi * 0.72), "KT_Jok_Tengah", 0.01, 1)
+        for sx in (-1, 1):
+            q.silinder((sx * 0.075, 0.0, tinggi - 0.02), (sx * 0.075, 0.0, tinggi + 0.05), 0.007, "KT_Krom", 8)
     q.kotak((0, 0.0, tinggi + 0.1), (lebar * 0.52, 0.09, 0.17), mat, 0.035, sg)
     g.gabung(q, R, (x, y - 0.24, z + 0.24))
     g.kotak((x, y, z + 0.07), (lebar * 0.8, 0.42, 0.12), "KT_Interior")
@@ -344,7 +435,11 @@ def setir(g, c, r=0.185, miring=24, t=DETAIL):
     q = Geo().pipa(np.c_[np.cos(a) * r, np.zeros(n), np.sin(a) * r], 0.014, "KT_Interior", 6 if t < DETAIL else 10, tutup=True, atas=(0, 1, 0))
     q.kotak((0, 0.02, 0), (0.11, 0.05, 0.1), "KT_Interior", 0.02)
     for s in ((-r, 0), (r, 0), (0, -r)):
-        q.batang((0, 0.012, 0), (s[0], 0, s[1]), 0.03, 0.012, "KT_Interior", atas=(0, 1, 0))
+        q.batang((0, 0.012, 0), (s[0], 0, s[1]), 0.03, 0.012, "KT_Baja" if t == DETAIL and s[1] < 0 else "KT_Interior", atas=(0, 1, 0))
+    if t == DETAIL:
+        q.bubut([(0.028, -0.008), (0.028, -0.002), (0.022, -0.002), (0.022, -0.008)], "KT_Krom", 18, (0, -0.002, 0), (0, 1, 0))
+        for sx in (-1, 1):
+            q.silinder((sx * 0.04, 0.07, 0.01), (sx * 0.145, 0.07, 0.02), 0.008, "KT_Plastik", 6)
     q.silinder((0, 0.02, 0), (0, 0.4, 0), 0.02, "KT_Interior", 8)
     g.gabung(q, putar(-miring, 0, 0), c)
 
@@ -375,6 +470,8 @@ def spion(g, c, t, mat="KT_Cat", s=(0.2, 0.09, 0.135)):
     p = bulat(kotak2(s[0] * 0.84, s[2] * 0.8), 0.035, 4)
     k = Geo().lempeng(p, -s[1] * 0.28 - 0.002, -s[1] * 0.28 - 0.004, "KT_Krom", "xz")
     g.gabung(k, putar(0, 0, -8), c)
+    if t == DETAIL:
+        g.kotak((x + s[0] * 0.04, y + s[1] * 0.36, z - s[2] * 0.04), (s[0] * 0.56, 0.014, 0.012), "KT_Lampu_Sein", 0.004, R=(0, 0, -8))
     g.batang((x - s[0] * 0.3, y + 0.01, z - s[2] * 0.3), (x - s[0] * 0.75 - (0.16 if s[2] > 0.3 else 0), y + 0.015, z - s[2] * 0.62), 0.05, 0.035, "KT_Plastik", 0.008)
 
 
@@ -387,15 +484,24 @@ def gagang(g, c, t, mat="KT_Cat", panjang=0.2, arah=(0, 1, 0)):
     P = kurva([(x - 0.006, y - panjang / 2, z), (x + 0.024, y - panjang * 0.4, z), (x + 0.032, y, z + 0.002), (x + 0.024, y + panjang * 0.4, z), (x - 0.006, y + panjang / 2, z)], 4)
     lk = [(math.cos(a) * 0.009, math.sin(a) * 0.017) for a in np.linspace(0, TAU, 10, endpoint=False)]
     g.sapu(lk, P, mat, tegak=True)
+    if t == DETAIL and mat == "KT_Cat":
+        g.kotak((x + 0.034, y, z + 0.006), (0.004, panjang * 0.68, 0.007), "KT_Krom", 0.002)
     # cekungan jari di belakang gagang
     c = Geo().bola((0, 0, 0), (0.004, panjang * 0.36, 0.036), "KT_Cat_Dalam", 18, 6)
     g.gabung(c, geser=(x + 0.0005, y, z))
 
 
 def penghapus(g, titik, t, r=0.006):
-    """Lengan penghapus kaca: daftar titik di atas kaca (sudah digeser keluar)."""
+    """Lengan penghapus kaca aero: pangkal engsel, lengan pipih, bilah karet tipis."""
     p = np.asarray(titik, float)
-    g.pipa(p, r, "KT_Plastik", 6)
+    if t == DETAIL and len(p) >= 2:
+        g.silinder(p[0] - [0, 0.008, 0.006], p[0] + [0, 0.006, 0.006], 0.014, "KT_Plastik", 10)
+        g.pipa(p, r * 0.85, "KT_Plastik", 6)
+        m = (p[0] + p[-1]) * 0.5
+        a_b, b_b = p[0] * 0.25 + m * 0.75, p[-1]
+        g.batang(a_b - [0, 0.004, 0.002], b_b - [0, 0.004, 0.002], 0.010, 0.018, "KT_Karet", 0.002, atas=(0, 1, 0))
+    else:
+        g.pipa(p, r, "KT_Plastik", 6)
 
 
 def spoiler(g, o, y, z, w, panjang=0.15, tebal=0.032, turun=0.03, t=DETAIL, mat="KT_Cat"):

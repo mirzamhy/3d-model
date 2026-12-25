@@ -26,45 +26,6 @@
   ]
  },
  {
-  "file": "04.jpg",
-  "title": "File:Merak jakarta toll west2.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Merak_jakarta_toll_west2.jpg",
-  "artist": "SunDawn",
-  "license": "CC BY-SA 4.0",
-  "description": "Jakarta-Merak Toll Road, heading towards Merak. The photo is taken in Jakarta.",
-  "query": "billboard Jakarta",
-  "asli": [
-   4032,
-   3024
-  ]
- },
- {
-  "file": "07.jpg",
-  "title": "File:Merak jakarta toll east.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Merak_jakarta_toll_east.jpg",
-  "artist": "SunDawn",
-  "license": "CC BY-SA 4.0",
-  "description": "Jakarta-Merak Toll Road, heading east",
-  "query": "billboard Jakarta",
-  "asli": [
-   4032,
-   3024
-  ]
- },
- {
-  "file": "09.jpg",
-  "title": "File:COVID-19 billboard, Praça de Londres, Lisbon, Portugal julesvernex2.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:COVID-19_billboard,_Pra%C3%A7a_de_Londres,_Lisbon,_Portugal_julesvernex2.jpg",
-  "artist": "Jules Verne Times Two",
-  "license": "CC BY-SA 4.0",
-  "description": "COVID-19 billboard, Praça de Londres, Lisbon, Portugal. The billboard reads \"Farto do vírus? Cuidado, ele ainda não se fartou de si\" (\"Fed up with the virus? Ca",
-  "query": "billboard Indonesia",
-  "asli": [
-   5576,
-   4000
-  ]
- },
- {
   "file": "13.jpg",
   "title": "File:Collectie NMvWereldculturen, TM-20019400, Dia- Schildering ter gelegenheid van het 40-jarig jubileum van de viering van Onafhankelijkheidsdag, Henk van Rinsum, 08-1985.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Collectie_NMvWereldculturen,_TM-20019400,_Dia-_Schildering_ter_gelegenheid_van_het_40-jarig_jubileum_van_de_viering_van_Onafhankelijkheidsdag,_Henk_van_Rinsum,_08-1985.jpg",
@@ -75,6 +36,97 @@
   "asli": [
    1500,
    969
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:0HINDS5-R1-E020.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:0HINDS5-R1-E020.jpg",
+  "artist": "Harold E. Hinds, Jr.",
+  "license": "CC BY-SA 3.0",
+  "description": "1984 Car dealership billboard in central Managua that mentions gas rationing as part of its sales pitch.",
+  "query": "k:Billboards",
+  "asli": [
+   1818,
+   1228
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:0HINDS5-R1-E021.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:0HINDS5-R1-E021.jpg",
+  "artist": "Harold E. Hinds, Jr.",
+  "license": "CC BY-SA 3.0",
+  "description": "Billboard in central Managua",
+  "query": "k:Billboards",
+  "asli": [
+   1818,
+   1228
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Bali Traffic Light (49510480496).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bali_Traffic_Light_(49510480496).jpg",
+  "artist": "Anindra Pratama",
+  "license": "CC BY 2.0",
+  "description": "Bali Traffic Light",
+  "query": "k:Billboards in Indonesia",
+  "asli": [
+   4608,
+   3456
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:1915402-Sewrrekunda billboard-The Gambia.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:1915402-Sewrrekunda_billboard-The_Gambia.jpg",
+  "artist": "uploader Atamari has eMail-contact with the photograph „ sachara “",
+  "license": "CC BY-SA 3.0",
+  "description": "Billboard for the president",
+  "query": "k:Billboards",
+  "asli": [
+   560,
+   393
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:Cisarua to Taman Safari.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:Cisarua_to_Taman_Safari.JPG",
+  "artist": "Midori",
+  "license": "CC BY 3.0",
+  "description": "Cisarua, West Java, Indonesia. Road to Taman Safari.",
+  "query": "k:Billboards in Indonesia",
+  "asli": [
+   3616,
+   2048
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:2013 01 15 Somali Artists Shoot II a (8405113574).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:2013_01_15_Somali_Artists_Shoot_II_a_(8405113574).jpg",
+  "artist": "AMISOM Public Information",
+  "license": "CC0",
+  "description": "A billboard mural saying “Before the law, all people are equal” is fixed into place by a cooperative of artists along the approach road to Mogadishu Internation",
+  "query": "k:Billboards",
+  "asli": [
+   3768,
+   2558
+  ]
+ },
+ {
+  "file": "24.jpg",
+  "title": "File:Government banner attempt at supporting the people.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Government_banner_attempt_at_supporting_the_people.jpg",
+  "artist": "Rumput Liar Channel",
+  "license": "CC BY 3.0",
+  "description": "Government personel added a banner of support stating that the \"Army and Police for the People\". Below are sarcastic congratulatory banners.",
+  "query": "k:Billboards in Indonesia",
+  "asli": [
+   1920,
+   1080
   ]
  }
 ]

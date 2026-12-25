@@ -52,45 +52,6 @@
   ]
  },
  {
-  "file": "05.jpg",
-  "title": "File:Waalhaven - Uniport - Port of Rotterdam - east quay - port crane 6.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Waalhaven_-_Uniport_-_Port_of_Rotterdam_-_east_quay_-_port_crane_6.jpg",
-  "artist": "AgainErick",
-  "license": "CC BY-SA 4.0",
-  "description": "Waalhaven - Uniport - Port of Rotterdam - east quay - port crane 6",
-  "query": "container crane quay",
-  "asli": [
-   5184,
-   3888
-  ]
- },
- {
-  "file": "06.jpg",
-  "title": "File:Eriksberg shipyard crane.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Eriksberg_shipyard_crane.jpg",
-  "artist": "W.carter",
-  "license": "CC0",
-  "description": "The crane at the former Eriksberg Ship Yard on the North shore of Göta Älv, Gothenburg, Sweden, as seen from the upper deck of Stena Danica .",
-  "query": "ship-to-shore crane",
-  "asli": [
-   4378,
-   3283
-  ]
- },
- {
-  "file": "07.jpg",
-  "title": "File:Waalhaven - Uniport - Port of Rotterdam - east quay - port crane 6 - closer.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Waalhaven_-_Uniport_-_Port_of_Rotterdam_-_east_quay_-_port_crane_6_-_closer.jpg",
-  "artist": "AgainErick",
-  "license": "CC BY-SA 4.0",
-  "description": "Waalhaven - Uniport - Port of Rotterdam - east quay - port crane 6 - closer",
-  "query": "container crane quay",
-  "asli": [
-   4294,
-   3221
-  ]
- },
- {
   "file": "09.jpg",
   "title": "File:Waalhaven basin 6 - Port of Rotterdam - north quay - port crane 61.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Waalhaven_basin_6_-_Port_of_Rotterdam_-_north_quay_-_port_crane_61.jpg",
@@ -114,6 +75,71 @@
   "asli": [
    2767,
    3689
+  ]
+ },
+ {
+  "file": "12.jpg",
+  "title": "File:Bangkok Harbour cranes.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bangkok_Harbour_cranes.jpg",
+  "artist": "Ahoerstemeier",
+  "license": "CC BY-SA 3.0",
+  "description": "Harbour cranes of the Khlong Toei harbour, Bangkok, Thailand. Photo taken by User:Ahoerstemeier on July 6 2003.",
+  "query": "k:Container cranes",
+  "asli": [
+   1690,
+   808
+  ]
+ },
+ {
+  "file": "13.jpg",
+  "title": "File:1e Eemhaven, Rotterdam-8263.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:1e_Eemhaven,_Rotterdam-8263.jpg",
+  "artist": "Raimond Spekking",
+  "license": "CC BY-SA 4.0",
+  "description": "1e Eemhaven, Rotterdam",
+  "query": "k:Container cranes in Rotterdam",
+  "asli": [
+   5184,
+   2916
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:2e Maasvlakte (16076976310).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:2e_Maasvlakte_(16076976310).jpg",
+  "artist": "FaceMePLS from The Hague, The Netherlands",
+  "license": "CC BY 2.0",
+  "description": "2e Maasvlakte",
+  "query": "k:Container cranes in Rotterdam",
+  "asli": [
+   4190,
+   2783
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:Container crane at the Oakland Seaport.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Container_crane_at_the_Oakland_Seaport.jpg",
+  "artist": "Cullen328",
+  "license": "CC BY-SA 4.0",
+  "description": "Container crane at the Oakland Seaport in Oakland, California. Photo by Jim Heaphy.",
+  "query": "k:Container cranes",
+  "asli": [
+   3438,
+   2414
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:2e Maasvlakte (16264346355).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:2e_Maasvlakte_(16264346355).jpg",
+  "artist": "FaceMePLS from The Hague, The Netherlands",
+  "license": "CC BY 2.0",
+  "description": "2e Maasvlakte",
+  "query": "k:Container cranes in Rotterdam",
+  "asli": [
+   4242,
+   2818
   ]
  }
 ]

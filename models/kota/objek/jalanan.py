@@ -96,7 +96,7 @@ def persimpangan(t):
         d = putar(0, 0, 90 * q)[:2, :2]
         zebra(g, d @ (0, w + R + 2.0), d @ (1, 0), 2 * w - 0.5, 3.0)
         y0 = w + R + 4.6
-        a, b = d @ (-w + 0.3, y0), d @ (-0.1, y0)  # garis henti di lajur kiri menuju simpang
+        a, b = d @ (0.1, y0), d @ (w - 0.3, y0)  # lajur kiri bagi yang menuju simpang (lalu lintas kiri, Indonesia)
         c = d @ (0, 1)
         k = [a, b, b + c * 0.3, a + c * 0.3]
         z_ = np.cross(np.r_[k[1] - k[0], 0], np.r_[k[2] - k[1], 0])[2]
@@ -105,7 +105,7 @@ def persimpangan(t):
         garis(g, S, 0, 0.12, "JL_Marka", None)
         for x in (-w + 0.25, w - 0.25):
             garis(g, [d @ (x, w + R + 0.2), d @ (x, E)], 0, 0.12, "JL_Marka", None)
-        panah(g, d @ (-w / 2, y0 + 2.9), d @ (0, -1), ("lurus", "kanan", "lurus", "kiri")[q])
+        panah(g, d @ (w / 2, y0 + 2.9), d @ (0, -1), ("lurus", "kanan", "lurus", "kiri")[q])
     if t:  # kotak kuning dilarang berhenti
         for i in np.arange(-w, w + 0.01, 1.6):
             for s in (-1, 1):
@@ -536,10 +536,10 @@ def rel_perlintasan(t):
     for s in (-1, 1):  # garis henti dan huruf KA
         y = s * 7.2
         z = np.interp(abs(y), (5, 8), (0.32, 0.10)) + 0.045
-        x0, x1 = (-w + 0.3, -0.1) if s > 0 else (0.1, w - 0.3)
+        x0, x1 = (0.1, w - 0.3) if s > 0 else (-w + 0.3, -0.1)  # sisi kiri bagi yang mendekat
         g.bidang((x0, y - 0.2, z + 0.03), (x1, y - 0.2, z + 0.03 - 0.0), (x1, y + 0.2, z + 0.0), (x0, y + 0.2, z + 0.0), "JL_Marka", None)
         if t:
-            g.tulisan("KA", (-w / 2 if s > 0 else w / 2, s * 12.6, 0.040), 1.3, "JL_Marka", 0.003, "xy", R=None) if s < 0 else g.gabung(Geo().tulisan("KA", (0, 0, 0), 1.3, "JL_Marka", 0.003, "xy"), putar(0, 0, 180), (-w / 2, 12.6, 0.040))
+            g.tulisan("KA", (w / 2 if s > 0 else -w / 2, s * 12.6, 0.040), 1.3, "JL_Marka", 0.003, "xy", R=None) if s < 0 else g.gabung(Geo().tulisan("KA", (0, 0, 0), 1.3, "JL_Marka", 0.003, "xy"), putar(0, 0, 180), (w / 2, 12.6, 0.040))
     # balas menerus dan rel
     g.lempeng(A([-4.0, 0.0], [4.0, 0.0], [3.4, 0.24], [-3.4, 0.24]), -X, X, "UM_Balas", "yz")
     for y in ys:
@@ -576,3 +576,128 @@ def rel_perlintasan(t):
     objek("Perlintasan", g, akar)
     palang_rel(akar, t, "Selatan", (-w - 0.75, -5.0, TD + 0.24), 2 * w + 0.6, 1)
     palang_rel(akar, t, "Utara", (w + 0.75, 5.0, TD + 0.24), 2 * w + 0.6, -1)
+
+# ------------------------------------------------------------------ modul sambung untuk miniatur (jalan 2 lajur 8 m, trotoar 3 m)
+def tutup_ujung(g, a, b):
+    """Muka tegak penutup tepi trotoar di batas modul, dari a ke b berlawanan jarum jam."""
+    g.tambah([(*a, TD), (*b, TD), (*b, TD + KEREB + 0.01), (*a, TD + KEREB + 0.01)], [(0, 1, 2, 3)], "BG_Beton_Gelap")
+
+
+def jalan_lurus(t):
+    akar = simpul("Jalan_Lurus", jenis="jalan", lebar_jalan=8.0, panjang=20.0, muka_aspal=TD)
+    g, L, w = Geo(), 10.0, 4.0
+    P = [(0, -L), (0, L)]
+    pita(g, P, -w, w, "JL_Aspal")
+    for y in (-7.5, -2.5, 2.5, 7.5):
+        garis(g, [(0, y - 1.5), (0, y + 1.5)], 0, 0.12)
+    for s in (-1, 1):
+        garis(g, P, s * (w - 0.25), 0.12)
+        tepi_trotoar(g, t, rapat([(s * w, -L), (s * w, L)], 0.6 if t else 99), s, 3.0, belang=True)
+        if t:
+            tutup_got(g, t, (s * (w - 0.5), 0, 0.012), 0.5)
+    naikkan(g)
+    dasar_modul(g, -w - 3, -L, w + 3, L, TD)
+    for a, b in (((w, -L), (w + 3, -L)), ((w + 3, -L), (w + 3, L)), ((w + 3, L), (w, L)), ((-w, L), (-w - 3, L)), ((-w - 3, L), (-w - 3, -L)), ((-w - 3, -L), (-w, -L))):
+        tutup_ujung(g, a, b)
+    objek("Jalan", g, akar)
+
+
+def pertigaan(t):
+    """Simpang tiga: lengan barat, timur, dan selatan."""
+    akar = simpul("Pertigaan", jenis="jalan", radius_sudut=6.0, lebar_jalan=8.0, muka_aspal=TD)
+    g, E, w, R, tr = Geo(), 20.0, 4.0, 6.0, 3.0
+    isi_poli(g, persegi(-E, -E, E, E), 0.0, "JL_Aspal")
+    n = pilih(t, 4, 8, 14)
+    for q in (2, 3):
+        M = putar(0, 0, 90 * q)[:2, :2]
+        P = np.vstack([[(E, w)], busur_titik((w + R, w + R), R, 270, 180, n), [(w, E)]])
+        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        ld = [(E - w - R - 2.0, 1.8), (s[-1] - (E - w - R - 2.0), 1.8)]
+        p, r, _ = tepi_trotoar(g, t, rapat(P @ M.T, 0.6 if t else 99), 1, tr, True, landai=ld)
+        isi_poli(g, np.vstack([p[:, :2] + r * tr, [M @ (E, E)]]), KEREB + 0.01, "BG_Paving" if q == 2 else "BG_Rumput")
+    tepi_trotoar(g, t, rapat([(E, w), (-E, w)], 0.6 if t else 99), 1, tr, True, landai=[(E - w - R - 2.0, 1.8), (E + w + R + 2.0, 1.8)])
+    isi_poli(g, persegi(-E, w + tr, E, E), KEREB + 0.01, "BG_Rumput")
+    for q in (1, 2, 3):
+        d = putar(0, 0, 90 * q)[:2, :2]
+        zebra(g, d @ (0, w + R + 2.0), d @ (1, 0), 2 * w - 0.5, 3.0)
+        y0 = w + R + 4.6
+        a, b, c = d @ (0.1, y0), d @ (w - 0.3, y0), d @ (0, 0.3)
+        g.tambah([(*x, 0.013) for x in (a, b, b + c, a + c)], [(0, 1, 2, 3)], "JL_Marka")
+        garis(g, [d @ (0, y0 + 0.3), d @ (0, E)], 0, 0.12)
+        for x in (-w + 0.25, w - 0.25):
+            garis(g, [d @ (x, w + R + 0.2), d @ (x, E)], 0, 0.12)
+        panah(g, d @ (w / 2, y0 + 2.9), d @ (0, -1), {1: "lurus", 2: "kiri", 3: "lurus"}[q])
+    garis(g, [(-w - R, w - 0.25), (w + R, w - 0.25)], 0, 0.12)
+    naikkan(g)
+    dasar_modul(g, -E, -E, E, E, TD)
+    for a, b in (((E, w), (E, E)), ((E, E), (-E, E)), ((-E, E), (-E, w)), ((-E, -w), (-E, -E)), ((-E, -E), (-w, -E)), ((w, -E), (E, -E)), ((E, -E), (E, -w))):
+        tutup_ujung(g, a, b)
+    objek("Simpang", g, akar)
+
+
+def tikungan(t):
+    """Belokan 90 derajat antara lengan selatan dan timur, jari-jari garis tengah 14 m."""
+    akar = simpul("Tikungan", jenis="jalan", radius=14.0, lebar_jalan=8.0, muka_aspal=TD)
+    g, E, w, Rc, tr = Geo(), 20.0, 4.0, 14.0, 3.0
+    n = pilih(t, 6, 12, 22)
+    C = (Rc, -Rc)
+    dalam = np.vstack([[(w, -E)], busur_titik(C, Rc - w, 180, 90, n), [(E, -w)]])
+    luar = np.vstack([[(E, w)], busur_titik(C, Rc + w, 90, 180, n), [(-w, -E)]])
+    isi_poli(g, np.vstack([dalam, luar]), 0.0, "JL_Aspal")
+    p, r, _ = tepi_trotoar(g, t, rapat(dalam, 0.6 if t else 99), 1, tr, True)
+    isi_poli(g, np.vstack([p[:, :2] + r * tr, [(E, -E)]]), KEREB + 0.01, "BG_Rumput")
+    p, r, _ = tepi_trotoar(g, t, rapat(luar, 0.6 if t else 99), 1, tr, True)
+    isi_poli(g, np.vstack([p[:, :2] + r * tr, [(-E, -E), (-E, E), (E, E)]]), KEREB + 0.01, "BG_Rumput")
+    for ra, putus in ((Rc - w + 0.25, None), (Rc + w - 0.25, None), (Rc, (3.0, 2.0))):
+        k = ra - Rc
+        garis(g, np.vstack([[(k * -1, -E)], busur_titik(C, ra, 180, 90, n * 2), [(E, k)]]), 0, 0.12, "JL_Marka", putus)
+    naikkan(g)
+    dasar_modul(g, -E, -E, E, E, TD)
+    for a, b in (((E, w), (E, E)), ((E, E), (-E, E)), ((-E, E), (-E, -E)), ((-E, -E), (-w, -E)), ((w, -E), (E, -E)), ((E, -E), (E, -w))):
+        tutup_ujung(g, a, b)
+    objek("Jalan", g, akar)
+
+
+def rel_lurus(t):
+    akar = simpul("Rel_Lurus", jenis="jalan", kepala_rel=H_REL + TD, panjang=28.0, sepur=2)
+    g, X = Geo(), 14.0
+    for s in (-1, 1):
+        a, b = sorted((s * 3.9, s * 5.0))
+        isi_poli(g, persegi(-X, a, X, b), 0.0, "JL_Rumput")
+    g.lempeng(A([-4.0, 0.0], [4.0, 0.0], [3.4, 0.24], [-3.4, 0.24]), -X, X, "UM_Balas", "yz")
+    for y in (-1.9, 1.9):
+        rel(g, t, [(-X, y), (X, y)], balas=False)
+    if t:
+        rng = np.random.default_rng(8)
+        for i in range(pilih(t, 0, 14, 60)):
+            rumpun(g, t, (rng.uniform(-X + 0.3, X - 0.3), rng.choice((-1, 1)) * rng.uniform(4.15, 4.85), 0), rng.uniform(0.12, 0.28), pilih(t, 0, 4, 7), f"JL_Padi_{rng.integers(3)}", i, 0.07)
+    naikkan(g)
+    dasar_modul(g, -X, -5.0, X, 5.0, TD, "JL_Tanah")
+    objek("Rel", g, akar)
+
+
+def jalur_layang(t):
+    """Jalur layang MRT 20 m: tiang T, gelagar kotak beton, dua sepur, parapet."""
+    H = 8.0
+    akar = simpul("Jalur_Layang", jenis="jalan", kepala_rel=H + H_REL - 0.2, panjang=20.0, sepur=2)
+    g, X = Geo(), 10.0
+    b = 0.06 if t == DETAIL else 0
+    k = pilih(t, 8, 16, 32)
+    g.lempeng(bulat(persegi(-1.9, -1.9, 1.9, 1.9), [0.15] * 4, 2) if t else persegi(-1.9, -1.9, 1.9, 1.9), 0, 0.5, "BG_Beton")
+    g.silinder((0, 0, 0.5), (0, 0, 5.0), 0.95, "BG_Beton", k)
+    g.lempeng(A([-0.95, 4.6], [0.95, 4.6], [2.6, 5.75], [2.6, 6.15], [-2.6, 6.15], [-2.6, 5.75]), -0.95, 0.95, "BG_Beton", "yz", tumpul=b)
+    for y in (-1.5, 1.5):
+        for x in (-0.5, 0.5):
+            g.balok((x - 0.25, y - 0.3, 6.15), (x + 0.25, y + 0.3, 6.25), "BG_Kusen_Gelap")
+    g.lempeng(A([-1.9, 6.25], [1.9, 6.25], [2.7, 7.35], [4.4, 7.72], [4.4, H], [-4.4, H], [-4.4, 7.72], [-2.7, 7.35]), -X, X, "BG_Beton", "yz")
+    for s in (-1, 1):
+        g.balok((-X, s * 4.25 - 0.13, H - 0.02), (X, s * 4.25 + 0.13, H + 1.05), "BG_Beton")
+        if t:
+            g.balok((-X, s * 4.40 - 0.03, H + 0.35), (X, s * 4.40 + 0.03, H + 0.62), "JL_Baja_Biru")
+            for x in np.arange(-X + 1.25, X, 2.5):
+                g.balok((x - 0.02, s * 4.385 - 0.012, H + 0.02), (x + 0.02, s * 4.385 + 0.012, H + 1.03), "BG_Beton_Gelap")
+    r = Geo()
+    for y in (-1.9, 1.9):
+        rel(r, t, [(-X, y), (X, y)], balas=False)
+    g.gabung(r, np.eye(3), (0, 0, H - 0.2))
+    objek("Layang", g, akar)

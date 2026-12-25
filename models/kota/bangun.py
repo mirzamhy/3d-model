@@ -23,7 +23,7 @@ for kategori, modul, nama in (
     ("gedung", "niaga", "mal ruko gedung_parkir minimarket spbu pasar gudang"),
     ("gedung", "umum", "masjid gereja sekolah rumah_sakit gedung_kolonial stasiun balai_desa pos_ronda"),
     ("rumah", "rumah", "rumah_minimalis rumah_tipe36 rumah_kampung rumah_joglo rumah_panggung"),
-    ("jalan", "jalanan", "jalan_kota persimpangan bundaran trotoar jalan_desa jembatan jpo rel_perlintasan"),
+    ("jalan", "jalanan", "jalan_kota persimpangan bundaran trotoar jalan_desa jembatan jpo rel_perlintasan jalan_lurus pertigaan tikungan rel_lurus jalur_layang"),
     ("perabot", "perabot", "lampu_lalin lampu_jalan halte rambu bangku tempat_sampah tiang_listrik papan_iklan hidran gerobak warung gapura"),
     ("alam", "alam", "pohon_peneduh kelapa palem_raja pisang bambu sawah gubuk lumbung jembatan_bambu sumur orang_sawah"),
     ("pelabuhan", "armada", "kapal_kontainer kapal_feri kapal_tunda perahu_nelayan pinisi"),

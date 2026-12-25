@@ -64,7 +64,7 @@ def material(nama):
     if d.get("pijar"):
         i["Emission Color"].default_value, i["Emission Strength"].default_value = (*rgb, 1), d["pijar"]
     if d.get("pernis"):
-        i["Coat Weight"].default_value, i["Coat Roughness"].default_value = d["pernis"], 0.03
+        i["Coat Weight"].default_value, i["Coat Roughness"].default_value = d["pernis"], d.get("kasar_pernis", 0.02)
     m.use_backface_culling = not d.get("dua_sisi", False)
     if (t := d.get("tekstur")) and AKTIF["t"] == DETAIL:
         n = nt.nodes.new("ShaderNodeTexImage")
@@ -330,7 +330,7 @@ class Geo:
             p = [(0, 0), *p, (0, h)]
         return self.bubut(p, mat, n, a, b - a)
 
-    def bubut(self, profil, mat, n=16, pusat=(0, 0, 0), sumbu=(0, 0, 1), busur=None):
+    def bubut(self, profil, mat, n=16, pusat=(0, 0, 0), sumbu=(0, 0, 1), busur=None, uv=None, ulang_u=1.0):
         """Putar profil [(jari-jari, tinggi[, material])] mengelilingi sumbu."""
         prof = [(p[0], p[1]) for p in profil]
         mats = [p[2] if len(p) > 2 else mat for p in profil]
@@ -349,6 +349,19 @@ class Geo:
                 baris.append((k, m))
                 k += m
         ruas = m if busur is None else m - 1
+        U = [] if uv else None
+        if uv == "putar":
+            ds = np.hypot(np.diff([p[0] for p in prof]), np.diff([p[1] for p in prof])) if len(prof) > 1 else np.zeros(0)
+            vp = np.concatenate([[0.0], np.cumsum(ds)])
+            vp = vp / max(float(vp[-1]), 1e-9)
+        elif uv == "sisi":
+            rmax = max((p[0] for p in prof), default=1.0) or 1.0
+
+            def uv_pt(rr, jj):
+                if rr < 1e-7:
+                    return (0.5, 0.5)
+                ang = t[jj % m]
+                return (0.5 + 0.5 * math.cos(ang) * rr / rmax, 0.5 + 0.5 * math.sin(ang) * rr / rmax)
         for i in range(len(prof) - 1):
             (a, na), (b, nb) = baris[i], baris[i + 1]
             for j in range(ruas):
@@ -357,12 +370,27 @@ class Geo:
                     continue
                 if na == 1:
                     F.append((a, b + j2, b + j)) if prof[i + 1][1] >= prof[i][1] and i == 0 and False else F.append((a, b + j2, b + j))
+                    if uv == "putar":
+                        u0, u1 = (j / ruas) * ulang_u, ((j + 1) / ruas) * ulang_u
+                        U += [((u0 + u1) * 0.5, vp[i]), (u1, vp[i + 1]), (u0, vp[i + 1])]
+                    elif uv == "sisi":
+                        U += [(0.5, 0.5), uv_pt(prof[i + 1][0], j2), uv_pt(prof[i + 1][0], j)]
                 elif nb == 1:
                     F.append((a + j, a + j2, b))
+                    if uv == "putar":
+                        u0, u1 = (j / ruas) * ulang_u, ((j + 1) / ruas) * ulang_u
+                        U += [(u0, vp[i]), (u1, vp[i]), ((u0 + u1) * 0.5, vp[i + 1])]
+                    elif uv == "sisi":
+                        U += [uv_pt(prof[i][0], j), uv_pt(prof[i][0], j2), (0.5, 0.5)]
                 else:
                     F.append((a + j, a + j2, b + j2, b + j))
+                    if uv == "putar":
+                        u0, u1 = (j / ruas) * ulang_u, ((j + 1) / ruas) * ulang_u
+                        U += [(u0, vp[i]), (u1, vp[i]), (u1, vp[i + 1]), (u0, vp[i + 1])]
+                    elif uv == "sisi":
+                        U += [uv_pt(prof[i][0], j), uv_pt(prof[i][0], j2), uv_pt(prof[i + 1][0], j2), uv_pt(prof[i + 1][0], j)]
                 M.append(mats[i])
-        return self.tambah(np.vstack(V) + np.asarray(pusat, float), F, M)
+        return self.tambah(np.vstack(V) + np.asarray(pusat, float), F, M, uv=U)
 
     def pipa(self, titik, r, mat, n=8, tutup=False, ujung=True, atas=(0, 0, 1)):
         """Pipa mengikuti titik-titik; r angka atau daftar per titik."""

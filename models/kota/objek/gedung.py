@@ -146,8 +146,8 @@ def menara_setback(t):
             us = rata(nb, m.L)
             if t == SEDERHANA:
                 m.dinding([], 0, H, "GD_Batu")
-                m.pasang(Geo().bidang((-w * 0.33, 0, 0.03), (w * 0.33, 0, 0.03), (w * 0.33, H - 1.2, 0.03), (-w * 0.33, H - 1.2, 0.03), "BG_Kaca"), [(u, 0.5) for u in us])
-                m.pasang(Geo().bidang((-w * 0.33, 0, 0.05), (w * 0.33, 0, 0.05), (w * 0.33, 1.1, 0.05), (-w * 0.33, 1.1, 0.05), "GD_Batu_Tua"), [(u, L * j) for u in us for j in range(n)])
+                m.pasang(Geo().bidang((-w * 0.33, 0, 0.14), (w * 0.33, 0, 0.14), (w * 0.33, H - 1.2, 0.14), (-w * 0.33, H - 1.2, 0.14), "BG_Kaca"), [(u, 0.5) for u in us])
+                m.pasang(Geo().bidang((-w * 0.33, 0, 0.22), (w * 0.33, 0, 0.22), (w * 0.33, 1.1, 0.22), (-w * 0.33, 1.1, 0.22), "GD_Batu_Tua"), [(u, L * j) for u in us for j in range(n)])
             else:
                 M2 = Muka(g, t, P[i], P[(i + 1) % 4], z)
                 fasad(M2, t, 0, L, n, nb, w - 0.95, 2.35, 1.15, "GD_Batu_Tua", sat, tepi=0, benih=k * 7 + i)
@@ -362,7 +362,7 @@ def apartemen(t):
         us, w = rata(nb, m.L), m.L / nb - 0.9
         m.dinding([(u - w / 2, u + w / 2, 0.3, 3.7) for u in us] + [(u - w / 2, u + w / 2, 4.7, 7.0) for u in us], 0, 8.0, "BG_Dinding_Dua", 0.35)
         m.pasang(jendela(t, w, 3.4, 0.3, (3, 1), "BG_Kusen_Gelap", "BG_Kaca_Dua", 0.06, 0), [(u, 0.3) for u in us])
-        m.pasang(Geo().bidang((-w / 2, 0, -0.34), (w / 2, 0, -0.34), (w / 2, 2.3, -0.34), (-w / 2, 2.3, -0.34), "BG_Gelap"), [(u, 4.7) for u in us]) if t else m.pasang(Geo().bidang((-w / 2, 0, 0.02), (w / 2, 0, 0.02), (w / 2, 2.3, 0.02), (-w / 2, 2.3, 0.02), "BG_Gelap"), [(u, 4.7) for u in us])
+        m.pasang(Geo().bidang((-w / 2, 0, -0.34), (w / 2, 0, -0.34), (w / 2, 2.3, -0.34), (-w / 2, 2.3, -0.34), "BG_Gelap"), [(u, 4.7) for u in us]) if t else m.pasang(Geo().bidang((-w / 2, 0, 0.05), (w / 2, 0, 0.05), (w / 2, 2.3, 0.05), (-w / 2, 2.3, 0.05), "BG_Gelap"), [(u, 4.7) for u in us])
         if t:
             k = round(w / pilih(t, 9, 0.7, 0.32))
             m.pasang(Geo().balok((-0.05, 0, -0.15), (0.05, 2.3, 0.05), "GD_Bata_Muda"), [(u - w / 2 + w * (j + 0.5) / k, 4.7) for u in us for j in range(k)])
@@ -417,7 +417,7 @@ def rusun(t):
         # rooster tangga
         r = Geo()
         k = pilih(t, 1, 3, 6)
-        r.bidang((-1.0, 0, -0.2), (1.0, 0, -0.2), (1.0, 1.4, -0.2), (-1.0, 1.4, -0.2), "BG_Gelap") if t else r.bidang((-1.0, 0, 0.02), (1.0, 0, 0.02), (1.0, 1.4, 0.02), (-1.0, 1.4, 0.02), "BG_Gelap")
+        r.bidang((-1.0, 0, -0.2), (1.0, 0, -0.2), (1.0, 1.4, -0.2), (-1.0, 1.4, -0.2), "BG_Gelap") if t else r.bidang((-1.0, 0, 0.05), (1.0, 0, 0.05), (1.0, 1.4, 0.05), (-1.0, 1.4, 0.05), "BG_Gelap")
         if t:
             for j in range(1, k):
                 r.balok((-1.0 + 2.0 * j / k - 0.03, 0, -0.14), (-1.0 + 2.0 * j / k + 0.03, 1.4, -0.02), "BG_Dinding")

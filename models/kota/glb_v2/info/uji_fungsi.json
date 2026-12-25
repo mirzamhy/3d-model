@@ -1872,5 +1872,2867 @@
    "lulus": true,
    "ket": ""
   }
+ ],
+ "kereta|semi": [
+  {
+   "benda": "krl semi",
+   "uji": "bogie mengikuti rel di tikungan 160 m (m meleset)",
+   "nilai": 0.006,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "krl semi",
+   "uji": "roda kereta tidak selip",
+   "nilai": 0.008,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mrt semi",
+   "uji": "bogie mengikuti rel di tikungan 160 m (m meleset)",
+   "nilai": 0.006,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mrt semi",
+   "uji": "roda kereta tidak selip",
+   "nilai": 0.008,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "kapal|semi": [
+  {
+   "benda": "kapal_kontainer semi",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-7 / -7",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_kontainer semi",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "23.8 / 23.2",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_kontainer semi",
+   "uji": "GM positif (stabil)",
+   "nilai": 0.5,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_kontainer semi",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0 / 0 / 0",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_kontainer semi",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 2.55,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri semi",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-3.9 / -3.9",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri semi",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "8.4 / 8.2",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri semi",
+   "uji": "GM positif (stabil)",
+   "nilai": 2.33,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri semi",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0 / 0.01 / 0",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri semi",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 0.58,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda semi",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-4.2 / -4.2",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda semi",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "6.2 / 6.1",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda semi",
+   "uji": "GM positif (stabil)",
+   "nilai": 1.88,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda semi",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0.02 / 0.06 / 0",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda semi",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 0.89,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan semi",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-0.62 / -0.62",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan semi",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "4.3 / 4.2",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan semi",
+   "uji": "GM positif (stabil)",
+   "nilai": 0.27,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan semi",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0.74 / 2.33 / 0.14",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan semi",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 5.16,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi semi",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-2.5 / -2.5",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi semi",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "7 / 6.8",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi semi",
+   "uji": "GM positif (stabil)",
+   "nilai": 0.72,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi semi",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0.01 / 0.23 / 0.01",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi semi",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 2.39,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "derek|semi": [
+  {
+   "benda": "derek_sts semi",
+   "uji": "tali selalu sampai ke spreader di semua ketinggian dan ayunan (m celah)",
+   "nilai": 0,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "derek_sts semi",
+   "uji": "tali penahan menempel ke boom dari 0 sampai 77 derajat (m lepas)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "derek_sts semi",
+   "uji": "ujung boom terangkat (tinggi puncak, m)",
+   "nilai": 60.4,
+   "batas": "> 50",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ayunan peti",
+   "uji": "periode bandul 18 m (s) lawan 2 pi akar(l/g)",
+   "nilai": "8.52 / 8.51",
+   "batas": "selisih < 1%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ayunan peti",
+   "uji": "percepatan selama satu periode menghapus ayunan (radian sisa)",
+   "nilai": 0,
+   "batas": "< 0.002",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "derek_rtg semi",
+   "uji": "spreader ikut troli (m meleset)",
+   "nilai": 0,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "forklift semi",
+   "uji": "garpu naik 3 m, tiang dalam naik setengahnya (m)",
+   "nilai": 3,
+   "batas": "3.00",
+   "lulus": true,
+   "ket": "garpu lepas dari tiang dalam"
+  }
+ ],
+ "kereta|sederhana": [
+  {
+   "benda": "krl sederhana",
+   "uji": "bogie mengikuti rel di tikungan 160 m (m meleset)",
+   "nilai": 0.006,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "krl sederhana",
+   "uji": "roda kereta tidak selip",
+   "nilai": 0.008,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mrt sederhana",
+   "uji": "bogie mengikuti rel di tikungan 160 m (m meleset)",
+   "nilai": 0.006,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mrt sederhana",
+   "uji": "roda kereta tidak selip",
+   "nilai": 0.008,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "orang|sederhana": [
+  {
+   "benda": "Orang_1 sederhana",
+   "uji": "kaki tumpu tidak menyeret (laju telapak / laju jalan)",
+   "nilai": 0.024,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_1 sederhana",
+   "uji": "kaki tidak menembus tanah (m)",
+   "nilai": -0.006,
+   "batas": "> -0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_1 sederhana",
+   "uji": "tungkai cukup panjang (m kurang)",
+   "nilai": -0.015,
+   "batas": "< 0.004",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_2 sederhana",
+   "uji": "kaki tumpu tidak menyeret (laju telapak / laju jalan)",
+   "nilai": 0.03,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_2 sederhana",
+   "uji": "kaki tidak menembus tanah (m)",
+   "nilai": -0.006,
+   "batas": "> -0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_2 sederhana",
+   "uji": "tungkai cukup panjang (m kurang)",
+   "nilai": -0.033,
+   "batas": "< 0.004",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_3 sederhana",
+   "uji": "kaki tumpu tidak menyeret (laju telapak / laju jalan)",
+   "nilai": 0.024,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_3 sederhana",
+   "uji": "kaki tidak menembus tanah (m)",
+   "nilai": -0.006,
+   "batas": "> -0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_3 sederhana",
+   "uji": "tungkai cukup panjang (m kurang)",
+   "nilai": -0.015,
+   "batas": "< 0.004",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_4 sederhana",
+   "uji": "kaki tumpu tidak menyeret (laju telapak / laju jalan)",
+   "nilai": 0.024,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_4 sederhana",
+   "uji": "kaki tidak menembus tanah (m)",
+   "nilai": -0.005,
+   "batas": "> -0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_4 sederhana",
+   "uji": "tungkai cukup panjang (m kurang)",
+   "nilai": -0.011,
+   "batas": "< 0.004",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_5 sederhana",
+   "uji": "kaki tumpu tidak menyeret (laju telapak / laju jalan)",
+   "nilai": 0.024,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_5 sederhana",
+   "uji": "kaki tidak menembus tanah (m)",
+   "nilai": -0.006,
+   "batas": "> -0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_5 sederhana",
+   "uji": "tungkai cukup panjang (m kurang)",
+   "nilai": -0.014,
+   "batas": "< 0.004",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_6 sederhana",
+   "uji": "kaki tumpu tidak menyeret (laju telapak / laju jalan)",
+   "nilai": 0.024,
+   "batas": "< 0.08",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_6 sederhana",
+   "uji": "kaki tidak menembus tanah (m)",
+   "nilai": -0.006,
+   "batas": "> -0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "Orang_6 sederhana",
+   "uji": "tungkai cukup panjang (m kurang)",
+   "nilai": -0.014,
+   "batas": "< 0.004",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kerbau sederhana",
+   "uji": "kaki tumpu tidak menyeret",
+   "nilai": 0,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kerbau sederhana",
+   "uji": "tungkai cukup panjang (m kurang)",
+   "nilai": -0.002,
+   "batas": "< 0.004",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_matik + pengendara sederhana",
+   "uji": "tangan tetap di setang saat belok (m lepas)",
+   "nilai": 0,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_matik + pengendara sederhana",
+   "uji": "lengan dan kaki cukup panjang (m kurang)",
+   "nilai": -0.144,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_bebek + pengendara sederhana",
+   "uji": "tangan tetap di setang saat belok (m lepas)",
+   "nilai": 0,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_bebek + pengendara sederhana",
+   "uji": "lengan dan kaki cukup panjang (m kurang)",
+   "nilai": -0.13,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_sport + pengendara sederhana",
+   "uji": "tangan tetap di setang saat belok (m lepas)",
+   "nilai": 0,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_sport + pengendara sederhana",
+   "uji": "lengan dan kaki cukup panjang (m kurang)",
+   "nilai": -0.112,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda + pengendara sederhana",
+   "uji": "tangan tetap di setang saat belok (m lepas)",
+   "nilai": 0,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda + pengendara sederhana",
+   "uji": "lengan dan kaki cukup panjang (m kurang)",
+   "nilai": -0.035,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak + pengendara sederhana",
+   "uji": "tangan tetap di setang saat belok (m lepas)",
+   "nilai": 0,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak + pengendara sederhana",
+   "uji": "lengan dan kaki cukup panjang (m kurang)",
+   "nilai": -0.024,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bajaj + pengendara sederhana",
+   "uji": "tangan tetap di setang saat belok (m lepas)",
+   "nilai": 0,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bajaj + pengendara sederhana",
+   "uji": "lengan dan kaki cukup panjang (m kurang)",
+   "nilai": -0.015,
+   "batas": "< 0.01",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "kapal|sederhana": [
+  {
+   "benda": "kapal_kontainer sederhana",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-7 / -7",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_kontainer sederhana",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "23.8 / 23.2",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_kontainer sederhana",
+   "uji": "GM positif (stabil)",
+   "nilai": 0.5,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_kontainer sederhana",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0 / 0 / 0",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_kontainer sederhana",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 2.55,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri sederhana",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-3.9 / -3.9",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri sederhana",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "8.4 / 8.2",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri sederhana",
+   "uji": "GM positif (stabil)",
+   "nilai": 2.33,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri sederhana",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0 / 0.01 / 0",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_feri sederhana",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 0.58,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda sederhana",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-4.2 / -4.2",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda sederhana",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "6.2 / 6.1",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda sederhana",
+   "uji": "GM positif (stabil)",
+   "nilai": 1.88,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda sederhana",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0.02 / 0.06 / 0",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "kapal_tunda sederhana",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 0.89,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan sederhana",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-0.62 / -0.62",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan sederhana",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "4.3 / 4.2",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan sederhana",
+   "uji": "GM positif (stabil)",
+   "nilai": 0.27,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan sederhana",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0.74 / 2.33 / 0.14",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perahu_nelayan sederhana",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 5.16,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi sederhana",
+   "uji": "lunas berada di bawah air sedalam sarat (m)",
+   "nilai": "-2.5 / -2.5",
+   "batas": "kemudi dan baling boleh lebih dalam 0.6",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi sederhana",
+   "uji": "periode oleng (s) lawan 2 pi k / akar(g GM), k 0.35 sampai 0.45 B",
+   "nilai": "7 / 6.8",
+   "batas": "selisih < 13%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi sederhana",
+   "uji": "GM positif (stabil)",
+   "nilai": 0.72,
+   "batas": "> 0.15",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi sederhana",
+   "uji": "gerak di gelombang 0.25 m: oleng, angguk (derajat), naik-turun (m)",
+   "nilai": "0.01 / 0.23 / 0.01",
+   "batas": "kapal besar lebih tenang",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "pinisi sederhana",
+   "uji": "miring keluar saat belok 4 m/s, jari-jari 3 panjang kapal (derajat)",
+   "nilai": 2.39,
+   "batas": "0 sampai 6",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "derek|sederhana": [
+  {
+   "benda": "derek_sts sederhana",
+   "uji": "tali selalu sampai ke spreader di semua ketinggian dan ayunan (m celah)",
+   "nilai": 0,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "derek_sts sederhana",
+   "uji": "tali penahan menempel ke boom dari 0 sampai 77 derajat (m lepas)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "derek_sts sederhana",
+   "uji": "ujung boom terangkat (tinggi puncak, m)",
+   "nilai": 59.9,
+   "batas": "> 50",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ayunan peti",
+   "uji": "periode bandul 18 m (s) lawan 2 pi akar(l/g)",
+   "nilai": "8.52 / 8.51",
+   "batas": "selisih < 1%",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ayunan peti",
+   "uji": "percepatan selama satu periode menghapus ayunan (radian sisa)",
+   "nilai": 0,
+   "batas": "< 0.002",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "derek_rtg sederhana",
+   "uji": "spreader ikut troli (m meleset)",
+   "nilai": 0,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "forklift sederhana",
+   "uji": "garpu naik 3 m, tiang dalam naik setengahnya (m)",
+   "nilai": 3,
+   "batas": "3.00",
+   "lulus": true,
+   "ket": "garpu lepas dari tiang dalam"
+  }
+ ],
+ "lain|semi": [
+  {
+   "benda": "lampu lalu lintas",
+   "uji": "arah bersilangan hijau atau kuning bersamaan (cuplikan)",
+   "nilai": 0,
+   "batas": "0",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu lalu lintas",
+   "uji": "kuning per siklus (s), semua merah (s)",
+   "nilai": "3 / 4",
+   "batas": "3.0 / 4.0",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin semi",
+   "uji": "simpul Nyala_Merah_1 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin semi",
+   "uji": "simpul Nyala_Merah_2 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin semi",
+   "uji": "simpul Nyala_Kuning_1 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin semi",
+   "uji": "simpul Nyala_Kuning_2 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin semi",
+   "uji": "simpul Nyala_Hijau_1 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin semi",
+   "uji": "simpul Nyala_Hijau_2 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perlintasan",
+   "uji": "palang: sebelum, 1 s sebelum kereta, saat kereta, sesudah",
+   "nilai": "0 / 1 / 1 / 0",
+   "batas": "0 / 1 / 1 / 0",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "rel_perlintasan semi",
+   "uji": "Palang_Selatan puncak palang tertutup / terbuka (m)",
+   "nilai": "1.68 / 9.14",
+   "batas": "terbuka > 4",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "rel_perlintasan semi",
+   "uji": "Palang_Utara puncak palang tertutup / terbuka (m)",
+   "nilai": "1.68 / 9.14",
+   "batas": "terbuka > 4",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "gedung_parkir semi",
+   "uji": "Palang_Masuk naik (m)",
+   "nilai": "1.1 ke 4.41",
+   "batas": "> 2",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "gedung_parkir semi",
+   "uji": "Palang_Keluar naik (m)",
+   "nilai": "1.1 ke 4.41",
+   "batas": "> 2",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "minimarket semi",
+   "uji": "Pintu_Geser_L membuka: geser 1.3 m dari lebar daun (m)",
+   "nilai": 1.38,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "minimarket semi",
+   "uji": "Pintu_Geser_R membuka: geser 1.3 m dari lebar daun (m)",
+   "nilai": 1.38,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "rumah_tipe36 semi",
+   "uji": "Gerbang membuka: geser 3.4 m dari lebar daun (m)",
+   "nilai": 3.6,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "rumah_minimalis semi",
+   "uji": "Gerbang membuka: geser 3.9 m dari lebar daun (m)",
+   "nilai": 4,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sekolah semi",
+   "uji": "Gerbang membuka: geser 6 m dari lebar daun (m)",
+   "nilai": 6.2,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_boks semi",
+   "uji": "2 daun pintu bergerak keluar badan",
+   "nilai": "semua",
+   "batas": "semua",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap semi",
+   "uji": "1 daun pintu bergerak keluar badan",
+   "nilai": "semua",
+   "batas": "semua",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mercusuar semi",
+   "uji": "kilat tiap (s) lawan periode_kilat",
+   "nilai": 5,
+   "batas": "5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sumur semi",
+   "uji": "katrol berputar mengikuti tali: 0,75 m =",
+   "nilai": "391 derajat",
+   "batas": "s / r",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "lain|sederhana": [
+  {
+   "benda": "lampu lalu lintas",
+   "uji": "arah bersilangan hijau atau kuning bersamaan (cuplikan)",
+   "nilai": 0,
+   "batas": "0",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu lalu lintas",
+   "uji": "kuning per siklus (s), semua merah (s)",
+   "nilai": "3 / 4",
+   "batas": "3.0 / 4.0",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin sederhana",
+   "uji": "simpul Nyala_Merah_1 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin sederhana",
+   "uji": "simpul Nyala_Merah_2 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin sederhana",
+   "uji": "simpul Nyala_Kuning_1 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin sederhana",
+   "uji": "simpul Nyala_Kuning_2 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin sederhana",
+   "uji": "simpul Nyala_Hijau_1 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "lampu_lalin sederhana",
+   "uji": "simpul Nyala_Hijau_2 ada",
+   "nilai": "ada",
+   "batas": "ada",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "perlintasan",
+   "uji": "palang: sebelum, 1 s sebelum kereta, saat kereta, sesudah",
+   "nilai": "0 / 1 / 1 / 0",
+   "batas": "0 / 1 / 1 / 0",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "rel_perlintasan sederhana",
+   "uji": "Palang_Selatan puncak palang tertutup / terbuka (m)",
+   "nilai": "1.68 / 9.14",
+   "batas": "terbuka > 4",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "rel_perlintasan sederhana",
+   "uji": "Palang_Utara puncak palang tertutup / terbuka (m)",
+   "nilai": "1.68 / 9.14",
+   "batas": "terbuka > 4",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "gedung_parkir sederhana",
+   "uji": "Palang_Masuk naik (m)",
+   "nilai": "1.1 ke 4.41",
+   "batas": "> 2",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "gedung_parkir sederhana",
+   "uji": "Palang_Keluar naik (m)",
+   "nilai": "1.1 ke 4.41",
+   "batas": "> 2",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "minimarket sederhana",
+   "uji": "Pintu_Geser_L membuka: geser 1.3 m dari lebar daun (m)",
+   "nilai": 1.38,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "minimarket sederhana",
+   "uji": "Pintu_Geser_R membuka: geser 1.3 m dari lebar daun (m)",
+   "nilai": 1.38,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "rumah_tipe36 sederhana",
+   "uji": "Gerbang membuka: geser 3.4 m dari lebar daun (m)",
+   "nilai": 3.6,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "rumah_minimalis sederhana",
+   "uji": "Gerbang membuka: geser 3.9 m dari lebar daun (m)",
+   "nilai": 4,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sekolah sederhana",
+   "uji": "Gerbang membuka: geser 6 m dari lebar daun (m)",
+   "nilai": 6.2,
+   "batas": "> 80% lebar daun",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_boks sederhana",
+   "uji": "2 daun pintu bergerak keluar badan",
+   "nilai": "semua",
+   "batas": "semua",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap sederhana",
+   "uji": "1 daun pintu bergerak keluar badan",
+   "nilai": "semua",
+   "batas": "semua",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mercusuar sederhana",
+   "uji": "kilat tiap (s) lawan periode_kilat",
+   "nilai": 5,
+   "batas": "5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sumur sederhana",
+   "uji": "katrol berputar mengikuti tali: 0,75 m =",
+   "nilai": "391 derajat",
+   "batas": "s / r",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "mobil1|semi": [
+  {
+   "benda": "mobil_city semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_city semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_city semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_city semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.61,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_mpv semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_mpv semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_mpv semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_mpv semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 5.11,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_sedan semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_sedan semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_sedan semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_sedan semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.74,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_taksi semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_taksi semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_taksi semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_taksi semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.74,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_polisi semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_polisi semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_polisi semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_polisi semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.74,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_suv semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_suv semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_suv semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_suv semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 5.57,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "angkot semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.004,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "angkot semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "angkot semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "angkot semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 3.92,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ambulans semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.006,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "ambulans semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ambulans semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ambulans semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 5.97,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_pikap semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.17,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "mobil2|semi": [
+  {
+   "benda": "truk_boks semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.006,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "truk_boks semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_boks semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_boks semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 5.87,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer semi",
+   "uji": "roda tidak selip; poros ganda kereta memang menggesek 0,655 m / jari-jari",
+   "nilai": 0.065,
+   "batas": "< 0.139",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "truk_kontainer semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 6.38,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer semi",
+   "uji": "gandengan menyerong ke dalam: jari-jari poros gandengan (m) lawan rumus akar(R2 + c2 - L2)",
+   "nilai": "10.52 / 10.47",
+   "batas": "selisih < 0.1",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer semi",
+   "uji": "sudut gandengan tunak (derajat)",
+   "nilai": 40.9,
+   "batas": "< 60",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_kota semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.006,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 7.8 m"
+  },
+  {
+   "benda": "bus_kota semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_kota semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_kota semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 9.04,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 8.9 m"
+  },
+  {
+   "benda": "bus_gandeng semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 10.22,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng semi",
+   "uji": "gandengan menyerong ke dalam: jari-jari poros gandengan (m) lawan rumus akar(R2 + c2 - L2)",
+   "nilai": "13.73 / 13.68",
+   "batas": "selisih < 0.1",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng semi",
+   "uji": "sudut gandengan tunak (derajat)",
+   "nilai": 24.6,
+   "batas": "< 60",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bajaj semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.022,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "bajaj semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bajaj semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 3.01,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak semi",
+   "uji": "roda tidak selip; bak becak memakai sudut setir tunak, sisa hanya di awal dan akhir tikungan",
+   "nilai": 0.043,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "becak semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 2.22,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak semi",
+   "uji": "satu putaran engkol = 4.73 m (gir 48/22); sisa sudut (derajat)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak semi",
+   "uji": "pedal tetap mendatar saat engkol berputar (cos)",
+   "nilai": 1,
+   "batas": "> 0.999",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_matik semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.01,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "motor_matik semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_matik semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 1.95,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_matik semi",
+   "uji": "sudut rebah: gaya resultan lewat garis kontak roda (derajat meleset)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_bebek semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.009,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "motor_bebek semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_bebek semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 1.93,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_bebek semi",
+   "uji": "sudut rebah: gaya resultan lewat garis kontak roda (derajat meleset)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_sport semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.012,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "motor_sport semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_sport semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 2.02,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_sport semi",
+   "uji": "sudut rebah: gaya resultan lewat garis kontak roda (derajat meleset)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.009,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "sepeda semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 1.29,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda semi",
+   "uji": "sudut rebah: gaya resultan lewat garis kontak roda (derajat meleset)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda semi",
+   "uji": "satu putaran engkol = 5.3 m (gir 44/18); sisa sudut (derajat)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda semi",
+   "uji": "pedal tetap mendatar saat engkol berputar (cos)",
+   "nilai": 1,
+   "batas": "> 0.999",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "forklift semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.004,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "forklift semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "forklift semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "forklift semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 1.91,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "reach_stacker semi",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.006,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 7.3 m"
+  },
+  {
+   "benda": "reach_stacker semi",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "reach_stacker semi",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "reach_stacker semi",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 9.22,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "setir|semi": [
+  {
+   "benda": "mobil_city semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_mpv semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_sedan semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_taksi semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_polisi semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_suv semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "angkot semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ambulans semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_boks semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 1,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": "KT_Karet x0.6 y0.5:2"
+  },
+  {
+   "benda": "bus_kota semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 1,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": "KT_Besi_Hitam x0.7 y0.5:2"
+  },
+  {
+   "benda": "bus_gandeng semi",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "mobil1|sederhana": [
+  {
+   "benda": "mobil_city sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_city sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_city sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_city sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.61,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_mpv sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_mpv sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_mpv sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_mpv sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 5.11,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_sedan sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_sedan sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_sedan sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_sedan sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.74,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_taksi sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_taksi sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_taksi sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_taksi sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.74,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_polisi sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_polisi sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_polisi sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_polisi sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.74,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_suv sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_suv sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_suv sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_suv sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 5.57,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "angkot sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.004,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "angkot sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "angkot sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "angkot sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 3.92,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ambulans sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.006,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "ambulans sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ambulans sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ambulans sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 5.97,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "mobil_pikap sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 4.17,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "mobil2|sederhana": [
+  {
+   "benda": "truk_boks sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.006,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "truk_boks sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_boks sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_boks sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 5.87,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer sederhana",
+   "uji": "roda tidak selip; poros ganda kereta memang menggesek 0,655 m / jari-jari",
+   "nilai": 0.065,
+   "batas": "< 0.139",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "truk_kontainer sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 6.38,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer sederhana",
+   "uji": "gandengan menyerong ke dalam: jari-jari poros gandengan (m) lawan rumus akar(R2 + c2 - L2)",
+   "nilai": "10.52 / 10.47",
+   "batas": "selisih < 0.1",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer sederhana",
+   "uji": "sudut gandengan tunak (derajat)",
+   "nilai": 40.9,
+   "batas": "< 60",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_kota sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.006,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 7.8 m"
+  },
+  {
+   "benda": "bus_kota sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_kota sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_kota sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 9.04,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.005,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 8.9 m"
+  },
+  {
+   "benda": "bus_gandeng sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 10.22,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng sederhana",
+   "uji": "gandengan menyerong ke dalam: jari-jari poros gandengan (m) lawan rumus akar(R2 + c2 - L2)",
+   "nilai": "13.73 / 13.68",
+   "batas": "selisih < 0.1",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng sederhana",
+   "uji": "sudut gandengan tunak (derajat)",
+   "nilai": 24.6,
+   "batas": "< 60",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bajaj sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.022,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "bajaj sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bajaj sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 3.01,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak sederhana",
+   "uji": "roda tidak selip; bak becak memakai sudut setir tunak, sisa hanya di awal dan akhir tikungan",
+   "nilai": 0.043,
+   "batas": "< 0.05",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "becak sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 2.22,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak sederhana",
+   "uji": "satu putaran engkol = 4.73 m (gir 48/22); sisa sudut (derajat)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "becak sederhana",
+   "uji": "pedal tetap mendatar saat engkol berputar (cos)",
+   "nilai": 1,
+   "batas": "> 0.999",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_matik sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.01,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "motor_matik sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_matik sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 1.95,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_matik sederhana",
+   "uji": "sudut rebah: gaya resultan lewat garis kontak roda (derajat meleset)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_bebek sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.009,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "motor_bebek sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_bebek sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 1.93,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_bebek sederhana",
+   "uji": "sudut rebah: gaya resultan lewat garis kontak roda (derajat meleset)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_sport sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.012,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "motor_sport sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_sport sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 2.02,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "motor_sport sederhana",
+   "uji": "sudut rebah: gaya resultan lewat garis kontak roda (derajat meleset)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.009,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "sepeda sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0.001,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 1.29,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda sederhana",
+   "uji": "sudut rebah: gaya resultan lewat garis kontak roda (derajat meleset)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda sederhana",
+   "uji": "satu putaran engkol = 5.3 m (gir 44/18); sisa sudut (derajat)",
+   "nilai": 0,
+   "batas": "< 0.5",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "sepeda sederhana",
+   "uji": "pedal tetap mendatar saat engkol berputar (cos)",
+   "nilai": 1,
+   "batas": "> 0.999",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "forklift sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.004,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 6 m"
+  },
+  {
+   "benda": "forklift sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "forklift sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "forklift sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 1.91,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "reach_stacker sederhana",
+   "uji": "roda tidak selip (laju titik kontak / laju badan)",
+   "nilai": 0.006,
+   "batas": "< 0.03",
+   "lulus": true,
+   "ket": "termasuk belokan bolak-balik, jari-jari 7.3 m"
+  },
+  {
+   "benda": "reach_stacker sederhana",
+   "uji": "roda menyentuh jalan (m)",
+   "nilai": 0,
+   "batas": "< 0.012",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "reach_stacker sederhana",
+   "uji": "Ackermann: poros roda bertemu di satu pusat (sin sudut meleset)",
+   "nilai": 0,
+   "batas": "< 0.02",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "reach_stacker sederhana",
+   "uji": "jari-jari putar roda luar pada setir penuh (m)",
+   "nilai": 9.22,
+   "batas": "info",
+   "lulus": true,
+   "ket": ""
+  }
+ ],
+ "setir|sederhana": [
+  {
+   "benda": "mobil_city sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_mpv sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_sedan sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_taksi sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_polisi sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_suv sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "angkot sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "ambulans sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "mobil_pikap sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_boks sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "truk_kontainer sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 1,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": "KT_Karet x0.6 y0.5:2"
+  },
+  {
+   "benda": "bus_kota sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  },
+  {
+   "benda": "bus_gandeng sederhana",
+   "uji": "ban pada setir penuh kiri dan kanan menembus badan (persen sinar)",
+   "nilai": 0,
+   "batas": "< 3",
+   "lulus": true,
+   "ket": ""
+  }
  ]
 }

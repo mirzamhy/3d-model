@@ -91,16 +91,42 @@
   ]
  },
  {
-  "file": "15.jpg",
-  "title": "File:Membajak Lahan Sawah.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Membajak_Lahan_Sawah.jpg",
-  "artist": "Patrik Cahyo",
+  "file": "17.jpg",
+  "title": "File:Water Buffal,Sylhet 01.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Water_Buffal,Sylhet_01.jpg",
+  "artist": "Fabian Roudra Baroi",
   "license": "CC BY-SA 4.0",
-  "description": "Traktor sawah modern berperan sangat penting dalam menunjang operasional pertanian. Saat ini hampir seluruh petani di Indonesia sudah beralih ke penggunaan trak",
-  "query": "kerbau membajak sawah",
+  "description": "Water Buffal spotted in Sylhet, Bangladesh.",
+  "query": "kerbau",
   "asli": [
-   2000,
-   1333
+   6000,
+   4000
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:Don Puay river bank landscape at sunset.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Don_Puay_river_bank_landscape_at_sunset.jpg",
+  "artist": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "description": "River bank at sunset from the island of Don Puay, Si Phan Don, Laos. Landscape with submerged shrubs reflecting in the Mekong, water buffaloes bathing, a young ",
+  "query": "kerbau",
+  "asli": [
+   6402,
+   3601
+  ]
+ },
+ {
+  "file": "22.jpg",
+  "title": "File:A Murrah buffalo.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:A_Murrah_buffalo.jpg",
+  "artist": "Oleg Yunakov",
+  "license": "CC BY-SA 4.0",
+  "description": "Bubalus bubalis",
+  "query": "k:Bubalus bubalis",
+  "asli": [
+   5712,
+   4284
   ]
  }
 ]

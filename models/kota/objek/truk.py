@@ -29,6 +29,7 @@ HINO = dict(
            dict(depan=[(0.0, 1.0), (0.98, 1.0), (1.05, 1.64), (0.0, 1.67)], simetris=True, r=0.04)],
     gagang=[(1.56, 1.50)], mat_gagang="KT_Plastik", spion=((1.40, 2.62, 2.08), (0.18, 0.1, 0.44)), mat_spion="KT_Plastik", sein_samping=(2.68, 0.80),
     pelat_depan=(0.86, 0.01), warna_pelat="kuning", nomor="L 8520 UT",
+    cat_logam=0.18, cat_kasar=0.18, lencana_depan=(1.28, "kotak", 1.6),
     wiper=[((0.1, 1.74), (-0.66, 1.84)), ((0.86, 1.72), (0.08, 1.84))],
     dalam=dict(lantai=1.22, y=(1.12, 2.85), jok=[(1.80, 2, 0.6)], tinggi_jok=0.62, sandar=6, dasbor=(2.52, 1.72, 1.06), tebal_dasbor=0.32, miring_setir=52),
 )
@@ -152,6 +153,9 @@ def truk_kontainer(t):
                 g.bubut([(0.308, -0.03), (0.308, 0.03)], "KT_Besi_Hitam", 24, (0.92, y, 0.72), (0, 1, 0))
             g.balok((-1.18, -0.2, 0.46), (-0.62, 0.55, 0.96), "KT_Besi_Hitam", 0.03)
             g.pipa([(-0.98, 0.86, 0.9), (-0.98, 0.86, 2.75), (-0.98, 0.80, 2.92)], 0.065, "KT_Baja", 14)
+            if t == DETAIL:
+                g.bubut([(0.056, 0.0), (0.068, 0.0), (0.068, 0.12), (0.058, 0.12), (0.058, 0.01)], "KT_Krom", 18, (-0.98, 0.84, 2.82), (0, -0.35, 0.94))
+                g.silinder((-0.98, 0.84, 2.82), (-0.98, 0.805, 2.915), 0.057, "KT_Karet", 16)
             sepatbor(g, t, -1.79, r, 0.70, 1.23, 0.60)
             for z in (0.48, 0.80):  # tangga kabin
                 for sx in (1, -1):
@@ -207,6 +211,13 @@ def truk_kontainer(t):
                 g.balok((sx * 1.19, -8.1, z + Z - 0.04), (sx * 1.22, -3.3, z + Z + 0.04), "KT_Karoseri", 0.006)
     h, m2, s2 = Geo(), Geo(), (Geo(), Geo())
     h.balok((-1.15, -11.42, 0.66), (1.15, -11.34, 0.80), "KT_Garis_Merah" if t else "KT_Rangka")
+    if t == DETAIL:
+        for i in range(10):
+            xm = -1.0 + i * 0.20 + 0.10
+            h.kotak((xm, -11.426, 0.73), (0.18, 0.008, 0.044), "KT_Reflektor_Merah" if i % 2 == 0 else "KT_Reflektor_Putih", 0.002)
+        for sx in (1, -1):
+            for ym in (-1.6, -4.4, -7.2, -10.4):
+                h.kotak((sx * 0.528, ym, 1.38), (0.014, 0.09, 0.036), "KT_Lampu_Sein", 0.004)
     for sx in (1, -1):
         h.balok((sx * 0.42, -11.40, 0.72), (sx * 0.52, -11.30, 1.30), "KT_Rangka")
     h.balok((-1.08, -11.415, 0.92), (1.08, -11.36, 1.08), "KT_Rangka")  # papan lampu dan pelat

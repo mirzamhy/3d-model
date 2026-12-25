@@ -26,19 +26,6 @@
   ]
  },
  {
-  "file": "06.jpg",
-  "title": "File:110213 LED vs Sodium vs Mercury.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:110213_LED_vs_Sodium_vs_Mercury.jpg",
-  "artist": "GiancarloGotta",
-  "license": "Public domain",
-  "description": "Crossroad in Alessandria, Italy. Road lights with mercury lamps are in the background, LED street lights are in the middle, while high pressure sodium lamp are ",
-  "query": "street lamp LED pole",
-  "asli": [
-   1152,
-   768
-  ]
- },
- {
   "file": "09.jpg",
   "title": "File:Noddle Hill Way Stanton and Staveley Lamp Post.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Noddle_Hill_Way_Stanton_and_Staveley_Lamp_Post.jpg",
@@ -66,15 +53,106 @@
  },
  {
   "file": "15.jpg",
-  "title": "File:First United Methodist Church Natchitoches Louisiana 02.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:First_United_Methodist_Church_Natchitoches_Louisiana_02.jpg",
-  "artist": "Wikilester1999",
-  "license": "CC BY-SA 4.0",
-  "description": "I'm Taken This With Alcatel",
-  "query": "street lamp LED pole",
+  "title": "File:Kulla e Sahatit - Elbasan.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Kulla_e_Sahatit_-_Elbasan.jpg",
+  "artist": "Shkelzen A. Rexha",
+  "license": "CC0",
+  "description": "This is a photo of a natural heritage site in Albania, id:",
+  "query": "k:Street lights",
   "asli": [
-   1944,
-   2592
+   5470,
+   3646
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:20150829 xl P1020450-LED-Strassenlampe betrieben durch Photovoltaikanlage an Europas laengster Strandpromenade zwischen Ahlbeck und Swinemuende (Swinoujscie).JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:20150829_xl_P1020450-LED-Strassenlampe_betrieben_durch_Photovoltaikanlage_an_Europas_laengster_Strandpromenade_zwischen_Ahlbeck_und_Swinemuende_(Swinoujscie).JPG",
+  "artist": "Molgreen",
+  "license": "CC BY-SA 4.0",
+  "description": "LED-Straßenlampe betrieben durch Photovoltaikanlage an Europas längster Strandpromenade an der Deutsch-Polnischen Grenzen zwischen Ahlbeck und Swinemünde (Świno",
+  "query": "k:LED street lights",
+  "asli": [
+   4896,
+   3672
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Ndriqmi modern tek Kalaja e lashtë.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Ndriqmi_modern_tek_Kalaja_e_lasht%C3%AB.jpg",
+  "artist": "Saranda Bytyqi",
+  "license": "CC BY-SA 4.0",
+  "description": "Kalaja e Shkodres",
+  "query": "k:Street lights",
+  "asli": [
+   2368,
+   3200
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:20160206 xl P1020431-LED-Strassenlampe Eggersdorf.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:20160206_xl_P1020431-LED-Strassenlampe_Eggersdorf.JPG",
+  "artist": "Molgreen",
+  "license": "CC BY-SA 4.0",
+  "description": "LED-Straßenlampe in Petershagen-Eggersdorf",
+  "query": "k:LED street lights",
+  "asli": [
+   4896,
+   3672
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:Bangunan Ikan Bakar Cianjur, Kota Lama, Semarang, 2025 (01).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bangunan_Ikan_Bakar_Cianjur,_Kota_Lama,_Semarang,_2025_(01).jpg",
+  "artist": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "description": "Night view of the Ikan Bakar Cianjur (Cianjur Grilled Fish) building (formerly the Landgerecht (Country Court)), Kota Lama, Semarang, Indonesia",
+  "query": "k:Street lights in Indonesia",
+  "asli": [
+   3392,
+   2713
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:Road to luxury.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Road_to_luxury.jpg",
+  "artist": "Mesho lonly",
+  "license": "CC BY-SA 4.0",
+  "description": "Ritz-Carlton, Riyadh - Road to luxury",
+  "query": "k:Street lights",
+  "asli": [
+   3264,
+   2448
+  ]
+ },
+ {
+  "file": "22.jpg",
+  "title": "File:20160207 xl P1020443-LED-Strassenlampen Landhausstrasse Strausberg Vorstadt.JPG",
+  "url": "https://commons.wikimedia.org/wiki/File:20160207_xl_P1020443-LED-Strassenlampen_Landhausstrasse_Strausberg_Vorstadt.JPG",
+  "artist": "Molgreen",
+  "license": "CC BY-SA 4.0",
+  "description": "LED-Straßenlampen Landhausstraße Strausberg Vorstadt",
+  "query": "k:LED street lights",
+  "asli": [
+   3672,
+   4896
+  ]
+ },
+ {
+  "file": "24.jpg",
+  "title": "File:Sarkaya District, Astana (P1190765).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Sarkaya_District,_Astana_(P1190765).jpg",
+  "artist": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "description": "Sarkaya District of Astana",
+  "query": "k:Street lights",
+  "asli": [
+   3456,
+   4608
   ]
  }
 ]

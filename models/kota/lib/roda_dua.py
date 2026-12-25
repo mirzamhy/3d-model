@@ -101,12 +101,10 @@ def ban_bundar(g, r, rv, lebar, t, n=None, mat="KT_Ban", alur=True):
     elif t == SEMI:
         p = [(q if abs(v) > w * 0.35 else r, v) for q, v in p]
     p[len(p) // 2 - 1:len(p) // 2 + 1] = [(r, p[len(p) // 2 - 1][1]), (r, p[len(p) // 2][1])]
-    g.bubut(p, mat, n, sumbu=(1, 0, 0))
     if t == DETAIL and alur and lebar > 0.05:
-        k = Geo()
-        for s in (1, -1):
-            k.kotak((s * w * 0.60, 0, rm + h * 0.755), (w * 0.44, 0.007, 0.006), "KT_Karet", R=(0, s * 36, s * 28))
-        g.ulang(k, np.zeros((44, 3)), [putar(i * 360 / 44) for i in range(44)])
+        g.bubut(p, "KT_Ban_Tapak", n, sumbu=(1, 0, 0), uv="putar", ulang_u=6.0)
+    else:
+        g.bubut(p, mat, n, sumbu=(1, 0, 0))
 
 
 def roda_motor(t, r, lebar, rv, gaya="palang", jari=5, mat="KT_Velg_Gelap", cakram=0.12, tromol=False, xc=0.055):
@@ -147,7 +145,10 @@ def roda_motor(t, r, lebar, rv, gaya="palang", jari=5, mat="KT_Velg_Gelap", cakr
     if tromol:
         g.bubut([(0, -0.045), (0.066, -0.045), (0.072, -0.03), (0.072, 0.012), (0, 0.02)], "KT_Mesin", pilih(t, 10, 18, 32), sumbu=X)
     if cakram:  # piringan rem
-        g.bubut([(cakram * 0.62, xc - 0.002), (cakram, xc - 0.002), (cakram, xc + 0.002), (cakram * 0.62, xc + 0.002), (cakram * 0.62, xc - 0.002)][::1], "KT_Baja", pilih(t, 12, 24, 44), sumbu=X)
+        if t == DETAIL:
+            g.bubut([(cakram * 0.56, xc - 0.002), (cakram, xc - 0.002), (cakram, xc + 0.002), (cakram * 0.56, xc + 0.002), (cakram * 0.56, xc - 0.002)], "KT_Cakram", 44, sumbu=X, uv="sisi")
+        else:
+            g.bubut([(cakram * 0.62, xc - 0.002), (cakram, xc - 0.002), (cakram, xc + 0.002), (cakram * 0.62, xc + 0.002), (cakram * 0.62, xc - 0.002)], "KT_Baja", pilih(t, 12, 24, 44), sumbu=X)
         if t:
             for i in range(5):
                 a = i * TAU / 5

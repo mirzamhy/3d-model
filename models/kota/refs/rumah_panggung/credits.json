@@ -65,19 +65,6 @@
   ]
  },
  {
-  "file": "09.jpg",
-  "title": "File:Rumah panggung betawi di marunda.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Rumah_panggung_betawi_di_marunda.jpg",
-  "artist": "Olobaho",
-  "license": "CC BY-SA 4.0",
-  "description": "Rumah Panggung Betawi di Kampung Marunda Pulo Jakarta",
-  "query": "rumah panggung",
-  "asli": [
-   5152,
-   3864
-  ]
- },
- {
   "file": "10.jpg",
   "title": "File:Gaya Island Filipino-Moro refugees Kampung Lok Urai stilt houses Pondo Village Kota Kinabalu 4.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Gaya_Island_Filipino-Moro_refugees_Kampung_Lok_Urai_stilt_houses_Pondo_Village_Kota_Kinabalu_4.jpg",
@@ -101,6 +88,71 @@
   "asli": [
    5152,
    3864
+  ]
+ },
+ {
+  "file": "12.jpg",
+  "title": "File:Bajau Laut Pictures 2.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bajau_Laut_Pictures_2.jpg",
+  "artist": "Torben Venning",
+  "license": "CC BY 2.0",
+  "description": "Bajau Laut Pictures, Borneo.",
+  "query": "k:Stilt houses in Indonesia",
+  "asli": [
+   1024,
+   557
+  ]
+ },
+ {
+  "file": "13.jpg",
+  "title": "File:Rumah Panggung Betawi Pesisir di Setu Babakan.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Rumah_Panggung_Betawi_Pesisir_di_Setu_Babakan.jpg",
+  "artist": "RasyaAbhirama13",
+  "license": "CC BY-SA 4.0",
+  "description": "A Coastal Betawi traditional stilt house at the Coastal Betawi (one of the three subgroups of the Betawi people that lives in the coastline of northern Jakarta)",
+  "query": "rumah panggung",
+  "asli": [
+   8000,
+   6000
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:Bangunan Rumah Kayu Tua di Penyengat Rendah - Telanaipura, Kota Jambi, JA (25 Agustus 2023) (1).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bangunan_Rumah_Kayu_Tua_di_Penyengat_Rendah_-_Telanaipura,_Kota_Jambi,_JA_(25_Agustus_2023)_(1).jpg",
+  "artist": "Firzafp",
+  "license": "CC BY-SA 4.0",
+  "description": "Bangunan rumah kayu tua di Penyengat Rendah",
+  "query": "k:Stilt houses in Indonesia",
+  "asli": [
+   3648,
+   2056
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:Clean Water Sanitation Challenges (4873544613).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Clean_Water_Sanitation_Challenges_(4873544613).jpg",
+  "artist": "USAID Indonesia",
+  "license": "Public domain",
+  "description": "Clean Water Sanitation Challenges in Jakarta, Indonesia",
+  "query": "k:Stilt houses in Indonesia",
+  "asli": [
+   2544,
+   1696
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:Rumah Panggung - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Rumah_Panggung_-_panoramio.jpg",
+  "artist": "Vebra",
+  "license": "CC BY 3.0",
+  "description": "Rumah Panggung",
+  "query": "rumah panggung",
+  "asli": [
+   5184,
+   3456
   ]
  }
 ]

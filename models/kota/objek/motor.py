@@ -11,8 +11,9 @@ from roda_dua import *
 
 
 def dasar(nama, warna, wb, rf, rr, caster, trail, massa, lebar, cat2=None):
-    bahan("KT_Cat", warna, 0.26, 0.0, pernis=1.0)
-    bahan("KT_Cat_Dua", cat2 or "#eef0f2", 0.28, 0.0, pernis=1.0)
+    bahan("KT_Cat", warna, 0.16, 0.45, pernis=1.0)
+    bahan("KT_Cat_Dua", cat2 or "#eef0f2", 0.22, 0.22, pernis=1.0)
+    MAT["KT_Kaliper"]["warna"] = "#c49a3a" if "Sport" in nama else "#9aa0a6"
     akar = simpul(nama, None, jarak_sumbu=wb, jari_roda=rf, jari_roda_belakang=rr, caster=caster, trail=trail, massa=massa, belok_maks=40, lebar=lebar)
     tg = math.tan(math.radians(caster))
     sumbu = lambda z: wb / 2 + trail - z * tg  # y sumbu kemudi pada ketinggian z
@@ -33,10 +34,10 @@ def kaliper(g, t, c, x, a, r=0.105):
     """Kaliper rem di sudut a (derajat) pada piringan berpusat c."""
     a = math.radians(a)
     p = (x, c[0] + r * math.cos(a), c[1] + r * math.sin(a))
-    g.kotak(p, (0.05, 0.075, 0.05), "KT_Besi_Hitam", 0.012 if t else 0, R=(math.degrees(a) - 90, 0, 0))
+    g.kotak(p, (0.05, 0.075, 0.05), "KT_Kaliper" if t == DETAIL else "KT_Besi_Hitam", 0.012 if t else 0, R=(math.degrees(a) - 90, 0, 0))
     if t == DETAIL:
         for d in (-0.02, 0.02):
-            g.silinder((x + 0.024, p[1] + d * math.sin(a), p[2] - d * math.cos(a)), (x + 0.03, p[1] + d * math.sin(a), p[2] - d * math.cos(a)), 0.011, "KT_Mesin", 10)
+            g.silinder((x + 0.024, p[1] + d * math.sin(a), p[2] - d * math.cos(a)), (x + 0.032, p[1] + d * math.sin(a), p[2] - d * math.cos(a)), 0.011, "KT_Krom", 10)
 
 
 def lampu_ekor(g, t, c, s, mat="KT_Lampu_Merah"):
@@ -63,6 +64,7 @@ def meteran(g, t, c, s, miring=50):
     """Panel meter menghadap pengendara."""
     q = Geo().lempeng(bulat(kotak2(s[0], s[1]), min(s) * 0.48, pilih(t, 1, 3, 6)), 0, 0.012, "KT_Kaca_Gelap")
     if t == DETAIL:
+        q.lempeng(bulat(kotak2(s[0] * 0.84, s[1] * 0.80), min(s) * 0.36, 5), 0.010, 0.0125, "KT_Layar_Panel")
         a = np.radians(np.linspace(215, -35, 26))
         R = s[1] * 0.36
         for i, x in enumerate(a):
@@ -127,6 +129,8 @@ def motor_matik(t, warna="#1f6fd0", nama="Motor_Matik"):
     if t:
         cangkang(g, [(-0.90, 0.420, 0.012, 0.026, 0.026), (-0.70, 0.362, 0.016, 0.034, 0.034), (-0.53, 0.312, 0.012, 0.024, 0.024)], "KT_Knalpot", t, pangkat=(3, 3), x=0.202)
         g.silinder((0.158, -0.948, 0.417), (0.158, -0.985, 0.428), 0.015, "KT_Knalpot", 12)
+        if t == DETAIL:
+            g.silinder((0.158, -0.975, 0.425), (0.158, -0.987, 0.429), 0.012, "KT_Karet", 12)
     peredam(g, t, (-0.115, yr - 0.035, rr + 0.06), (-0.108, -0.50, 0.60), 0.029, "KT_Lampu_Merah" if t == DETAIL else "KT_Krom")
     # ekor: lampu, sein, sepatbor, pelat, pegangan
     lampu_ekor(g, t, (0, -0.905, 0.752), (0.080, 0.052, 0.026))
@@ -346,6 +350,8 @@ def motor_sport(t, warna="#1b1d20", nama="Motor_Sport", aksen="#d3222c"):
     cangkang(g, [(-0.840, 0.452, 0.034, 0.045, 0.045), (-0.815, 0.446, 0.046, 0.060, 0.060), (-0.62, 0.382, 0.050, 0.066, 0.066), (-0.44, 0.312, 0.044, 0.056, 0.056), (-0.35, 0.262, 0.022, 0.024, 0.024)], "KT_Knalpot_Hitam", t, pangkat=(2.6, 2.6), x=0.162)
     if t:
         g.silinder((0.162, -0.83, 0.45), (0.162, -0.868, 0.462), 0.024, "KT_Knalpot", 16)
+        if t == DETAIL:
+            g.silinder((0.162, -0.858, 0.459), (0.162, -0.870, 0.463), 0.019, "KT_Karet", 14)
         cangkang(g, [(-0.76, 0.436, 0.008, 0.028, 0.028), (-0.62, 0.390, 0.010, 0.036, 0.036), (-0.48, 0.338, 0.008, 0.026, 0.026)], "KT_Knalpot", t, n=pilih(t, 6, 10, 18), pangkat=(3, 3), x=0.206)
     # pelindung bawah mesin
     cangkang(g, [(-0.12, 0.215, 0.080, 0.05, 0.030), (0.08, 0.215, 0.105, 0.060, 0.035), (0.22, 0.255, 0.105, 0.075, 0.040), (0.315, 0.335, 0.070, 0.050, 0.030)], "KT_Cat_Dua", t, pangkat=(3.0, 2.4))

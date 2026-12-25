@@ -26,19 +26,6 @@
   ]
  },
  {
-  "file": "05.jpg",
-  "title": "File:Rumah Gudang.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Rumah_Gudang.jpg",
-  "artist": "Nasywaaf",
-  "license": "CC0",
-  "description": "Rumah Gudang adalah Rumah Tradisional versi minimalis yang dihuni oleh pedagang di Kota Palembang dahulu kala",
-  "query": "rumah minimalis",
-  "asli": [
-   3024,
-   4032
-  ]
- },
- {
   "file": "06.jpg",
   "title": "File:Wynberg, Cape Town - WLM 2013 -20.JPG",
   "url": "https://commons.wikimedia.org/wiki/File:Wynberg,_Cape_Town_-_WLM_2013_-20.JPG",
@@ -62,6 +49,84 @@
   "asli": [
    3264,
    2448
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:PatraESE Office 2nd Domisili - panoramio.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:PatraESE_Office_2nd_Domisili_-_panoramio.jpg",
+  "artist": "onnyp",
+  "license": "CC BY 3.0",
+  "description": "PatraESE Office 2nd Domisili - Jl. Casablanca No. 1C. Menteng Dalem, Tebet. Kakarta Selatan 12870",
+  "query": "k:Houses in Jakarta",
+  "asli": [
+   2048,
+   1536
+  ]
+ },
+ {
+  "file": "16.jpg",
+  "title": "File:A day when it rains (1).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:A_day_when_it_rains_(1).jpg",
+  "artist": "Fitrah 913",
+  "license": "CC BY 4.0",
+  "description": "A day when it rains",
+  "query": "k:Houses in Indonesia",
+  "asli": [
+   4080,
+   3060
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:A neighborhood in Indonesia.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:A_neighborhood_in_Indonesia.jpg",
+  "artist": "BriskWalkThroughCiliwung",
+  "license": "CC BY-SA 4.0",
+  "description": "A neighborhood in West Java, Indonesia",
+  "query": "k:Houses in Indonesia",
+  "asli": [
+   1280,
+   960
+  ]
+ },
+ {
+  "file": "22.jpg",
+  "title": "File:\"House of Tomorrow\" exhibition at Exhibition Building, Melbourne, 1949 (exterior view) Wolfgang Sievers (19306842093).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:%22House_of_Tomorrow%22_exhibition_at_Exhibition_Building,_Melbourne,_1949_(exterior_view)_Wolfgang_Sievers_(19306842093).jpg",
+  "artist": "National Library of Australia from Canberra, Australia",
+  "license": "No restrictions",
+  "description": "Sievers, Wolfgang, 1913- Condition: Good.; Title devised by cataloguer based on inscription on reverse.; Part of Wolfgang Sievers photographic archive.; Signed ",
+  "query": "k:Modernist houses",
+  "asli": [
+   823,
+   1024
+  ]
+ },
+ {
+  "file": "25.jpg",
+  "title": "File:\"House of Tomorrow\" exhibition at Exhibition Building, Melbourne, 1949 (sitting-room) Wolfgang Sievers (19901605026).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:%22House_of_Tomorrow%22_exhibition_at_Exhibition_Building,_Melbourne,_1949_(sitting-room)_Wolfgang_Sievers_(19901605026).jpg",
+  "artist": "National Library of Australia from Canberra, Australia",
+  "license": "No restrictions",
+  "description": "Sievers, Wolfgang, 1913-2007 Condition: Good.; Title devised by cataloguer based on inscription on reverse.; Sievers number: R 1004 B.; Part of Wolfgang Sievers",
+  "query": "k:Modernist houses",
+  "asli": [
+   1024,
+   728
+  ]
+ },
+ {
+  "file": "31.jpg",
+  "title": "File:80, Strada Jean Louis Calderon, Bucharest (Romania).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:80,_Strada_Jean_Louis_Calderon,_Bucharest_(Romania).jpg",
+  "artist": "Neoclassicism Enthusiast",
+  "license": "CC BY-SA 4.0",
+  "description": "80, Strada Jean Louis Calderon, Bucharest (Romania)",
+  "query": "k:Minimalist architecture",
+  "asli": [
+   2715,
+   4192
   ]
  }
 ]

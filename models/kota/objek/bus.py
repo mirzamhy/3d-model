@@ -70,6 +70,7 @@ BUS = dict(
     trim=[dict(depan=[(0.0, 1.10), (1.19, 1.12), (1.10, 2.98), (0.0, 3.0)], simetris=True, r=0.08, mat="KT_Kaca_Gelap")],
     celah=[*_bumper, dict(belakang=[(0.0, 0.58), (0.92, 0.58), (0.92, 1.80), (0.0, 1.80)], simetris=True, r=0.05), dict(samping=persegi(-0.6, 1.0, 0.42, 0.98), r=0.04), dict(samping=persegi(-2.1, -0.7, 0.42, 0.98), r=0.04)],
     spion=None, pelat_depan=(0.50, 0.012), pelat_belakang=(0.45, 0.012), warna_pelat="kuning", nomor="L 7012 UB",
+    cat_logam=0.20, cat_kasar=0.18, lencana_depan=(0.94, "kotak", 1.6),
     wiper=[((0.12, 1.20), (-0.92, 1.42)), ((1.02, 1.22), (0.16, 1.42))],
     dalam=dict(lantai=0.38, y=(-2.2, 5.3), jok=[]),
 )
@@ -170,12 +171,17 @@ def bus_kota(t):
                     g.bubut([(0.27, 0.0), (0.27, 0.03), (0.24, 0.035), (0.23, 0.01), (0, 0.01)], "KT_Plastik", 24, (x, y, 3.405))
                     for a in range(6):
                         g.kotak((x, y, 3.418), (0.46, 0.03, 0.006), "KT_Baja", 0, R=(0, 0, a * 30))
+            if t == DETAIL:
+                for sx in (1, -1):
+                    for ym in (4.8, 1.5, -2.0, -5.8):
+                        g.kotak((sx * 1.248, ym, 0.88), (0.012, 0.085, 0.032), "KT_Lampu_Sein", 0.004)
+                        g.kotak((sx * 1.138, ym, 2.94), (0.012, 0.085, 0.032), "KT_Lampu_Sein", 0.004)
             q = Geo().tulisan("1A  TERMINAL - PELABUHAN", (0, 0, 0), 0.17, "KT_LED", 0.002, "xy", 0.004, 1.62)
             tempel(o, g, "depan", 0.0, 2.74, q, 0.004)
             for sx in (1, -1):
                 tempel(o, g, "samping", -1.52, 0.80, Geo().tulisan("BUS KOTA", (0, 0, 0), 0.24, "KT_Stiker", 0.002, "xy", 0.012, 1.35), 0.004, sx)
                 tempel(o, g, "samping", 1.6, 2.80, Geo().tulisan("1A  TERMINAL - PELABUHAN", (0, 0, 0), 0.10, "KT_LED", 0.002, "xy"), 0.004, sx)
-    s = {**BUS, "trim": [*BUS["trim"], dict(samping=[(-6.4, 0.0), (-6.4, 1.07), (-3.8, 1.07), (-3.4, 0.0)], r=0, mat="KT_Pita_A"), dict(samping=persegi(1.0, 2.2, 2.71, 2.89), r=0.02, mat="KT_Kaca_Gelap", sederhana=False)]}
+    s = {**BUS, "trim": [*BUS["trim"], dict(samping=[(-6.4, 0.0), (-6.4, 1.07), (-3.8, 1.07), (-3.4, 0.0)], r=0, mat="KT_Pita_A"), dict(samping=persegi(0.62, 2.58, 2.71, 2.89), r=0.02, mat="KT_Kaca_Gelap", sederhana=False)]}
     s["dalam"] = {**s["dalam"]}
     s["isi_dalam"] = [isi_bus(-6.1, 5.4)]
     o = rakit(s, t, "Bus_Kota", "#2f7fd0", ekstra, roda=False)
@@ -330,6 +336,7 @@ def kereta(t, nama, *, warna, panjang, lebar, z0, zp, za, zt, spur, r, bog, pint
     tepi = [kabin, *[y + s * (wp / 2 + 0.24) for y in pintu_y for s in (1, -1)], -L + 0.35]
     jd = [persegi(b, a, *zkaca) for a, b in zip(tepi[::2], tepi[1::2]) if a - b > 0.5]
     s = dict(**badan_kotak(L, -L, lebar / 2, z0, zp, za, zt, ns=12, **muka["kulit"]), sumbu=(bog, -bog), lengkung_di=(), lengkung=0.5, belok=0, massa=kw.get("massa", 28000), kolong=False,
+             cat_logam=kw.get("cat_logam", 0.40), cat_kasar=kw.get("cat_kasar", 0.22), cat_pernis=kw.get("cat_pernis", 0.65),
              sel=(None, 0.30, 0.15), sel_dalam=0.4, mat_dalam="KT_Bus_Dalam", roda=dict(r=r, lebar=0.13, velg=0.3, jejak=spur), r_kaca=0.05, kaca_samping=[*kc, *jd, *kw.get("jendela_kabin", ())], kaca_pintu=pt,
              celah=[*cl, *kw.get("celah", ())], trim=[*trim_muka, *pita], lampu_belakang=[], gril=[], kaca_depan=muka.get("kaca"), r_kaca_depan=0.08, lampu_depan=muka.get("lampu", []), dalam=dict(lantai=z0 + 0.12, y=(-L + 0.1, L - 0.6), jok=[]),
              gerak_pintu={n + x: dict(gerak="geser", sumbu_gerak=[0, 1 if n.endswith("A") else -1, 0], jarak_gerak=round(wp / 2 - 0.03, 3), keluar=0.0) for n, *_ in pd for x in ("", "_L")})
@@ -432,4 +439,5 @@ def mrt(t):
         for sx in (1, -1):
             tempel(o, g, "samping", 4.0, 1.55, Geo().tulisan("KOTA MRT", (0, 0, 0), 0.22, "KT_Pita_A", 0.002, "xy", 0.01), 0.004, sx)
     return kereta(t, "MRT", warna="#d5d9dc", panjang=20.0, lebar=2.95, z0=0.98, zp=1.90, za=3.40, zt=3.655, spur=1.067, r=0.43, bog=6.9, pintu_y=(5.75, 1.25, -3.25, -7.75), wp=1.40, zkaca=(2.10, 3.02), zpintu=(1.10, 3.02 + 0.12),
-                  muka=muka, pita=pita, kabin=7.6, trim_muka=[hitam], jendela_kabin=[[(8.75, 2.10), (7.95, 2.10), (7.95, 3.02), (8.45, 3.02)]], lampu_ekor=[(0.74, 1.60, "KT_Lampu_Merah")], ac=(3.0, -4.0), hias=hias)
+                  muka=muka, pita=pita, kabin=7.6, trim_muka=[hitam], jendela_kabin=[[(8.75, 2.10), (7.95, 2.10), (7.95, 3.02), (8.45, 3.02)]], lampu_ekor=[(0.74, 1.60, "KT_Lampu_Merah")], ac=(3.0, -4.0), hias=hias,
+                  cat_logam=0.20, cat_kasar=0.18, cat_pernis=0.85)

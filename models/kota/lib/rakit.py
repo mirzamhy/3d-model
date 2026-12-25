@@ -30,6 +30,10 @@ class Rakit:
     def __init__(self, s, t, nama, cat=None, akar=None):
         if cat:
             MAT["KT_Cat"]["warna"] = cat
+        MAT["KT_Cat"]["logam"] = s.get("cat_logam", 0.18)
+        MAT["KT_Cat"]["kasar"] = s.get("cat_kasar", 0.18)
+        MAT["KT_Cat"]["pernis"] = s.get("cat_pernis", 1.0)
+        MAT["KT_Kaliper"]["warna"] = s.get("warna_kaliper", "#9aa0a6")
         self.s, self.t, self.det = s, t, t == DETAIL
         self.y_d, self.y_b, self.r = s["sumbu"][0], s["sumbu"][-1], s["roda"]["r"]
         self.tengah, self.tepi_kaca = s.get("tengah", 0.0), s.get("tepi_kaca", 0.35)
@@ -55,6 +59,17 @@ class Rakit:
         self.k = Kulit.dari_kisi(P)
         self.g, self.kaca, self.lampu, self.merah, self.sein = Geo(), Geo(), Geo(), Geo(), Geo()
         self.pintu = {}  # nama -> (badan, kaca) untuk pintu yang bisa dibuka
+
+    def x_kulit(self, y, z):
+        """Setengah lebar kulit badan di (y, z), dari profil tiap stasiun; dipakai agar kolong tidak menembus badan."""
+        P = self.P if np.ptp(self.P[0, :, 2]) > np.ptp(self.P[:, 0, 2]) else self.P.transpose(1, 0, 2)
+        q = []
+        for k in P:
+            k = k[k[:, 2] < self.zmin + 0.25]
+            k = k[np.argsort(k[:, 2])]
+            q.append((np.interp(z, k[:, 2], k[:, 1]), np.interp(z, k[:, 2], k[:, 0])))
+        q = np.array(sorted(q))
+        return float(np.interp(y, q[:, 0], q[:, 1]))
 
     # --- topeng arah
     V = property(lambda o: o.k.p.V)
@@ -102,7 +117,10 @@ class Rakit:
     def lengkung(self):
         for y in self.sumbu:
             ra = self.s["lengkung"]
-            f = self.k.medan(lengkung_roda(y, self.r, ra if self.t else ra * 1.03, n=pilih(self.t, 9, 24, 48)), "samping", self.sis(0.35))
+            if not self.t:  # potongan tepat pada bidang besar, tepi lengkung tidak bergerigi
+                _, self.k = self.k.belah_cembung([(lengkung_roda(y, self.r, ra, n=10), "samping")], lambda V: V[:, 0] > 0.35)
+                continue
+            f = self.k.medan(lengkung_roda(y, self.r, ra, n=pilih(self.t, 9, 24, 48)), "samping", self.sis(0.35))
             _, self.k, on = self.k.belah(f)
             if self.t:
                 self.k.bibir(self.g, on, 0.045, "KT_Cat", 0.004)
@@ -124,10 +142,10 @@ class Rakit:
             return
         mk = pilih(t, "KT_Kaca_Gelap", "KT_Kaca_Gelap", "KT_Kaca_Mobil")
         kw = dict(karet=pilih(t, 0, 0.012, 0.012), dalam=pilih(t, 0, 0.005, 0.006), mat_kaca=mk, mat_bibir=pilih(t, None, "KT_Cat", "KT_Cat"))
-        for p in s.get("hitam", ()):  # pilar yang dihitamkan
+        for p in s.get("hitam", ()):  # pilar yang dihitamkan (piano black di DETAIL)
             q = self.garis(p, 0.01)
             a, self.k, _ = self.k.belah(self.k.medan(q, "samping", self.sis()))
-            a.ke(self.g, "KT_Plastik", 0.0004)
+            a.ke(self.g, "KT_Piano" if self.det else "KT_Plastik", 0.0004)
         milik = s.get("kaca_pintu", {})  # nomor jendela -> nama pintu
         for n, p in enumerate(s["kaca_samping"]):
             q = self.garis(p, s.get("r_kaca", 0.03))
@@ -135,7 +153,7 @@ class Rakit:
             _, self.k = self.k.jendela(w, lambda: self.k.medan(q, "samping", self.sis()), **kw)
         for p in s.get("hitam_akhir", ()):  # pita hitam mengilap di sela jendela (bus)
             a, self.k, _ = self.k.belah(self.k.medan(self.garis(p, 0.05), "samping", self.sis()))
-            a.ke(self.g, "KT_Kaca_Gelap", 0.0006)
+            a.ke(self.g, "KT_Piano" if self.det else "KT_Kaca_Gelap", 0.0006)
         for p in s.get("bukaan", ()):  # lubang tanpa kaca (pintu bajaj)
             _, self.k, on = self.k.belah(self.k.medan(self.garis(p, s.get("r_bukaan", 0.05)), "samping", self.sis()))
             self.k.bibir(self.g, on, 0.03, "KT_Cat", 0.002)
@@ -176,27 +194,33 @@ class Rakit:
         f, g, t = self.wilayah(o), self.g, self.t
         isi, self.k, on = self.k.belah(f())
         self.k.bibir(g, on, 0.006, "KT_Cat")
-        dl = pilih(t, 0, 0.012, 0.05)
-        self.k.bibir(g, on, dl, "KT_Plastik", geser=-0.006)
-        isi.ke(g, "KT_Plastik", -dl)
+        dl = pilih(t, 0, 0.012, 0.055)
+        self.k.bibir(g, on, dl, "KT_Piano" if self.det else "KT_Plastik", geser=-0.006)
+        isi.ke(g, "KT_Piano" if self.det else "KT_Plastik", -dl)
         dalam, ring, _ = isi.belah(f() + 0.02)
         ring2, _, on2 = ring.belah(-(f() + 0.008))
         drl, _, on3 = ring2.belah(o.get("drl", lambda V: V[:, 2] - 1e3)(self.V))
-        drl.ke(self.lampu, "KT_Lampu", -dl * 0.35)
+        drl.ke(self.lampu, "KT_LED_DRL" if self.det else "KT_Lampu", -dl * 0.35)
         if self.det:
-            drl.bibir(self.lampu, self.atau(on2, on3), 0.012, "KT_Lampu_Mati", 0.001, geser=-dl * 0.35)
+            drl.bibir(self.lampu, self.atau(on2, on3), 0.012, "KT_LED_DRL", 0.001, geser=-dl * 0.35)
             isi.ke(self.kaca, "KT_Lensa", -0.0015)
-            for x, z, rr in o.get("bola", ()):
+            for idx_b, (x, z, rr) in enumerate(o.get("bola", ())):
                 p, n = self.titik("depan", x, z)
                 n = satuan(n * [0.35, 1, 0.3])
                 q = Geo()
-                q.bubut([(rr * 1.18, 0.012), (rr * 1.12, 0.018), (rr * 0.95, 0.008), (rr * 0.8, -0.01)], "KT_Reflektor", 24, p - n * dl * 0.72, n)
-                q.gabung(Geo().bola((0, 0, 0), (rr * 0.86, rr * 0.86, rr * 0.5), "KT_Lampu_Mati", 20, 5, 0, 90), rangka(n).T, p - n * (dl * 0.72 + 0.006))
+                q.bubut([(rr * 1.24, 0.012), (rr * 1.18, 0.020), (rr * 0.96, 0.009), (rr * 0.80, -0.012)], "KT_Krom", 28, p - n * dl * 0.72, n)
+                q.gabung(Geo().bola((0, 0, 0), (rr * 0.70, rr * 0.70, rr * 0.25), "KT_LED_DRL", 16, 4, 0, 90), rangka(n).T, p - n * (dl * 0.72 + 0.006))
+                q.gabung(Geo().bola((0, 0, 0), (rr * 0.88, rr * 0.88, rr * 0.56), "KT_Lensa", 22, 6, 0, 90), rangka(n).T, p - n * (dl * 0.72 - 0.002))
                 self.lampu.gabung(q)
+                if idx_b == 0:
+                    p_s, n_s = self.titik("depan", max(0.05, x - rr * 1.85), z + rr * 0.22)
+                    n_s = satuan(n_s * [0.35, 1, 0.3])
+                    self.sein.kotak(p_s - n_s * (dl * 0.65), (rr * 0.58, rr * 0.35, rr * 0.42), "KT_Lampu_Sein", 0.004)
             for x, z, rr in o.get("mangkuk", ()):
                 p, n = self.titik("depan", x, z)
                 n = satuan(n * [0.35, 1, 0.3])
-                self.lampu.bubut([(rr, 0.0), (rr * 0.8, -0.016), (rr * 0.45, -0.028), (rr * 0.2, -0.03), (rr * 0.18, 0), (0, 0.002)], "KT_Reflektor", 20, p - n * dl * 0.55, n)
+                self.lampu.bubut([(rr, 0.0), (rr * 0.8, -0.016), (rr * 0.45, -0.028), (rr * 0.22, -0.03), (rr * 0.18, 0), (0, 0.002)], "KT_Reflektor", 22, p - n * dl * 0.55, n)
+                self.lampu.bola(p - n * (dl * 0.55 + 0.006), rr * 0.24, "KT_LED_DRL", 12, 5)
         else:
             dalam.ke(self.lampu, "KT_Reflektor", -dl * 0.65)
             isi.ke(self.kaca, "KT_Lensa", -0.0015)
@@ -214,18 +238,23 @@ class Rakit:
         f, t = self.wilayah(o), self.t
         isi, self.k, on = self.k.belah(f())
         self.k.bibir(self.g, on, 0.008, "KT_Cat")
-        isi.ke(self.g, "KT_Plastik", -0.008)
+        isi.ke(self.g, "KT_Piano" if self.det else "KT_Plastik", -0.015 if self.det else -0.008)
         a, ring, _ = isi.belah(f() + 0.004)
         for pot, mat, wadah in o.get("pita", ()):  # pita sein dan lampu mundur
             b, a, _ = a.belah(pot(self.V))
             if self.det:
                 c, _, on2 = b.belah(np.maximum(f() + 0.008, pot(self.V) + 0.003))
-                c.ke(getattr(self, wadah), mat, 0.001)
-                c.bibir(getattr(self, wadah), on2, 0.007, mat, 0.001)
+                c.ke(getattr(self, wadah), mat, -0.003)
+                c.bibir(getattr(self, wadah), on2, 0.007, mat, 0.001, geser=-0.003)
             else:
                 b.ke(getattr(self, wadah), mat, 0.001)
-        a.ke(self.merah, "KT_Lampu_Merah", 0.002)
-        a.bibir(self.merah, self._tepi(a), 0.009, "KT_Lampu_Merah", 0.0015)
+        if self.det:
+            a.ke(self.merah, "KT_LED_Merah", -0.004)
+            a.ke(self.kaca, "KT_Lensa_Merah", 0.0025)
+            a.bibir(self.kaca, self._tepi(a), 0.009, "KT_Lensa_Merah", 0.0015, geser=0.0025)
+        else:
+            a.ke(self.merah, "KT_Lampu_Merah", 0.002)
+            a.bibir(self.merah, self._tepi(a), 0.009, "KT_Lampu_Merah", 0.0015)
 
     def _tepi(self, k):
         return np.ones(len(self.V), bool)
@@ -243,7 +272,14 @@ class Rakit:
             isi = a
             on = on2
         self.k.bibir(g, on, dl, mat, 0.003)
-        isi.ke(g, "KT_Karet", -dl)
+        isi.ke(g, "KT_Kisi_Gril" if self.det else "KT_Karet", -dl)
+        if self.det and o.get("kabut"):
+            fx, fz, fr = o["kabut"]
+            fp, fn = self.titik("depan", fx, fz)
+            fn = satuan(fn * [0.35, 1, 0.3])
+            self.lampu.bubut([(fr * 1.25, 0.010), (fr * 1.18, 0.018), (fr * 0.94, 0.008), (fr * 0.80, -0.008)], "KT_Krom", 22, fp - fn * (dl * 0.7), fn)
+            self.lampu.gabung(Geo().bola((0, 0, 0), (fr * 0.72, fr * 0.72, fr * 0.25), "KT_LED_DRL", 14, 4, 0, 90), rangka(fn).T, fp - fn * (dl * 0.7 + 0.004))
+            self.kaca.gabung(Geo().bola((0, 0, 0), (fr * 0.86, fr * 0.86, fr * 0.45), "KT_Lensa", 16, 5, 0, 90), rangka(fn).T, fp - fn * (dl * 0.7 - 0.002))
         n = o.get("bilah", 0)
         if n:
             z = self.V[np.unique(isi.L), 2]
@@ -316,14 +352,14 @@ class Rakit:
         if yd > self.y_d + ra + 0.02:
             g.balok((-xt, self.y_d + ra, z), (xt, yd, z + h), "KT_Besi_Hitam")
         for sx in (1, -1):
-            g.balok((sx * xt, self.y_b + ra, z), (sx * (W - (0.1 if t else 0.025)), self.y_d - ra, z + h), "KT_Besi_Hitam")
-            if t == SEDERHANA:
-                continue
+            ys = np.linspace(self.y_b + ra, self.y_d - ra, 7)
+            tepi = [(sx * (min(self.x_kulit(v, z), self.x_kulit(v, z + h)) - (0.03 if t else 0.006)), v) for v in ys]
+            g.lempeng([(sx * xt, ys[0]), *tepi, (sx * xt, ys[-1])], z, z + h, "KT_Besi_Hitam")
             for y in self.sumbu:  # rumah roda
                 xi = xb if y == self.y_d else xt
                 a = np.radians(np.linspace(-14, 194, pilih(t, 8, 12, 20)))
                 r2 = ra + 0.004
-                P = np.array([[(sx * x, y + r2 * math.cos(q), self.r + r2 * math.sin(q)) for x in (W - 0.035, xi)] for q in a])
+                P = np.array([[(sx * x, y + r2 * math.cos(q), max(self.r + r2 * math.sin(q), self.P[..., 2].min() + 0.012)) for x in (max(xi + 0.02, self.x_kulit(y + r2 * math.cos(q), max(z, self.r + r2 * math.sin(q))) - 0.008), xi)] for q in a])
                 g.kisi(P, "KT_Karet", balik=sx < 0)
                 pts = [(sx * xi, *p[0, 1:]) for p in P]
                 g.tambah(pts, [tuple(range(len(pts)))[::sx]], "KT_Karet")
@@ -332,9 +368,19 @@ class Rakit:
         if self.det:
             for y in s["sumbu"]:
                 g.silinder((-xt, y, self.r), (xt, y, self.r), 0.022, "KT_Besi_Hitam", 10)
-            q = kurva([(0.28, self.y_d - 0.4, z - 0.01), (0.28, 0, z - 0.012), (0.3, self.y_b + 0.4, z - 0.01), (0.42, self.y_b - 0.05, z + 0.01), (0.46, B[-1, 1] + 0.1, z + 0.015)], 6)
+            q = kurva([(0.28, self.y_d - 0.4, z - 0.01), (0.28, 0, z - 0.012), (0.3, self.y_b + 0.4, z - 0.01), (0.42, self.y_b - 0.05, z + 0.01), (0.46, B[-1, 1] + 0.04, z - 0.008)], 6)
             g.pipa(q, 0.024, "KT_Baja", 10)
             g.silinder((0.42, self.y_b - 0.12, z + 0.01), (0.42, self.y_b - 0.42, z + 0.01), 0.075, "KT_Baja", 16, tumpul=0.015)
+            # ujung knalpot krom berlubang (opsional ganda kiri-kanan)
+            xk = s.get("x_knalpot", 0.46)
+            xs_tip = (xk, -xk) if s.get("knalpot_ganda") else (xk,)
+            y_tip = B[-1, 1] + 0.055
+            z_tip = z - 0.01
+            for xt_k in xs_tip:
+                if xt_k < 0:
+                    g.silinder((0.42, self.y_b - 0.25, z + 0.01), (xt_k, self.y_b - 0.35, z + 0.01), 0.024, "KT_Baja", 10)
+                g.bubut([(0.028, 0.0), (0.035, 0.0), (0.036, 0.048), (0.033, 0.052), (0.029, 0.052), (0.029, 0.01)], "KT_Krom", 20, (xt_k, y_tip, z_tip), (0, -1, 0))
+                g.silinder((xt_k, y_tip, z_tip), (xt_k, y_tip - 0.038, z_tip), 0.0285, "KT_Karet", 16)
 
     def interior(self):
         s, g = self.s, Geo()
@@ -363,8 +409,27 @@ class Rakit:
         q = bulat([(yd - 0.02, zd - 0.42), (yd + td, zd - 0.45), (yd + td, zd + 0.02), (yd + 0.12, zd + 0.03), (yd - 0.04, zd - 0.05), (yd - 0.06, zd - 0.16)], 0.035, 3)
         g.lempeng(q, -w, w, "KT_Interior", "yz")
         g.kotak((0.33, yd + 0.02, zd + 0.03), (0.3, min(0.16, td), 0.07), "KT_Interior", 0.02)
-        g.kotak((0, yd - 0.05, zd - 0.06), (0.22, 0.02, 0.12), "KT_Kaca_Gelap", 0.004)
-        roda_setir(g, (0.34, yd - 0.17, zd - 0.05), 0.18, i.get("miring_setir", 26))
+        if self.det:
+            g.kotak((0.33, yd - 0.032, zd + 0.012), (0.22, 0.010, 0.062), "KT_Layar_Panel", 0.002)
+            # konsol tengah + tuas persneling
+            g.balok((-0.10, yd - 0.55, z), (0.10, yd + 0.08, z + 0.24), "KT_Interior", 0.025)
+            g.silinder((0.0, yd - 0.22, z + 0.22), (0.0, yd - 0.20, z + 0.35), 0.009, "KT_Krom", 8)
+            g.bola((0.0, yd - 0.20, z + 0.365), 0.022, "KT_Piano", 12, 8)
+            # layar infotainment berbingkai piano black
+            g.kotak((0, yd - 0.050, zd - 0.055), (0.24, 0.022, 0.13), "KT_Piano", 0.010)
+            g.kotak((0, yd - 0.062, zd - 0.055), (0.212, 0.008, 0.104), "KT_Layar", 0.004)
+            # spion dalam di balik kaca depan
+            if s.get("kaca_depan"):
+                z_ws = float(s["kaca_depan"][-1][1])
+                C0 = self.P[0]
+                i0, i1 = int(np.argmin(C0[:, 2])), int(np.argmax(C0[:, 2])) + 1
+                prof = C0[i0:i1] if i0 < i1 else C0[i1 - 1:i0 + 1][::-1]
+                y_ws = float(np.interp(z_ws, prof[:, 2], prof[:, 1]))
+                g.silinder((0.0, y_ws - 0.08, z_ws - 0.015), (0.0, y_ws - 0.11, z_ws - 0.075), 0.007, "KT_Plastik", 6)
+                g.kotak((0.0, y_ws - 0.11, z_ws - 0.075), (0.18, 0.024, 0.052), "KT_Plastik", 0.008)
+        else:
+            g.kotak((0, yd - 0.05, zd - 0.06), (0.22, 0.02, 0.12), "KT_Kaca_Gelap", 0.004)
+        roda_setir(g, (0.34, yd - 0.17, zd - 0.05), 0.18, i.get("miring_setir", 26), self.t)
         return g, self.lapis_dalam()
 
     def lapis_dalam(self):
@@ -452,8 +517,18 @@ def rakit(s, t, nama, cat=None, tambahan=None, roda=True, akar=None):
             penghapus(g, [p + [0, 0.02, 0.012], m + [0, 0.014, 0.012], q + [0, 0.012, 0.01]], t)
         if "antena" in s:
             y, z = s["antena"]
-            g.silinder((0, y, z), (0, y - 0.09, z + 0.17), 0.004, "KT_Plastik", 6)
-            g.kotak((0, y, z), (0.03, 0.06, 0.02), "KT_Plastik", 0.006)
+            if s.get("sirip"):
+                fin = [(y - 0.09, z - 0.006), (y + 0.09, z - 0.006), (y + 0.045, z + 0.018), (y - 0.045, z + 0.062), (y - 0.075, z + 0.056)]
+                g.lempeng(fin, -0.016, 0.016, "KT_Cat", "yz", tumpul=0.006)
+            else:
+                g.silinder((0, y, z), (0, y - 0.09, z + 0.17), 0.004, "KT_Plastik", 6)
+                g.kotak((0, y, z), (0.03, 0.06, 0.02), "KT_Plastik", 0.006)
+        if s.get("lencana_depan"):
+            z_b, gaya_b, sk_b = s["lencana_depan"]
+            lencana(g, o, 1, z_b, gaya_b, sk_b)
+        if s.get("lencana_belakang"):
+            z_b, gaya_b, sk_b = s["lencana_belakang"]
+            lencana(g, o, -1, z_b, gaya_b, sk_b)
     if tambahan:
         tambahan(o)
     objek("Bodi", g.las(), o.akar, sudut=38)

@@ -39,42 +39,94 @@
   ]
  },
  {
-  "file": "07.jpg",
-  "title": "File:Former warehouse building, Torrens Street - geograph.org.uk - 5255194.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Former_warehouse_building,_Torrens_Street_-_geograph.org.uk_-_5255194.jpg",
-  "artist": "Jim Osley",
-  "license": "CC BY-SA 2.0",
-  "description": "Former warehouse building, Torrens Street",
-  "query": "warehouse building exterior",
+  "file": "08.jpg",
+  "title": "File:(Storehouses) (4095371533).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:(Storehouses)_(4095371533).jpg",
+  "artist": "Cornell University Library",
+  "license": "No restrictions",
+  "description": "Collection : Willard Dickerman Straight and Early U.S.-Korea Diplomatic Relations, Cornell University Library Title : [Storehouses] Date : ca. 1904 Place : Asia",
+  "query": "k:Warehouses",
   "asli": [
-   1944,
-   2959
+   1536,
+   951
+  ]
+ },
+ {
+  "file": "09.jpg",
+  "title": "File:Batavia tea warehouse.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Batavia_tea_warehouse.jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "Public domain",
+  "description": "Tea factory interior. Preanger, Java , by Woodbury & Page . Albumen silver print.",
+  "query": "k:Warehouses in Indonesia",
+  "asli": [
+   550,
+   434
   ]
  },
  {
   "file": "10.jpg",
-  "title": "File:Bo'ness, Scotland's Close, Warehouse - exterior wall.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Bo%27ness,_Scotland%27s_Close,_Warehouse_-_exterior_wall.jpg",
-  "artist": "Stinglehammer",
-  "license": "CC BY-SA 4.0",
-  "description": "This is a photo of listed building number",
-  "query": "warehouse building exterior",
+  "title": "File:00174.BH--Produce Warehouse Building--Three elevations--Harlem Transfer Yard--New York City, NY (08f83054-dea3-4e92-99fb-c55ef64d57bf).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:00174.BH--Produce_Warehouse_Building--Three_elevations--Harlem_Transfer_Yard--New_York_City,_NY_(08f83054-dea3-4e92-99fb-c55ef64d57bf).jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "Public domain",
+  "description": "00174.BH--Produce Warehouse Building--Three elevations--Harlem Transfer Yard--New York City, NY Keywords: elevations; warehouse; Railroad engineering and operat",
+  "query": "k:Warehouses",
   "asli": [
-   4032,
-   2268
+   8138,
+   3541
+  ]
+ },
+ {
+  "file": "12.jpg",
+  "title": "File:03 Logistikzentrum 2351 Wr. Neudorf.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:03_Logistikzentrum_2351_Wr._Neudorf.jpg",
+  "artist": "Chrismetz80",
+  "license": "CC BY-SA 4.0",
+  "description": "Das Logistikzentrum in Wiener Neudorf",
+  "query": "k:Warehouses",
+  "asli": [
+   1181,
+   800
   ]
  },
  {
   "file": "13.jpg",
-  "title": "File:Former furniture warehouse building, Tabernacle Street, Shoreditch - geograph.org.uk - 5277727.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Former_furniture_warehouse_building,_Tabernacle_Street,_Shoreditch_-_geograph.org.uk_-_5277727.jpg",
-  "artist": "Jim Osley",
-  "license": "CC BY-SA 2.0",
-  "description": "Former furniture warehouse building, Tabernacle Street, Shoreditch",
-  "query": "warehouse building exterior",
+  "title": "File:COLLECTIE TROPENMUSEUM De spiritusfabriek 'Wates' met links de uitbouw voor de fermentatie in het midden de drumwasserij en rechts het pakhuis het complex ligt ten oosten van Madioen op Midden-Java TMnr 60012713.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_De_spiritusfabriek_%27Wates%27_met_links_de_uitbouw_voor_de_fermentatie_in_het_midden_de_drumwasserij_en_rechts_het_pakhuis_het_complex_ligt_ten_oosten_van_Madioen_op_Midden-Java_TMnr_60012713.jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "CC BY-SA 3.0",
+  "description": "Foto. De spiritusfabriek 'Wates' met links de uitbouw voor de fermentatie, in het midden de drumwasserij en rechts het pakhuis, het complex ligt ten oosten van ",
+  "query": "k:Warehouses in Indonesia",
   "asli": [
-   1089,
-   1600
+   700,
+   485
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:COLLECTIE TROPENMUSEUM Droog- en pakhuis van een kinaonderneming TMnr 10012797.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Droog-_en_pakhuis_van_een_kinaonderneming_TMnr_10012797.jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "CC BY-SA 3.0",
+  "description": "Drying shed and packing house on a Chinchona plantation (quinine production), Java.",
+  "query": "k:Warehouses in Indonesia",
+  "asli": [
+   700,
+   528
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:1990 azienda.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:1990_azienda.jpg",
+  "artist": "RosannaCrocco09",
+  "license": "CC BY-SA 4.0",
+  "description": "azienda",
+  "query": "k:Warehouses",
+  "asli": [
+   800,
+   800
   ]
  }
 ]

@@ -26,32 +26,6 @@
   ]
  },
  {
-  "file": "05.jpg",
-  "title": "File:Archives, Portes-cochères, 2019 Szentes.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Archives,_Portes-coch%C3%A8res,_2019_Szentes.jpg",
-  "artist": "Globetrotter19",
-  "license": "CC BY-SA 3.0",
-  "description": ": Driveway, Former County Hall. Neo-Renaissance architecture. Now, partly Csongrád County Archives Szentes Branch - 1 Kossuth tér, Downtown, Szentes , Csongrád ",
-  "query": "hotel entrance porte cochere",
-  "asli": [
-   1704,
-   2272
-  ]
- },
- {
-  "file": "07.jpg",
-  "title": "File:JW Marriott Hotel (dh. Hotel Westin) Surabaya dan sekitarnya, view from 9th floor Empire Palace Hotel - panoramio.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:JW_Marriott_Hotel_(dh._Hotel_Westin)_Surabaya_dan_sekitarnya,_view_from_9th_floor_Empire_Palace_Hotel_-_panoramio.jpg",
-  "artist": "sugeng widodo",
-  "license": "CC BY-SA 3.0",
-  "description": "JW Marriott Hotel (dh. Hotel Westin) Surabaya dan sekitarnya, view from 9th floor Empire Palace Hotel",
-  "query": "hotel building Surabaya",
-  "asli": [
-   3264,
-   2448
-  ]
- },
- {
   "file": "09.jpg",
   "title": "File:Grand Bandung.JPG",
   "url": "https://commons.wikimedia.org/wiki/File:Grand_Bandung.JPG",
@@ -101,6 +75,71 @@
   "asli": [
    3103,
    1713
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:Bumi Surabaya City Ressort (ex Hyatt Regency) 2018-07-29.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bumi_Surabaya_City_Ressort_(ex_Hyatt_Regency)_2018-07-29.jpg",
+  "artist": "consigliere ivan from Bontang, Indonesia",
+  "license": "CC BY 2.0",
+  "description": "Bumi Surabaya City Ressort (ex Hyatt Regency) 2018-07-29",
+  "query": "k:Hotels in Surabaya",
+  "asli": [
+   3120,
+   4160
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:Bumi Surabaya City Ressort (ex Hyatt Regency) 2018-09-30.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bumi_Surabaya_City_Ressort_(ex_Hyatt_Regency)_2018-09-30.jpg",
+  "artist": "consigliere ivan from Bontang, Indonesia",
+  "license": "CC BY 2.0",
+  "description": "Bumi Surabaya City Ressort (ex Hyatt Regency) 2018-09-30",
+  "query": "k:Hotels in Surabaya",
+  "asli": [
+   3024,
+   4032
+  ]
+ },
+ {
+  "file": "18.jpg",
+  "title": "File:Bangunan Hotel Novotel Suites Yogyakarta Malioboro dari fotografi udara.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bangunan_Hotel_Novotel_Suites_Yogyakarta_Malioboro_dari_fotografi_udara.jpg",
+  "artist": "Esbepe",
+  "license": "CC BY-SA 4.0",
+  "description": "Bangunan Hotel Novotel Suites Yogyakarta Malioboro dari fotografi udara",
+  "query": "k:Hotels in Yogyakarta",
+  "asli": [
+   2688,
+   1792
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:All Seasons Thamrin.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:All_Seasons_Thamrin.jpg",
+  "artist": "Seeharee",
+  "license": "CC0",
+  "description": "Jl. Talang Betutu No.2, Kb. Melati, Kecamatan Tanah Abang, Jakarta, Daerah Khusus Ibukota Jakarta 10230",
+  "query": "k:Hotels in Jakarta",
+  "asli": [
+   2250,
+   2652
+  ]
+ },
+ {
+  "file": "20.jpg",
+  "title": "File:Hotel Istana Kaya (30479804712).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Hotel_Istana_Kaya_(30479804712).jpg",
+  "artist": "BxHxTxCx (using album)",
+  "license": "CC BY-SA 2.0",
+  "description": "The Rich Palace Hotel. A 27-storey plastic classicism eyesore. Hotel Rich Palace. Gedung klasik plastik berlantai 27. Jelek dan sangat amatiran.",
+  "query": "k:Hotels in Surabaya",
+  "asli": [
+   2592,
+   3872
   ]
  }
 ]

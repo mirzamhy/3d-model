@@ -52,19 +52,6 @@
   ]
  },
  {
-  "file": "07.jpg",
-  "title": "File:Bandar Udara Halim - panoramio.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Bandar_Udara_Halim_-_panoramio.jpg",
-  "artist": "Akhmad Fauzi",
-  "license": "CC BY 3.0",
-  "description": "Bandar Udara Halim",
-  "query": "k:Joglo",
-  "asli": [
-   2511,
-   1838
-  ]
- },
- {
   "file": "08.jpg",
   "title": "File:Joglo Pencu, Rumah Tradisional Kudus.jpg",
   "url": "https://commons.wikimedia.org/wiki/File:Joglo_Pencu,_Rumah_Tradisional_Kudus.jpg",
@@ -75,19 +62,6 @@
   "asli": [
    3000,
    2000
-  ]
- },
- {
-  "file": "09.jpg",
-  "title": "File:CGK T2 waiting pavillon.jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:CGK_T2_waiting_pavillon.jpg",
-  "artist": "Craig",
-  "license": "Public domain",
-  "description": "jakarta airport",
-  "query": "k:Joglo",
-  "asli": [
-   1875,
-   1232
   ]
  },
  {
@@ -114,6 +88,58 @@
   "asli": [
    700,
    509
+  ]
+ },
+ {
+  "file": "12.jpg",
+  "title": "File:COLLECTIE TROPENMUSEUM Woonhuis met erf in een kampong TMnr 60046155.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Woonhuis_met_erf_in_een_kampong_TMnr_60046155.jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "CC BY-SA 3.0",
+  "description": "foto. Woonhuis met erf in een kampong",
+  "query": "k:Joglo",
+  "asli": [
+   700,
+   507
+  ]
+ },
+ {
+  "file": "13.jpg",
+  "title": "File:Ukiran Atap Rumah Pada Rumah Joglo Di Kab.Demak.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Ukiran_Atap_Rumah_Pada_Rumah_Joglo_Di_Kab.Demak.jpg",
+  "artist": "SATELITBM",
+  "license": "CC BY-SA 4.0",
+  "description": "Ukiran Atap Rumah Pada Rumah Joglo Di Kab.Demak Jateng Indonesia",
+  "query": "rumah joglo",
+  "asli": [
+   3264,
+   2448
+  ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:Tembi Rumah Budaya.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Tembi_Rumah_Budaya.jpg",
+  "artist": "JV06Nofi Andari",
+  "license": "CC BY-SA 3.0",
+  "description": "Tembi Rumah Budaya Yogyakarta",
+  "query": "rumah joglo",
+  "asli": [
+   1280,
+   960
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:Rumah Joglo Muhadi.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Rumah_Joglo_Muhadi.jpg",
+  "artist": "Alharomain354",
+  "license": "CC BY-SA 4.0",
+  "description": "Rumah Joglo Muhadi.",
+  "query": "rumah joglo",
+  "asli": [
+   3993,
+   2661
   ]
  }
 ]

@@ -60,6 +60,7 @@ ANGKOT = dict(
            dict(samping=[(-1.29, 0.60), (-2.8, 0.60), (-2.8, 0.0), (-1.29, 0.0)], r=0)],
     gagang=[(0.50, 0.95)], mat_gagang="KT_Plastik", spion=((0.845, 1.13, 1.17), (0.13, 0.07, 0.2)), mat_spion="KT_Plastik", sein_samping=(1.38, 0.80),
     pelat_depan=(0.52, 0.01), pelat_belakang=(0.545, 0.01), warna_pelat="kuning", nomor="L 1971 UK", z_kolong=0.30,
+    cat_logam=0.18, cat_kasar=0.18, lencana_depan=(0.77, "kotak", 1.1),
     wiper=[((0.05, 1.10), (-0.42, 1.155)), ((0.48, 1.085), (0.02, 1.155))],
     dalam=dict(lantai=0.50, y=(-1.8, 1.42), jok=[(0.66, 2, 0.48)], tinggi_jok=0.5, sandar=10, dasbor=(1.22, 1.07, 0.62), tebal_dasbor=0.2, miring_setir=52),
 )
@@ -135,13 +136,14 @@ AMBULANS = dict(
                          pita=[(lambda V: V[:, 2] - 0.97, "KT_Lampu_Mundur", "lampu"), (lambda V: 1.27 - V[:, 2], "KT_Lampu_Sein", "sein")])],
     gril=[dict(depan=[(0.0, 0.80), (0.45, 0.81), (0.50, 0.93), (0.0, 0.96)], simetris=True, r=0.025, bilah=2, mat_bilah="KT_Krom", tebal=0.014, dalam=0.05, bingkai="KT_Krom", lebar_bingkai=0.016),
           dict(depan=[(0.0, 0.48), (0.50, 0.49), (0.46, 0.70), (0.0, 0.725)], simetris=True, r=0.03, bilah=4, tebal=0.012, dalam=0.05),
-          dict(depan=[(0.63, 0.41), (0.78, 0.43), (0.77, 0.53), (0.64, 0.53)], r=0.025, dalam=0.02)],
+          dict(depan=[(0.63, 0.41), (0.78, 0.43), (0.77, 0.53), (0.64, 0.53)], r=0.025, dalam=0.02, kabut=(0.705, 0.47, 0.036))],
     celah=[dict(samping=[(0.765, 1.955), (0.765, 0.44), (1.10, 0.43), (1.20, 0.55), (1.33, 0.75), (1.58, 0.80), (1.80, 0.84), (1.87, 1.10), (1.87, 1.23), (1.20, 1.85), (1.03, 1.945)], r=0.04),
            dict(samping=[(0.70, 1.99), (0.70, 0.42), (-0.80, 0.42), (-0.80, 2.0)], r=0.05),
            dict(belakang=[(0.0, 0.66), (0.70, 0.67), (0.73, 1.25), (0.665, 1.97), (0.0, 2.02)], simetris=True, r=0.06),
            dict(samping=[(2.0, 0.70), (3.4, 0.73), (3.4, 0.0), (2.0, 0.0)], r=0), dict(samping=[(-1.98, 0.66), (-3.4, 0.62), (-3.4, 0.0), (-1.98, 0.0)], r=0)],
     gagang=[(0.93, 1.10)], spion=((1.03, 1.66, 1.40), (0.2, 0.11, 0.25)), sein_samping=(2.03, 0.92),
     pelat_depan=(0.40, 0.012), pelat_belakang=(0.78, 0.01), warna_pelat="putih", nomor="L 118 KT", z_kolong=0.32,
+    cat_logam=0.15, cat_kasar=0.18, lencana_depan=(0.885, "oval", 1.25), lencana_belakang=(1.12, "oval", 1.1),
     wiper=[((0.05, 1.31), (-0.55, 1.37)), ((0.60, 1.285), (0.02, 1.37))],
     dalam=dict(lantai=0.62, y=(-2.6, 1.9), jok=[(1.05, 2, 0.5)], tinggi_jok=0.55, sandar=12, dasbor=(1.66, 1.27, 0.76), tebal_dasbor=0.32, miring_setir=45),
 )
@@ -200,6 +202,7 @@ PIKAP = dict(
     celah=[dict(samping=[(0.44, 1.71), (0.44, 0.52), (0.66, 0.51), (0.75, 0.60), (0.92, 0.70), (1.35, 0.76), (1.40, 0.92), (1.42, 1.09), (1.07, 1.64), (0.94, 1.735), (0.52, 1.75)], r=0.035), dict(samping=[(1.40, 0.64), (2.6, 0.64), (2.6, 0.0), (1.40, 0.0)], r=0)],
     lampu_belakang=[], gagang=[(0.55, 0.99)], mat_gagang="KT_Plastik", spion=((0.92, 1.20, 1.24), (0.16, 0.08, 0.22)), mat_spion="KT_Plastik", sein_samping=(1.45, 0.83),
     pelat_depan=(0.56, 0.01), warna_pelat="putih", nomor="L 8205 KP",
+    cat_logam=0.18, cat_kasar=0.18, lencana_depan=(0.80, "kotak", 1.2),
     wiper=[((0.05, 1.155), (-0.48, 1.215)), ((0.52, 1.14), (0.02, 1.215))],
     dalam=dict(lantai=0.60, y=(0.42, 1.55), jok=[(0.78, 2, 0.5)], tinggi_jok=0.5, sandar=8, dasbor=(1.32, 1.12, 0.68), tebal_dasbor=0.2, miring_setir=50),
 )
@@ -297,6 +300,10 @@ def mobil_pikap(t):
         objek("Pintu_Bak_Panel", q, p)
         sepatbor(g, t, -1.1025, r, 0.62, 0.82, 0.37) if t else None
         lampu_kotak(merah, sein, g, t, 0.66, y0 + 0.02, 0.585, 0.24, 0.10)
+        if t == DETAIL:
+            for i in range(6):
+                xm = -0.39 + i * 0.13 + 0.065
+                g.kotak((xm, y0 + 0.044, 0.50), (0.115, 0.008, 0.036), "KT_Reflektor_Merah" if i % 2 == 0 else "KT_Reflektor_Putih", 0.002)
         pelat(g, (0, y0 + 0.03, 0.575), -1, t, "putih", PIKAP["nomor"])
         g.balok((-0.82, y0 + 0.05, 0.50), (0.82, y0 + 0.09, 0.64), "KT_Besi_Hitam")
         objek("Lampu_Rem", merah, o.akar)
@@ -326,6 +333,7 @@ CANTER = dict(
            dict(depan=[(0.0, 1.05), (0.80, 1.05), (0.84, 1.36), (0.0, 1.385)], simetris=True, r=0.03)],
     gagang=[(1.36, 1.26)], mat_gagang="KT_Plastik", spion=((1.10, 2.30, 1.68), (0.16, 0.09, 0.34)), mat_spion="KT_Plastik", sein_samping=(2.40, 0.89),
     pelat_depan=(0.66, 0.01), warna_pelat="kuning", nomor="L 9074 UB",
+    cat_logam=0.18, cat_kasar=0.18, lencana_depan=(1.20, "kotak", 1.35),
     wiper=[((0.08, 1.44), (-0.56, 1.51)), ((0.70, 1.42), (0.05, 1.51))],
     dalam=dict(lantai=0.98, y=(1.2, 2.5), jok=[(1.55, 2, 0.55)], tinggi_jok=0.55, sandar=6, dasbor=(2.26, 1.42, 0.82), tebal_dasbor=0.26, miring_setir=55),
 )
@@ -391,6 +399,14 @@ def truk_boks(t):
             g.balok((-0.95, y - 0.03, 0.79), (0.95, y + 0.03, 0.95), "KT_Besi_Hitam")
         lampu_kotak(merah, sein, g, t, 0.74, -3.10, 0.70, 0.30, 0.11)
         g.balok((-0.9, -3.12, 0.60), (0.9, -3.06, 0.64), "KT_Besi_Hitam")
+        if t == DETAIL:
+            for i in range(8):
+                xm = -0.80 + i * 0.20 + 0.10
+                g.kotak((xm, -3.125, 0.62), (0.18, 0.008, 0.036), "KT_Reflektor_Merah" if i % 2 == 0 else "KT_Reflektor_Putih", 0.002)
+            for sx in (1, -1):
+                for ym in (-2.95, -1.05, 0.85):
+                    g.kotak((sx * 1.016, ym, 1.02), (0.012, 0.075, 0.032), "KT_Lampu_Sein", 0.004)
+                    g.kotak((sx * 1.016, ym, 2.98), (0.012, 0.075, 0.032), "KT_Lampu_Sein", 0.004)
         pelat(g, (0, -3.12, 0.70), -1, t, "kuning", s["nomor"])
         if t:
             for sx, arah in ((1, "yz"), (-1, "-yz")):

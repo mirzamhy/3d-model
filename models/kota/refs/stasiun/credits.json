@@ -102,5 +102,31 @@
    3888,
    2592
   ]
+ },
+ {
+  "file": "13.jpg",
+  "title": "File:A Clock in Manggarai Railway Station.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:A_Clock_in_Manggarai_Railway_Station.jpg",
+  "artist": "NFarras",
+  "license": "CC BY-SA 4.0",
+  "description": "A suspended clock in Manggarai Station's upper floor.",
+  "query": "k:Manggarai Station",
+  "asli": [
+   2943,
+   1656
+  ]
+ },
+ {
+  "file": "14.jpg",
+  "title": "File:Argo Wilis Departing SGU.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Argo_Wilis_Departing_SGU.jpg",
+  "artist": "Gaudi Renanda",
+  "license": "CC BY-SA 4.0",
+  "description": "Argo Wilis Departing Surabay Gubeng Station",
+  "query": "k:Surabaya Gubeng Station",
+  "asli": [
+   4705,
+   3376
+  ]
  }
 ]

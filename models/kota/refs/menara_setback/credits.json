@@ -76,5 +76,57 @@
    2705,
    3607
   ]
+ },
+ {
+  "file": "15.jpg",
+  "title": "File:6308 New York 15 USA 1963 (51189585543).jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:6308_New_York_15_USA_1963_(51189585543).jpg",
+  "artist": "wilford peloquin",
+  "license": "CC BY 2.0",
+  "description": "6308 New York 15 USA 1963",
+  "query": "k:Empire State Building",
+  "asli": [
+   3360,
+   5184
+  ]
+ },
+ {
+  "file": "17.jpg",
+  "title": "File:Architectural crown and antenna tower of the Empire State Building.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Architectural_crown_and_antenna_tower_of_the_Empire_State_Building.jpg",
+  "artist": "Oleg Yunakov",
+  "license": "CC BY-SA 4.0",
+  "description": "Architectural crown and antenna tower of the Empire State Building",
+  "query": "k:Empire State Building",
+  "asli": [
+   3024,
+   4032
+  ]
+ },
+ {
+  "file": "19.jpg",
+  "title": "File:Art Deco landmark is New York's historic Empire State Building.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Art_Deco_landmark_is_New_York%27s_historic_Empire_State_Building.jpg",
+  "artist": "Oleg Yunakov",
+  "license": "CC BY-SA 4.0",
+  "description": "Art Deco landmark is New York's historic Empire State Building",
+  "query": "k:Empire State Building",
+  "asli": [
+   4284,
+   5712
+  ]
+ },
+ {
+  "file": "21.jpg",
+  "title": "File:Art Deco spire of the Empire State Building.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Art_Deco_spire_of_the_Empire_State_Building.jpg",
+  "artist": "Oleg Yunakov",
+  "license": "CC BY-SA 4.0",
+  "description": "Art Deco spire of the Empire State Building",
+  "query": "k:Empire State Building",
+  "asli": [
+   2617,
+   3632
+  ]
  }
 ]

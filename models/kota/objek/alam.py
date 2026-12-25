@@ -677,8 +677,6 @@ def orang_sawah(t):
         berkas((0.62, 0, 1.35), (1, 0, -0.1), k, 0.26, 0.28), berkas((-0.62, 0, 1.35), (-1, 0, -0.1), k, 0.26, 0.28)
         for a in np.linspace(0, TAU, 8, endpoint=False):
             berkas((0.13 * math.cos(a), 0.13 * math.sin(a), 0.74), (0.3 * math.cos(a), 0.3 * math.sin(a), -1), k // 3, 0.34, 0.16)
-        for x in (-0.05, 0.05):
-            g.bola((x, -0.122, 1.625), 0.016, "AL_Mata", 8, 6)
         g.pipa([(-0.05, -0.122, 1.545), (0, -0.130, 1.53), (0.05, -0.122, 1.545)], 0.006, "AL_Mata", 5)
         g.bubut([(0.145, 0), (0.155, 0.03), (0.145, 0.06)], "AL_Kain_Kotak", n, (0, 0, 1.42))
     objek("Orang_Sawah", g, akar)
