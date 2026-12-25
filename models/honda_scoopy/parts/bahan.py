@@ -1,0 +1,19 @@
+"""Bahan Scoopy Stylish Brown."""
+from .common import make_mat as mm, STATE
+def siapkan():
+    mm('Cat', (176, 158, 130), rough=.38, coat=.55, coat_rough=.10)                       # cokelat muda doff-satin
+    mm('Plastik', (27, 28, 31), rough=.58, metal=.02); mm('Satin_Hitam', (20, 21, 24), rough=.42, coat=.12, coat_rough=.25); mm('Hitam_Kilap', (12, 13, 15), rough=.16, coat=.8, coat_rough=.05)
+    mm('Kaca_Lampu', (20, 23, 27), rough=.02, coat=1., coat_rough=.01, alpha=.16, ior=1.5, spec_ior=.7, twosided=True)
+    mm('Cincin_LED', (250, 252, 255), rough=.25, emit=1.6, emit_col=(236, 244, 255)); mm('LED_Mata', (255, 252, 244), rough=.2, emit=5., emit_col=(255, 250, 240)); mm('Dasar_Lampu', (34, 36, 40), rough=.35, metal=.3)
+    mm('Krom', (228, 231, 236), rough=.10, metal=1.); mm('Reflektor', (230, 233, 238), rough=.16, metal=.9); mm('Kaca_Bening', (225, 230, 235), rough=.02, coat=1., alpha=.22, ior=1.5, twosided=True)
+    mm('Bohlam_Kuning', (240, 130, 30), rough=.2, coat=1., emit=.25, emit_col=(255, 140, 30)); mm('Kaca_Merah', (150, 6, 12), rough=.03, coat=1., coat_rough=.01, alpha=.62, twosided=True); mm('Merah_Dalam', (190, 14, 20), rough=.25, coat=.5, emit=.35, emit_col=(230, 16, 20))
+    mm('Jok_Cokelat', (128, 62, 36), rough=.60, nrm='jok_n.png', nrm_str=.35); mm('Benang', (206, 176, 140), rough=.8); mm('Karet', (18, 19, 21), rough=.72); mm('Perak', (190, 193, 198), rough=.30, metal=.85); mm('Baja', (170, 173, 178), rough=.26, metal=1.); mm('Baut_Seng', (160, 163, 168), rough=.32, metal=.9)
+    mm('Lantai_Karet', (20, 21, 23), rough=.74, spec_ior=.35, nrm='lantai_n.png', nrm_str=1.)
+    for n, f, r in (('Stiker_Peringatan', 'peringatan.png', .35), ('Kunci_Muka', 'kunci.png', .4), ('Teks_Seat', 'seat.png', .4), ('Teks_Scoopy', 'scoopy.png', .3), ('Teks_Scoopy_Hitam', 'scoopy_hitam.png', .3), ('Teks_Honda_Hitam', 'honda_hitam.png', .3), ('Teks_Honda_Putih', 'honda_putih.png', .3), ('Pita', 'pita.png', .35), ('Bintang', 'bintang.png', .3)): mm(n, rough=r, img=f, alpha_tex=True)
+    mm('Grip', (18, 19, 21), rough=.62, nrm='grip_n.png', nrm_str=1.); mm('Cermin', (215, 222, 230), rough=.03, metal=1.); mm('Meter', rough=.35, img='meter.png', emit=.55, emit_col=(255, 255, 255)); mm('Kaca_Meter', (10, 12, 14), rough=.03, coat=1., alpha=.10, twosided=True)
+    for n, f in (('Lencana', 'lencana.png'), ('Ikon_Sein', 'ik_sein.png'), ('Ikon_Klakson', 'ik_klakson.png'), ('Ikon_Starter', 'ik_starter.png'), ('Ikon_Lampu', 'ik_lampu.png'), ('Ikon_Henti', 'ik_henti.png')): mm(n, rough=.4, img=f, alpha_tex=True)
+    mm('Garis_Krem', (206, 186, 158), rough=.35, coat=.4); mm('Bintang_Krem', rough=.35, img='bintang.png', alpha_tex=True); mm('Kaca_Asap', (10, 11, 13), rough=.04, coat=1., coat_rough=.02, alpha=.93)
+    mm('Ban_Karet', (17, 18, 19), rough=.80); mm('Ban_F', rough=.78, img='ban_f.png', nrm='ban_f_n.png', nrm_str=.9); mm('Ban_R', rough=.78, img='ban_r.png', nrm='ban_r_n.png', nrm_str=.9); mm('Pelek', (206, 208, 211), rough=.40, metal=.62, coat=.25, coat_rough=.2); mm('Cakram', (150, 152, 156), rough=.30, metal=1.); mm('Alu_Cor', (158, 160, 164), rough=.46, metal=.85); mm('Pegas', (15, 16, 18), rough=.30, coat=.5)
+    mm('Lencana_eSP', rough=.3, metal=.3, img='esp.png'); mm('Pelat_Honda', rough=.4, img='pelat.png'); mm('Alu_CVT', (172, 174, 178), rough=.42, metal=.72, coat=.15, coat_rough=.3); mm('Gelap', (10, 10, 11), rough=.8)
+    mm('Pita_Samping', rough=.32, img='pita_samping.png', alpha_tex=True); mm('Teks_Scoopy_Sisi', rough=.3, img='scoopy_sisi.png', alpha_tex=True); mm('Merah_Nyala', (255, 96, 70), rough=.2, coat=.6, emit=1.6, emit_col=(255, 70, 46)); mm('Reflektor_Merah', (170, 10, 16), rough=.12, coat=1., emit=.08, emit_col=(200, 10, 14))
+    mm('Kaca_Susu', (232, 234, 238), rough=.30, coat=.4, alpha=.62, twosided=True)

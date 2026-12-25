@@ -1,0 +1,33 @@
+"""Halaman pilihan kendaraan: foto hanya ditautkan dari OTO, tidak disimpan. python buat.py"""
+import json
+E = lambda b, m, n, id_, *f: [f'{u}/gallery/{j}/{b}/{m}/{n}-{x}.jpg' for u, j, x in f]
+L = 'large'; M = 'medium'; X = 'exterior'; I = 'interior'; H = 'https://www.oto.com/'
+def g(kode, nama, ciri, url, *f): return dict(kode=kode, nama=nama, ciri=ciri, sumber=H+url+'/gambar', foto=[x for y in f for x in y])
+D = [dict(id='matic', nama='Motor matic', kelompok=[
+ dict(nama='Honda, sekeluarga dengan Vario', catatan='Banyak bagian Vario v2 bisa dipakai lagi: roda 14 inci, saklar, kunci pintar, tuas, dan alat ukur dari foto.', gaya=[
+  g('M1', 'Honda BeAT', 'Paling umum di jalan. Bodi ramping, speedometer kecil. Paling cepat dikerjakan setelah Vario.', 'motor-baru/honda/beat-esp', E('73', '2270', 'honda-beat-esp', 0, (M,X,'29945'), (L,X,'left-side-view-full-image-381819'), (L,X,'slant-rear-view-full-image-226189'), (L,X,'speedometer-338385'), (L,X,'leg-spacescooter-160971'))),
+  g('M2', 'Honda Scoopy', 'Bodi membulat, lampu bulat. Paling beda dari Vario yang bersudut, jadi permukaannya dibuat dari awal.', 'motor-baru/honda/scoopy-esp', E('73', '985', 'honda-scoopy-esp', 0, (M,X,'64038'), (L,X,'right-side-viewfull-image-310118'), (L,X,'slant-rear-view-full-image-213739'), (L,X,'console-view-862263'), (L,X,'head-light-view-944967'))),
+  g('M3', 'Honda PCX160', 'Bodi besar dengan terowongan tengah. Mesinnya sekeluarga dengan Vario 160.', 'motor-baru/honda/pcx', E('73', '1895', 'honda-pcx', 0, (M,X,'92836'), (L,X,'slant-rear-view-full-image-734840'), (L,X,'console-view-775077'), (L,X,'head-light-view-560027'), (L,X,'back-side-view-761984'))),
+  g('M4', 'Honda ADV 160', 'Gaya petualang: kaca depan tinggi, suspensi belakang bertabung, ban kasar.', 'motor-baru/honda/adv-160', E('73', '2617', 'honda-adv-160', 0, (M,X,'62174'), (L,X,'slant-rear-view-full-image-937505'), (L,X,'speedometer-444107'), (L,X,'head-light-view-940472'), (L,X,'rear-suspension-493484')))]),
+ dict(nama='Yamaha', catatan='Bentuk, roda, dan saklarnya lain dari Honda, jadi semuanya diukur dari awal.', gaya=[
+  g('M5', 'Yamaha NMAX Turbo', 'Foto kelilingnya paling lengkap: depan, belakang, kiri, dan kanan. Foto dasbor masih perlu dicari.', 'motor-baru/yamaha/nmax-turbo', E('84', '2967', 'yamaha-nmax-turbo', 0, (M,X,'93348'), (L,X,'left-side-view-full-image-759035'), (L,X,'front-view-full-image-914087'), (L,X,'rear-viewfull-image-900699'), (L,X,'slant-rear-view-full-image-125296'))),
+  g('M6', 'Yamaha Aerox Connected', 'Bodi sporty bersudut tajam, paling dekat ke gaya Vario.', 'motor-baru/yamaha/aerox-connected', E('84', '2352', 'yamaha-aerox-connected', 0, (M,X,'40298'), (L,X,'slant-rear-view-full-image-684824'), (L,X,'speedometer-237781'), (L,X,'console-view-211909'), (L,X,'tail-light-view-834587')))])]),
+ dict(id='mobil', nama='Mobil', kelompok=[
+ dict(nama='Mobil keluarga dan kota', catatan='Yang paling sering terlihat di jalan Indonesia, jadi juga pas untuk adegan kota.', gaya=[
+  g('C1', 'Toyota Avanza', 'Foto keliling lengkap plus dasbor. Bidang bodinya sederhana, cocok untuk mobil pertama.', 'mobil-baru/toyota/avanza', E('38', '1654', 'toyota-avanza', 0, (M,X,'50110'), (L,X,'side-view-211674'), (L,X,'full-front-view-411292'), (L,X,'full-rear-view-707039'), (L,I,'dashboard-view-493195'))),
+  g('C2', 'Honda Brio', 'Kecil dan pendek. Foto samping dan belakang di galeri ini tidak ada, harus dicari lagi.', 'mobil-baru/honda/brio', E('14', '1995', 'honda-brio', 0, (M,X,'18235'), (L,X,'front-angle-low-view-700459'), (L,X,'headlight-879659'), (L,X,'wheel-550145'), (L,I,'dashboard-view-303507'))),
+  g('C3', 'Mitsubishi Xpander', 'Muka bertumpuk dengan lampu di bumper. Foto kelilingnya lengkap.', 'mobil-baru/mitsubishi/xpander', E('28', '1635', 'mitsubishi-xpander', 0, (M,X,'17705'), (L,X,'side-view-694637'), (L,X,'full-front-view-260451'), (L,X,'full-rear-view-449329'), (L,X,'headlight-637626')))]),
+ dict(nama='SUV dan sport', catatan='Bodi lebih besar atau lebih rumit, jadi pengerjaannya lebih panjang.', gaya=[
+  g('C4', 'Toyota Fortuner', 'SUV besar, foto keliling lengkap plus dasbor.', 'mobil-baru/toyota/fortuner', E('38', '894', 'toyota-fortuner', 0, (M,X,'97521'), (L,X,'side-view-283280'), (L,X,'full-front-view-816269'), (L,X,'full-rear-view-370057'), (L,I,'dashboard-view-422100'))),
+  g('C5', 'Mitsubishi Pajero Sport', 'SUV dengan lampu belakang memanjang ke bawah. Foto kelilingnya lengkap.', 'mobil-baru/mitsubishi/pajero-sport', E('28', '2364', 'mitsubishi-pajero-sport', 0, (M,X,'70257'), (L,X,'side-view-855184'), (L,X,'full-front-view-643594'), (L,X,'full-rear-view-440065'), (L,X,'tail-light-334218'))),
+  g('C6', 'Honda Civic Type R', 'Paling detail: sayap, tiga knalpot, interior merah. Foto samping penuh harus dicari lagi.', 'mobil-baru/honda/civic-type-r', E('14', '524', 'honda-civic-type-r', 0, (M,X,'14116'), (L,X,'full-front-view-236713'), (L,X,'full-rear-view-285527'), (L,X,'spoiler-402518'), (L,I,'dashboard-view-828540')))])])]
+
+s = open('../manekin/rambut/referensi.html', encoding='utf8').read()
+for a, b in (('<title>Acuan rambut manekin</title>', '<title>Pilihan kendaraan berikutnya</title>'), ('<h1>Acuan rambut</h1>', '<h1>Kendaraan berikutnya</h1>'), ('/models/manekin/rambut/referensi.html', '/models/kendaraan_berikutnya/referensi.html'), ('(i.pinimg.com)', '(imgcdn.oto.com)'),
+  ('const url = (f, w) => `https://i.pinimg.com/${w}x/${f.foto}`;', "const url = f => `https://imgcdn.oto.com/${f}`;"), ("acuan-rambut", "pilihan-kendaraan"), ("'Pilih gaya ini'", "'Pilih ini'"), ('Memuat daftar gaya', 'Memuat daftar kendaraan'), ('Daftar gaya tidak termuat', 'Daftar kendaraan tidak termuat'), ('Belum ada gaya yang dipilih', 'Belum ada kendaraan yang dipilih'),
+  ("f.pin ? `https://id.pinterest.com/pin/${f.pin}/` : url(f, 736)", 's.sumber'), ('aspect-ratio: 3 / 4', 'aspect-ratio: 3 / 2'), ('minmax(150px, 1fr)', 'minmax(200px, 1fr)'), ('object-position: 50% 30%', 'object-position: 50% 50%'), ('repeat(3, minmax(0, 1fr))', 'repeat(2, minmax(0, 1fr))')):
+    assert a in s, a; s = s.replace(a, b)
+a = s.index("  const r = await fetch('referensi.json');"); b = s.index("  data = await r.json();"); s = s[:a]+'  data = '+json.dumps(D, ensure_ascii=False)+';'+s[b+len("  data = await r.json();"):]
+a = s.index('<!--'); b = s.index('-->')+3; s = s[:a]+'<!-- Dibuat oleh buat.py. Foto dimuat dari alamat aslinya di OTO dan tidak disimpan di sini. Acuan pribadi, bukan untuk diterbitkan. -->'+s[b:]
+s = s.replace('type="module"', 'type="module"')
+open('referensi.html', 'w', encoding='utf8').write(s); print(sum(len(k['gaya']) for b in D for k in b['kelompok']), 'kendaraan', len(s))
