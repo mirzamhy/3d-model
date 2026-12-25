@@ -1,0 +1,82 @@
+"""Studio render, kecocokan dengan foto, laporan ukuran, ekspor."""
+import math, time
+from pathlib import Path
+import bpy
+from mathutils import Matrix, Vector
+from . import common
+from .panel import kamera_blender, setang_blender
+AKAR = Path(__file__).resolve().parent.parent; OUT = AKAR/'renders'
+KOL = None
+def _siap(sampel):
+    global KOL
+    sc = bpy.context.scene
+    if KOL is None:
+        KOL = bpy.data.collections.new('Studio'); sc.collection.children.link(KOL)
+        w = bpy.data.worlds.new('W'); sc.world = w; bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND')
+        bg.inputs[0].default_value = (.32, .34, .37, 1); bg.inputs[1].default_value = .55
+        me = bpy.data.meshes.new('Lantai'); pr = [(6.5,0)]+[(6.5+2.5*math.sin(a*math.pi/20), 2.5-2.5*math.cos(a*math.pi/20)) for a in range(1,11)]+[(9,9)]; n_ = 96
+        vv = [(math.cos(k*math.tau/n_)*r, math.sin(k*math.tau/n_)*r, z) for r, z in pr for k in range(n_)]; ff = [tuple(range(n_))]+[(i*n_+k, (i+1)*n_+k, (i+1)*n_+(k+1)%n_, i*n_+(k+1)%n_) for i in range(len(pr)-1) for k in range(n_)]
+        me.from_pydata(vv, [], ff); me.polygons.foreach_set('use_smooth', [False]*len(ff))
+        fm = bpy.data.materials.new('Lantai'); b = next(n for n in fm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        b.inputs['Base Color'].default_value = (.20,.208,.222,1); b.inputs['Roughness'].default_value = .55; me.materials.append(fm)
+        lo = bpy.data.objects.new('Lantai', me); KOL.objects.link(lo)
+        def area(loc, tgt, p, sx, sy):
+            l = bpy.data.lights.new('A', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y, l.energy = sx, sy, p
+            o = bpy.data.objects.new('A', l); o.location = loc; o.rotation_euler = (Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); KOL.objects.link(o)
+        area((0,0,3.4),(0,0,.3),95,1.6,4.6); area((-3.2,.6,1.7),(0,0,.55),75,3.6,1.3); area((3.2,.6,1.7),(0,0,.55),105,3.6,1.3)
+        area((.8,3.6,1.7),(0,.5,.6),70,2.6,1.2); area((-.8,-3.6,1.8),(0,-.4,.6),75,2.8,1.2)
+        cd = bpy.data.cameras.new('Kam'); co = bpy.data.objects.new('Kam', cd); KOL.objects.link(co); sc.camera = co
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = sampel; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.render.use_persistent_data = True; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .04
+    pf = bpy.context.preferences.addons['cycles'].preferences; pf.compute_device_type = 'HIP'; pf.get_devices(); ada = False
+    for d in pf.devices: d.use = d.type == 'HIP'; ada |= d.type == 'HIP'
+    sc.cycles.device = 'GPU' if ada else 'CPU'
+    sc.view_settings.view_transform = 'AgX'
+    try: sc.view_settings.look = 'AgX - Medium High Contrast'
+    except TypeError: pass
+    sc.view_settings.exposure = .1; return sc, sc.camera
+def cocokkan(vs, sampel=24, awalan=''):
+    sc, co = _siap(sampel); st = common.STATE['STEER_EMPTY']; dasar = st.matrix_basis.copy(); cd = co.data
+    bpy.data.objects['Lantai'].hide_render = True; sc.render.film_transparent = True; OUT.mkdir(exist_ok=True)
+    for v in vs:
+        m, f, (W, H) = kamera_blender(v); co.matrix_world = m; cd.type = 'PERSP'; cd.sensor_fit = 'HORIZONTAL'; cd.sensor_width = 36; cd.lens = f*36/W; cd.clip_start = .05
+        st.matrix_basis = setang_blender(v)@dasar
+        sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.filepath = str(OUT/f'{awalan}cocok_{v}.png'); bpy.ops.render.render(write_still=True)
+    st.matrix_basis = dasar; bpy.data.objects['Lantai'].hide_render = False; sc.render.film_transparent = False
+P_ = {  # (kamera, sasaran, lensa) dalam meter Blender; +x kanan motor, +y depan
+ 'hero_kiri':((-2.05,2.42,1.02),(0,.0,.60),49),'hero_kanan':((2.05,2.42,1.02),(0,.0,.60),49),'depan':((0,3.4,.85),(0,.1,.60),54),
+ 'samping':((4.2,.0,.62),(0,0,.56),62),'samping_kiri':((-4.2,.0,.62),(0,0,.56),62),'belakang34':((2.0,-2.55,1.08),(0,-.05,.57),50),'atas':((.001,.05,4.2),(0,.0,.4),60),
+ 'lampu':((.85,1.75,.86),(.02,.60,.70),62),'lampu_dpn':((0,2.2,.80),(0,.6,.72),62),'kokpit':((.0,-.62,1.55),(0,.33,.93),44),'speedo':((.0,-.05,1.52),(0,.38,1.02),60),
+ 'kunci':((-.10,-.35,1.02),(.06,.40,.74),58),'saklar_kr':((-.42,-.05,1.28),(-.24,.27,1.0),70),'saklar_kn':((.42,-.05,1.28),(.24,.27,1.0),70),
+ 'telinga':((.62,.10,1.20),(.12,.27,1.03),75),'kaki':((-1.0,.75,.12),(-.12,.30,.20),70),'plat':((.9,-1.7,.75),(0,-.95,.55),70),
+ 'buntut':((1.0,-1.9,1.0),(0,-.62,.72),62),'buntut_blk':((0,-2.4,.80),(0,-.7,.66),60),'roda_dpn':((-1.3,1.25,.42),(0,.6385,.27),62),'mesin_kn':((1.7,-.55,.45),(.1,-.3,.36),58),'filter':((-1.75,.35,.62),(-.12,-.50,.36),70),'mesin_kr':((-1.7,-.55,.45),(-.1,-.35,.36),58)}
+def pandang(ns, sampel, res, awalan=''):
+    sc, co = _siap(sampel); rw, rh = map(int, res.split('x')); sc.render.resolution_x, sc.render.resolution_y = rw, rh; OUT.mkdir(exist_ok=True); co.data.sensor_fit = 'AUTO'
+    for n in ns:
+        loc, tgt, lens = P_[n]; co.data.lens = lens; co.data.clip_start = .02; co.location = loc
+        co.rotation_euler = (0, 0, math.pi/2) if n == 'atas' else (Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
+        sc.render.filepath = str(OUT/f'{awalan}{n}.png'); t = time.time(); bpy.ops.render.render(write_still=True); print('render', n, round(time.time()-t, 1), 's')
+def laporan():
+    bpy.context.view_layer.update(); lo = [9]*3; hi = [-9]*3; tr = 0
+    for o in common.STATE['ROOT_COL'].objects:
+        if o.type != 'MESH': continue
+        o.data.calc_loop_triangles(); tr += len(o.data.loop_triangles)
+        for v in o.data.vertices:
+            p = o.matrix_world@v.co
+            for i in range(3): lo[i] = min(lo[i], p[i]); hi[i] = max(hi[i], p[i])
+    print(f'UKURAN P={hi[1]-lo[1]:.3f} L={hi[0]-lo[0]:.3f} T={hi[2]-lo[2]:.3f} zmin={lo[2]:.4f} segitiga={tr:,} objek={len(common.STATE["ROOT_COL"].objects)}')
+def ekspor(fp):
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in common.STATE['ROOT_COL'].objects: o.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=str(fp), export_format='GLB', use_selection=True, export_yup=True, export_apply=False); print('ekspor', fp, round(Path(fp).stat().st_size/1e6, 2), 'MB')
+
+def tembak(daftar, res):
+    """Sebut objek di piksel tertentu: 'roda_dpn:815,390;lampu:10,20' (dua lapis pertama)."""
+    sc, co = _siap(4); W, H = map(int, res.split('x')); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    for it in daftar.split(';'):
+        n, uv = it.split(':'); u, v = map(float, uv.split(',')); loc, tgt, lens = P_[n]; q = (Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y') if n != 'atas' else Matrix.Rotation(math.pi/2, 3, 'Z').to_quaternion()
+        d = q@Vector(((u-W/2)/W*36/lens, -(v-H/2)/W*36/lens, -1)).normalized(); o = Vector(loc); out = []
+        for _ in range(3):
+            h = sc.ray_cast(dg, o, d)
+            if not h[0]: break
+            p = h[1]; out.append(f'{h[4].name} x={p.x:.3f} s={common.HALF_WB-p.y:.3f} z={p.z:.3f}'); o = p+d*.0008
+        print('tembak', it, '|', ' || '.join(out))

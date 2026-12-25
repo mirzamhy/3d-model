@@ -1,0 +1,71 @@
+{
+  "quarantined_do_not_use": {
+    "dir": "_JANGAN_PAKAI_vario125/",
+    "reason": "Video 360 (vario160_360.mp4) and extracted frames are Honda Vario 125 CBS ISS, NOT Vario 160."
+  },
+  "photos": {
+    "vario_abs_01.jpg": {
+      "model": "Honda Vario 160",
+      "year": 2022,
+      "trim": "ABS Grande Matte White (IDN)",
+      "view_angle": "front-left 3/4 high",
+      "resolution": [1280, 1473],
+      "use_for_solve": true,
+      "notes": "Canonical color/trim lock (white undercowl, matte black deck scoop, black rear shock spring, dark/chrome VARIO emblem)."
+    },
+    "vario_abs_02.jpg": {
+      "model": "Honda Vario 160",
+      "year": 2022,
+      "trim": "ABS Grande Matte Black (IDN)",
+      "view_angle": "right-side / slight front-right 3/4",
+      "resolution": [1280, 1256],
+      "use_for_solve": true,
+      "notes": "Best near-profile view showing full wheelbase, muffler length, chevron radiator shroud, seat contour, rear fender angle."
+    },
+    "vario_cbs_2025.jpg": {
+      "model": "Honda Vario 160",
+      "year": 2025,
+      "trim": "CBS Matte Black (IDN)",
+      "view_angle": "front-left 3/4 low",
+      "resolution": [1052, 1488],
+      "use_for_solve": true,
+      "notes": "Clear front fascia, headlamp opening, upper parallelogram DRL pods, handlebar batok, center V-mask, front wheel/disc."
+    },
+    "click160_abs_2022.jpg": {
+      "model": "Honda Click 160 (same bodywork as Vario 160)",
+      "year": 2022,
+      "trim": "ABS Matte White / Burnt Titanium Wheels (THA)",
+      "view_angle": "right-side 3/4 clean studio-lit showroom",
+      "resolution": [1205, 1050],
+      "use_for_solve": true,
+      "notes": "Highest clarity reference for white/black layer splits, rear spear silhouette, front side wing, knee guard, L-shaped white undercowl, muffler, chevron radiator shroud. (Note: side deck insert is champagne on THA Click vs matte black on IDN Vario.)"
+    },
+    "click160_std_2022.jpg": {
+      "model": "Honda Click 160 (same bodywork as Vario 160)",
+      "year": 2022,
+      "trim": "Standard Matte White / Black Wheels (THA)",
+      "view_angle": "left-side / front-left 3/4 clean showroom",
+      "resolution": [1030, 1018],
+      "use_for_solve": true,
+      "notes": "Clear left-side reference: CVT cover, airbox, black shock spring, left fork & front brake disc, L-shaped white lower undercowl, batok cheeks, DRL pod."
+    },
+    "vario_2023_01.png": {
+      "model": "Honda Vario 160",
+      "year": 2023,
+      "trim": "Matte Black (IDN)",
+      "view_angle": "front-left 3/4 wide",
+      "resolution": [1280, 591],
+      "use_for_solve": false,
+      "notes": "Wide contextual shot; small subject resolution."
+    },
+    "vario_2023_02.png": {
+      "model": "Honda Vario 160",
+      "year": 2023,
+      "trim": "Matte Black w/ front plate (IDN)",
+      "view_angle": "front-left 3/4 wide",
+      "resolution": [1280, 591],
+      "use_for_solve": false,
+      "notes": "Confirms front plate mount angle and proportion; small subject resolution."
+    }
+  }
+}
