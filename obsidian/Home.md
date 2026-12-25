@@ -88,6 +88,9 @@ flowchart LR
 17. [[19-Alur-Produksi-CGI-VFX-Blender-ThreeJS]] — alur produksi CGI, animasi, shadow catcher multi-pass Cycles HIP, dan compositing *green screen* ("ijo-ijo") Blender 5.2 + Three.js r178
 18. [[21-Breakdown-Clay-MatCap-dan-Pass-CGI]] — pass *clay*, *MatCap*, *pastel/mint-green part-ID*, *exploded assembly*, dan *5-band diagonal wipe* di Blender 5.2 + Three.js r178
 19. [[22-Katalog-Model-3D-dan-Manajemen-Proyek]] — katalog otomatis seluruh model `.glb`, standar pemfolderan proyek (`reference/model/video/frame`), kebijakan retensi 3-tier, dan integrasi `clay2final catalog` / `clean`
+20. [[23-Aset-Kota-dan-Miniatur]] — 101 objek kota dalam tiga tingkat bentuk, hasil uji gerak, dan pelajarannya; videonya di [[Proyek-kota-miniatur]]
+21. [[24-Alur-Kerja-Kendaraan-Detail]] — alur kerja Vario 160 v3 dari foto sampai GLB, uji, dan pelajarannya untuk motor berikutnya
+22. [[25-Proyek-UNAIR-Kampus-C]] — masterplan 61,3 Ha UNAIR Kampus C (MERR-C), 5 gedung detail hero (Rektorat, Masjid Ulul 'Azmi, GKB NANO, Gedung NANI, ACC), dan QA checklist 4-gate
 
 > [!TIP] Tips Navigasi Obsidian
 > Buka **Graph View** (`Ctrl+G`) untuk melihat koneksi antar modul yang sudah diberi warna otomatis berdasarkan tag (`#moc`, `#pipeline`, `#juanda`, `#skyline`, `#livery`, `#troubleshooting`). Catatan baru otomatis tersimpan di folder `notes/`.

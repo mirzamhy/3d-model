@@ -495,6 +495,7 @@ function classifyModel(relPath, stemLower) {
   if (stemLower === 'robotexpressive' || stemLower === 'toycar') return 'Sample CC0';
   if (rl.startsWith('references/') || stemLower.endsWith('_nologo')) return 'Referensi Lokal';
   if (rl.startsWith('projects/')) return 'Proyek Video';
+  if (rl.startsWith('models/kota/')) return 'Aset Kota';
   if (rl.startsWith('juanda-airport/')) return 'Pesawat & Bandara';
   if (rl.startsWith('final-lap/') || /^models\/(rb20|rb33|w11)/.test(rl)) return 'F1 / Motorsport';
   if (stemLower.includes('walle') || stemLower.includes('robot')) return 'Karakter / Robot';
@@ -1103,7 +1104,21 @@ export function writeObsidianCatalog(repoRoot) {
   const totalModelBytes = models.reduce((s, m) => s + m.sizeBytes, 0);
   const cc0Count = models.filter((m) => m.licenseNote.startsWith('CC0')).length;
 
-  const modelRows = models.map((m) => {
+  // Pustaka besar diringkas satu baris per folder; daftar lengkapnya lewat `catalog --json`.
+  const PACK = /^(models\/kota\/glb(?:_v2)?\/[^/]+)\//;
+  const packs = new Map();
+  for (const m of models) {
+    const dir = m.relPath.match(PACK)?.[1];
+    if (!dir) continue;
+    const q = packs.get(dir) ?? { n: 0, bytes: 0 };
+    q.n++;
+    q.bytes += m.sizeBytes;
+    packs.set(dir, q);
+  }
+  const kotaNote = noteIndex.get('23-aset-kota-dan-miniatur');
+  const packRows = [...packs].map(([dir, q]) => `| \`${dir.split('/').slice(2).join('/')}\` (${q.n} file) | Aset Kota${dir.includes('glb_v2') ? '' : ' (versi lama, dibekukan)'}<br/>\`repo\` | [${dir}](${toFileUrl(path.join(repoRoot, dir))}) (${(q.bytes / 1048576).toFixed(2)} MB) | — | [bangun.py](${toFileUrl(path.join(repoRoot, 'models/kota/bangun.py'))}) | ${kotaNote ? `[[${kotaNote}]]` : '—'} | \`catalog --json\` |`);
+
+  const modelRows = models.filter((m) => !PACK.test(m.relPath)).map((m) => {
     const fileLink = `[${m.relPath}](${toFileUrl(m.absPath)})`;
     const builderCell = m.builderAbsPath
       ? `[${path.basename(m.builderAbsPath)}](${toFileUrl(m.builderAbsPath)})`
@@ -1113,6 +1128,7 @@ export function writeObsidianCatalog(repoRoot) {
       : '—';
     return `| \`${m.id}\` | ${m.category} (${m.variant})<br/>\`${m.source}\` · ${m.licenseNote} | ${fileLink} (${m.sizeMB.toFixed(2)} MB) | ${fmtGeom(m)} | ${builderCell} | ${noteCell} | \`--model ${m.id}\` |`;
   });
+  modelRows.push(...packRows);
 
   const embeddedModels = models.filter((m) => m.obsidianEmbed);
   const galleryCards = [];

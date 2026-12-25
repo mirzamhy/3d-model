@@ -146,6 +146,31 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 
 ---
 
+## Aset Kota dan Empat Miniatur (24 Desember 2026)
+- 101 objek kota dalam tiga tingkat bentuk (303 GLB) di `models/kota/glb_v2`. Uji gerak 586 dari 586 lulus.
+- Empat miniatur (kota, perkotaan, pelabuhan, pedesaan) di `projects/kota-miniatur`, bisa dijelajahi di peramban, plus video 48 detik.
+- Katalog di catatan 22 kini meringkas pustaka kota satu baris per folder.
+- Catatan: [[23-Aset-Kota-dan-Miniatur]], [[Proyek-kota-miniatur]], [[Ref-Kota]].
+
+## Kendaraan Detail, Manekin Rambut/Kerudung & UNAIR Kampus C (25 Desember 2026)
+
+### Kendaraan Detail (Vario 160 v1–v3, Scoopy, BeAT, NMAX Turbo WIP)
+- Vario 160 ABS putih doff: iterasi v1 Gate 0–3 (*layered quad-cage* + *camera solve* 3 foto di `models/honda_vario_160/`), v2 (`models/honda_vario_160_v2/`), hingga v3 selesai (dek dalam, speedometer, saklar, grip, kabel gas, dan sayap setang).
+- Honda Scoopy Stylish Brown selesai: diukur dari foto resmi AHM, lolos uji melayang, tabrakan, dan simetri.
+- Honda BeAT Deluxe biru doff selesai: lebar sama dengan data resmi, lolos uji yang sama.
+- Yamaha NMAX Turbo (*WIP*): kalibrasi 36 sudut, garis fitur 3D, titik muka, dan kulit awal sudah dimulai (`models/yamaha_nmax_turbo/CATATAN-LANJUT.md`).
+- Catatan: [[24-Alur-Kerja-Kendaraan-Detail]].
+
+### Manekin Rambut & Kerudung
+- Penambahan 16 gaya rambut (versi detail dan sederhana) serta 5 gaya kerudung beserta skrip generator prosedural di `models/manekin/rambut/` dan `models/manekin/kerudung/`.
+- Pembaruan pilihan gaya & warna rambut/kerudung di `models/manekin/viewer.html` serta laporan uji gerak otomatis (`hasil_uji_rambut.json`, `hasil_uji_kerudung.json`).
+
+### UNAIR Kampus C (MERR-C)
+- Masterplan 61,3 Ha dari data OSM (`unair_kampus_c_full.glb`, `7,36 MB`) plus 6 blok ringan di `unair-kampus-c/models/buildings/`.
+- 5 gedung hero berdetail tinggi: Rektorat UNAIR (`11,75 MB`), Masjid Ulul 'Azmi (`8,57 MB`), GKB NANO / FTMM (`32,47 MB`), Gedung NANI / Farmasi (`32,84 MB`), dan ACC UNAIR (`22,81 MB`).
+- Dokumentasi *post-mortem* dan QA checklist 4-gate di `unair-kampus-c/QA_CHECKLIST_GEDUNG.md`.
+- Catatan: [[25-Proyek-UNAIR-Kampus-C]], [[Ref-UNAIR-Kampus-C]].
+
 ## Inventaris File & Ukuran Eksak
 
 | Kategori | File | Ukuran |

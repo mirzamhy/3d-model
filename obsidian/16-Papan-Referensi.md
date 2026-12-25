@@ -17,6 +17,8 @@ Kembali ke [[Home]] · Katalog model 3D: [[22-Katalog-Model-3D-dan-Manajemen-Pro
 | [[Ref-B737-800-Garuda]] | 1 foto | Depan dekat, hidung, mesin |
 | [[Ref-F1-Abu-Dhabi-2021]] | Belum ada foto | Samping RB16B dan W12 |
 | [[Ref-WALL-E]] | Belum ada foto | Depan, samping, mata |
+| [[Ref-Kota]] | 91 objek, foto di luar vault | Objek yang fotonya masih di bawah 10 |
+| [[Ref-UNAIR-Kampus-C]] | Dossier OSM, blueprint & satelit di luar vault | Foto fasad gedung fakultas tersisa |
 | [[Ref-Gaya]] | Kosong | Contoh gaya yang kamu suka |
 
 Foto Bandara Juanda sudah ada di luar vault: `juanda-airport/references/photos` dan `photos_v2` (28 foto, sumbernya di `credits.json`).
