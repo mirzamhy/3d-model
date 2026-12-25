@@ -32,3 +32,57 @@ models/rb20/
 models/rb33_verstappen/
 models/w11_hamilton/
 juanda-airport/video/preview_frames_v4/
+
+# Partial downloads & temporary web/video captures
+*.part
+*.ytdl
+
+# Reproducible mannequin hair/hijab GLB packs (rebuild via buat_rambut.py / buat_kerudung.py)
+models/manekin/rambut/*.glb
+models/manekin/rambut/sederhana/
+models/manekin/rambut/_lihat.html
+models/manekin/kerudung/*.glb
+models/manekin/kerudung/sederhana/
+
+# Motorcycle intermediate renders, inspection dumps, reproducible texture caches, and raw/quarantined refs
+models/honda_vario_160/honda_vario_160_clay.glb
+models/honda_vario_160/textures/
+models/honda_vario_160/renders/*.png
+models/honda_vario_160/renders/parts/
+models/honda_vario_160/renders/solve_dbg/
+models/honda_vario_160/renders/inspect/
+models/honda_vario_160/refs/_JANGAN_PAKAI_vario125/
+models/honda_vario_160/refs/photos/
+models/honda_vario_160_v2/*.glb
+models/honda_vario_160_v2/textures/
+models/honda_vario_160_v2/renders/
+models/honda_vario_160_v2/inspeksi/
+models/honda_vario_160_v3/textures/
+models/honda_vario_160_v3/renders/
+models/honda_vario_160_v3/inspeksi/
+models/honda_scoopy/textures/
+models/honda_scoopy/renders/
+models/honda_scoopy/inspeksi/
+models/honda_beat/textures/
+models/honda_beat/renders/
+models/honda_beat/inspeksi/
+models/yamaha_nmax_turbo/textures/
+models/yamaha_nmax_turbo/renders/
+
+# UNAIR Kampus C raw scraped references, heavy per-angle raw PNGs, and reproducible texture caches
+unair-kampus-c/textures/
+unair-kampus-c/models/gedung/renders/
+unair-kampus-c/models/inspect/
+unair-kampus-c/references/videos/
+unair-kampus-c/references/acc/videos/
+unair-kampus-c/references/acc/*.png
+unair-kampus-c/references/acc/*.jpg
+unair-kampus-c/references/user_streetview/
+unair-kampus-c/references/streetview/
+unair-kampus-c/references/gkb_nano_nani/
+unair-kampus-c/references/rektorat/
+unair-kampus-c/references/rektorat_2025_2026/
+unair-kampus-c/references/masjid/
+unair-kampus-c/references/masjid_ulul_azmi/
+unair-kampus-c/references/photos/
+unair-kampus-c/references/unair_c_*_sheet.png
