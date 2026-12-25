@@ -1,0 +1,1350 @@
+[
+ {
+  "id": "pria",
+  "nama": "Cowok",
+  "kelompok": [
+   {
+    "nama": "Cepak",
+    "catatan": "Menempel ke kulit kepala. Tidak perlu ikut bergoyang saat bergerak.",
+    "gaya": [
+     {
+      "kode": "P1",
+      "nama": "Buzz cut",
+      "ciri": "Sama pendek di seluruh kepala. Yang menentukan bentuknya hanya garis rambut.",
+      "foto": [
+       {
+        "foto": "29/d5/a8/29d5a82f235c7c73ba51779fa9293101.jpg",
+        "pin": "805651820882821572"
+       },
+       {
+        "foto": "b5/f4/f2/b5f4f224ab5eb61f17e4067d8e9b89e2.jpg",
+        "pin": "772789617289395124"
+       },
+       {
+        "foto": "87/54/bd/8754bd6ec3103f9af34fbe3bfe36f2a1.jpg",
+        "pin": "1063834743236097106"
+       },
+       {
+        "foto": "c5/f2/07/c5f207f842b2447dd06186bed8a6148d.jpg",
+        "pin": "959477895679674359"
+       },
+       {
+        "foto": "3d/c1/46/3dc1468998eae9923e01f990b2d86034.jpg",
+        "pin": "849421179719269169"
+       }
+      ]
+     },
+     {
+      "kode": "P2",
+      "nama": "Crew cut",
+      "ciri": "Atas sedikit lebih panjang di dahi, makin pendek ke belakang.",
+      "foto": [
+       {
+        "foto": "ca/bf/47/cabf475e22408a5fa47bca1ab5cb505e.jpg",
+        "pin": "581175526963116842"
+       },
+       {
+        "foto": "cc/8d/93/cc8d9314cc4935f4d27670ea41002337.jpg",
+        "pin": "1087126797566644743"
+       },
+       {
+        "foto": "56/d4/6d/56d46dda4155cb66c17fcb2cbce3cb9b.jpg",
+        "pin": "417920040446182352"
+       },
+       {
+        "foto": "9a/b4/b5/9ab4b517b73362ff63e02cec8ac39092.jpg",
+        "pin": "837528861980860227"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Pinggir tipis",
+    "catatan": "Atas tebal, samping memudar ke kulit. Bedanya ada di tinggi garis pudarnya.",
+    "gaya": [
+     {
+      "kode": "P3",
+      "nama": "Low taper fade",
+      "ciri": "Pudar hanya di cambang dan tengkuk. Samping masih tertutup rambut.",
+      "foto": [
+       {
+        "foto": "1d/ec/e1/1dece113ba15fe7cbb7f8ae7a54642f1.jpg",
+        "pin": "740842207492056700"
+       },
+       {
+        "foto": "7a/55/bb/7a55bba3e72eade157aa1d2300350462.jpg",
+        "pin": "783063453990463751"
+       },
+       {
+        "foto": "d7/77/80/d777809c6d36cbfa6554a9b9cac8f199.jpg",
+        "pin": "976366394228655563"
+       },
+       {
+        "foto": "09/6c/3d/096c3db155ffb07cbd1e818a775e4580.jpg",
+        "pin": "1066016174300788938"
+       },
+       {
+        "foto": "7f/ae/c3/7faec308c4c311925eac62d0b7dd644e.jpg",
+        "pin": "1020909809295997284"
+       }
+      ]
+     },
+     {
+      "kode": "P4",
+      "nama": "High skin fade",
+      "ciri": "Kulit terlihat sampai jauh di atas telinga.",
+      "foto": [
+       {
+        "foto": "de/86/f0/de86f0bec9dac4f07bb1b4f9d618f9bc.jpg",
+        "pin": "842102830355214632"
+       },
+       {
+        "foto": "76/18/42/761842a88b1d4b6294818927bf8443bd.jpg",
+        "pin": "793196553097972034"
+       },
+       {
+        "foto": "b7/8a/7d/b78a7da035fdbd0438318f7f51e3fd69.jpg",
+        "pin": "421297740144052559"
+       },
+       {
+        "foto": "be/e9/4d/bee94d59cd178567b70224b1527ecada.jpg",
+        "pin": "635640934970024904"
+       },
+       {
+        "foto": "28/03/a0/2803a0317d046458627a4bc8ccedece7.jpg",
+        "pin": "912682680756356610"
+       }
+      ]
+     },
+     {
+      "kode": "P5",
+      "nama": "Burst fade",
+      "ciri": "Pudar melengkung mengitari telinga. Belakang tetap panjang.",
+      "foto": [
+       {
+        "foto": "00/ac/f3/00acf3032a7a69f27296aa5dc5b8dbaf.jpg",
+        "pin": "1124140757026349284"
+       },
+       {
+        "foto": "29/6d/3d/296d3d806e2c1fd2bdfd8e6627e01bb1.jpg",
+        "pin": "1116118720182138971"
+       },
+       {
+        "foto": "df/77/9b/df779b41eb5c8aeb35a972fb9c5aa562.jpg",
+        "pin": "433964114117657449"
+       },
+       {
+        "foto": "4d/19/ce/4d19ce809b04ff5d7b0f33da7e6bb693.jpg",
+        "pin": "4602256695531714112"
+       },
+       {
+        "foto": "d3/d2/24/d3d22442774d73558336af4d9003d4aa.jpg",
+        "pin": "642748178108845706"
+       }
+      ]
+     },
+     {
+      "kode": "P6",
+      "nama": "Undercut",
+      "ciri": "Atas panjang jatuh di atas samping yang pendek, dengan batas yang tegas.",
+      "foto": [
+       {
+        "foto": "d3/55/b6/d355b6069544a555e7f67119c2cb3440.jpg",
+        "pin": "433964114116615447"
+       },
+       {
+        "foto": "82/74/d1/8274d11d53beb25d9e5cdccd5329b21d.jpg",
+        "pin": "1027594839985334414"
+       },
+       {
+        "foto": "78/0c/97/780c974905f80ba58663b59ca360f099.jpg",
+        "pin": "598556606756294987"
+       },
+       {
+        "foto": "57/a3/2d/57a32d04f7a74000f09669e3b99a25e5.jpg",
+        "pin": "954411346092567010"
+       },
+       {
+        "foto": "d1/0e/56/d10e560a92905e6c615b760fd2b9a6e1.jpg",
+        "pin": "921478773738171745"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Pendek ke depan",
+    "catatan": "Rambut atas diarahkan ke dahi atau dibuat berdiri acak.",
+    "gaya": [
+     {
+      "kode": "P7",
+      "nama": "French crop",
+      "ciri": "Poni pendek dan rata di dahi.",
+      "foto": [
+       {
+        "foto": "7a/c9/67/7ac96751ba5a4670b71088dc8fd9f883.jpg",
+        "pin": "621989398583225286"
+       },
+       {
+        "foto": "0c/e8/e0/0ce8e05b1abc176f54fb0cf6e9974c05.jpg",
+        "pin": "670473463307324103"
+       },
+       {
+        "foto": "c3/c9/92/c3c9922b927d2358e95bd55700d80e50.jpg",
+        "pin": "1004513891866516830"
+       },
+       {
+        "foto": "20/26/69/202669e1e21acd8ffc51dea73478abcf.jpg",
+        "pin": "37436240648921839"
+       },
+       {
+        "foto": "b1/64/b5/b164b5a0c82b2814b8622408f8e28e4d.jpg",
+        "pin": "675891856619256367"
+       }
+      ]
+     },
+     {
+      "kode": "P8",
+      "nama": "Spiky",
+      "ciri": "Ujungnya terpisah dan berdiri ke beberapa arah.",
+      "foto": [
+       {
+        "foto": "3f/45/d8/3f45d8078532c8b961aed51ddbf58f84.jpg",
+        "pin": "671810469422220389"
+       },
+       {
+        "foto": "bc/01/15/bc0115bc032cb01ad5324de96baec0ca.jpg",
+        "pin": "835136324677455858"
+       },
+       {
+        "foto": "b3/00/82/b3008270ab14934e7b0f3ec7cbaf0f3f.jpg",
+        "pin": "972777588274096547"
+       },
+       {
+        "foto": "e8/47/ab/e847abfc82423996de4010f6dd0bbbfd.jpg",
+        "pin": "782852347770859228"
+       },
+       {
+        "foto": "84/e9/0d/84e90d2c9d4396d943163e3d8bcbcc2c.jpg",
+        "pin": "637963103506536096"
+       },
+       {
+        "foto": "3d/a8/4e/3da84ec67a8a3cab2edbc973104f3cfd.jpg",
+        "pin": "603271312644016184"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Disisir",
+    "catatan": "Arah sisirnya jelas, jadi arah helai di model harus tepat.",
+    "gaya": [
+     {
+      "kode": "P9",
+      "nama": "Quiff",
+      "ciri": "Depan diangkat ke atas lalu jatuh ke belakang, agak berantakan.",
+      "foto": [
+       {
+        "foto": "28/1c/5a/281c5a42da39331f4ee84a4e645ff096.jpg",
+        "pin": "930274866795496769"
+       },
+       {
+        "foto": "27/bc/94/27bc944c99e82454b6f5e683e9fef719.jpg",
+        "pin": "297096906661202162"
+       },
+       {
+        "foto": "19/9d/0d/199d0d75cca189df313801c0a1973c52.jpg",
+        "pin": "733031276859583718"
+       },
+       {
+        "foto": "9a/12/93/9a1293ed5758192da48d9cffb14bc58f.jpg",
+        "pin": "699043173440972196"
+       }
+      ]
+     },
+     {
+      "kode": "P10",
+      "nama": "Pompadour",
+      "ciri": "Depan menggembung tinggi dan licin.",
+      "foto": [
+       {
+        "foto": "7b/56/d9/7b56d9e6244034ecb2eec68eb51cc5ee.jpg",
+        "pin": "421297740144415621"
+       },
+       {
+        "foto": "52/db/e6/52dbe64983d37f569c9b3441b9e4c0a1.jpg",
+        "pin": "920212136374872351"
+       },
+       {
+        "foto": "68/b6/15/68b615c62794dd67d7cde941b1cb38e9.jpg",
+        "pin": "399483429428377593"
+       },
+       {
+        "foto": "dd/5d/b3/dd5db357986becf910f8f9c5b2640481.jpg",
+        "pin": "1076430748458514083"
+       }
+      ]
+     },
+     {
+      "kode": "P11",
+      "nama": "Slick back",
+      "ciri": "Semua disisir rebah ke belakang.",
+      "foto": [
+       {
+        "foto": "2d/c8/18/2dc818c680624d5e6ee4a0ca5a3d9af6.jpg",
+        "pin": "599963981646208106"
+       },
+       {
+        "foto": "81/30/8e/81308e3eb4a93b1529e5c55d8f2acb60.jpg",
+        "pin": "820358888373494540"
+       },
+       {
+        "foto": "09/d1/0e/09d10e486780b7de2ccdcf4fff4a26c0.jpg",
+        "pin": "469852173648825222"
+       },
+       {
+        "foto": "d2/fb/6f/d2fb6f879a7de46d34f824118d1743c0.jpg",
+        "pin": "704531935483325567"
+       },
+       {
+        "foto": "cf/c0/ce/cfc0ce86e5466ec8aaffe714f8bdee21.jpg",
+        "pin": "423056958767019854"
+       }
+      ]
+     },
+     {
+      "kode": "P12",
+      "nama": "Side part",
+      "ciri": "Belah samping, disisir rapi ke satu sisi.",
+      "foto": [
+       {
+        "foto": "f1/4c/45/f14c459cc1d5ec68883b3440dbc9e4d5.jpg",
+        "pin": "494129390347929408"
+       },
+       {
+        "foto": "ce/2a/b8/ce2ab8bf9507173e4bfc44c7ec738121.jpg",
+        "pin": "682928731036284801"
+       },
+       {
+        "foto": "d9/f6/c1/d9f6c1c8b1637661b2acda3149a1d90b.jpg",
+        "pin": "4601975232577297472"
+       },
+       {
+        "foto": "a6/47/8a/a6478ad802fa8a9da95e243d6321fd1c.jpg",
+        "pin": "733946070538073863"
+       },
+       {
+        "foto": "2c/18/de/2c18dee63e66553950d87803a84aa96b.jpg",
+        "pin": "290341507239579127"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Belah dan poni panjang",
+    "catatan": "Poni menggantung di dahi. Perlu dijaga supaya tidak menembus wajah.",
+    "gaya": [
+     {
+      "kode": "P13",
+      "nama": "Comma hair dan two block",
+      "ciri": "Poni melengkung seperti koma. Samping pendek tertutup rambut atas.",
+      "foto": [
+       {
+        "foto": "9b/d7/3f/9bd73f2c8bc0bf386d53ba4160fe0958.jpg",
+        "pin": "265712446757967515"
+       },
+       {
+        "foto": "a7/29/3b/a7293b65596f432c3ccbe24081ed4e4b.jpg",
+        "pin": "385339311882568350"
+       },
+       {
+        "foto": "81/24/f7/8124f777bca7e2f566fd8e28f0e26ebc.jpg",
+        "pin": "818670038547779436"
+       },
+       {
+        "foto": "30/8a/26/308a267cdce0ccfa5dcc838e5c311e05.jpg",
+        "pin": "800796377494949079"
+       }
+      ]
+     },
+     {
+      "kode": "P14",
+      "nama": "Curtain",
+      "ciri": "Belah tengah, poni membuka ke dua sisi seperti tirai.",
+      "foto": [
+       {
+        "foto": "25/72/9f/25729fc688b480884552c9bb54cc8c00.jpg",
+        "pin": "1126674031810665831"
+       },
+       {
+        "foto": "1d/8f/91/1d8f913715187f9a5c16791cd03d68f2.jpg",
+        "pin": "699043173440972145"
+       },
+       {
+        "foto": "a2/95/63/a295634e1bc823e32605df7d56a9ebe8.jpg",
+        "pin": "483925922482385819"
+       },
+       {
+        "foto": "39/1f/ee/391fee8bd2f0c6768b239a1fd3c98981.jpg",
+        "pin": "370280400608435988"
+       },
+       {
+        "foto": "fa/7d/be/fa7dbefea8eb999cb98756affe0e1d41.jpg",
+        "pin": "448108231691164302"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Keriting",
+    "catatan": "Bentuknya dari gumpalan ikal, bukan dari arah sisir.",
+    "gaya": [
+     {
+      "kode": "P15",
+      "nama": "Curly top",
+      "ciri": "Ikal tebal di atas, samping dipudarkan.",
+      "foto": [
+       {
+        "foto": "ac/b1/e6/acb1e61723f7ab19f757b34e98e5803c.jpg",
+        "pin": "756252962459213937"
+       },
+       {
+        "foto": "4d/e7/6e/4de76e000b38ca4b4067e5650032d04f.jpg",
+        "pin": "959126051912000858"
+       },
+       {
+        "foto": "38/71/61/387161408684650e97cf70d00bf932e2.jpg",
+        "pin": "804737027212543686"
+       },
+       {
+        "foto": "ad/49/4c/ad494c04aa580c0a965969ef6d92e431.jpg",
+        "pin": "905645806334716868"
+       },
+       {
+        "foto": "d9/ee/4e/d9ee4e6be801b721c3a73888ec2c175c.jpg",
+        "pin": "624241198876447776"
+       }
+      ]
+     },
+     {
+      "kode": "P16",
+      "nama": "Afro",
+      "ciri": "Bulat mengembang ke semua arah.",
+      "foto": [
+       {
+        "foto": "ff/f1/6e/fff16e5c294ad985875f8a36c7081489.jpg",
+        "pin": "1138495980839018909"
+       },
+       {
+        "foto": "9c/35/b0/9c35b04444c22c9c3b354bcb3fb0fd63.jpg",
+        "pin": "944841196807234358"
+       },
+       {
+        "foto": "2d/be/62/2dbe62c72b47f9b1f1795b3020802d9d.jpg",
+        "pin": "767160117750162767"
+       },
+       {
+        "foto": "be/74/f6/be74f61c6528f24651a9fa0bf218cee5.jpg",
+        "pin": "578149670938427678"
+       },
+       {
+        "foto": "53/6a/e9/536ae93f240bb1e242b0386e03605ede.jpg",
+        "pin": "592997475969074127"
+       }
+      ]
+     },
+     {
+      "kode": "P17",
+      "nama": "Cornrows dan gimbal",
+      "ciri": "Kepang menempel di kulit kepala, atau untaian gimbal yang menggantung.",
+      "foto": [
+       {
+        "foto": "c6/5b/20/c65b204dd6b6574996b50ebf0f503171.jpg",
+        "pin": "661466264010794816"
+       },
+       {
+        "foto": "6e/54/04/6e5404e6bb836c009d30ad2c9ef51ff5.jpg",
+        "pin": "646477721574432784"
+       },
+       {
+        "foto": "a2/84/f3/a284f35fb506347ae4164cfcc15dfcbc.jpg",
+        "pin": "49469295896024371"
+       },
+       {
+        "foto": "1e/82/eb/1e82eb2361263c0e40183170a9819b1b.jpg",
+        "pin": "619667230019890085"
+       },
+       {
+        "foto": "a3/2c/94/a32c949f9242396f071d0d0efc479b6d.jpg",
+        "pin": "994803005206478451"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Gondrong",
+    "catatan": "Melewati tengkuk, jadi perlu ikut bergerak bersama kepala dan leher.",
+    "gaya": [
+     {
+      "kode": "P18",
+      "nama": "Mullet",
+      "ciri": "Depan dan samping pendek, belakang dibiarkan panjang.",
+      "foto": [
+       {
+        "foto": "91/a5/fc/91a5fc7f5081d4f1a24e8d8f9320df30.jpg",
+        "pin": "802274121137881075"
+       },
+       {
+        "foto": "a2/ff/86/a2ff866a1959348439c7962e9637ded7.jpg",
+        "pin": "1092334084642091774"
+       },
+       {
+        "foto": "41/7f/15/417f155bf788e36c9a3cbc0d435214e3.jpg",
+        "pin": "369295238214997939"
+       },
+       {
+        "foto": "2a/03/ea/2a03eaa15581f9bfecaf400031406386.jpg",
+        "pin": "915427061775597328"
+       },
+       {
+        "foto": "14/ff/b7/14ffb7d8b16fe35a78cb14d07dcace64.jpg",
+        "pin": "795940934184069378"
+       }
+      ]
+     },
+     {
+      "kode": "P19",
+      "nama": "Sebahu terurai",
+      "ciri": "Lepas menutup telinga dan leher.",
+      "foto": [
+       {
+        "foto": "79/92/f7/7992f750d4ff3a74145aa9d5007dc023.jpg",
+        "pin": "623678248455168442"
+       },
+       {
+        "foto": "ac/66/30/ac6630af762cb9596b466ad455577587.jpg",
+        "pin": "732960908100379140"
+       },
+       {
+        "foto": "c3/e3/4c/c3e34c7e9deeb01ac2ec710e6f0258be.jpg",
+        "pin": "4604227047693403776"
+       },
+       {
+        "foto": "0f/a8/ab/0fa8abf533687f229b6862f180116322.jpg",
+        "pin": "834573374728739181"
+       },
+       {
+        "foto": "64/e3/7d/64e37dba800b6c6414836f56cdebcff5.jpg",
+        "pin": "680043612526995085"
+       }
+      ]
+     },
+     {
+      "kode": "P20",
+      "nama": "Man bun",
+      "ciri": "Diikat jadi cepol di belakang atau di atas kepala.",
+      "foto": [
+       {
+        "foto": "df/b3/7a/dfb37a5101a39448464d1c5f2ba10381.jpg",
+        "pin": "771522979945913942"
+       },
+       {
+        "foto": "86/03/45/860345c0ddfa1ff984e14334ee2e323f.jpg",
+        "pin": "1149192029972748598"
+       },
+       {
+        "foto": "23/19/69/23196901e42d29c31f936a362dcba2e3.jpg",
+        "pin": "726275877421236626"
+       },
+       {
+        "foto": "34/3c/f6/343cf662eca174d042ed996394ffc391.jpg",
+        "pin": "490399846930152447"
+       },
+       {
+        "foto": "8e/a3/38/8ea338c33112cabd98031d6716f9a7a3.jpg",
+        "pin": "978618194047714830"
+       },
+       {
+        "foto": "1a/b0/4e/1ab04e91d94489b982d6158fdedad6dc.jpg",
+        "pin": "999869554769922781"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wanita",
+  "nama": "Cewek",
+  "kelompok": [
+   {
+    "nama": "Pendek",
+    "catatan": "Leher terlihat penuh. Tidak menyentuh bahu, jadi aman untuk semua gerakan.",
+    "gaya": [
+     {
+      "kode": "W1",
+      "nama": "Pixie",
+      "ciri": "Pendek di samping dan tengkuk, lebih panjang di atas.",
+      "foto": [
+       {
+        "foto": "d8/b8/6e/d8b86e320c6585a4e91207d9bb36586d.jpg",
+        "pin": "169448004726163893"
+       },
+       {
+        "foto": "ed/b0/68/edb068be61810c6e0611c5601441db5d.jpg",
+        "pin": "776237685755821884"
+       },
+       {
+        "foto": "8e/b0/1b/8eb01b0c2d9928748d7bed1a09eca78a.jpg",
+        "pin": "707980003911025433"
+       },
+       {
+        "foto": "a7/48/c6/a748c6f0e4046d835c9b0f093069dd8c.jpg",
+        "pin": "30962316169737771"
+       },
+       {
+        "foto": "c9/60/5b/c9605badef8cdd456b521bd220192526.jpg",
+        "pin": "977070081681223656"
+       }
+      ]
+     },
+     {
+      "kode": "W2",
+      "nama": "Bob",
+      "ciri": "Berhenti di sekitar dagu, ujungnya masuk ke dalam.",
+      "foto": [
+       {
+        "foto": "42/ef/e1/42efe1c003a2c09dede737c9d1072756.jpg",
+        "pin": "533535887113820804"
+       },
+       {
+        "foto": "2e/11/8d/2e118d565feaf622010a78de053bfef3.jpg",
+        "pin": null
+       },
+       {
+        "foto": "45/1f/ea/451feaadae9c6347e926e431aafaaf9d.jpg",
+        "pin": "95912667047637509"
+       },
+       {
+        "foto": "e6/c2/d4/e6c2d48d7ecbd585aa0170fa32068ecf.jpg",
+        "pin": "710231803786562486"
+       },
+       {
+        "foto": "04/69/e8/0469e82f7dee31a9a71d93a5e56c482e.jpg",
+        "pin": "689050811714200266"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Sebahu",
+    "catatan": "Ujungnya menyentuh bahu, jadi harus menyesuaikan saat menoleh.",
+    "gaya": [
+     {
+      "kode": "W3",
+      "nama": "Lob",
+      "ciri": "Bob panjang sebatas bahu, ujungnya rata.",
+      "foto": [
+       {
+        "foto": "a4/4e/4f/a44e4fc60dee88fa4327e2da964cb7f3.jpg",
+        "pin": "669629038350710969"
+       },
+       {
+        "foto": "cb/00/0a/cb000a1812a9d6781fc377584c1f6fba.jpg",
+        "pin": "912964155729652880"
+       },
+       {
+        "foto": "36/35/87/363587b11c1349a3ebf66fc89bc80165.jpg",
+        "pin": "273382639882045177"
+       },
+       {
+        "foto": "15/c8/0c/15c80cce06463a0a2e2705c5b87d3fc4.jpg",
+        "pin": "407716572529918108"
+       },
+       {
+        "foto": "07/0b/38/070b389f642e11aedcab8fdfe260d627.jpg",
+        "pin": "1069464242784503054"
+       }
+      ]
+     },
+     {
+      "kode": "W4",
+      "nama": "Wolf cut",
+      "ciri": "Banyak lapisan, tebal di atas dan tipis di ujung.",
+      "foto": [
+       {
+        "foto": "31/d3/c2/31d3c28dc37d0087d542a7c3bdef6c49.jpg",
+        "pin": "1125266656931007494"
+       },
+       {
+        "foto": "d1/43/90/d14390a897d77c45affc829ed776e64d.jpg",
+        "pin": "823806956892429832"
+       },
+       {
+        "foto": "d7/fa/77/d7fa77f5dc7f8ad0092af82bd57a4dd4.jpg",
+        "pin": "655977502024425826"
+       },
+       {
+        "foto": "0a/96/15/0a9615a8cc061085d138d24b1ee095dc.jpg",
+        "pin": "494481234111203636"
+       },
+       {
+        "foto": "70/17/aa/7017aac04e0643cc5ef1523e25e711dd.jpg",
+        "pin": "835417799671248043"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Panjang terurai",
+    "catatan": "Jatuh di punggung. Perlu tulang tambahan supaya ikut bergoyang dan tidak menembus badan.",
+    "gaya": [
+     {
+      "kode": "W5",
+      "nama": "Layer",
+      "ciri": "Panjang bertingkat, ujungnya membentuk U atau V.",
+      "foto": [
+       {
+        "foto": "95/31/63/953163db3cddc8cf515fe0eb3468f161.jpg",
+        "pin": "681802831131041073"
+       },
+       {
+        "foto": "b5/59/9b/b5599b16037849d810980773970a0b95.jpg",
+        "pin": "1036602039298039027"
+       },
+       {
+        "foto": "7c/37/08/7c3708eacb163e721c73209b05752552.jpg",
+        "pin": "808677676875981488"
+       },
+       {
+        "foto": "f8/9a/e1/f89ae1bb443543025637f424cc0ebf68.jpg",
+        "pin": "989173505678095980"
+       },
+       {
+        "foto": "2d/ae/33/2dae33566f6965a6078ed4fe13584189.jpg",
+        "pin": "311522499242310887"
+       }
+      ]
+     },
+     {
+      "kode": "W6",
+      "nama": "Lurus rata",
+      "ciri": "Lurus licin, ujungnya dipotong mendatar.",
+      "foto": [
+       {
+        "foto": "23/3a/91/233a91f693071e5b9f8cf478758649b8.jpg",
+        "pin": "893120169867609177"
+       },
+       {
+        "foto": "b0/e9/55/b0e9557e70f2df66ccbf17e99c53aa5a.jpg",
+        "pin": "640707484504054042"
+       },
+       {
+        "foto": "62/8a/58/628a5808a8ebcbe98f53a3469b03f49d.jpg",
+        "pin": "633740978947732744"
+       },
+       {
+        "foto": "2d/79/a4/2d79a44525f5fa1fc1e0162f44fcd7b0.jpg",
+        "pin": "1101411652630274121"
+       },
+       {
+        "foto": "54/48/aa/5448aab0d3fce0e7e5ed11aeaec271ef.jpg",
+        "pin": "1034983558158448370"
+       }
+      ]
+     },
+     {
+      "kode": "W7",
+      "nama": "Bergelombang",
+      "ciri": "Lurus di atas, bergelombang dari tengah ke ujung.",
+      "foto": [
+       {
+        "foto": "77/51/62/7751623ac48734d5f758cb1159dd99fd.jpg",
+        "pin": "294071050667852650"
+       },
+       {
+        "foto": "f0/22/66/f022667e5f34dbd5206c197542f793ff.jpg",
+        "pin": "1034983558156549054"
+       },
+       {
+        "foto": "8a/0f/d2/8a0fd2abc7b85338afcb9415896d2984.jpg",
+        "pin": "929993391866229028"
+       },
+       {
+        "foto": "37/16/eb/3716eba7b3daf00821ff5213dc98c15d.jpg",
+        "pin": "851461873321637378"
+       },
+       {
+        "foto": "20/a7/c6/20a7c6cd78ea303a59f22bc4ccfbab74.jpg",
+        "pin": "803259283585162752"
+       }
+      ]
+     },
+     {
+      "kode": "W8",
+      "nama": "Hime cut",
+      "ciri": "Lurus panjang, dengan potongan rata sebatas pipi di sisi wajah.",
+      "foto": [
+       {
+        "foto": "bb/ae/10/bbae1011cab7583fe5ee3a2662b3a7c0.jpg",
+        "pin": "453104412523443569"
+       },
+       {
+        "foto": "54/3d/27/543d272a54db3fe5ad986406b25e05fc.jpg",
+        "pin": "563442603399903508"
+       },
+       {
+        "foto": "e5/ca/39/e5ca3995f207a9e2ca063c378056f26f.jpg",
+        "pin": "510173464054969687"
+       },
+       {
+        "foto": "95/8c/a6/958ca630d47597a7926e58268ec44520.jpg",
+        "pin": "778770960573608433"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Keriting",
+    "catatan": "Volumenya melebar ke samping, dibangun dari gumpalan ikal.",
+    "gaya": [
+     {
+      "kode": "W9",
+      "nama": "Ikal dan keriting",
+      "ciri": "Spiral yang jelas dari akar sampai ujung.",
+      "foto": [
+       {
+        "foto": "22/d2/49/22d2493f29cf77319f41f8f70b5c66d7.jpg",
+        "pin": "1143069949211861705"
+       },
+       {
+        "foto": "08/55/27/08552732aaf2c76212aa8ed104f6491b.jpg",
+        "pin": "959407526876887455"
+       },
+       {
+        "foto": "82/9c/41/829c41993b73717672a318a421c62856.jpg",
+        "pin": "762867624421747403"
+       },
+       {
+        "foto": "b7/13/64/b71364d26476b14fd53c3ff778ca0acd.jpg",
+        "pin": "695806211222300775"
+       },
+       {
+        "foto": "cc/6b/94/cc6b94ea76c9a653fae3a25583f70d96.jpg",
+        "pin": "726064771163123343"
+       }
+      ]
+     },
+     {
+      "kode": "W10",
+      "nama": "Afro",
+      "ciri": "Rapat dan mengembang bulat.",
+      "foto": [
+       {
+        "foto": "bf/89/89/bf89891e6e1fa1069e948fa0306ed278.jpg",
+        "pin": "1037727939157394499"
+       },
+       {
+        "foto": "0b/b7/2a/0bb72a6befe4f4023a3510df59cec5ca.jpg",
+        "pin": "148126275239302708"
+       },
+       {
+        "foto": "da/43/5e/da435e0d7796b72c3ccf11a085e8860d.jpg",
+        "pin": "319192692376585871"
+       },
+       {
+        "foto": "4a/38/35/4a3835c9a11e4292d93ac3575988dbe9.jpg",
+        "pin": "516436282287992470"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Diikat",
+    "catatan": "Rambut tertarik rapat ke satu titik, jadi bentuk kepala terlihat.",
+    "gaya": [
+     {
+      "kode": "W11",
+      "nama": "Ekor kuda",
+      "ciri": "Satu ikatan, bisa tinggi, tengah, atau rendah.",
+      "foto": [
+       {
+        "foto": "2e/78/81/2e78812b051bb832633f51ae22e19be1.jpg",
+        "pin": "1036109458029345756"
+       },
+       {
+        "foto": "11/55/25/115525e77ac9b91a72c48741458dc096.jpg",
+        "pin": "569846159081635315"
+       },
+       {
+        "foto": "81/f0/8b/81f08bac60bdfbca07b9fb746b992997.jpg",
+        "pin": "301952350033040773"
+       },
+       {
+        "foto": "53/48/fa/5348fa29b05c98e537b303067eae6316.jpg",
+        "pin": "1147362442607001072"
+       },
+       {
+        "foto": "be/88/be/be88be8ff5117ab97f28d37b81bee46f.jpg",
+        "pin": "725361083749205531"
+       }
+      ]
+     },
+     {
+      "kode": "W12",
+      "nama": "Kuncir dua",
+      "ciri": "Belah tengah sampai tengkuk, diikat di kiri dan kanan.",
+      "foto": [
+       {
+        "foto": "df/a1/e8/dfa1e824b46196917c44124a14979543.jpg",
+        "pin": "888335095236372033"
+       },
+       {
+        "foto": "99/eb/e8/99ebe89befe7848ff39b237057158830.jpg",
+        "pin": "1084312047766747765"
+       },
+       {
+        "foto": "20/1d/3a/201d3aed7c6eee419550220842bb94a1.jpg",
+        "pin": "795800196652821271"
+       },
+       {
+        "foto": "6b/65/0f/6b650ff415de4244c6cfbff8f235d8f2.jpg",
+        "pin": "795096509243554716"
+       },
+       {
+        "foto": "c1/79/9d/c1799dce83330808d397e6ed2693ca95.jpg",
+        "pin": "1097189527958016990"
+       }
+      ]
+     },
+     {
+      "kode": "W13",
+      "nama": "Setengah diikat",
+      "ciri": "Bagian atas diikat, bagian bawah terurai.",
+      "foto": [
+       {
+        "foto": "84/8d/ae/848dae6d137d2737f2347958975fb1e3.jpg",
+        "pin": "1119566788616727896"
+       },
+       {
+        "foto": "b8/6f/26/b86f261b2504bc0c0173e56edb9b3649.jpg",
+        "pin": "390405861439300541"
+       },
+       {
+        "foto": "8f/8b/00/8f8b00a07e513ed541c1973c1a45516e.jpg",
+        "pin": "1075797429763349277"
+       },
+       {
+        "foto": "3b/6d/ab/3b6dab8dc47cfb8112a09468430e2638.jpg",
+        "pin": "1144406955342318138"
+       },
+       {
+        "foto": "79/47/31/794731d219d401406d2f3addc63eee3b.jpg",
+        "pin": "736338607871695018"
+       }
+      ]
+     },
+     {
+      "kode": "W14",
+      "nama": "Cepol rendah",
+      "ciri": "Digulung di tengkuk.",
+      "foto": [
+       {
+        "foto": "03/76/b9/0376b97fe0c79f9d3726f604699f56e2.jpg",
+        "pin": "383580093261423469"
+       },
+       {
+        "foto": "3d/e5/e0/3de5e00499d19f87d3987ae38c815b7e.jpg",
+        "pin": "501518108523568863"
+       },
+       {
+        "foto": "49/84/0a/49840abeb10463486085d694fb35d2de.jpg",
+        "pin": "251849804155542927"
+       },
+       {
+        "foto": "34/da/54/34da540e9a01a08ed33dd52c735c4c40.jpg",
+        "pin": "1124633338201818112"
+       }
+      ]
+     },
+     {
+      "kode": "W15",
+      "nama": "Cepol tinggi",
+      "ciri": "Digulung di puncak kepala.",
+      "foto": [
+       {
+        "foto": "0b/37/71/0b3771f1cdecd859f07867573df4a287.jpg",
+        "pin": "232005818284387161"
+       },
+       {
+        "foto": "c5/15/b4/c515b4961529a88ce0ca95f20f0e3508.jpg",
+        "pin": "966936982507473229"
+       },
+       {
+        "foto": "6b/da/ed/6bdaedc7c6ffad4a9d892062eec8a741.jpg",
+        "pin": "425027283589985448"
+       },
+       {
+        "foto": "e7/fe/77/e7fe77ed7ad2243784a72e00c7f55479.jpg",
+        "pin": "457396905888273551"
+       },
+       {
+        "foto": "4a/3e/a5/4a3ea59e398104aa22f2fb219dc8e25e.jpg",
+        "pin": "146578162864218131"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Dikepang",
+    "catatan": "Pola anyamannya berulang, jadi harus dimodelkan untaian demi untaian.",
+    "gaya": [
+     {
+      "kode": "W16",
+      "nama": "Kepang",
+      "ciri": "Prancis, Belanda, buntut ikan, satu atau dua untai.",
+      "foto": [
+       {
+        "foto": "cf/c1/72/cfc172296ffae2a944d5c6a29161ca66.jpg",
+        "pin": "349099408588327603"
+       },
+       {
+        "foto": "64/bb/22/64bb22f6d305867798dbc97ef9b9675e.jpg",
+        "pin": "651262796153565026"
+       },
+       {
+        "foto": "70/f6/67/70f667edde26b7f8750fbf092ea60c10.jpg",
+        "pin": "392798398741251433"
+       },
+       {
+        "foto": "a5/43/84/a54384add1c8b14447ae7372d81061fe.jpg",
+        "pin": "631770653974608907"
+       },
+       {
+        "foto": "49/f1/f7/49f1f7c59fd85f825602fae60c3dd51d.jpg",
+        "pin": "319685273561986522"
+       },
+       {
+        "foto": "67/20/32/6720321a9ba0ee01f876e530a40ff8b8.jpg",
+        "pin": "402931497886467223"
+       }
+      ]
+     },
+     {
+      "kode": "W17",
+      "nama": "Box braids",
+      "ciri": "Puluhan kepang kecil dari petak-petak di kulit kepala.",
+      "foto": [
+       {
+        "foto": "10/9a/b3/109ab372d2ad9f95b88c22f2b69e24b8.jpg",
+        "pin": "636696466087752441"
+       },
+       {
+        "foto": "8f/15/c4/8f15c46b9ccbc47b2477c0efe4fe8826.jpg",
+        "pin": "1081286191787925367"
+       },
+       {
+        "foto": "aa/3e/5c/aa3e5c175e202b21a28aa7edb5235b28.jpg",
+        "pin": "1128011037953820450"
+       },
+       {
+        "foto": "41/90/eb/4190eb459bd0a366880e0e2cda20eaa1.jpg",
+        "pin": "764626843007192224"
+       },
+       {
+        "foto": "5c/fe/63/5cfe633921e292a3e9421aee417a0b5c.jpg",
+        "pin": "603763893835421671"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bagian",
+  "nama": "Bagian rambut",
+  "kelompok": [
+   {
+    "nama": "Batas rambut di kulit",
+    "catatan": "Garis tempat rambut mulai tumbuh. Ini yang membuat rambut tidak terlihat seperti helm.",
+    "gaya": [
+     {
+      "kode": "B1",
+      "nama": "Garis dahi",
+      "ciri": "Lurus, membulat, berbentuk V, atau naik di pelipis.",
+      "foto": [
+       {
+        "foto": "bf/fe/0e/bffe0edcd15405cc1b428f9df84204ef.jpg",
+        "pin": "940407965937064106"
+       },
+       {
+        "foto": "55/20/39/552039149fe5f29387b4e997e6d38313.jpg",
+        "pin": "748301294393417582"
+       },
+       {
+        "foto": "a5/09/61/a50961e854b113c4a48379888dfc273d.jpg",
+        "pin": "464855992764359839"
+       },
+       {
+        "foto": "d8/33/72/d833729168d581fe85327e093897991b.jpg",
+        "pin": "847943436086473010"
+       }
+      ]
+     },
+     {
+      "kode": "B2",
+      "nama": "Cambang dan sekitar telinga",
+      "ciri": "Turun di depan telinga, melingkar di atasnya, lalu ke belakang.",
+      "foto": [
+       {
+        "foto": "ec/51/dc/ec51dcaebdfcf94ea7826b5d5a2c6765.jpg",
+        "pin": "203436108153198019"
+       },
+       {
+        "foto": "e1/cb/fc/e1cbfca0001b804a2d0ee1435ac541f8.jpg",
+        "pin": "761882461938554240"
+       },
+       {
+        "foto": "c4/6b/88/c46b8838d983293fd7ba10e3d52e5e49.jpg",
+        "pin": "820710732139118713"
+       },
+       {
+        "foto": "a3/f6/d2/a3f6d28b2b66ad1082371bd7ad1ff404.jpg",
+        "pin": "565835140700588367"
+       }
+      ]
+     },
+     {
+      "kode": "B3",
+      "nama": "Tengkuk",
+      "ciri": "Ujung bawahnya bisa memudar, membulat, atau dipotong kotak.",
+      "foto": [
+       {
+        "foto": "3b/7a/e8/3b7ae8208fda2e51ce9a949b3c4c1937.jpg",
+        "pin": "765823111640877443"
+       },
+       {
+        "foto": "59/16/21/591621e1705bc28f9c8be5d8b13364df.jpg",
+        "pin": "752945631471166464"
+       },
+       {
+        "foto": "e7/c3/ee/e7c3ee4e4644ade90af621304e61f40c.jpg",
+        "pin": "666814288596598255"
+       },
+       {
+        "foto": "06/95/36/06953618a6936d48729af5eead258705.jpg",
+        "pin": "1119214944872325376"
+       },
+       {
+        "foto": "b9/fd/b9/b9fdb9ee03b3f8e621fd4201176b7ee8.jpg",
+        "pin": "700169073355729055"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Arah tumbuh",
+    "catatan": "Dari mana helai keluar dan ke mana jatuhnya.",
+    "gaya": [
+     {
+      "kode": "B4",
+      "nama": "Pusar di ubun-ubun",
+      "ciri": "Titik putar di belakang atas kepala. Ada yang satu, ada yang dua.",
+      "foto": [
+       {
+        "foto": "7a/b0/f1/7ab0f17ace1b7a15968195756c4bf114.jpg",
+        "pin": "1041316745124462638"
+       },
+       {
+        "foto": "76/c1/f4/76c1f42c825facd84cad70aaa9bcc15c.jpg",
+        "pin": "400257485625889848"
+       },
+       {
+        "foto": "4a/c8/4d/4ac84d604a081645e405898db6bad197.jpg",
+        "pin": "850758185852062807"
+       },
+       {
+        "foto": "c5/a2/fe/c5a2fecaa4f1245b338a3fe7730f3677.jpg",
+        "pin": "801851908643851585"
+       }
+      ]
+     },
+     {
+      "kode": "B5",
+      "nama": "Belahan",
+      "ciri": "Tengah, samping, miring, atau zigzag.",
+      "foto": [
+       {
+        "foto": "cd/d9/c7/cdd9c7413e8d4b426ab9b6e522c62bf9.jpg",
+        "pin": "1002965779545810519"
+       },
+       {
+        "foto": "0c/91/af/0c91afc5fdc33d782ad2f5f46a8899f9.jpg",
+        "pin": "753086368921653919"
+       },
+       {
+        "foto": "a0/3d/f6/a03df661111f217fb1441d58b654568d.jpg",
+        "pin": "832110468645773264"
+       }
+      ]
+     },
+     {
+      "kode": "B6",
+      "nama": "Poni",
+      "ciri": "Rata, tirai, tipis, atau menyamping.",
+      "foto": [
+       {
+        "foto": "62/f3/84/62f3846ec3f33254254a135bb12e87fa.jpg",
+        "pin": "272608583690023576"
+       },
+       {
+        "foto": "dc/e0/94/dce094a46d4dfdfac4c1cc046ec670ad.jpg",
+        "pin": "609815605839562706"
+       },
+       {
+        "foto": "f9/19/12/f91912884203fadcec69c286ddf511e7.jpg",
+        "pin": "1086774953872187619"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Tekstur",
+    "catatan": "Dari lurus (1) sampai sangat rapat (4), menurut pembagian Andre Walker.",
+    "gaya": [
+     {
+      "kode": "B7",
+      "nama": "Tipe 1A sampai 4C",
+      "ciri": "Tipe 1 lurus, 2 bergelombang, 3 keriting, 4 sangat rapat.",
+      "foto": [
+       {
+        "foto": "2e/22/12/2e22124ec524be60659b287f3ed2b8dd.jpg",
+        "pin": "1143492161679950035"
+       },
+       {
+        "foto": "9d/07/fe/9d07fe6d0e24cc830b16f5bbf97ad2c9.jpg",
+        "pin": "770256342567643832"
+       },
+       {
+        "foto": "3f/17/b9/3f17b98a2bbcb4a2190ff4f9bb6ed3b9.jpg",
+        "pin": "1065805068075512954"
+       },
+       {
+        "foto": "f6/c0/88/f6c08808f7d4c3e4cb2c1231b6cfea93.jpg",
+        "pin": "784189353916474719"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "nama": "Acuan untuk membuat modelnya",
+    "catatan": "Zona kepala dan contoh rambut di kepala tanpa wajah.",
+    "gaya": [
+     {
+      "kode": "B8",
+      "nama": "Zona kepala",
+      "ciri": "Pembagian atas, samping, ubun-ubun, dan tengkuk yang dipakai penata rambut.",
+      "foto": [
+       {
+        "foto": "b4/dc/0b/b4dc0b49f1c9e33a58a0370a9211ecbe.jpg",
+        "pin": "391883605091420835"
+       },
+       {
+        "foto": "0c/b2/32/0cb23230a23510390e5636e77c3798ad.jpg",
+        "pin": "594615957080810975"
+       },
+       {
+        "foto": "7b/f9/cf/7bf9cfc97e4dae2d9a687109f972a337.jpg",
+        "pin": "594615957080656025"
+       }
+      ]
+     },
+     {
+      "kode": "B9",
+      "nama": "Rambut di manekin dan 3D",
+      "ciri": "Contoh susunan lembar rambut dan jaringnya.",
+      "foto": [
+       {
+        "foto": "3a/6d/d6/3a6dd69cc5f4a388aa76c3e7af4e436c.jpg",
+        "pin": "1003528729458390081"
+       },
+       {
+        "foto": "51/3c/1b/513c1bc148beb51ec40643a9d7c51feb.jpg",
+        "pin": "336081190956419975"
+       },
+       {
+        "foto": "fb/c7/ad/fbc7ade93cc897363d22cb22b4f06180.jpg",
+        "pin": "853361829397221369"
+       },
+       {
+        "foto": "1f/6f/c2/1f6fc2e19aa483875568c88deae2ad1a.jpg",
+        "pin": "435652963947645817"
+       },
+       {
+        "foto": "de/b8/84/deb884813a21589576367621049a5025.jpg",
+        "pin": "565835140660013891"
+       }
+      ]
+     },
+     {
+      "kode": "B10",
+      "nama": "Bagan gaya cowok",
+      "ciri": "Banyak gaya dalam satu lembar, sebagian di kepala tanpa wajah.",
+      "foto": [
+       {
+        "foto": "94/c3/47/94c3478cacddf8deaf562bea8dc4c8f1.jpg",
+        "pin": "1095922890558422875"
+       },
+       {
+        "foto": "ef/6a/41/ef6a415d9abb9fa26f7597abcd5794a1.jpg",
+        "pin": "1143069949198278157"
+       },
+       {
+        "foto": "3d/b1/c4/3db1c452babd49df8e1aedbc493c7ea4.jpg",
+        "pin": "888898045216213146"
+       },
+       {
+        "foto": "31/92/99/319299619d280cd8fcbba03d9134e5f9.jpg",
+        "pin": "1074601161087090387"
+       }
+      ]
+     },
+     {
+      "kode": "B11",
+      "nama": "Bagan gaya cewek",
+      "ciri": "Jenis potongan dan panjang rambut dari belakang.",
+      "foto": [
+       {
+        "foto": "da/f5/3d/daf53dc0aa9ce48fead31fe58849cbb7.jpg",
+        "pin": "1128081406701494024"
+       },
+       {
+        "foto": "2b/d9/72/2bd97231b18e32dbf6dcfbe492dd79c2.jpg",
+        "pin": "1145181011537904540"
+       },
+       {
+        "foto": "b5/66/e9/b566e9c7d441b276e27a1131453f065e.jpg",
+        "pin": "490329478204965360"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

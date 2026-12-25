@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Acuan rambut manekin</title>
+<link rel="icon" href="data:,">
+<!--
+  Serve the 3d-studio-lab folder over http and open /models/manekin/rambut/referensi.html
+  The photos load from their own address (i.pinimg.com); nothing is stored here. Private reference only, not for publishing.
+  Design: same measuring bench as ../viewer.html. Draft, made without a DESIGN.md: calm, even rhythm, no motion.
+-->
+<style>
+  :root { --kertas: #f4f2ed; --lantai: #d5d2ca; --tinta: #24221f; --redup: #5d5951; --garis: #c9c5bb; --aktif: #1d5a4a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--kertas); color: var(--tinta); font: 16px/1.45 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; padding-bottom: 96px; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--garis); border-radius: 4px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
+  button:hover:enabled { background: #e6e2d9; }
+  button:disabled { color: #8a857b; cursor: default; }
+  button[aria-pressed="true"], button[aria-pressed="true"]:hover { background: var(--aktif); border-color: var(--aktif); color: #fff; }
+  :focus-visible { outline: 3px solid #b4561f; outline-offset: 2px; }
+  a { color: var(--aktif); }
+  header { position: sticky; top: 0; z-index: 2; background: var(--kertas); border-bottom: 1px solid var(--garis); padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0; }
+  #tab { display: flex; gap: 6px; }
+  main { padding: 0 24px; max-width: 1500px; }
+  section.kelompok { padding: 32px 0 8px; }
+  h2 { font-size: 26px; font-weight: 600; margin: 0; line-height: 1.15; }
+  section.kelompok > p { margin: 4px 0 18px; color: var(--redup); max-width: 68ch; }
+  article { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--garis); }
+  h3 { font-size: 19px; font-weight: 600; margin: 0; line-height: 1.2; }
+  h3 span { color: var(--redup); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  article p { margin: 6px 0 12px; color: var(--redup); }
+  .foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .foto button { padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: var(--lantai); aspect-ratio: 3 / 4; position: relative; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .bagan img { object-fit: contain; }
+  .foto .gagal { font-size: 14px; color: var(--tinta); padding: 10px; }
+  #pilihan { position: fixed; inset: auto 0 0; background: var(--kertas); border-top: 1px solid var(--garis); padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  #daftar { flex: 1 1 260px; }
+  dialog { border: 0; border-radius: 5px; padding: 0; background: var(--kertas); color: inherit; max-width: min(94vw, 900px); }
+  dialog::backdrop { background: rgb(36 34 31 / .82); }
+  dialog img { display: block; max-width: 100%; max-height: 74vh; margin: 0 auto; }
+  dialog div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; }
+  dialog output { flex: 1 1 160px; }
+  dialog a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+  @media (max-width: 720px) {
+    header, main, #pilihan { padding-left: 14px; padding-right: 14px; }
+    h1 { font-size: 20px; } #tab button { padding: 6px 10px; }
+    article { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .foto { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Acuan rambut</h1>
+  <div id="tab" role="group" aria-label="Bagian halaman"></div>
+</header>
+<main id="isi"><p role="status">Memuat daftar gaya</p></main>
+<div id="pilihan">
+  <span id="daftar" role="status"></span>
+  <button id="salin">Salin pilihan</button><button id="kosong">Kosongkan</button>
+</div>
+<dialog id="besar" aria-label="Foto besar">
+  <img alt="">
+  <div><output></output><button data-g="-1">Sebelumnya</button><button data-g="1">Berikutnya</button><a target="_blank" rel="noopener noreferrer">Buka sumbernya</a><button data-g="0">Tutup</button></div>
+</dialog>
+<script type="module">
+const el = id => document.getElementById(id), isi = el('isi'), besar = el('besar');
+const buat = (tag, props = {}, ...anak) => { const e = Object.assign(document.createElement(tag), props); e.append(...anak); return e; };
+const url = (f, w) => `https://i.pinimg.com/${w}x/${f.foto}`;
+let data, semua, buka = null, pilih = new Set();
+try { pilih = new Set(JSON.parse(localStorage.getItem('acuan-rambut') || '[]')); } catch { /* storage blocked: picks last until reload */ }
+
+try {
+  const r = await fetch('referensi.json');
+  if (!r.ok) throw new Error(`referensi.json: ${r.status}`);
+  data = await r.json();
+  semua = data.flatMap(b => b.kelompok.flatMap(k => k.gaya));
+  pilih = new Set([...pilih].filter(k => semua.some(s => s.kode === k)));
+  data.forEach(b => el('tab').append(buat('button', { textContent: b.nama, onclick: () => { location.hash = b.id; } })));
+  addEventListener('hashchange', tampil);
+  tampil(); ringkas();
+} catch (e) {
+  isi.replaceChildren(buat('p', { textContent: `Daftar gaya tidak termuat (${e.message}). Buka halaman ini lewat server lokal, bukan langsung dari folder.` }));
+  el('pilihan').hidden = true;
+}
+
+function tampil() {
+  const b = data.find(x => x.id === location.hash.slice(1)) || data[0];
+  [...el('tab').children].forEach((t, i) => t.setAttribute('aria-pressed', data[i] === b));
+  isi.replaceChildren(...b.kelompok.map(k => buat('section', { className: 'kelompok' },
+    buat('h2', { textContent: k.nama }), buat('p', { textContent: k.catatan }), ...k.gaya.map(s => kartu(s, b.id)))));
+  scrollTo(0, 0);
+}
+
+function kartu(s, bagian) {
+  const teks = buat('div', {}, buat('h3', {}, buat('span', { textContent: s.kode }), s.nama), buat('p', { textContent: s.ciri }));
+  if (bagian !== 'bagian') {
+    const t = buat('button', { onclick: () => { pilih.has(s.kode) ? pilih.delete(s.kode) : pilih.add(s.kode); tanda(); ringkas(); } });
+    const tanda = () => { const ada = pilih.has(s.kode); t.textContent = ada ? 'Dipilih' : 'Pilih gaya ini'; t.setAttribute('aria-pressed', ada); };
+    t.dataset.kode = s.kode; t.setAttribute('aria-label', `Pilih ${s.nama}`); tanda(); teks.append(t);
+  }
+  const foto = buat('div', { className: bagian === 'bagian' ? 'foto bagan' : 'foto' }, ...s.foto.map((f, i) => {
+    const im = buat('img', { src: url(f, 474), alt: `${s.nama}, foto ${i + 1}` });
+    const t = buat('button', { onclick: () => perbesar(s, i) }, im);
+    im.onerror = () => t.replaceChildren(buat('span', { className: 'gagal', textContent: 'Foto tidak termuat. Cek internet.' }));
+    return t;
+  }));
+  return buat('article', {}, teks, foto);
+}
+
+function perbesar(s, i) {
+  buka = [s, (i + s.foto.length) % s.foto.length];
+  const f = s.foto[buka[1]], im = besar.querySelector('img');
+  im.onerror = () => { im.onerror = null; im.src = url(f, 474); };
+  im.src = url(f, 736); im.alt = `${s.nama}, foto ${buka[1] + 1}`;
+  besar.querySelector('output').textContent = `${s.kode} ${s.nama}, ${buka[1] + 1} dari ${s.foto.length}`;
+  besar.querySelector('a').href = f.pin ? `https://id.pinterest.com/pin/${f.pin}/` : url(f, 736);
+  if (!besar.open) besar.showModal();
+}
+besar.addEventListener('click', e => {
+  const g = e.target.dataset.g;
+  if (e.target === besar || g === '0') besar.close(); else if (g) perbesar(buka[0], buka[1] + +g);
+});
+besar.addEventListener('keydown', e => { const g = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (g) perbesar(buka[0], buka[1] + g); });
+
+function ringkas() {
+  const p = semua.filter(s => pilih.has(s.kode));
+  el('daftar').textContent = p.length ? `${p.length} dipilih: ${p.map(s => `${s.kode} ${s.nama}`).join(', ')}` : 'Belum ada gaya yang dipilih';
+  el('salin').disabled = el('kosong').disabled = !p.length;
+  el('salin').textContent = 'Salin pilihan';
+  try { localStorage.setItem('acuan-rambut', JSON.stringify([...pilih])); } catch { /* storage blocked */ }
+}
+el('kosong').onclick = () => { pilih.clear(); document.querySelectorAll('[data-kode]').forEach(t => { t.textContent = 'Pilih gaya ini'; t.setAttribute('aria-pressed', false); }); ringkas(); };
+el('salin').onclick = async () => {
+  try { await navigator.clipboard.writeText(semua.filter(s => pilih.has(s.kode)).map(s => `${s.kode} ${s.nama}`).join(', ')); el('salin').textContent = 'Tersalin'; }
+  catch { getSelection().selectAllChildren(el('daftar')); el('salin').textContent = 'Tekan Ctrl+C'; }
+};
+</script>
+</body>
+</html>
