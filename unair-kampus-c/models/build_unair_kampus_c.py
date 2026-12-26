@@ -1,14 +1,21 @@
 r"""
-Procedural 3D Master Builder (v2 High-Detail) for Universitas Airlangga (UNAIR) Kampus C (MERR-C, Surabaya).
+Procedural 3D Master Builder (v3) for Universitas Airlangga (UNAIR) Kampus C (MERR-C, Surabaya).
 Runs headless in Blender 5.2 LTS:
   & 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' --factory-startup -b --python unair-kampus-c\models\build_unair_kampus_c.py
 
-v2 Upgrades:
-  - 100% OSM-verified oriented bounding boxes & rotation angles for EVERY hero building
-  - Exact OSM bridge=yes coordinates (-320.9,-329.0) -> (-294.3,-309.4) (36.5 deg, 33.04 m) with TRUE 3-arch semicircular brick spans
-  - Procedural PBR node shaders (rippled water, corrugated terracotta tiles, running-bond red brick, checkered Malioboro paving, ACP cladding grid, organic grass)
-  - Organic multi-branch tropical trees (Trembesi/shade trees, pink Tabebuya, Royal Palms) — zero low-poly single-ball trees
-  - Detailed Jalan Malioboro / Boulevard corridor (255 m at 81.6 deg) with checkered paving, diamond grass median, yellow-blue UNAIR curbs, dual-globe lamps, covered canopies, terracotta gazebos, and window mullions on GKB NANO, NANI, FST, FKM, Student Center, Rektorat, Masjid Ulul 'Azmi, ACC, GOR, ITD, RSUA, FKp.
+Versi 3 (26 Des 2026):
+  - Rektorat, Masjid Ulul 'Azmi, GKB NANO, Gedung NANI, dan ACC memakai model detail dari models/gedung, dengan arah muka
+    dan letak yang dicocokkan ke satelit dan denah OSM. Tekstur diperkecil ke 512 px; perabot dan detail mikro tidak ikut.
+  - FST, FKM, FKH, dan Kahuripan ditambahkan (relasi OSM berhalaman dalam yang dulu terlewat). Student Center, FKp, dan ITD
+    mengikuti denah OSM. Semua atap genteng berupa limasan yang mengikuti denah.
+  - Pohon ringan, ditempatkan dari kanopi di satelit (references/olah_kampus_c.py), menggantikan pohon 20 ribu segitiga.
+  - UV ditulis ke mesh supaya tekstur tampil di glTF/Three.js.
+  - Plaza Garuda Mukti, gerbang utama, dan lapangan olahraga dipindah ke letak sebenarnya.
+
+Masih taksiran atau sederhana: RSUA, RSKI, asrama, dan gedung tanpa foto; jumlah lantai gedung tanpa data di OSM;
+dinding bata #287; permukiman di luar kampus.
+
+Pilihan: --gedung-sederhana membangun ulang blok ringan di models/buildings. KAMPUS_OUT mengganti berkas keluaran.
 """
 import json
 import math
@@ -16,6 +23,10 @@ import os
 import random
 import bpy
 import bmesh
+import sys
+import shutil
+import tempfile
+import numpy as np
 from mathutils import Matrix, Vector
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -25,8 +36,8 @@ KOTA_TEX_DIR = os.path.join(REPO_DIR, "models", "kota", "tekstur")
 KOTA_GLB_DIR = os.path.join(REPO_DIR, "models", "kota", "glb")
 REF_DIR = os.path.join(PROJECT_DIR, "references")
 OSM_JSON = os.path.join(REF_DIR, "osm_unair_c_full.json")
-OUT_FULL_GLB = os.path.join(SCRIPT_DIR, "unair_kampus_c_full.glb")
-OUT_FULL_BLEND = os.path.join(SCRIPT_DIR, "unair_kampus_c_full.blend")
+OUT_FULL_GLB = os.environ.get("KAMPUS_OUT", os.path.join(SCRIPT_DIR, "unair_kampus_c_full.glb"))
+OUT_FULL_BLEND = os.path.splitext(OUT_FULL_GLB)[0] + ".blend"
 BLDG_DIR = os.path.join(SCRIPT_DIR, "buildings")
 os.makedirs(BLDG_DIR, exist_ok=True)
 
@@ -63,25 +74,20 @@ def make_mat(name, color, roughness=0.65, metallic=0.0, tex_key=None, tile_m=3.0
     if tex_key:
         d_path = os.path.join(KOTA_TEX_DIR, f"{tex_key}_d.jpg")
         n_path = os.path.join(KOTA_TEX_DIR, f"{tex_key}_n.jpg")
-        tc = nt.nodes.new("ShaderNodeTexCoord")
-        mp = nt.nodes.new("ShaderNodeMapping")
-        inv_tile = 1.0 / max(0.1, tile_m)
-        mp.inputs["Scale"].default_value = (inv_tile, inv_tile, inv_tile)
-        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        # UV kotak (meter / tile_m) ditulis saat mesh diselesaikan; proyeksi BOX tidak ikut terekspor ke GLB
+        mat["tile_m"] = max(0.1, tile_m)
 
         if os.path.exists(d_path):
             img_d = bpy.data.images.load(d_path, check_existing=True)
             tex_d = nt.nodes.new("ShaderNodeTexImage")
             tex_d.image = img_d
-            tex_d.projection = 'BOX'
-            tex_d.projection_blend = 0.2
-            nt.links.new(mp.outputs["Vector"], tex_d.inputs["Vector"])
             # Tint real texture cleanly with target architectural color
             mix = nt.nodes.new("ShaderNodeMix")
             mix.data_type = 'RGBA'
             mix.blend_type = 'MULTIPLY'
-            mix.inputs[0].default_value = 0.65
-            mix.inputs[7].default_value = (color[0], color[1], color[2], 1.0)
+            # Pengali tetap (faktor 1) agar eksportir glTF menulisnya sebagai baseColorFactor
+            mix.inputs[0].default_value = 1.0
+            mix.inputs[7].default_value = tuple(0.35 + 0.65 * c for c in color[:3]) + (1.0,)
             nt.links.new(tex_d.outputs["Color"], mix.inputs[6])
             nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
 
@@ -90,14 +96,39 @@ def make_mat(name, color, roughness=0.65, metallic=0.0, tex_key=None, tile_m=3.0
             img_n.colorspace_settings.name = 'Non-Color'
             tex_n = nt.nodes.new("ShaderNodeTexImage")
             tex_n.image = img_n
-            tex_n.projection = 'BOX'
-            tex_n.projection_blend = 0.2
             nmap = nt.nodes.new("ShaderNodeNormalMap")
             nmap.inputs["Strength"].default_value = normal_str
-            nt.links.new(mp.outputs["Vector"], tex_n.inputs["Vector"])
             nt.links.new(tex_n.outputs["Color"], nmap.inputs["Color"])
             nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
+
+
+def tulis_uv_kotak(mesh, mat):
+    """UV proyeksi kotak dalam meter, dibagi ukuran ubin tekstur. Mesh tanpa tekstur dilewati."""
+    ubin = mat.get("tile_m")
+    if not ubin or not len(mesh.loops):
+        return
+    n_l = len(mesh.loops)
+    co = np.empty(len(mesh.vertices) * 3, np.float32)
+    mesh.vertices.foreach_get("co", co)
+    vi = np.empty(n_l, np.int32)
+    mesh.loops.foreach_get("vertex_index", vi)
+    nrm = np.empty(len(mesh.polygons) * 3, np.float32)
+    mesh.polygons.foreach_get("normal", nrm)
+    jml = np.empty(len(mesh.polygons), np.int32)
+    mesh.polygons.foreach_get("loop_total", jml)
+    nl = np.repeat(nrm.reshape(-1, 3), jml, axis=0)
+    p = co.reshape(-1, 3)[vi]
+    # Bidang tegak: u mengikuti arah mendatar dinding. Bidang rebah dan atap: u tegak lurus arah lereng
+    datar = np.hypot(nl[:, 0], nl[:, 1])
+    ada = datar > 0.02
+    hx = np.where(ada, -nl[:, 1] / np.maximum(datar, 1e-6), 1.0)
+    hy = np.where(ada, nl[:, 0] / np.maximum(datar, 1e-6), 0.0)
+    u = p[:, 0] * hx + p[:, 1] * hy
+    v_x, v_y, v_z = -nl[:, 2] * hy, nl[:, 2] * hx, nl[:, 0] * hy - nl[:, 1] * hx
+    v = p[:, 0] * v_x + p[:, 1] * v_y + p[:, 2] * v_z
+    lapis = mesh.uv_layers.new(name="UVMap")
+    lapis.data.foreach_set("uv", (np.stack([u, v], 1) / ubin).astype(np.float32).ravel())
 
 
 def add_procedural_bump(mat, tex_type="NOISE", scale=12.0, strength=0.15, color_b=None, brick_scale=3.0):
@@ -186,15 +217,15 @@ def add_procedural_bump(mat, tex_type="NOISE", scale=12.0, strength=0.15, color_
 
 def init_materials():
     m = {
-        "ground": make_mat("M_Ground_Surabaya", (0.34, 0.36, 0.30), 0.92, tex_key="tanah", tile_m=6.0, normal_str=0.6),
-        "grass": make_mat("M_Grass_Campus", (0.42, 0.68, 0.34), 0.90, tex_key="rumput", tile_m=4.0, normal_str=0.7),
+        "ground": make_mat("M_Ground_Surabaya", (0.40, 0.40, 0.36), 0.92, tex_key="beton", tile_m=7.0, normal_str=0.6),
+        "grass": make_mat("M_Grass_Campus", (0.10, 0.22, 0.02), 0.90, tex_key="rumput", tile_m=4.0, normal_str=0.7),
         "turf": make_mat("M_Turf_Synthetic", (0.34, 0.82, 0.36), 0.82, tex_key="rumput", tile_m=2.5, normal_str=0.5),
         "asphalt": make_mat("M_Asphalt_Road", (0.32, 0.33, 0.35), 0.86, tex_key="aspal", tile_m=4.0, normal_str=0.8),
         "paving_light": make_mat("M_Paving_Light", (0.84, 0.81, 0.76), 0.78, tex_key="paving", tile_m=1.6, normal_str=0.75),
         "paving_malioboro": make_mat("M_Paving_Malioboro", (0.86, 0.83, 0.78), 0.72, tex_key="ubin", tile_m=2.2, normal_str=0.70),
         "paving_dark": make_mat("M_Paving_Dark", (0.48, 0.50, 0.52), 0.82, tex_key="paving", tile_m=1.6, normal_str=0.8),
         "curb_white": make_mat("M_Curb_White", (0.88, 0.88, 0.86), 0.72, tex_key="beton", tile_m=2.5, normal_str=0.4),
-        "water": add_procedural_bump(make_mat("M_Water_Danau", (0.04, 0.17, 0.14), 0.05, 0.14), "WATER"),
+        "water": add_procedural_bump(make_mat("M_Water_Danau", (0.018, 0.070, 0.050), 0.08, 0.0), "WATER"),
         "wall_white": make_mat("M_Wall_White", (0.94, 0.94, 0.92), 0.68, tex_key="plester", tile_m=3.5, normal_str=0.35),
         "wall_cream": make_mat("M_Wall_Cream", (0.95, 0.90, 0.80), 0.70, tex_key="plester", tile_m=3.5, normal_str=0.35),
         "wall_grey": make_mat("M_Wall_LightGrey", (0.76, 0.78, 0.81), 0.68, tex_key="beton", tile_m=3.0, normal_str=0.5),
@@ -204,10 +235,10 @@ def init_materials():
         "navy_trim": make_mat("M_Navy_Trim", (0.08, 0.15, 0.34), 0.50, 0.08),
         "unair_yellow": make_mat("M_UNAIR_Yellow", (0.90, 0.70, 0.06), 0.42, 0.10),
         "gold_fascia": make_mat("M_Gold_Fascia", (0.82, 0.60, 0.10), 0.30, 0.48),
-        "terracotta": make_mat("M_Roof_Terracotta", (0.92, 0.56, 0.42), 0.72, tex_key="genteng_kecil", tile_m=2.8, normal_str=1.0),
+        "terracotta": make_mat("M_Roof_Terracotta", (0.78, 0.50, 0.38), 0.72, tex_key="genteng_kecil", tile_m=2.8, normal_str=1.0),
         "rektorat_roof": make_mat("M_Roof_Rektorat", (0.48, 0.38, 0.34), 0.66, tex_key="genteng_kecil", tile_m=2.8, normal_str=0.9),
         "acc_roof": make_mat("M_Roof_ACC_BlueSilver", (0.58, 0.72, 0.84), 0.32, 0.55, tex_key="seng", tile_m=1.4, normal_str=0.6),
-        "maroon": make_mat("M_Accent_Maroon", (0.52, 0.12, 0.16), 0.52),
+        "maroon": make_mat("M_Accent_Maroon", (0.30, 0.035, 0.040), 0.58),
         "orange": make_mat("M_Accent_Orange", (0.74, 0.30, 0.14), 0.60),
         "teal": make_mat("M_Accent_Teal", (0.20, 0.60, 0.58), 0.48),
         "brick": make_mat("M_Red_Brick", (0.88, 0.56, 0.46), 0.80, tex_key="bata", tile_m=1.1, normal_str=1.0),
@@ -216,11 +247,12 @@ def init_materials():
         "metal_dark": make_mat("M_Metal_Dark", (0.11, 0.12, 0.13), 0.36, 0.78),
         "metal_silver": make_mat("M_Metal_Silver", (0.80, 0.82, 0.85), 0.22, 0.90),
         "blue_canopy": make_mat("M_Blue_Canopy", (0.14, 0.46, 0.76), 0.26, 0.15),
-        "court_blue": make_mat("M_Court_Blue", (0.12, 0.42, 0.68), 0.72),
-        "court_orange": make_mat("M_Court_Orange", (0.76, 0.34, 0.16), 0.72),
+        "seng_biru": make_mat("M_Roof_Workshop_Biru", (0.028, 0.075, 0.34), 0.42, 0.15),
+        "court_blue": make_mat("M_Court_Blue", (0.035, 0.10, 0.27), 0.76),
+        "court_orange": make_mat("M_Court_Orange", (0.50, 0.12, 0.07), 0.76),
         "trunk": make_mat("M_Tree_Trunk", (0.62, 0.46, 0.34), 0.88, tex_key="kayu", tile_m=1.2, normal_str=0.8),
-        "canopy1": make_mat("M_Tree_Canopy_Dark", (0.09, 0.27, 0.09), 0.82),
-        "canopy2": make_mat("M_Tree_Canopy_Light", (0.17, 0.38, 0.12), 0.80),
+        "canopy1": make_mat("M_Tree_Canopy_Dark", (0.040, 0.125, 0.030), 0.86),
+        "canopy2": make_mat("M_Tree_Canopy_Light", (0.085, 0.200, 0.045), 0.84),
         "tabebuya": make_mat("M_Tree_Tabebuya_Pink", (0.88, 0.54, 0.68), 0.74),
         "lamp_green": make_mat("M_Lamp_Green", (0.07, 0.22, 0.13), 0.38, 0.48),
         "lamp_globe": make_mat("M_Lamp_Globe", (0.97, 0.95, 0.88), 0.16),
@@ -470,6 +502,7 @@ class MeshBatch:
         mesh = bpy.data.meshes.new(self.name)
         self.bm.to_mesh(mesh)
         self.bm.free()
+        tulis_uv_kotak(mesh, self.mat)
         obj = bpy.data.objects.new(self.name, mesh)
         obj.data.materials.append(self.mat)
         self.col.objects.link(obj)
@@ -752,10 +785,12 @@ def build_gor(g: BuilderGroup, cx, cy, rot_z=math.radians(-8.0)):
         v = rot @ Vector((lx, ly, lz))
         return (cx + v.x, cy + v.y, v.z)
 
-    g.b("unair_blue").add_box(pt(0, 0, 4.8), (46.0, 35.0, 9.6), rot_z)
-    g.b("wall_white").add_box(pt(0, 0, 1.2), (46.6, 35.6, 2.4), rot_z)
-    g.b("wall_white").add_gable_roof(pt(0, 0, 9.6), 48.0, 37.0, 5.0, rot_z=rot_z)
-    g.b("unair_yellow").add_cyl(pt(-23.2, 0, 11.4), 2.1, 0.4, segs=16)
+    g.b("wall_white").add_box(pt(0, 0, 4.2), (43.0, 33.0, 8.4), rot_z)
+    g.b("glass").add_box(pt(0, 0, 1.9), (43.3, 33.3, 2.6), rot_z)
+    g.b("unair_blue").add_box(pt(0, 0, 3.7), (44.6, 34.6, 0.7), rot_z)
+    g.b("gold_fascia").add_box(pt(0, 0, 9.2), (46.4, 36.0, 2.2), rot_z)
+    g.b("maroon").add_pyramid_roof(pt(0.8, 0, 10.3), 36.0, 35.0, 4.2, top_scale=0.36, rot_z=rot_z)
+    g.b("maroon").add_box(pt(0.8, 0, 14.7), (6.0, 20.0, 1.2), rot_z)
 
 
 def build_student_center(g: BuilderGroup, cx, cy, rot_z=math.radians(-8.0)):
@@ -905,9 +940,362 @@ def export_standalone_heroes():
         export_glb(os.path.join(BLDG_DIR, f"{slug}.glb"), selected_only=False)
 
 
+# ---------------------------------------------------------------------------
+# GEDUNG DETAIL, POHON RINGAN, DAN GEDUNG OSM BERATAP LIMASAN
+# ---------------------------------------------------------------------------
+OLAH_JSON = os.path.join(REF_DIR, "olah_kampus_c.json")
+GEDUNG_DIR = os.path.join(SCRIPT_DIR, "gedung")
+NAIK_TAPAK = 0.16      # tapak gedung detail diangkat supaya tidak berkelip dengan jalan dan paving kampus
+UKURAN_TEKSTUR = 512
+
+# (nama, berkas, titik asal x, y, putaran derajat, batas tapak x0, y0, x1, y1 dalam koordinat model)
+# Muka depan setiap model menghadap -Y. Letak Rektorat dicocokkan ke satelit; yang lain dari denah OSM.
+GEDUNG_DETAIL = [
+    ("Rektorat", "rektorat_unair_detail.glb", -212.0, -249.2, -55.0, (-42.0, -56.0, 42.0, 84.0)),
+    ("Masjid_Ulul_Azmi", "masjid_ulul_azmi_detail.glb", -314.6, -203.7, 64.0, (-26.0, -46.0, 28.0, 20.0)),
+    ("GKB_NANO", "gkb_nano_detail.glb", -117.9, 77.1, -98.2, (-30.0, -40.0, 48.0, 34.0)),
+    ("Gedung_NANI", "gedung_nani_detail.glb", -142.7, -44.4, -98.2, (-30.0, -40.0, 30.0, 35.0)),
+    ("ACC", "acc_unair_detail.glb", -232.98, 202.45, 0.0, (-78.0, -70.0, 76.0, 44.0)),
+]
+# Bagian yang tidak terbaca dari skala kampus. Versi lengkapnya tetap ada di models/gedung/*_detail.glb
+BUANG_BAGIAN = ("Vegetasi", "Perabot", "Detail_Mikro")
+
+
+def ke_model(d, x, y):
+    c, s = math.cos(math.radians(d[4])), math.sin(math.radians(d[4]))
+    dx, dy = x - d[2], y - d[3]
+    return dx * c + dy * s, -dx * s + dy * c
+
+
+def ke_dunia(d, x, y):
+    c, s = math.cos(math.radians(d[4])), math.sin(math.radians(d[4]))
+    return d[2] + x * c - y * s, d[3] + x * s + y * c
+
+
+def di_lahan_detail(x, y, longgar=0.0):
+    for d in GEDUNG_DETAIL:
+        u, v = ke_model(d, x, y)
+        x0, y0, x1, y1 = d[5]
+        if x0 - longgar <= u <= x1 + longgar and y0 - longgar <= v <= y1 + longgar:
+            return True
+    return False
+
+
+def _ringankan_tekstur(gambar, tmp):
+    """Perkecil ke 512 px. Yang alfanya dipakai tetap PNG, sisanya JPEG."""
+    pakai_alfa = set()
+    for mat in bpy.data.materials:
+        if mat.node_tree:
+            for n in mat.node_tree.nodes:
+                if n.type == "TEX_IMAGE" and n.image in gambar and n.outputs["Alpha"].is_linked:
+                    pakai_alfa.add(n.image)
+    for i, im in enumerate(sorted(gambar, key=lambda q: q.name)):
+        w, h = im.size
+        if not w:
+            continue
+        k = min(1.0, UKURAN_TEKSTUR / max(w, h))
+        if k < 1.0:
+            im.scale(max(4, int(w * k)), max(4, int(h * k)))
+        png = im in pakai_alfa
+        berkas = os.path.join(tmp, f"t{len(os.listdir(tmp)):04d}." + ("png" if png else "jpg"))
+        im.file_format = "PNG" if png else "JPEG"
+        im.save(filepath=berkas, quality=78)
+        ringan = bpy.data.images.load(berkas)
+        ringan.colorspace_settings.name = im.colorspace_settings.name
+        ringan.pack()
+        nama = im.name
+        im.user_remap(ringan)
+        bpy.data.images.remove(im)
+        ringan.name = nama
+
+
+def pasang_gedung_detail(col, d, g_site, kebun, tmp):
+    nama, berkas, x, y, rot, (x0, y0, x1, y1) = d
+    obj_lama, img_lama = set(bpy.data.objects), set(bpy.data.images)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(GEDUNG_DIR, berkas))
+    baru = [o for o in bpy.data.objects if o not in obj_lama]
+    for o in baru:
+        o.animation_data_clear()
+    bpy.context.view_layer.update()
+
+    def bagian(o):
+        while o.parent and o.parent.parent:
+            o = o.parent
+        return o
+
+    simpan, tanaman = [], {}
+    for o in baru:
+        b = bagian(o)
+        if "Vegetasi" in b.name and o.type == "MESH":
+            # Satu tanaman bisa terdiri atas beberapa mesh; kelompokkan menurut induk langsung di bawah bagian
+            ku = o
+            while ku.parent and ku.parent is not b:
+                ku = ku.parent
+            pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            a = tanaman.setdefault(ku.name, [ku.name, [1e9] * 3, [-1e9] * 3])
+            for p in pts:
+                a[1] = [min(q, r) for q, r in zip(a[1], p)]
+                a[2] = [max(q, r) for q, r in zip(a[2], p)]
+        if o.type == "MESH" and not any(k in b.name for k in BUANG_BAGIAN):
+            simpan.append((o, "Tapak" in b.name))
+
+    # Pohon asli gedung diganti pohon ringan di tempat yang sama
+    for nm, lo, hi in tanaman.values():
+        cx, cy, r = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, max(hi[0] - lo[0], hi[1] - lo[1]) / 2
+        if not (x0 <= cx <= x1 and y0 <= cy <= y1) or hi[2] - lo[2] < 2.2 or r > 12:
+            continue
+        wx, wy = ke_dunia(d, cx, cy)
+        z = max(0.0, lo[2]) + NAIK_TAPAK
+        if "palem" in nm.lower() or "kelapa" in nm.lower():
+            kebun.palem(wx, wy, z, hi[2] - lo[2])
+        else:
+            kebun.pohon(wx, wy, z, min(r, 5.5))
+
+    putar = Matrix.Translation((x, y, NAIK_TAPAK)) @ Matrix.Rotation(math.radians(rot), 4, "Z")
+    hasil = []
+    for o, tapak in simpan:
+        n = bpy.data.objects.new(f"{nama}_{len(hasil)}", o.data.copy())
+        me = n.data
+        if me.shape_keys:
+            n.shape_key_clear()
+        me.transform(o.matrix_world)
+        if tapak:
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            for co, no in (((x0, 0, 0), (-1, 0, 0)), ((x1, 0, 0), (1, 0, 0)), ((0, y0, 0), (0, -1, 0)), ((0, y1, 0), (0, 1, 0))):
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_outer=True)
+            bm.to_mesh(me)
+            bm.free()
+        if not len(me.polygons):
+            bpy.data.objects.remove(n)
+            continue
+        me.transform(putar)
+        col.objects.link(n)
+        hasil.append(n)
+    for o in baru:
+        bpy.data.objects.remove(o, do_unlink=True)
+    with bpy.context.temp_override(active_object=hasil[0], object=hasil[0], selected_objects=hasil, selected_editable_objects=hasil):
+        bpy.ops.object.join()
+    utama = hasil[0]
+    utama.name = utama.data.name = f"Gedung_{nama}"
+    # Slot bahan yang tidak lagi dipakai mukanya dibuang
+    dipakai = {p.material_index for p in utama.data.polygons}
+    for i in reversed(range(len(utama.data.materials))):
+        if i not in dipakai:
+            utama.data.materials.pop(index=i)
+    bpy.data.orphans_purge(do_recursive=True)
+    _ringankan_tekstur({im for im in bpy.data.images if im not in img_lama and im.users}, tmp)
+    # Dinding penahan setinggi NAIK_TAPAK di sekeliling tapak
+    g_site.b("curb_white").add_poly_extrude([ke_dunia(d, *p) for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], 0.0, NAIK_TAPAK + 0.02)
+    print(f"  [Detail] {nama}: {sum(len(p.vertices) - 2 for p in utama.data.polygons):,} segitiga, {len(utama.data.materials)} bahan, {len(tanaman)} tanaman diganti")
+    return utama
+
+
+class LarikMesh:
+    """Penampung segitiga dan segi empat per bahan; arah muka mengikuti urutan titik."""
+    def __init__(self):
+        self.v, self.f = [], []
+
+    def muka(self, *titik):
+        n = len(self.v)
+        self.v.extend(titik)
+        self.f.append(tuple(range(n, n + len(titik))))
+
+    def jadi(self, nama, mat, col, halus=False):
+        if not self.f:
+            return None
+        me = bpy.data.meshes.new(nama)
+        me.from_pydata(self.v, [], self.f)
+        me.materials.append(mat)
+        if halus:
+            me.shade_smooth()
+        tulis_uv_kotak(me, mat)
+        ob = bpy.data.objects.new(nama, me)
+        col.objects.link(ob)
+        return ob
+
+
+class Kebun:
+    """Pohon ringan (sekitar 230 segitiga) digabung per petak 220 m, menggantikan pohon 20 ribu segitiga."""
+    PETAK = 220.0
+
+    def __init__(self, mats, col):
+        self.mats, self.col, self.larik = mats, col, {}
+        self.rng = random.Random(20261226)
+        self.gumpal, self.gumpal_kasar = [], []
+        for k in range(8):
+            bm = bmesh.new()
+            bmesh.ops.create_icosphere(bm, subdivisions=2 if k < 5 else 1, radius=1.0)
+            acak = random.Random(k)
+            for v in bm.verts:
+                v.co *= acak.uniform(0.84, 1.14)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().z < -0.45], context="FACES")
+            bm.verts.index_update()
+            (self.gumpal if k < 5 else self.gumpal_kasar).append(([tuple(v.co) for v in bm.verts], [tuple(v.index for v in f.verts) for f in bm.faces]))
+            bm.free()
+        self.jumlah = {"pohon": 0, "semak": 0, "palem": 0}
+
+    def _l(self, x, y, bahan):
+        kunci = (math.floor(x / self.PETAK), math.floor(y / self.PETAK), bahan)
+        return self.larik.setdefault(kunci, LarikMesh())
+
+    def _gumpal(self, induk, x, y, z, rx, ry, rz, bahan, kasar=False):
+        lar = self._l(*induk, bahan)
+        vs, fs = self.rng.choice(self.gumpal_kasar if kasar else self.gumpal)
+        a = self.rng.uniform(0, math.tau)
+        c, s = math.cos(a), math.sin(a)
+        n = len(lar.v)
+        lar.v.extend((x + (p[0] * c - p[1] * s) * rx, y + (p[0] * s + p[1] * c) * ry, max(0.02, z + p[2] * rz)) for p in vs)
+        lar.f.extend(tuple(i + n for i in f) for f in fs)
+
+    def _batang(self, x, y, z0, z1, r0, r1, sisi=6):
+        lar = self._l(x, y, "trunk")
+        for i in range(sisi):
+            a, b = math.tau * i / sisi, math.tau * (i + 1) / sisi
+            lar.muka((x + r0 * math.cos(a), y + r0 * math.sin(a), z0), (x + r0 * math.cos(b), y + r0 * math.sin(b), z0),
+                     (x + r1 * math.cos(b), y + r1 * math.sin(b), z1), (x + r1 * math.cos(a), y + r1 * math.sin(a), z1))
+
+    def pohon(self, x, y, z, r, bunga=False):
+        """Tajuk melebar seperti trembesi dan angsana; r = jari-jari tajuk."""
+        q = self.rng
+        t = (2.0 + 0.62 * r) * q.uniform(0.9, 1.15)
+        tua, muda = ("canopy1", "canopy2") if q.random() < 0.7 else ("canopy2", "canopy1")
+        if bunga:
+            tua = muda = "tabebuya"
+        r *= 1.12
+        self._batang(x, y, z, z + t + 0.25 * r, 0.10 + 0.045 * r, 0.06 + 0.02 * r)
+        self._gumpal((x, y), x, y, z + t + 0.38 * r, 0.80 * r, 0.80 * r, 0.52 * r, tua, kasar=r < 2.9)
+        a0 = q.uniform(0, math.tau)
+        n_sisi = 3 if r > 4.2 else 2 if r > 2.8 else 1
+        for i in range(n_sisi):
+            a = a0 + i * math.tau / n_sisi + q.uniform(-0.35, 0.35)
+            k = q.uniform(0.46, 0.60) * r
+            self._gumpal((x, y), x + math.cos(a) * 0.52 * r, y + math.sin(a) * 0.52 * r, z + t + q.uniform(0.18, 0.46) * r, k, k, 0.70 * k, muda if i == 1 else tua, kasar=r < 2.9)
+        self.jumlah["pohon"] += 1
+
+    def semak(self, x, y, r):
+        r *= self.rng.uniform(0.55, 1.65)
+        self._gumpal((x, y), x, y, 0.08 + 0.18 * r, r, r * self.rng.uniform(0.6, 1.0), 0.50 * r, "canopy2" if self.rng.random() < 0.5 else "canopy1", kasar=True)
+        self.jumlah["semak"] += 1
+
+    def palem(self, x, y, z, tinggi):
+        q = self.rng
+        h = max(2.2, tinggi * 0.72)
+        self._batang(x, y, z, z + h, 0.24, 0.15)
+        lar = self._l(x, y, "canopy2")
+        panjang = min(3.4, 0.42 * tinggi + 0.8)
+        for i in range(11):
+            a = math.tau * i / 11 + q.uniform(-0.12, 0.12)
+            c, s, naik = math.cos(a), math.sin(a), q.uniform(0.55, 1.0)
+            titik = [(0.0, 0.0, 0.10), (0.36, 0.42 * naik, 0.34), (0.72, 0.30 * naik, 0.30), (1.0, -0.22, 0.05)]
+            for (u0, h0, w0), (u1, h1, w1) in zip(titik, titik[1:]):
+                def p(u, hh, w):
+                    return x + c * u * panjang - s * w, y + s * u * panjang + c * w, z + h + hh * panjang * 0.55
+                lar.muka(p(u0, h0, -w0), p(u1, h1, -w1), p(u1, h1, w1), p(u0, h0, w0))
+        self.jumlah["palem"] += 1
+
+    def selesai(self):
+        for (i, j, bahan), lar in sorted(self.larik.items()):
+            lar.jadi(f"Pohon_{i}_{j}_{bahan}", self.mats[bahan], self.col, halus=bahan != "trunk")
+        print(f"  [Kebun] {self.jumlah}, {sum(len(l.f) for l in self.larik.values()):,} muka")
+
+
+class GedungOSM:
+    """Gedung dari denah OSM: dinding, pita jendela bertiang, teritisan, dan atap limasan yang mengikuti denah."""
+    def __init__(self, mats, col):
+        self.mats, self.col, self.larik = mats, col, {}
+
+    def _l(self, bahan):
+        return self.larik.setdefault(bahan, LarikMesh())
+
+    def _pita(self, cincin, z0, z1, bahan):
+        lar = self._l(bahan)
+        for r in cincin:
+            for a, b in zip(r, r[1:] + r[:1]):
+                lar.muka((a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1))
+
+    def gedung(self, data, lantai, dinding="wall_white", aksen=None, tritisan=False):
+        h = lantai * 3.8
+        if tritisan:
+            for k in range(1, lantai):
+                for r_d, r_t in zip(data["dinding"], data["tepi"]):
+                    if len(r_d) != len(r_t):
+                        continue
+                    for i in range(len(r_d)):
+                        a, b, c, e = r_t[i], r_t[(i + 1) % len(r_t)], r_d[(i + 1) % len(r_d)], r_d[i]
+                        z = k * 3.8
+                        self._l("terracotta").muka((*a, z - 0.35), (*b, z - 0.35), (*c, z + 0.25), (*e, z + 0.25))
+                        self._l("navy_trim").muka((*a, z - 0.60), (*b, z - 0.60), (*b, z - 0.35), (*a, z - 0.35))
+        self._pita(data["dinding"], 0.0, h, dinding)
+        for k in range(lantai):
+            self._pita(data["kaca"], 1.35 + k * 3.8, 2.95 + k * 3.8, "glass")
+        if aksen:
+            self._pita(data["kaca"], 3.25, 4.10, aksen)
+        # Tiang dinding tiap 4 m memecah pita kaca menjadi jendela
+        tiang = self._l(dinding)
+        for r in data["dinding"]:
+            for a, b in zip(r, r[1:] + r[:1]):
+                pj = math.hypot(b[0] - a[0], b[1] - a[1])
+                n = int(pj // 4.0)
+                if n < 1:
+                    continue
+                ux, uy = (b[0] - a[0]) / pj, (b[1] - a[1]) / pj
+                for i in range(n + 1):
+                    s = 0.3 + (pj - 0.6) * i / n
+                    x, y = a[0] + ux * s, a[1] + uy * s
+                    p = lambda du, dn, z: (x + ux * du + uy * dn, y + uy * du - ux * dn, z)
+                    for q0, q1 in (((-0.28, 0.0), (-0.28, 0.2)), ((-0.28, 0.2), (0.28, 0.2)), ((0.28, 0.2), (0.28, 0.0))):
+                        tiang.muka(p(*q0, 0.0), p(*q1, 0.0), p(*q1, h), p(*q0, h))
+        if data["warna"] == "terang" and lantai > 1:
+            # Dak datar dengan bibir
+            self._pita(data["kaca"], h, h + 0.9, "wall_grey")
+            for t in data["atap"]:
+                self._l("wall_grey").muka(*[(p[0], p[1], h + 0.35) for p in t])
+            return
+        bahan = {"genteng": "terracotta", "biru": "seng_biru", "terang": "wall_grey"}[data["warna"]]
+        landai = 1.0 if data["warna"] == "genteng" else 0.28
+        self._pita(data["tepi"], h - 0.10, h + 0.32, "navy_trim" if data["warna"] == "genteng" else dinding)
+        for t in data["plafon"]:
+            self._l(dinding).muka(*[(p[0], p[1], h - 0.10) for p in reversed(t)])
+        for t in data["atap"]:
+            self._l(bahan).muka(*[(p[0], p[1], h + 0.32 + p[2] * landai) for p in t])
+
+    def selesai(self):
+        for bahan, lar in self.larik.items():
+            lar.jadi(f"GedungOSM_{bahan}", self.mats[bahan], self.col)
+
+
+def tambah_muka_itd(g):
+    """Ciri muka ITD: pedimen toska di fasad lengkung barat laut, piramida kaca, dan tiga tiang bendera (u10, satelit)."""
+    a = math.radians(135.0)
+    g.b("teal").add_gable_roof((-12.6, -354.4, 8.4), 5.0, 12.5, 5.4, rot_z=a)
+    g.b("terracotta").add_gable_roof((-12.0, -355.0, 8.7), 5.2, 13.6, 5.7, rot_z=a)
+    g.b("skylight").add_pyramid_roof((-3.3, -360.0, 12.6), 9.0, 12.0, 4.6, top_scale=0.04, rot_z=a)
+    g.b("turf").add_cyl((-25.0, -342.5, 0.2), 6.0, 0.4, segs=20)
+    for i in (-1, 0, 1):
+        g.b("metal_silver").add_cyl((-25.0 + i * 1.7, -342.5 + i * 1.7, 5.5), 0.07, 11.0, segs=6)
+
+
+def tambah_muka_fkp(g, cx, cy, rot_z):
+    """Ciri muka FKp: joglo kecil di tengah sayap utara, serambi putih berlambang, dan taman bundar (u13)."""
+    rot = Matrix.Rotation(rot_z, 3, "Z")
+
+    def pt(lx, ly, lz):
+        v = rot @ Vector((lx, ly, lz))
+        return (cx + v.x, cy + v.y, v.z)
+
+    g.b("terracotta").add_pyramid_roof(pt(0, 2.0, 13.4), 21.0, 19.0, 6.0, top_scale=0.04, rot_z=rot_z)
+    g.b("wall_white").add_box(pt(0, 13.0, 4.8), (15.0, 6.8, 9.6), rot_z)
+    g.b("unair_blue").add_box(pt(0, 16.5, 6.2), (9.5, 0.4, 4.2), rot_z)
+    g.b("turf").add_cyl(pt(0, 25.0, 0.25), 4.8, 0.5, segs=20)
+    g.b("wall_grey").add_box(pt(0, 25.0, 1.4), (7.2, 0.7, 2.2), rot_z)
+
+
 def build_full_campus():
     clear_scene()
     mats = init_materials()
+    for m_kampus in mats.values():
+        m_kampus.use_fake_user = True  # jangan ikut terhapus saat sisa impor gedung dibersihkan
 
     with open(OSM_JSON, "r", encoding="utf-8") as f:
         osm = json.load(f)
@@ -993,37 +1381,49 @@ def build_full_campus():
     # 3. Hero Landmarks at EXACT OSM centers & EXACT OSM rotation angles!
     hero_ids = {
         119517919, 435198451, 1018163516, 637955485,
-        119517918, 307257841, 4454735, 257897278, 6675953, 787881109,
+        119517918, 307257841, 257897278,
     }
-    build_rektorat(g_hero, -196.4, -238.5, rot_z=math.radians(35.0))
-    build_masjid_ulul_azmi(g_hero, -314.6, -203.7, rot_z=math.radians(-30.0))
-    build_twin_tower_10L(g_hero, -117.9, 77.1, rot_z=math.radians(-8.0), is_nano=True)
-    build_twin_tower_10L(g_hero, -142.7, -44.4, rot_z=math.radians(-8.0), is_nano=False)
-    build_acc(g_hero, -230.1, 196.1, rot_z=math.radians(36.0))
+    olah = json.load(open(OLAH_JSON, encoding="utf-8"))
+    kebun = Kebun(mats, ensure_collection("06_Pohon_Ringan"))
+    tmp_tekstur = tempfile.mkdtemp(prefix="unair_tekstur_")
+    for d in GEDUNG_DETAIL:
+        pasang_gedung_detail(col_hero, d, g_site, kebun, tmp_tekstur)
+    shutil.rmtree(tmp_tekstur, ignore_errors=True)
     build_gor(g_hero, -120.6, 135.5, rot_z=math.radians(-8.0))
-    build_itd(g_hero, 20.3, -383.1, rot_z=math.radians(-7.0))
+    tambah_muka_itd(g_hero)
     build_rsua(g_hero, -108.3, -382.5, rot_z=math.radians(-7.0))
-    build_student_center(g_hero, -146.7, -114.5, rot_z=math.radians(-8.0))
-    build_fkp(g_hero, -102.7, -349.6, rot_z=math.radians(-7.0))
+    tambah_muka_fkp(g_hero, -102.7, -349.6, rot_z=math.radians(-7.0))
 
     # 4. Remaining Campus Buildings directly from exact OSM footprints!
     modern_flat_ids = {320182744, 1018163517, 684891932, 1372589516, 320182740, 684891922, 1372589506}
+    g_osm = GedungOSM(mats, ensure_collection("07_Gedung_OSM"))
     for el in elements:
         tags = el.get("tags", {})
-        if not tags.get("building") or not el.get("geometry"):
-            continue
         eid = el["id"]
-        if eid in hero_ids:
+        if not tags.get("building") or eid in hero_ids:
+            continue
+        olahan = olah["gedung"].get(str(eid))
+        if not el.get("geometry"):
+            # Relasi dengan halaman dalam: FST, FKM, FKH, Kahuripan
+            if olahan:
+                g_osm.gedung(olahan, int(olahan["lantai"] or 3), dinding="wall_grey" if eid == 6675953 else "wall_white", tritisan=eid == 6675953, aksen="orange" if "Kahuripan" in olahan["nama"] or "Hewan" in olahan["nama"] else None)
             continue
         pts = [latlon_to_xy(p["lat"], p["lon"]) for p in el["geometry"]]
         if len(pts) < 3:
             continue
         cx = sum(p[0] for p in pts) / len(pts)
         cy = sum(p[1] for p in pts) / len(pts)
+        if di_lahan_detail(cx, cy):
+            continue  # sudah termasuk model detail (Gedung Amerta di belakang Rektorat, sayap selatan NANO)
         if not pt_in_campus(cx, cy):
             if abs(cx) > 460 or abs(cy) > 540:
                 continue
+            if olahan and olahan["warna"] == "genteng":
+                g_osm.gedung(olahan, 1, dinding="wall_grey")
+                continue
             g_fac.b("wall_grey").add_poly_extrude(pts, 0.0, 5.0)
+            if eid % 5 < 3 and len(pts) <= 9:  # permukiman sekitar: sebagian besar bergenteng
+                g_fac.b("terracotta").add_poly_hip_cap(pts, 5.0, 1.9, shrink=0.30)
             continue
 
         nm = tags.get("name") or ""
@@ -1036,8 +1436,8 @@ def build_full_campus():
             build_osm_courtyard_building(g_fac, pts, 7, mat_wall="acp_silver", has_terracotta=False, accent_mat="maroon")
         elif eid in (1018163517, 684891932):
             build_osm_courtyard_building(g_fac, pts, 10, mat_wall="wall_white", has_terracotta=False, accent_mat="unair_blue")
-        elif eid == 1372589516:
-            build_osm_courtyard_building(g_fac, pts, 2, mat_wall="wall_grey", has_terracotta=False)
+        elif eid == 1372589516:  # Gedung Workshop, seng biru di satelit
+            g_osm.gedung(olahan, 2, dinding="wall_grey")
         elif eid == 320182740:
             build_osm_courtyard_building(g_fac, pts, 9, mat_wall="wall_white", has_terracotta=False, accent_mat="maroon")
         elif eid == 309150873:
@@ -1052,6 +1452,9 @@ def build_full_campus():
             g_fac.b("unair_yellow").add_box((-110.1, -231.7, 2.0), (20.0, 18.0, 3.8))
         elif eid in modern_flat_ids:
             build_osm_courtyard_building(g_fac, pts, lvl_i, mat_wall="wall_white", has_terracotta=False)
+        elif olahan:
+            acc = "orange" if ("hewan" in nm.lower() or "kahuripan" in nm.lower()) else None
+            g_osm.gedung(olahan, max(2, lvl_i) if nm or olahan["warna"] == "genteng" else 1, aksen=acc)
         else:
             acc = "orange" if ("hewan" in nm.lower() or "kahuripan" in nm.lower()) else None
             build_osm_courtyard_building(g_fac, pts, max(2, lvl_i), mat_wall="wall_white", has_terracotta=True, accent_mat=acc)
@@ -1112,29 +1515,49 @@ def build_full_campus():
         fa = fi * (2.0 * math.pi / 8.0)
         g_props.b("wall_white").add_cyl((-274.0 + math.cos(fa) * 0.45, -320.0 + math.sin(fa) * 0.45, 1.0), 0.05, 1.7, segs=6, radius_top=0.12)
 
-    # 5b. Plaza Patung Garuda Mukti + Red-Brick Wall (#287) + 12 Faculty Flags + Pergola Tunnel
-    gx, gy = -352.0, -258.0
-    g_props.b("paving_malioboro").add_box((gx, gy, 0.18), (26.0, 22.0, 0.36))
-    g_props.b("turf").add_box((gx + 9.5, gy - 5.5, 0.38), (11.0, 9.5, 0.08))
-    g_props.b("brick").add_box((gx + 14.0, gy - 5.5, 1.6), (0.55, 10.5, 2.5))
-    g_props.b("wall_cream").add_box((gx - 2.0, gy + 2.0, 1.4), (9.5, 4.4, 2.4))
-    g_props.b("wall_grey").add_cyl((gx - 2.0, gy + 2.0, 4.6), 1.5, 4.2, segs=12, radius_top=0.85)
-    g_props.b("gold_fascia").add_box((gx - 2.0, gy + 2.0, 5.0), (5.0, 0.65, 1.7))
-    for fi in range(12):
-        g_props.b("metal_silver").add_cyl((gx - 9.5 + fi * 1.5, gy + 7.5, 4.5), 0.06, 9.0, segs=6)
-        g_props.b("unair_blue" if fi % 2 == 0 else "unair_yellow").add_box((gx - 9.5 + fi * 1.5, gy + 8.1, 8.2), (0.06, 1.1, 0.8))
+    # 5b. Plaza Garuda Mukti di pojok barat daya. Letak, arah, dan ukuran 28 x 28 m dari way OSM "Garuda Mukti" dan satelit.
+    #     Sumbu lokal: +x sepanjang dinding monumen, +y ke arah danau; monumen menghadap persimpangan MERR (-y).
+    gx, gy, g_ang = -364.5, -361.5, math.radians(-53.3)
+    g_rot = Matrix.Rotation(g_ang, 3, 'Z')
 
-    # 5c. Gerbang Utama Kampus C (aligned along 36 deg approach from MERR!)
-    gpx, gpy, gang = -355.0, -353.0, math.radians(-54.0)
+    def gmpt(lx, ly, lz):
+        v = g_rot @ Vector((lx, ly, 0.0))
+        return (gx + v.x, gy + v.y, lz)
+
+    g_props.b("paving_light").add_box(gmpt(0, 0, 0.18), (28.0, 28.0, 0.36), g_ang)
+    g_props.b("paving_malioboro").add_box(gmpt(0, -4.5, 0.20), (14.2, 17.2, 0.36), g_ang)
+    for sx in (-10.4, 10.4):
+        g_props.b("curb_white").add_box(gmpt(sx, -1.5, 0.48), (3.6, 14.0, 0.28), g_ang)
+        g_props.b("turf").add_box(gmpt(sx, -1.5, 0.52), (3.1, 13.5, 0.28), g_ang)
+    g_props.b("wall_cream").add_box(gmpt(0, 8.4, 1.4), (9.5, 4.4, 2.4), g_ang)
+    g_props.b("wall_grey").add_cyl(gmpt(0, 8.4, 4.6), 1.5, 4.2, segs=12, radius_top=0.85)
+    g_props.b("gold_fascia").add_box(gmpt(0, 8.4, 5.0), (5.0, 0.65, 1.7), g_ang)
+    for fi in range(16):
+        fx = -11.6 + fi * 1.55
+        g_props.b("metal_silver").add_cyl(gmpt(fx, 12.6, 4.5), 0.06, 9.0, segs=6)
+        g_props.b("unair_blue" if fi % 2 == 0 else "unair_yellow").add_box(gmpt(fx + 0.55, 12.6, 8.2), (1.1, 0.06, 0.8), g_ang)
+    # Dinding bata #287 di awal jalan setapak danau; letak persisnya taksiran
+    g_props.b("brick").add_box((-346.6, -350.4, 1.3), (6.0, 0.55, 2.5), math.radians(36.7))
+
+    # 5c. Gerbang utama di jalan masuk selatan; dua blok atap genteng selebar 23 m terlihat di satelit pada (-222, -417).
+    #     Bentuk pilar biru, balok krem, dan pos jaga mengikuti streetview/sv04_gerbang_utama.jpg
+    gpx, gpy, gang = -222.3, -417.4, math.radians(-8.2)
     grot = Matrix.Rotation(gang, 3, 'Z')
+
     def gpt(lx, ly, lz):
         v = grot @ Vector((lx, ly, lz))
         return (gpx + v.x, gpy + v.y, v.z)
-    for dx in (-10.5, -4.2, 4.2, 10.5):
-        g_props.b("unair_blue").add_cyl(gpt(dx, 0, 2.8), 0.55, 5.6, segs=12)
-    g_props.b("wall_cream").add_box(gpt(0, 0, 5.4), (23.0, 1.5, 1.4), gang)
-    g_props.b("terracotta").add_pyramid_roof(gpt(-7.4, 0, 6.1), 8.0, 3.6, 1.8, top_scale=0.3, rot_z=gang)
-    g_props.b("terracotta").add_pyramid_roof(gpt(7.4, 0, 6.1), 8.0, 3.6, 1.8, top_scale=0.3, rot_z=gang)
+
+    for dx in (-11.0, -8.6, -1.4, 2.6, 10.0):
+        for dy in (-2.2, 2.2):
+            g_props.b("unair_blue").add_cyl(gpt(dx, dy, 2.6), 0.42, 5.2, segs=12)
+            g_props.b("wall_cream").add_box(gpt(dx, dy, 5.05), (1.15, 1.15, 0.5), gang)
+    g_props.b("wall_cream").add_box(gpt(-0.3, 0, 5.9), (23.0, 6.2, 1.3), gang)
+    g_props.b("wall_cream").add_box(gpt(0.6, 0, 2.6), (2.6, 3.8, 5.2), gang)
+    g_props.b("glass").add_box(gpt(0.6, 0, 2.1), (2.7, 2.6, 1.1), gang)
+    g_props.b("wall_cream").add_box(gpt(-4.4, 0, 7.5), (8.6, 4.6, 2.2), gang)
+    g_props.b("terracotta").add_pyramid_roof(gpt(-4.4, 0, 8.5), 12.4, 7.8, 2.6, top_scale=0.25, rot_z=gang)
+    g_props.b("terracotta").add_pyramid_roof(gpt(6.4, 0, 6.5), 9.8, 7.0, 1.9, top_scale=0.25, rot_z=gang)
 
     # -----------------------------------------------------------------------
     # 5d. JALAN MALIOBORO / BOULEVARD KAMPUS C (Exact OSM 81.6 deg corridor!)
@@ -1191,9 +1614,14 @@ def build_full_campus():
         g_props.b("terracotta").add_pyramid_roof(mpt(gz_s, -12.5, 3.0), 5.6, 5.6, 1.7, top_scale=0.1, rot_z=m_ang)
 
     # 5e. Outdoor Sports Courts & FPK Aquaculture Canopies
-    for cy_c in (-175.0, -210.0, -245.0):
-        g_props.b("court_blue").add_box((42.0, cy_c, 0.16), (30.0, 18.0, 0.12))
-        g_props.b("court_orange").add_box((42.0, cy_c, 0.18), (24.0, 12.0, 0.12))
+    for lx_c, ly_c, lw, lp, tepi_l, isi_l in (
+        (1.5, -225.3, 17.0, 28.0, "unair_yellow", "turf"), (24.0, -230.3, 14.0, 28.0, "court_orange", "turf"),
+        (48.7, -236.0, 20.0, 32.0, "paving_light", "court_blue"), (73.0, -244.5, 15.0, 23.0, "paving_dark", "court_orange"),
+    ):
+        la_c = math.radians(-9.0)
+        g_props.b(tepi_l).add_box((lx_c, ly_c, 0.16), (lw, lp, 0.12), la_c)
+        g_props.b(isi_l).add_box((lx_c, ly_c, 0.18), (lw - 3.0, lp - 3.0, 0.12), la_c)
+        g_props.b("curb_white").add_box((lx_c, ly_c, 0.245), (lw - 3.0, 0.12, 0.012), la_c)
     for px_a, py_a in ((339.3, -375.0), (353.8, -378.4), (366.9, -381.7)):
         g_props.b("blue_canopy").add_box((px_a, py_a, 3.2), (13.5, 13.5, 0.25))
 
@@ -1203,51 +1631,26 @@ def build_full_campus():
     rng = random.Random(42)
     col_inst = ensure_collection("05_HighDetail_Kota_Assets")
     kota_lib = KotaAssetLibrary(col_inst)
-    has_peneduh = kota_lib.load("pohon_peneduh", os.path.join("alam", "pohon_peneduh_detail.glb"))
-    has_palem = kota_lib.load("palem_raja", os.path.join("alam", "palem_raja_detail.glb"))
-    has_bangku = kota_lib.load("bangku", os.path.join("perabot", "bangku_detail.glb"))
-
-    def place_shade_tree(x, y, scale=1.0):
-        if has_peneduh:
-            kota_lib.place("pohon_peneduh", x, y, 0.06, rot_z=rng.uniform(0, 6.28), scale=scale)
-        else:
-            add_tropical_tree(g_props, x, y, rng, kind="shade", scale=scale)
-
-    def place_palm(x, y, scale=1.0):
-        if has_palem:
-            kota_lib.place("palem_raja", x, y, 0.06, rot_z=rng.uniform(0, 6.28), scale=scale)
-        else:
-            add_palm_tree(g_props, x, y, rng, scale=scale)
-
-    # Malioboro avenue lush HIGH-DETAIL shade trees + park benches along entire 250 m boulevard!
-    for along_t in range(-116, 118, 16):
-        place_shade_tree(*mpt(along_t, -10.8, 0.0)[:2], scale=rng.uniform(0.95, 1.25))
-        place_shade_tree(*mpt(along_t + 8.0, 10.2, 0.0)[:2], scale=rng.uniform(0.90, 1.20))
-        if has_bangku and along_t % 32 == 0:
+    has_bangku = kota_lib.load("bangku", os.path.join("perabot", "bangku_sederhana.glb"))
+    for along_t in range(-116, 118, 32):
+        if has_bangku:
             kota_lib.place("bangku", *mpt(along_t + 4.0, -7.8, 0.22), rot_z=m_ang + math.pi * 0.5, scale=1.0)
             kota_lib.place("bangku", *mpt(along_t + 4.0, 7.8, 0.22), rot_z=m_ang - math.pi * 0.5, scale=1.0)
 
-    # Danau Cinta perimeter trees (real high-detail shade trees + blooming pink Tabebuya accents!)
-    for i in range(20):
-        a = i * (2.0 * math.pi / 20.0)
-        tx = -308.4 + math.cos(a) * 68.0 + rng.uniform(-4, 4)
-        ty = -319.3 + math.sin(a) * 76.0 + rng.uniform(-4, 4)
-        if -335 < tx < -280 and -335 < ty < -295:
+    # Pohon dan semak dari kanopi di satelit (references/olah_kampus_c.py)
+    tepi_danau = danau_pts or []
+    for n, (tx, ty, r) in enumerate(olah["pohon"]):
+        if di_lahan_detail(tx, ty, 0.5 * r):
             continue
-        if i % 5 == 0:
-            add_tropical_tree(g_props, tx, ty, rng, kind="tabebuya", scale=rng.uniform(1.0, 1.25))
-        else:
-            place_shade_tree(tx, ty, scale=rng.uniform(1.0, 1.3))
-
-    # Real Royal Palms around Masjid Ulul 'Azmi & Rektorat Plaza!
-    for px, py in [(-295, -210), (-292, -218), (-298, -225), (-232, -252), (-226, -260), (-238, -242)]:
-        place_palm(px, py, scale=rng.uniform(0.95, 1.2))
-
-    # MERR avenue & South Corridor shade trees
-    for ty in range(-340, 280, 28):
-        place_shade_tree(-365.0 + rng.uniform(-3, 3), ty, scale=rng.uniform(1.0, 1.3))
-    for tx in range(-220, 340, 34):
-        place_shade_tree(tx, -456.0, scale=rng.uniform(0.95, 1.2))
+        u, v = (mrot.transposed() @ Vector((tx - m_mid.x, ty - m_mid.y, 0.0))).xy
+        if abs(u) < m_len * 0.5 and abs(v) < 8.2:
+            continue  # badan promenade Malioboro tetap bebas batang
+        dekat_danau = any(math.hypot(tx - p[0], ty - p[1]) < 13.0 for p in tepi_danau)
+        kebun.pohon(tx, ty, 0.06, r, bunga=dekat_danau and n % 9 == 0)
+    for tx, ty, r in olah["semak"]:
+        kebun.semak(tx, ty, r)
+    kebun.selesai()
+    g_osm.selesai()
 
     # Finalize all geometry
     g_site.finalize_all()
@@ -1261,11 +1664,12 @@ def build_full_campus():
 
 
 def main():
-    print("=== Building v2 High-Detail Standalone Hero Buildings ===")
-    export_standalone_heroes()
-    print("=== Building v2 High-Detail Full UNAIR Kampus C ===")
+    if "--gedung-sederhana" in sys.argv:
+        print("=== Gedung sederhana (models/buildings) ===")
+        export_standalone_heroes()
+    print("=== Masterplan UNAIR Kampus C v3 ===")
     build_full_campus()
-    print("=== v2 BUILD COMPLETE ===")
+    print("=== SELESAI ===")
 
 
 if __name__ == "__main__":
