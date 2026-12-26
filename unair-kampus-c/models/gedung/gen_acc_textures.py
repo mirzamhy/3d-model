@@ -159,7 +159,7 @@ def gen_acp(prefix: str, base_rgb, size: int = 1024, rows: int = 4, cols: int = 
 # ---------------------------------------------------------------- 3. Roof Diamond Ornament Band
 def gen_roof_diamond_band():
     W, H = 2048, 512
-    img = Image.new("RGB", (W, H), (166, 174, 182))  # matches matte silver-grey roof
+    img = Image.new("RGB", (W, H), (152, 183, 201))  # matches matte silver-grey roof
     h_img = Image.new("L", (W, H), 120)
     r_img = Image.new("L", (W, H), 148)
     d = ImageDraw.Draw(img)
@@ -170,12 +170,12 @@ def gen_roof_diamond_band():
     n_seams = 48
     for i in range(n_seams):
         sx = int(i * W / n_seams)
-        d.line([(sx, 0), (sx, H)], fill=(144, 152, 160), width=2)
+        d.line([(sx, 0), (sx, H)], fill=(126, 160, 182), width=2)
         dh.line([(sx, 0), (sx, H)], fill=165, width=2)
 
     # Crisp framing border bands top and bottom
-    d.rectangle([0, 34, W, 56], fill=(218, 210, 182))
-    d.rectangle([0, H - 56, W, H - 34], fill=(218, 210, 182))
+    d.rectangle([0, 34, W, 56], fill=(152, 183, 201))
+    d.rectangle([0, H - 56, W, H - 34], fill=(152, 183, 201))
     dh.rectangle([0, 34, W, 56], fill=175)
     dh.rectangle([0, H - 56, W, H - 34], fill=175)
 
@@ -189,19 +189,19 @@ def gen_roof_diamond_band():
         ry = H * 0.36
         # Outer warm cream-white diamond bezel
         pts_o = [(cx, cy - ry), (cx + rx, cy), (cx, cy + ry), (cx - rx, cy)]
-        d.polygon(pts_o, fill=(242, 238, 222), outline=(126, 136, 146))
+        d.polygon(pts_o, fill=(240, 228, 186), outline=(126, 156, 176))
         dh.polygon(pts_o, fill=224)
         dr.polygon(pts_o, fill=146)
         # Middle muted warm-gold diamond ring
         rx2, ry2 = rx * 0.72, ry * 0.72
         pts_m = [(cx, cy - ry2), (cx + rx2, cy), (cx, cy + ry2), (cx - rx2, cy)]
-        d.polygon(pts_m, fill=(196, 176, 128))
+        d.polygon(pts_m, fill=(222, 196, 122))
         dh.polygon(pts_m, fill=202)
         dr.polygon(pts_m, fill=148)
         # Inner slate-blue-grey diamond inset
         rx3, ry3 = rx * 0.38, ry * 0.38
         pts_i = [(cx, cy - ry3), (cx + rx3, cy), (cx, cy + ry3), (cx - rx3, cy)]
-        d.polygon(pts_i, fill=(128, 146, 162))
+        d.polygon(pts_i, fill=(152, 183, 201))
         dh.polygon(pts_i, fill=145)
         dr.polygon(pts_i, fill=152)
 
@@ -483,6 +483,22 @@ def gen_storefront_signs():
     d2.text((402, 128), "INDONESIA", fill=(0, 155, 149), font=f_bname)
     s2.save(os.path.join(OUT_DIR, "acc_sign_bsi.png"))
 
+    # FamilyMart — Convenience Store · Kampus C
+    s3 = Image.new("RGB", (W, H), (244, 247, 249))
+    d3 = ImageDraw.Draw(s3)
+    d3.rectangle([0, 0, W, 38], fill=(0, 154, 73))
+    d3.rectangle([0, H - 38, W, H], fill=(0, 114, 188))
+    f_fm = load_font(112, bold=True)
+    f_fm_sub = load_font(30, bold=False)
+    tb_fm = d3.textbbox((0, 0), "FamilyMart", font=f_fm)
+    fm_w = tb_fm[2] - tb_fm[0]
+    d3.text(((W - fm_w) // 2 - tb_fm[0], 46), "FamilyMart", fill=(8, 66, 108), font=f_fm)
+    sub_fm = "Convenience Store \u00b7 Kampus C"
+    tb_fms = d3.textbbox((0, 0), sub_fm, font=f_fm_sub)
+    fms_w = tb_fms[2] - tb_fms[0]
+    d3.text(((W - fms_w) // 2 - tb_fms[0], 172), sub_fm, fill=(54, 88, 104), font=f_fm_sub)
+    s3.save(os.path.join(OUT_DIR, "acc_sign_familymart.png"))
+
 
 # ---------------------------------------------------------------- 11. Concrete Plaza & Flat Roof Concrete
 def gen_plaza_concrete(size: int = 1024, grid: int = 6):
@@ -540,8 +556,8 @@ def gen_flat_roof_concrete(size: int = 1024, grid: int = 4):
 
 
 def main():
-    gen_standing_seam("acc_roof_metal", (166, 174, 182), size=1024, cols=16, seam_w=0.055, base_rough=0.58, grime=0.08, seed=11)
-    gen_standing_seam("acc_roof_wing_slate", (158, 166, 178), size=1024, cols=14, seam_w=0.060, base_rough=0.52, grime=0.06, seed=17)
+    gen_standing_seam("acc_roof_metal", (152, 183, 201), size=1024, cols=16, seam_w=0.055, base_rough=0.58, grime=0.08, seed=11)
+    gen_standing_seam("acc_roof_wing_slate", (148, 170, 194), size=1024, cols=14, seam_w=0.060, base_rough=0.52, grime=0.06, seed=17)
     gen_roof_diamond_band()
     gen_acp("acc_acp_white", (233, 237, 240), size=1024, rows=4, cols=4, seam_frac=0.013, panel_var=4.5, grime=0.04, base_rough=0.38, seed=21)
     gen_acp("acc_acp_grey", (120, 126, 133), size=1024, rows=4, cols=4, seam_frac=0.014, panel_var=5.5, grime=0.05, base_rough=0.44, seed=29)

@@ -1,19 +1,44 @@
 r"""
 Gedung NANI (Fakultas Farmasi) — Universitas Airlangga Kampus C (MERR-C, Surabaya)
-Ultra-Detail Standalone 3D Model (1:1 Audited against Satellite Z20, Street View & Drone Video 2025-2026)
+V4 (26 Des 2026): tinggi dan mahkota diukur ulang dari foto drone `2025_dec_aerial_front_oblique.jpg` dan satelit z=20.
+Yang berubah dari V3: tinggi antarlantai 3,65 -> 4,05 m, lantai mundur krem di atas attic, piramida 5,8 -> 9,3 m,
+sepuluh jendela attic dan pilar putih di sisi utara/selatan, letak AC mengikuti satelit.
+Taksiran (belum ada foto dekat): sisi utara dianggap sama dengan selatan; sisi timur lantai mundur dibuat polos.
+
+Seluruh struktur dipecah rapi menjadi 12 bagian bernama (`01_...` s/d `12_...`) di bawah
+`Gedung_NANI_Farmasi` (dan 5 Outliner Collection) agar masterplan-ready & mudah diverifikasi:
+
+  [NANI_01_Tapak]
+    01_Tapak_Jalan_Boulevard_PosJaga         (standalone tapak — toggleable untuk integrasi masterplan!)
+  [NANI_02_Plinth_Menara]
+    02_Plinth_Ramp_Monumen_NANI
+    03_Menara_10L_Fasad_Jendela
+  [NANI_03_Atap_Sayap_Kanopi]
+    04_Atap_Louver3D_Piramida_Kaca
+    05_Sayap_Podium_Timur_Skylight           (full-length East rear podium/corridor wing + 5 skylight bays)
+    06_Kanopi_Signage_Emblem_UNAIR           (kanopi drop-off + 3D signage + 5 emblem/decal UNAIR)
+  [NANI_04_Interior_MEP_Detail]
+    07_Interior_Lobi_Lab_Terlihat
+    08_MEP_70AC_Tangga_AirFeel
+    09_Detail_Mikro_Railing_Awning_NoShadow  (visible_shadow=False)
+  [NANI_05_Vegetasi_Perabot]
+    10_Bendera_3_Animasi_3D                  (3 tiang + 3 bendera 3D animasi Shape Key utuh!)
+    11_Vegetasi_Pohon_Palem_GLBv2            (planter/bougainvillea + pohon_peneduh DECIMATE 0.30 + palem)
+    12_Perabot_Sepeda_Bangku_Hidran_GLBv2    (2 sepeda listrik UNAIR + bangku/sampah/hidran glb_v2)
 
 Local Coordinate System (muka = "-Y", unrotated, centered at (0,0), Z=0 street grade):
   -Y (Y = -26.427 m) : FRONT / real-world WEST facade (facing Maliboronair Boulevard)
-  +Y (Y = +26.427 m) : REAR  / real-world EAST facade (facing East Service Road)
+  +Y (Y = +26.427 m) : REAR  / real-world EAST facade (facing East Podium Wing & East Service Road)
   -X (X = -22.4825 m): LEFT  / real-world NORTH facade (viewer's left looking at Front)
   +X (X = +22.4825 m): RIGHT / real-world SOUTH facade (viewer's right looking at Front)
 
 Outputs:
-  - gedung_nani_detail.glb  (preserves 3 Shape-Key animated 3D cloth flags!)
+  - gedung_nani_detail.glb  (preserves 3 Shape-Key animated 3D cloth flags + 21 morph targets!)
   - gedung_nani_detail.blend
-  - renders/gedung_nani/01..09_*.png (1440x900 EEVEE AgX)
+  - renders/gedung_nani/01..10_*.png (1440x900 EEVEE AgX)
 """
 import math
+import os
 import sys
 from pathlib import Path
 import numpy as np
@@ -47,19 +72,24 @@ Z_L1 = 2.20
 H_L1 = 5.60
 Z_L2 = Z_L1 + H_L1  # 7.80
 N_TYP = 8
-H_TYP = 3.65        # L2..L9: 8 x 3.65 = 29.20 -> 37.00
+H_TYP = 4.05        # L2..L9: diukur dari foto drone Des 2025 (dua cara: 3,93 dan 4,07-4,14 m; sebelumnya 3,65)
 H_SPANDREL = 1.85   # bright silver-gray proud horizontal spandrel
-H_WIN = 1.80        # recessed dark ribbon window strip
+H_WIN = H_TYP - H_SPANDREL  # recessed dark ribbon window strip
 SPANDREL_OVERHANG = 0.70
 
-Z_BEAM0 = Z_L2 + N_TYP * H_TYP  # 37.00
-Z_BEAM1 = 37.90                 # 0.90 m royal-blue architrave beam
-Z_L10_1 = 41.80                 # 3.90 m solid bright silver-gray attic
-Z_PARAPET = 42.10               # perimeter coping top
-Z_L11 = 46.20                   # mechanical screen & cruciform penthouses
-Z_PENT_W = 46.80                # West glazed penthouse box roof
-Z_CURB_TOP = 47.40              # skylight raised white curb top
-Z_APEX = 53.20                  # single clean pyramid apex!
+Z_BEAM0 = Z_L2 + N_TYP * H_TYP  # 40.20
+Z_BEAM1 = Z_BEAM0 + 0.90        # 41.10 balok biru
+Z_L10_1 = Z_BEAM1 + 4.30        # 45.40 dak attic (teras keliling lantai mundur)
+Z_PARAPET = Z_L10_1 + 0.30      # 45.70
+VC10 = Z_PARAPET - 2.70         # pusat jendela kecil attic
+
+# Lantai mundur berwarna krem di atas attic: terlihat di foto drone (sisi selatan) dan satelit z=20
+SB_X, SB_Y0, SB_Y1 = 19.0, -23.6, 22.7
+Z_SB = Z_PARAPET + 6.40         # 52.10 dak atap tempat AC dan penthouse
+Z_L11 = Z_SB + 2.80             # 54.90 atap penthouse salib
+Z_PENT_W = Z_SB + 0.45          # 52.55 kotak kaca barat
+Z_CURB_TOP = Z_SB + 3.95        # 56.05 kaki piramida
+Z_APEX = Z_CURB_TOP + 9.30      # 65.35 puncak piramida (kemiringan 43 derajat)
 
 SK_CX = 0.0
 SK_CY = -6.05
@@ -227,9 +257,9 @@ def daftar_material_nani():
              tint_hex="#2fb0a2", rough_val=0.06, metallic=0.18, coat=0.88, coat_rough=0.03,
              norm_strength=0.20, ubin=3.65, specular_ior=0.78, alpha_val=0.62)
     buat_pbr("NANI_Kaca_Piramid",
-             TEX_DIR / "kaca_ribbon_d.png", TEX_DIR / "kaca_ribbon_n.png", None,
-             tint_hex="#1f2a38", rough_val=0.06, metallic=0.18, coat=0.86, coat_rough=0.03,
-             norm_strength=0.16, ubin=3.5, dua_sisi=True, specular_ior=0.76, alpha_val=0.68)
+             None, TEX_DIR / "kaca_ribbon_n.png", None,
+             tint_hex="#11161e", rough_val=0.09, metallic=0.16, coat=0.50, coat_rough=0.06,
+             norm_strength=0.14, ubin=3.5, dua_sisi=True, specular_ior=0.52, alpha_val=0.75)
     buat_pbr("NANI_Kaca_Penthouse",
              TEX_DIR / "kaca_ribbon_d.png", TEX_DIR / "kaca_ribbon_n.png", None,
              tint_hex="#4e6d8a", rough_val=0.05, metallic=0.26, coat=0.92, norm_strength=0.16, ubin=2.4)
@@ -268,6 +298,9 @@ def daftar_material_nani():
     buat_pbr("NANI_Corrugated_Roof",
              TEX_DIR / "atap_metal_putih_d.png", TEX_DIR / "atap_metal_putih_n.png", TEX_DIR / "atap_metal_putih_r.png",
              tint_hex="#bcc4ce", metallic=0.52, norm_strength=1.25, ubin=1.4, dua_sisi=True)
+    buat_pbr("NANI_Atap_Sayap_Timur",
+             TEX_DIR / "atap_metal_putih_d.png", TEX_DIR / "atap_metal_putih_n.png", TEX_DIR / "atap_metal_putih_r.png",
+             tint_hex="#d8dce0", rough_val=0.44, metallic=0.28, norm_strength=1.05, ubin=1.6, ao_mix=0.24, dua_sisi=True)
 
     # Louver & Mechanical
     buat_pbr("NANI_Louver_Gelap",
@@ -282,10 +315,10 @@ def daftar_material_nani():
              tint_hex="#c6c9cf", norm_strength=0.85, ubin=2.6, ao_mix=0.30, ao_dist=0.65)
     buat_pbr("NANI_Beton_Atap",
              TEX_DIR / "beton_atap_weathered_d.png", TEX_DIR / "beton_atap_weathered_n.png", TEX_DIR / "beton_atap_weathered_r.png",
-             tint_hex="#f0f2f4", norm_strength=0.55, ubin=6.5, ao_mix=0.22, ao_dist=0.90)
+             tint_hex="#cfd4da", norm_strength=0.65, ubin=6.5, ao_mix=0.30, ao_dist=0.90)
     buat_pbr("NANI_Beton_Penthouse",
              TEX_DIR / "beton_atap_weathered_d.png", TEX_DIR / "beton_atap_weathered_n.png", TEX_DIR / "beton_atap_weathered_r.png",
-             tint_hex="#c9cdd3", norm_strength=0.52, ubin=5.0, ao_mix=0.24, ao_dist=0.80)
+             tint_hex="#7c828a", norm_strength=0.68, ubin=5.0, ao_mix=0.34, ao_dist=0.80)
     buat_pbr("NANI_Beton_Monumen",
              TEX_DIR / "beton_monumen_d.png", TEX_DIR / "beton_monumen_n.png", TEX_DIR / "beton_monumen_r.png",
              tint_hex="#e6eaef", norm_strength=0.50, ubin=2.8, ao_mix=0.20, ao_dist=0.50)
@@ -316,6 +349,9 @@ def daftar_material_nani():
     buat_pbr("NANI_Navy_Medallion", tint_hex="#132e63", rough_val=0.28, metallic=0.35, coat=0.40)
     buat_pbr("NANI_Bollard_Hitam", tint_hex="#222528", rough_val=0.45, metallic=0.30)
     buat_pbr("NANI_Ban_Karet", tint_hex="#1e2022", rough_val=0.86)
+    buat_pbr("NANI_Krem_Mundur",
+             REK_TEX_DIR / "plester_halus_d.png", REK_TEX_DIR / "plester_halus_n.png", REK_TEX_DIR / "plester_halus_r.png",
+             tint_hex="#e9e0cf", norm_strength=0.32, ubin=3.0, ao_mix=0.25)
     buat_pbr("NANI_Putih_Plaster",
              REK_TEX_DIR / "plester_halus_d.png", REK_TEX_DIR / "plester_halus_n.png", REK_TEX_DIR / "plester_halus_r.png",
              tint_hex="#f6f7f9", norm_strength=0.35, ubin=3.0, ao_mix=0.25)
@@ -324,21 +360,43 @@ def daftar_material_nani():
     buat_pbr("NANI_Rumput",
              REK_TEX_DIR / "rumput_emerald_d.png", REK_TEX_DIR / "rumput_emerald_n.png", None,
              tint_hex="#d8f0c8", rough_val=0.88, norm_strength=0.58, ubin=3.2, ao_mix=0.18)
-    buat_pbr("NANI_Daun_Hijau", tint_hex="#2b5f2e", rough_val=0.58, dua_sisi=True)
-    buat_pbr("NANI_Daun_Hijau_2", tint_hex="#468038", rough_val=0.56, dua_sisi=True)
-    buat_pbr("NANI_Duranta_Emas", tint_hex="#92b32c", rough_val=0.55, dua_sisi=True)
-    buat_pbr("NANI_Daun_Variegata", tint_hex="#92ab78", rough_val=0.56, dua_sisi=True)
-    buat_pbr("NANI_Bougainvillea", tint_hex="#d61f69", rough_val=0.52, dua_sisi=True)
-    buat_pbr("NANI_Bougainvillea_2", tint_hex="#e83f72", rough_val=0.50, dua_sisi=True)
-    buat_pbr("NANI_Bougainvillea_3", tint_hex="#b81658", rough_val=0.50, dua_sisi=True)
+    buat_pbr("NANI_Daun_Hijau", tint_hex="#2b5f2e", rough_val=0.60, dua_sisi=True)
+    buat_pbr("NANI_Daun_Hijau_2", tint_hex="#3d6e34", rough_val=0.60, dua_sisi=True)
+    buat_pbr("NANI_Duranta_Emas", tint_hex="#7e9932", rough_val=0.62, dua_sisi=True)
+    buat_pbr("NANI_Daun_Variegata", tint_hex="#8da375", rough_val=0.60, dua_sisi=True)
+    # Realistic tropical bougainvillea / ixora crimson-coral & warm hibiscus (no neon magenta!)
+    buat_pbr("NANI_Bougainvillea", tint_hex="#9e3240", rough_val=0.64, dua_sisi=True)
+    buat_pbr("NANI_Bougainvillea_2", tint_hex="#b84d46", rough_val=0.66, dua_sisi=True)
+    buat_pbr("NANI_Bougainvillea_3", tint_hex="#7d2638", rough_val=0.66, dua_sisi=True)
     buat_pbr("NANI_Tanah_Pot", tint_hex="#3a2c22", rough_val=0.92)
 
     # Emissive Lights
     buat_pbr("NANI_LED_Warm", tint_hex="#fff0d0", rough_val=0.20, emission_hex="#ffe2b0", emission_strength=4.6)
     buat_pbr("NANI_LED_Office", tint_hex="#fff5e0", rough_val=0.20, emission_hex="#ffe6b8", emission_strength=3.6)
-    buat_pbr("NANI_LED_Atrium", tint_hex="#ffe4b5", rough_val=0.25, emission_hex="#ffd294", emission_strength=1.4)
+    buat_pbr("NANI_LED_Atrium", tint_hex="#ffe4b5", rough_val=0.25, emission_hex="#ffd294", emission_strength=1.10)
     buat_pbr("NANI_Beacon_Red", tint_hex="#ff2a1f", rough_val=0.12, coat=0.85, emission_hex="#ff2214", emission_strength=8.5)
     buat_pbr("NANI_Lampu_Globe", tint_hex="#fffef8", rough_val=0.16, coat=0.45, emission_hex="#fff5dd", emission_strength=1.5)
+
+
+# ------------------------------------------------------------------ Outliner & Modular Hierarchy Helpers
+def _new_coll(name: str, parent_coll):
+    c = bpy.data.collections.new(name)
+    parent_coll.children.link(c)
+    return c
+
+
+def _link_obj(ob, coll):
+    for old_c in list(ob.users_collection):
+        old_c.objects.unlink(ob)
+    coll.objects.link(ob)
+    return ob
+
+
+def _make_part(name: str, g: Geo, parent, coll, shadow=True):
+    ob = objek(name, g, parent)
+    ob.visible_shadow = shadow
+    _link_obj(ob, coll)
+    return ob
 
 
 # ------------------------------------------------------------------ Reusable Geometry Helpers
@@ -386,12 +444,13 @@ def tulis_kiri(m: Muka, teks: str, u_left: float, v_center: float, tinggi: float
 
 
 def buat_emblem_lingkaran(nama: str, induk, center, radius: float, img_path: Path, normal_axis="-Y",
-                          rim_mat="NANI_Emas_Bezel", rim_width=0.045, rim_depth=0.03, beveled_ring=False):
+                          rim_mat="NANI_Emas_Bezel", rim_width=0.045, rim_depth=0.03, beveled_ring=False, coll=None):
     """Create circular RGBA UNAIR Garuda Mukti emblem mesh facing -Y with optional gold or beveled gold-navy ring."""
     if not img_path.exists():
         return None
     cx, cy, cz = center
     segs = 48
+    target_coll = coll or bpy.context.scene.collection
 
     if rim_width > 0.0:
         gr = Geo()
@@ -424,7 +483,8 @@ def buat_emblem_lingkaran(nama: str, induk, center, radius: float, img_path: Pat
             r_out = radius + rim_width
             gr.silinder((cx, cy + rim_depth, cz), (cx, cy - 0.008, cz), r_out, rim_mat, segs)
             gr.silinder((cx, cy + rim_depth + 0.004, cz), (cx, cy - 0.012, cz), radius + 0.004, "NANI_Putih_Plaster", segs)
-        objek(f"{nama}_Rim", gr, induk)
+        ob_rim = objek(f"{nama}_Rim", gr, induk)
+        _link_obj(ob_rim, target_coll)
 
     me = bpy.data.meshes.new(nama)
     bm = bmesh.new()
@@ -461,7 +521,7 @@ def buat_emblem_lingkaran(nama: str, induk, center, radius: float, img_path: Pat
 
     ob = bpy.data.objects.new(nama, me)
     ob.parent = induk
-    bpy.context.scene.collection.objects.link(ob)
+    target_coll.objects.link(ob)
     return ob
 
 
@@ -704,7 +764,7 @@ def drain_grate(g: Geo, g_ns: Geo, cx, cy, z0, sx, sy, along_x=True):
             g_ns.kotak((cx, float(by), z0 + 0.004), (sx - 0.02, 0.032, 0.012), "NANI_Besi_Cor")
 
 
-def buat_kain_bendera_3d(nama, induk, origin, w_f, h_f, stripes_uv, phase=0.0, droop=0.72):
+def buat_kain_bendera_3d(nama, induk, origin, w_f, h_f, stripes_uv, phase=0.0, droop=0.72, coll=None):
     """Animated 18x12 smooth-shaded 3D cloth flag with kanvas_n.jpg + looping 60-frame glTF Shape Keys."""
     nu, nv = 18, 12
 
@@ -779,7 +839,7 @@ def buat_kain_bendera_3d(nama, induk, origin, w_f, h_f, stripes_uv, phase=0.0, d
     ob.parent = induk
     ob.location = origin
     ob["berkibar"] = 1
-    bpy.context.scene.collection.objects.link(ob)
+    (coll or bpy.context.scene.collection).objects.link(ob)
 
     ob.shape_key_add(name="Basis", from_mix=False)
     sk_names = []
@@ -801,8 +861,9 @@ def buat_kain_bendera_3d(nama, induk, origin, w_f, h_f, stripes_uv, phase=0.0, d
     return ob
 
 
-def instance_glb_prop(glb_path: Path, induk, placements):
-    """Import a high-detail GLB prop once and instance at all (x, y, z, rot_deg, scale) placements."""
+def instance_glb_prop(glb_path: Path, induk, coll, placements):
+    """Import a high-detail GLB prop once (with Tajuk DECIMATE 0.30 + loose-vert cleanup for pohon_peneduh)
+    and instance at all (x, y, z, rot_deg, scale) placements cleanly inside `induk` & `coll`."""
     if not glb_path.exists():
         print(f"[WARN] Missing prop GLB: {glb_path}")
         return
@@ -820,17 +881,43 @@ def instance_glb_prop(glb_path: Path, induk, placements):
             except Exception:
                 pass
 
+    if "pohon_peneduh" in glb_path.stem.lower():
+        for o in mesh_obs:
+            if "tajuk" in o.name.lower() or "tajuk" in o.data.name.lower():
+                mod = o.modifiers.new("OptDecimate", 'DECIMATE')
+                mod.decimate_type = 'COLLAPSE'
+                mod.ratio = 0.30
+                bpy.context.view_layer.update()
+                dg = bpy.context.evaluated_depsgraph_get()
+                me_dec = bpy.data.meshes.new_from_object(
+                    o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg
+                )
+                bm_c = bmesh.new()
+                bm_c.from_mesh(me_dec)
+                loose_v = [v for v in bm_c.verts if not v.link_faces]
+                if loose_v:
+                    bmesh.ops.delete(bm_c, geom=loose_v, context='VERTS')
+                    bm_c.to_mesh(me_dec)
+                bm_c.free()
+                old_me = o.data
+                me_dec.name = f"{old_me.name}_Opt"
+                o.data = me_dec
+                o.modifiers.remove(mod)
+                if old_me.users == 0:
+                    bpy.data.meshes.remove(old_me)
+
     templates = [(o.data, o.matrix_world.copy()) for o in mesh_obs]
     for o in imported:
         bpy.data.objects.remove(o, do_unlink=True)
 
+    target_coll = coll or bpy.context.scene.collection
     for idx, (px, py, pz, rdeg, sc) in enumerate(placements):
         root_m = Matrix.Translation((px, py, pz)) @ Matrix.Rotation(math.radians(rdeg), 4, 'Z') @ Matrix.Scale(sc, 4)
         for m_i, (me, rel_m) in enumerate(templates):
-            ob = bpy.data.objects.new(f"{glb_path.stem}_{idx}_{m_i}", me)
-            ob.matrix_world = root_m @ rel_m
+            ob = bpy.data.objects.new(f"{glb_path.stem}_{idx:02d}_{m_i}", me)
             ob.parent = induk
-            bpy.context.scene.collection.objects.link(ob)
+            ob.matrix_world = root_m @ rel_m
+            target_coll.objects.link(ob)
 
 
 # ------------------------------------------------------------------ Facade Module Builders
@@ -851,7 +938,7 @@ def _punched_l10_window(m: Muka, uc: float, vc: float, w=1.22, h=1.45, n_face=0.
     m.balok(uc - hw - 0.05, uc + hw + 0.05, vc - hh - 0.06, vc - hh, n_face - 0.32, n_face + 0.045, "NANI_Beton_Coping")
 
 
-def _l10_wall_with_windows(m: Muka, u0: float, u1: float, win_us, mat: str, vc=39.85, w=1.22, h=1.45, n_face=0.0):
+def _l10_wall_with_windows(m: Muka, u0: float, u1: float, win_us, mat: str, vc=VC10, w=1.22, h=1.45, n_face=0.0):
     """Build L10 attic wall with TRUE punched openings so deep dark windows render cleanly."""
     lub = [(uw - w * 0.5, uw + w * 0.5, vc - h * 0.5, vc + h * 0.5) for uw in win_us]
     m.dinding(lub, Z_BEAM1, Z_L10_1, mat, d=0.42, u0=u0, u1=u1, n=n_face, selalu=True)
@@ -882,7 +969,7 @@ def _corner_pier_strip(m: Muka, u0: float, u1: float, bright_white=False):
     m.balok(u0, u1, Z_BEAM0, Z_L10_1, -0.45, 0.00, "NANI_ACP_Silver_Terang")
 
 
-def _central_spine(m: Muka, g_ns: Geo, uc: float, stop_at_beam=False, z_bot=Z_L1, seed=707):
+def _central_spine(m: Muka, m_int: Muka, g_ns: Geo, uc: float, stop_at_beam=False, z_bot=Z_L1, seed=707):
     """Central 7.0 m spine: 2 continuous dark charcoal flanking piers (1.10 m each -> top of L10)
     + EXACTLY 3 bold projecting royal-blue vertical fins + 4 narrow emerald-teal glass slots
     WITH visible interior floor-slab bridges, stainless stair/corridor handrails & warm elevator-lobby lights!"""
@@ -893,7 +980,7 @@ def _central_spine(m: Muka, g_ns: Geo, uc: float, stop_at_beam=False, z_bot=Z_L1
 
     # Deep recessed core lobby shaft backing behind emerald-teal glass (leaves 1.3 m cavity depth!)
     z_glass_top = Z_BEAM0
-    m.balok(uc - 2.42, uc + 2.42, z_bot, z_glass_top, -1.78, -1.62, "NANI_Dinding_Kantor")
+    m_int.balok(uc - 2.42, uc + 2.42, z_bot, z_glass_top, -1.78, -1.62, "NANI_Dinding_Kantor")
 
     # Interior floor-slab bridges, stainless corridor/stair handrails, stair flights & warm elevator-lobby lights!
     for k in range(N_TYP + 1):
@@ -901,7 +988,7 @@ def _central_spine(m: Muka, g_ns: Geo, uc: float, stop_at_beam=False, z_bot=Z_L1
         if zm < z_bot - 0.1 or zm > z_glass_top:
             continue
         # Solid interior floor-slab bridge
-        m.balok(uc - 2.40, uc + 2.40, zm - 0.16, zm + 0.10, -1.62, -0.35, "NANI_ACP_Abu_Sedang")
+        m_int.balok(uc - 2.40, uc + 2.40, zm - 0.16, zm + 0.10, -1.62, -0.35, "NANI_ACP_Abu_Sedang")
         if zm < z_glass_top - 0.4:
             # Stainless double-rail corridor guardrail behind emerald-teal glass
             g_ns.silinder(m.titik(uc - 2.34, zm + 0.96, -0.62), m.titik(uc + 2.34, zm + 0.96, -0.62), 0.024, "NANI_Chrome", 8)
@@ -964,8 +1051,8 @@ def _awning_sash_outward(m: Muka, g_ns: Geo, ux0: float, ux1: float, zt: float, 
     g_ns.silinder(m.titik(ux1 - 0.02, zt + 0.14, n_glass + 0.01), m.titik(ux1 - 0.02, v_bot + 0.10, n_bot - 0.01), 0.008, "NANI_Chrome", 5)
 
 
-def _wing_ribbon_bays(m: Muka, g_ns: Geo, u0: float, u1: float, n_bays: int, panes_per_bay: int,
-                      seed=1, awning_targets=()):
+def _wing_ribbon_bays(m: Muka, m_int: Muka, g_ns: Geo, u0: float, u1: float, n_bays: int, panes_per_bay: int,
+                      seed=1, awning_targets=(), petak=None, pilar="NANI_ACP_Abu_Gelap"):
     """Symmetric wing: L1 = tall glazed curtain panels w/ off-white mullions & pleated cream curtains;
     L2-L9 = proud silver-gray horizontal spandrels (+0.70 m) + REAL 1.5m-deep recessed classroom/pharmacy-lab rooms,
     warm LED lab troffers (~45% lit), multi-height vertical blinds, extruded aluminum drip sills & 18-deg awning sashes!"""
@@ -973,27 +1060,31 @@ def _wing_ribbon_bays(m: Muka, g_ns: Geo, u0: float, u1: float, n_bays: int, pan
     pier_w = 0.96
     total_w = u1 - u0
     bay_w = (total_w - (n_bays - 1) * pier_w) / n_bays
+    # petak: daftar (awal, akhir) bila lebar petak tidak sama; di antaranya selalu pilar
+    petak = petak or [(u0 + i * (bay_w + pier_w), u0 + i * (bay_w + pier_w) + bay_w) for i in range(n_bays)]
     ROOM_BACK = -SPANDREL_OVERHANG - 1.54  # -2.24 m (1.5 m deep behind glass!)
 
     # Base dark stone/gray skirting under L1 glass (Z_DECK..Z_L1)
     m.balok(u0, u1, Z_DECK, Z_L1, -0.45, -0.02, "NANI_Andesit")
     # Dark interior backing behind L1 wings only (L2-L9 uses real 1.5m recessed room cavities!)
-    m.balok(u0, u1, Z_L1, Z_L2, -1.08, -0.96, "NANI_Interior_Gelap")
+    m_int.balok(u0, u1, Z_L1, Z_L2, -1.08, -0.96, "NANI_Interior_Gelap")
 
     # L1: Tall glazed panels with off-white mullions & cream pleated curtains
     for bi in range(n_bays):
-        bx0 = u0 + bi * (bay_w + pier_w)
-        bx1 = bx0 + bay_w
+        bx0, bx1 = petak[bi]
+        bay_w = bx1 - bx0
         if bi < n_bays - 1:
-            m.balok(bx1, bx1 + pier_w, Z_DECK, Z_L2, -0.78, -0.02, "NANI_ACP_Abu_Gelap")
+            m.balok(bx1, petak[bi + 1][0], Z_DECK, Z_L2, -0.78, -0.02, pilar)
+            if pilar != "NANI_ACP_Abu_Gelap":
+                m.balok(bx1, petak[bi + 1][0], Z_L2, Z_BEAM0, -SPANDREL_OVERHANG - 0.05, 0.03, pilar)
         m.balok(bx0, bx1, Z_L1, Z_L2, -0.72, -0.66, "NANI_Kaca_Lobby")
-        m.balok(bx0 + 0.05, bx1 - 0.05, Z_L1 + 0.06, Z_L2 - 0.06, -0.84, -0.80, "NANI_Tirai_Krem_B")
+        m_int.balok(bx0 + 0.05, bx1 - 0.05, Z_L1 + 0.06, Z_L2 - 0.06, -0.84, -0.80, "NANI_Tirai_Krem_B")
         n_pleats = 10
         pw_c = (bx1 - bx0 - 0.14) / n_pleats
         for pl_i in range(n_pleats):
             px0 = bx0 + 0.07 + pl_i * pw_c
             if pl_i % 2 == 0:
-                m.balok(px0, px0 + pw_c * 0.72, Z_L1 + 0.08, Z_L2 - 0.08, -0.80, -0.75, "NANI_Tirai_Krem")
+                m_int.balok(px0, px0 + pw_c * 0.72, Z_L1 + 0.08, Z_L2 - 0.08, -0.80, -0.75, "NANI_Tirai_Krem")
         for pi in range(3):
             mx = bx0 + pi * bay_w * 0.5
             hw_m = 0.14 if pi == 1 else 0.07
@@ -1013,18 +1104,18 @@ def _wing_ribbon_bays(m: Muka, g_ns: Geo, u0: float, u1: float, n_bays: int, pan
         m.balok(u0, u1, zf - 0.03, zf + 0.02, -0.06, -0.01, "NANI_ACP_Abu_Sedang")
 
         for bi in range(n_bays):
-            bx0 = u0 + bi * (bay_w + pier_w)
-            bx1 = bx0 + bay_w
-            if bi < n_bays - 1:
-                m.balok(bx1, bx1 + pier_w, zw0, zw1, -SPANDREL_OVERHANG - 0.05, -0.05, "NANI_ACP_Abu_Gelap")
+            bx0, bx1 = petak[bi]
+            bay_w = bx1 - bx0
+            if bi < n_bays - 1 and pilar == "NANI_ACP_Abu_Gelap":
+                m.balok(bx1, petak[bi + 1][0], zw0, zw1, -SPANDREL_OVERHANG - 0.05, -0.05, "NANI_ACP_Abu_Gelap")
 
             is_lit = bool(rng.random() < 0.45)
             # 1.5 m-deep room cavity shell: back wall, inner partition columns, floor sill ledge, white acoustic ceiling
-            m.balok(bx0, bx1, zw0 - 0.06, zw1 + 0.04, ROOM_BACK - 0.08, ROOM_BACK, "NANI_Dinding_Lit" if is_lit else "NANI_Dinding_Kantor")
-            m.balok(bx0, bx0 + 0.16, zw0, zw1, ROOM_BACK, -SPANDREL_OVERHANG - 0.08, "NANI_Plafon_Kantor" if is_lit else "NANI_Dinding_Kantor")
-            m.balok(bx1 - 0.16, bx1, zw0, zw1, ROOM_BACK, -SPANDREL_OVERHANG - 0.08, "NANI_Plafon_Kantor" if is_lit else "NANI_Dinding_Kantor")
-            m.balok(bx0, bx1, zw0 - 0.06, zw0 + 0.02, ROOM_BACK, -SPANDREL_OVERHANG - 0.02, "NANI_Dinding_Kantor")
-            m.balok(bx0, bx1, zw1 - 0.05, zw1 + 0.03, ROOM_BACK, -SPANDREL_OVERHANG - 0.02, "NANI_Plafon_Kantor")
+            m_int.balok(bx0, bx1, zw0 - 0.06, zw1 + 0.04, ROOM_BACK - 0.08, ROOM_BACK, "NANI_Dinding_Lit" if is_lit else "NANI_Dinding_Kantor")
+            m_int.balok(bx0, bx0 + 0.16, zw0, zw1, ROOM_BACK, -SPANDREL_OVERHANG - 0.08, "NANI_Plafon_Kantor" if is_lit else "NANI_Dinding_Kantor")
+            m_int.balok(bx1 - 0.16, bx1, zw0, zw1, ROOM_BACK, -SPANDREL_OVERHANG - 0.08, "NANI_Plafon_Kantor" if is_lit else "NANI_Dinding_Kantor")
+            m_int.balok(bx0, bx1, zw0 - 0.06, zw0 + 0.02, ROOM_BACK, -SPANDREL_OVERHANG - 0.02, "NANI_Dinding_Kantor")
+            m_int.balok(bx0, bx1, zw1 - 0.05, zw1 + 0.03, ROOM_BACK, -SPANDREL_OVERHANG - 0.02, "NANI_Plafon_Kantor")
             # Interior acoustic ceiling grid strip + recessed warm LED troffers (for ~45% lit rooms!)
             if is_lit:
                 g_ns.batang(m.titik(bx0 + 0.30, zw1 - 0.065, -SPANDREL_OVERHANG - 0.46),
@@ -1080,9 +1171,11 @@ def _wing_ribbon_bays(m: Muka, g_ns: Geo, u0: float, u1: float, n_bays: int, pan
                     _awning_sash_outward(m, g_ns, ax0, ax1, zt + 0.03, zw1 - 0.06, -SPANDREL_OVERHANG + 0.01, deg=18.0)
 
 
-def build_west_front(g: Geo, g_ns: Geo, akar):
+def build_west_front(g03: Geo, g06: Geo, g07: Geo, g09: Geo, emblem_specs: list):
     """Build West Front Facade (Y = -26.427, facing -Y Maliboronair Boulevard)."""
-    m = Muka(g, DETAIL, (-HW, -HD), (HW, -HD), 0.0)
+    m = Muka(g03, DETAIL, (-HW, -HD), (HW, -HD), 0.0)
+    m_int = Muka(g07, DETAIL, (-HW, -HD), (HW, -HD), 0.0)
+    m_sign = Muka(g06, DETAIL, (-HW, -HD), (HW, -HD), 0.0)
     uc = HW  # 22.4825
 
     _corner_pier_strip(m, 0.0, 3.80, bright_white=False)
@@ -1095,82 +1188,79 @@ def build_west_front(g: Geo, g_ns: Geo, akar):
     m.balok(uc + 3.50, W_MAIN - 3.80, Z_BEAM0, Z_BEAM1, -0.70, 0.16, "NANI_ACP_Biru_UNAIR")
 
     # Wings with 4 awning sashes total on West facade (L3, L5, L6, L8)
-    _wing_ribbon_bays(m, g_ns, 5.00, uc - 3.50, n_bays=2, panes_per_bay=4, seed=101,
+    _wing_ribbon_bays(m, m_int, g09, 5.00, uc - 3.50, n_bays=2, panes_per_bay=4, seed=101,
                       awning_targets=((1, 0, 1), (4, 1, 2)))
-    _wing_ribbon_bays(m, g_ns, uc + 3.50, W_MAIN - 5.00, n_bays=2, panes_per_bay=4, seed=202,
+    _wing_ribbon_bays(m, m_int, g09, uc + 3.50, W_MAIN - 5.00, n_bays=2, panes_per_bay=4, seed=202,
                       awning_targets=((3, 0, 2), (6, 1, 1)))
 
     # Central spine (L2..L9 emerald-teal glass + 3 royal-blue vertical fins + interior depth!)
-    _central_spine(m, g_ns, uc, stop_at_beam=False, z_bot=Z_L2, seed=707)
+    _central_spine(m, m_int, g09, uc, stop_at_beam=False, z_bot=Z_L2, seed=707)
 
     # L1 Lobby Entrance Vestibule with hex marble floor, chrome H-handles, twin UNAIR decals & backlit reception!
-    m.balok(uc - 2.45, uc - 1.35, Z_L1, Z_L2, -2.55, -2.25, "NANI_Marmer_Lobby")
-    m.balok(uc + 1.35, uc + 2.45, Z_L1, Z_L2, -2.55, -2.25, "NANI_Marmer_Lobby")
-    m.balok(uc - 1.35, uc + 1.35, Z_L1 + 2.65, Z_L2, -2.55, -2.25, "NANI_Marmer_Lobby")
+    m_int.balok(uc - 2.45, uc - 1.35, Z_L1, Z_L2, -2.55, -2.25, "NANI_Marmer_Lobby")
+    m_int.balok(uc + 1.35, uc + 2.45, Z_L1, Z_L2, -2.55, -2.25, "NANI_Marmer_Lobby")
+    m_int.balok(uc - 1.35, uc + 1.35, Z_L1 + 2.65, Z_L2, -2.55, -2.25, "NANI_Marmer_Lobby")
     # Lobby side return walls & ceiling + warm recessed downlights
-    m.balok(uc - 2.50, uc - 2.35, Z_L1, Z_L2, -5.35, -0.35, "NANI_Marmer_Lobby")
-    m.balok(uc + 2.35, uc + 2.50, Z_L1, Z_L2, -5.35, -0.35, "NANI_Marmer_Lobby")
-    m.balok(uc - 2.50, uc + 2.50, Z_L2 - 0.18, Z_L2, -5.35, -0.30, "NANI_Putih_Plaster")
-    m.balok(uc - 1.80, uc + 1.80, Z_L2 - 0.22, Z_L2 - 0.18, -1.60, -1.35, "NANI_LED_Warm")
+    m_int.balok(uc - 2.50, uc - 2.35, Z_L1, Z_L2, -5.35, -0.35, "NANI_Marmer_Lobby")
+    m_int.balok(uc + 2.35, uc + 2.50, Z_L1, Z_L2, -5.35, -0.35, "NANI_Marmer_Lobby")
+    m_int.balok(uc - 2.50, uc + 2.50, Z_L2 - 0.18, Z_L2, -5.35, -0.30, "NANI_Putih_Plaster")
+    m_int.balok(uc - 1.80, uc + 1.80, Z_L2 - 0.22, Z_L2 - 0.18, -1.60, -1.35, "NANI_LED_Warm")
     # Deep matte white interior lobby back wall + subtle warm cove strip (Y = -HD + 5.25)
-    m.balok(uc - 2.48, uc + 2.48, Z_L1, Z_L2, -5.40, -5.22, "NANI_Plafon_Kantor")
-    g_ns.batang(m.titik(uc - 1.95, Z_L1 + 2.40, -5.18), m.titik(uc + 1.95, Z_L1 + 2.40, -5.18), 0.16, 0.04, "NANI_LED_Warm")
+    m_int.balok(uc - 2.48, uc + 2.48, Z_L1, Z_L2, -5.40, -5.22, "NANI_Plafon_Kantor")
+    g09.batang(m.titik(uc - 1.95, Z_L1 + 2.40, -5.18), m.titik(uc + 1.95, Z_L1 + 2.40, -5.18), 0.16, 0.04, "NANI_LED_Warm")
     # Patterned hex marble lobby floor extending from vestibule mouth through reception room!
-    g.lempeng(persegi(-2.45, -HD + 0.02, 2.45, -HD + 5.30), Z_L1 - 0.08, Z_L1 + 0.008, "NANI_Marmer_Lobby_Hex")
+    g07.lempeng(persegi(-2.45, -HD + 0.02, 2.45, -HD + 5.30), Z_L1 - 0.08, Z_L1 + 0.008, "NANI_Marmer_Lobby_Hex")
     # 4 recessed warm vestibule ceiling downlights inside doors
     for dlx in (-1.15, 1.15):
         for dly in (-HD + 3.20, -HD + 4.40):
-            g_ns.silinder((dlx, dly, Z_L2 - 0.20), (dlx, dly, Z_L2 - 0.17), 0.14, "NANI_LED_Warm", 12)
+            g09.silinder((dlx, dly, Z_L2 - 0.20), (dlx, dly, Z_L2 - 0.17), 0.14, "NANI_LED_Warm", 12)
     # Backlit walnut & white marble reception counter visible clearly through double glass doors!
-    g.balok((-1.45, -HD + 4.10, Z_L1), (1.45, -HD + 4.72, Z_L1 + 1.04), "NANI_Resepsionis_Kayu")
-    g.balok((-1.52, -HD + 4.02, Z_L1 + 1.04), (1.52, -HD + 4.76, Z_L1 + 1.12), "NANI_ACP_Putih")
-    g_ns.balok((-1.40, -HD + 4.06, Z_L1 + 0.02), (1.40, -HD + 4.11, Z_L1 + 0.10), "NANI_LED_Warm")
-    g_ns.balok((-1.40, -HD + 4.04, Z_L1 + 0.96), (1.40, -HD + 4.10, Z_L1 + 1.02), "NANI_LED_Warm")
-    g_ns.kotak((0.0, -HD + 4.38, Z_L1 + 1.32), (0.54, 0.04, 0.32), "NANI_Bollard_Hitam")
+    g07.balok((-1.45, -HD + 4.10, Z_L1), (1.45, -HD + 4.72, Z_L1 + 1.04), "NANI_Resepsionis_Kayu")
+    g07.balok((-1.52, -HD + 4.02, Z_L1 + 1.04), (1.52, -HD + 4.76, Z_L1 + 1.12), "NANI_ACP_Putih")
+    g09.balok((-1.40, -HD + 4.06, Z_L1 + 0.02), (1.40, -HD + 4.11, Z_L1 + 0.10), "NANI_LED_Warm")
+    g09.balok((-1.40, -HD + 4.04, Z_L1 + 0.96), (1.40, -HD + 4.10, Z_L1 + 1.02), "NANI_LED_Warm")
+    g09.kotak((0.0, -HD + 4.38, Z_L1 + 1.32), (0.54, 0.04, 0.32), "NANI_Bollard_Hitam")
     # Automatic glass double doors (ultra-clear alpha=0.26!) + brushed chrome tubular H-handles!
-    m.balok(uc - 1.30, uc + 1.30, Z_L1, Z_L1 + 2.62, -2.50, -2.46, "NANI_Kaca_Lobby")
-    m.balok(uc - 1.35, uc + 1.35, Z_L1 + 2.58, Z_L1 + 2.68, -2.48, -2.36, "NANI_Chrome")
-    m.balok(uc - 0.04, uc + 0.04, Z_L1, Z_L1 + 2.62, -2.48, -2.36, "NANI_Chrome")
-    m.balok(uc - 1.35, uc - 1.25, Z_L1, Z_L1 + 2.65, -2.48, -2.36, "NANI_Chrome")
-    m.balok(uc + 1.25, uc + 1.35, Z_L1, Z_L1 + 2.65, -2.48, -2.36, "NANI_Chrome")
+    m_int.balok(uc - 1.30, uc + 1.30, Z_L1, Z_L1 + 2.62, -2.50, -2.46, "NANI_Kaca_Lobby")
+    m_int.balok(uc - 1.35, uc + 1.35, Z_L1 + 2.58, Z_L1 + 2.68, -2.48, -2.36, "NANI_Chrome")
+    m_int.balok(uc - 0.04, uc + 0.04, Z_L1, Z_L1 + 2.62, -2.48, -2.36, "NANI_Chrome")
+    m_int.balok(uc - 1.35, uc - 1.25, Z_L1, Z_L1 + 2.65, -2.48, -2.36, "NANI_Chrome")
+    m_int.balok(uc + 1.25, uc + 1.35, Z_L1, Z_L1 + 2.65, -2.48, -2.36, "NANI_Chrome")
     for hx in (-0.16, 0.16):
-        g_ns.silinder((hx, -HD + 2.38, Z_L1 + 0.78), (hx, -HD + 2.38, Z_L1 + 1.56), 0.022, "NANI_Chrome", 10)
+        g09.silinder((hx, -HD + 2.38, Z_L1 + 0.78), (hx, -HD + 2.38, Z_L1 + 1.56), 0.022, "NANI_Chrome", 10)
         for hz in (Z_L1 + 0.90, Z_L1 + 1.44):
-            g_ns.silinder((hx, -HD + 2.38, hz), (hx, -HD + 2.47, hz), 0.015, "NANI_Chrome", 8)
-    # Twin circular UNAIR decals on glass double lobby doors
-    buat_emblem_lingkaran("Emblem_Door_L", akar, (-0.64, -HD + 2.45, Z_L1 + 1.48), 0.16,
-                          TEX_DIR / "emblem_unair_circle.png", rim_width=0.0)
-    buat_emblem_lingkaran("Emblem_Door_R", akar, (0.64, -HD + 2.45, Z_L1 + 1.48), 0.16,
-                          TEX_DIR / "emblem_unair_circle.png", rim_width=0.0)
+            g09.silinder((hx, -HD + 2.38, hz), (hx, -HD + 2.47, hz), 0.015, "NANI_Chrome", 8)
+    # Twin circular UNAIR decals on glass double lobby doors (nested under 06_Kanopi_Signage_Emblem_UNAIR!)
+    emblem_specs.append(("Emblem_Door_L", (-0.64, -HD + 2.45, Z_L1 + 1.48), 0.16, TEX_DIR / "emblem_unair_circle.png", dict(rim_width=0.0)))
+    emblem_specs.append(("Emblem_Door_R", (0.64, -HD + 2.45, Z_L1 + 1.48), 0.16, TEX_DIR / "emblem_unair_circle.png", dict(rim_width=0.0)))
 
     # Silver "FAKULTAS FARMASI" text inside lobby above door (crisp & unclipped!)
-    m.tulis("FAKULTAS FARMASI", uc, Z_L1 + 3.02, 0.36, "NANI_Sign_Silver", tebal=0.055, n=-2.24, lebar_maks=3.50, tebal_huruf=0.008)
+    m_sign.tulis("FAKULTAS FARMASI", uc, Z_L1 + 3.02, 0.36, "NANI_Sign_Silver", tebal=0.055, n=-2.24, lebar_maks=3.50, tebal_huruf=0.008)
     for sx in (-1.20, 0.0, 1.20):
         m.balok(uc + sx - 0.05, uc + sx + 0.05, Z_L1 + 3.80, Z_L2, -0.45, -0.35, "NANI_Kusen_Gelap")
     m.balok(uc - 2.40, uc + 2.40, Z_L1 + 3.78, Z_L1 + 3.90, -0.45, -0.32, "NANI_Kusen_Gelap")
     m.balok(uc - 2.40, uc + 2.40, Z_L1 + 3.90, Z_L2, -0.42, -0.37, "NANI_Kaca_Spine_Hijau")
 
     # Circular UNAIR logo inside lobby portal above "FAKULTAS FARMASI"
-    buat_emblem_lingkaran("Emblem_Lobby_UNAIR", akar, (0.0, -HD + 2.22, Z_L1 + 3.62), 0.36,
-                          TEX_DIR / "emblem_unair_circle.png", rim_width=0.025, rim_depth=0.02)
+    emblem_specs.append(("Emblem_Lobby_UNAIR", (0.0, -HD + 2.22, Z_L1 + 3.62), 0.36, TEX_DIR / "emblem_unair_circle.png", dict(rim_width=0.025, rim_depth=0.02)))
 
     # L10 Attic Band (Z = 37.90..41.80) with TRUE recessed punched square windows!
-    _l10_wall_with_windows(m, 3.80, uc - 3.50, [uc - 6.20], "NANI_ACP_Silver_Terang", vc=39.85, w=1.22, h=1.45, n_face=0.00)
-    _l10_wall_with_windows(m, uc + 3.50, W_MAIN - 3.80, [uc + 6.20, uc + 10.65, uc + 15.10], "NANI_ACP_Silver_Terang", vc=39.85, w=1.22, h=1.45, n_face=0.00)
+    _l10_wall_with_windows(m, 3.80, uc - 3.50, [uc - 6.20], "NANI_ACP_Silver_Terang", vc=VC10, w=1.22, h=1.45, n_face=0.00)
+    _l10_wall_with_windows(m, uc + 3.50, W_MAIN - 3.80, [uc + 6.20, uc + 10.65, uc + 15.10], "NANI_ACP_Silver_Terang", vc=VC10, w=1.22, h=1.45, n_face=0.00)
     m.balok(uc - 3.50, uc + 3.50, Z_BEAM1, Z_L10_1, -0.55, 0.06, "NANI_ACP_Abu_Gelap")
-    m.tulis("NANI", uc - 13.0, 39.85, 2.02, "NANI_Biru_Solid", tebal=0.28, n=0.01, lebar_maks=7.80, tebal_huruf=0.016)
-    buat_emblem_lingkaran("Emblem_L10_UNAIR", akar, (0.0, -HD - 0.065, 39.85), 1.08,
-                          TEX_DIR / "emblem_unair_circle.png", rim_width=0.04, rim_depth=0.025)
+    m_sign.tulis("NANI", uc - 13.0, VC10, 2.02, "NANI_Biru_Solid", tebal=0.28, n=0.01, lebar_maks=7.80, tebal_huruf=0.016)
+    emblem_specs.append(("Emblem_L10_UNAIR", (0.0, -HD - 0.065, VC10), 1.08, TEX_DIR / "emblem_unair_circle.png", dict(rim_width=0.04, rim_depth=0.025)))
 
 
-def build_north_south_sides(g: Geo, g_ns: Geo):
+def build_north_south_sides(g03: Geo, g07: Geo, g09: Geo):
     """Build North (X = -22.4825) & South (X = +22.4825) facades (52.854 m long)."""
     sides = [
         ("North", (-HW, HD), (-HW, -HD), False, 303, ((1, 0, 1), (4, 2, 0)), ((2, 1, 2), (6, 2, 1))),
         ("South", (HW, -HD), (HW, HD), True, 404, ((2, 1, 1), (5, 0, 2)), ((1, 2, 0), (4, 1, 1))),
     ]
     for label, p0, p1, west_at_zero, seed, awn_a, awn_b in sides:
-        m = Muka(g, DETAIL, p0, p1, 0.0)
+        m = Muka(g03, DETAIL, p0, p1, 0.0)
+        m_int = Muka(g07, DETAIL, p0, p1, 0.0)
         uc = HD  # 26.427
 
         _corner_pier_strip(m, 0.0, 3.80, bright_white=not west_at_zero)
@@ -1180,18 +1270,23 @@ def build_north_south_sides(g: Geo, g_ns: Geo):
         m.balok(D_MAIN - 5.00, D_MAIN - 3.80, Z_DECK, Z_BEAM1, -0.70, 0.16, "NANI_ACP_Biru_UNAIR")
         m.balok(3.80, D_MAIN - 3.80, Z_BEAM0, Z_BEAM1, -0.70, 0.16, "NANI_ACP_Biru_UNAIR")
 
-        _wing_ribbon_bays(m, g_ns, 5.00, uc - 3.50, n_bays=3, panes_per_bay=3, seed=seed, awning_targets=awn_a)
-        _wing_ribbon_bays(m, g_ns, uc + 3.50, D_MAIN - 5.00, n_bays=3, panes_per_bay=3, seed=seed + 50, awning_targets=awn_b)
+        # Petak sempit-lebar-sempit dan pilar putih menerus, diukur dari foto drone sisi selatan
+        ptk = [(5.00, uc - 17.10), (uc - 15.85, uc - 9.10), (uc - 7.85, uc - 3.50)]
+        _wing_ribbon_bays(m, m_int, g09, 5.00, uc - 3.50, n_bays=3, panes_per_bay=3, seed=seed, awning_targets=awn_a,
+                          petak=ptk, pilar="NANI_ACP_Putih")
+        _wing_ribbon_bays(m, m_int, g09, uc + 3.50, D_MAIN - 5.00, n_bays=3, panes_per_bay=3, seed=seed + 50, awning_targets=awn_b,
+                          petak=[(2 * uc - b, 2 * uc - a) for a, b in ptk[::-1]], pilar="NANI_ACP_Putih")
 
-        _central_spine(m, g_ns, uc, stop_at_beam=True, z_bot=Z_L1, seed=seed + 111)
+        _central_spine(m, m_int, g09, uc, stop_at_beam=True, z_bot=Z_L1, seed=seed + 111)
 
-        win_ns = [uc - 18.8, uc - 14.5, uc - 10.2, uc - 5.9, uc + 5.9, uc + 10.2, uc + 14.5, uc + 18.8]
-        _l10_wall_with_windows(m, 3.80, D_MAIN - 3.80, win_ns, "NANI_ACP_Silver_Terang", vc=39.85, w=1.22, h=1.45, n_face=0.00)
+        win_ns = [uc + s * v for s, vs in ((-1, (20.3, 15.6, 10.8, 5.9, 2.2)), (1, (2.2, 5.7, 10.4, 15.2, 20.0))) for v in vs]  # sepuluh jendela
+        _l10_wall_with_windows(m, 3.80, D_MAIN - 3.80, win_ns, "NANI_ACP_Silver_Terang", vc=VC10, w=1.10, h=1.80, n_face=0.00)
 
 
-def build_east_rear(g: Geo, g_ns: Geo):
-    """Build East Rear Facade (Y = +26.427, 44.965 m wide)."""
-    m = Muka(g, DETAIL, (HW, HD), (-HW, HD), 0.0)
+def build_east_rear(g03: Geo, g07: Geo, g09: Geo):
+    """Build East Rear Facade (Y = +26.427, 44.965 m wide; ground-floor wing built separately in 05_Sayap_Podium_Timur_Skylight)."""
+    m = Muka(g03, DETAIL, (HW, HD), (-HW, HD), 0.0)
+    m_int = Muka(g07, DETAIL, (HW, HD), (-HW, HD), 0.0)
     uc = HW  # 22.4825
 
     _corner_pier_strip(m, 0.0, 5.20, bright_white=True)
@@ -1203,8 +1298,8 @@ def build_east_rear(g: Geo, g_ns: Geo):
     m.balok(uc + 5.25, W_MAIN - 5.20, Z_BEAM0, Z_BEAM1, -0.70, 0.16, "NANI_ACP_Biru_UNAIR")
 
     # 2 awning sashes on East rear facade (4 W + 4 N + 4 S + 2 E = 14 awning sashes total!)
-    _wing_ribbon_bays(m, g_ns, 6.45, uc - 5.25, n_bays=2, panes_per_bay=3, seed=505, awning_targets=((2, 1, 1),))
-    _wing_ribbon_bays(m, g_ns, uc + 5.25, W_MAIN - 6.45, n_bays=2, panes_per_bay=3, seed=606, awning_targets=((5, 0, 1),))
+    _wing_ribbon_bays(m, m_int, g09, 6.45, uc - 5.25, n_bays=2, panes_per_bay=3, seed=505, awning_targets=((2, 1, 1),))
+    _wing_ribbon_bays(m, m_int, g09, uc + 5.25, W_MAIN - 6.45, n_bays=2, panes_per_bay=3, seed=606, awning_targets=((5, 0, 1),))
 
     # Central recessed vertical service/stairwell shaft (10.50 m wide) w/ 5 prominent dark charcoal fins!
     shaft_u0, shaft_u1 = uc - 5.25, uc + 5.25
@@ -1213,7 +1308,7 @@ def build_east_rear(g: Geo, g_ns: Geo):
     # Dark outer cheek walls flanking shaft up to top of L10
     m.balok(shaft_u0, shaft_u0 + 0.55, Z_DECK, Z_L10_1, -1.00, 0.08, "NANI_ACP_Abu_Gelap")
     m.balok(shaft_u1 - 0.55, shaft_u1, Z_DECK, Z_L10_1, -1.00, 0.08, "NANI_ACP_Abu_Gelap")
-    # 5 prominent dark charcoal vertical sun-breaker fins/louver piers (~2.15 m spacing)
+    # 5 prominent dark charcoal vertical sun-breaker fins/louver piers (~2.10 m spacing)
     for fi in range(5):
         fu = shaft_u0 + 1.05 + fi * 2.10
         m.balok(fu - 0.24, fu + 0.24, Z_DECK, Z_L10_1, -0.90, 0.14, "NANI_ACP_Abu_Gelap")
@@ -1224,21 +1319,214 @@ def build_east_rear(g: Geo, g_ns: Geo):
             m.balok(shaft_u0 + 0.45, shaft_u1 - 0.45, zf - 0.14, zf + 0.14, -0.85, -0.58, "NANI_Kusen_Gelap")
 
     # L10 East attic wings (bright pale off-white!) with TRUE punched square windows
-    _l10_wall_with_windows(m, 5.20, shaft_u0, [9.0, 13.5], "NANI_ACP_Putih", vc=39.85, w=1.15, h=1.35, n_face=0.00)
-    _l10_wall_with_windows(m, shaft_u1, W_MAIN - 5.20, [W_MAIN - 13.5, W_MAIN - 9.0], "NANI_ACP_Putih", vc=39.85, w=1.15, h=1.35, n_face=0.00)
+    _l10_wall_with_windows(m, 5.20, shaft_u0, [9.0, 13.5], "NANI_ACP_Putih", vc=VC10, w=1.15, h=1.35, n_face=0.00)
+    _l10_wall_with_windows(m, shaft_u1, W_MAIN - 5.20, [W_MAIN - 13.5, W_MAIN - 9.0], "NANI_ACP_Putih", vc=VC10, w=1.15, h=1.35, n_face=0.00)
 
-    # Modest ground-floor East service loading canopy + steel support posts + service apron
-    g.lempeng(persegi(-7.5, HD, 7.5, HD + 4.4), 0.0, 0.16, "NANI_Beton_Coping")
-    g.kotak((0.0, HD + 1.65, 4.66), (11.2, 3.30, 0.34), "NANI_Kanopi_Gelap")
-    g.kotak((0.0, HD + 1.65, 4.86), (11.1, 3.20, 0.06), "NANI_Kanopi_Silver")
-    for px in (-4.8, 4.8):
-        g.silinder((px, HD + 3.00, 0.16), (px, HD + 3.00, 4.50), 0.12, "NANI_Kusen_Gelap", 12)
-        g.silinder((px, HD + 3.00, 0.16), (px, HD + 3.00, 0.24), 0.20, "NANI_Metal_Gelap_Teks", 12)
-    for lx in (-3.2, -1.1, 1.1, 3.2):
-        g.silinder((lx, HD + 1.80, 4.46), (lx, HD + 1.80, 4.50), 0.11, "NANI_LED_Warm", 10)
-    # Recessed double service door behind canopy
-    m.balok(uc - 1.35, uc + 1.35, Z_L1 - 0.85, Z_L1 + 1.85, -0.95, -0.80, "NANI_Kusen_Gelap")
-    m.balok(uc - 0.03, uc + 0.03, Z_L1 - 0.85, Z_L1 + 1.85, -0.82, -0.76, "NANI_Chrome")
+
+def build_east_podium_wing(g05: Geo, g05_ns: Geo, g09: Geo):
+    """Build Full-Length East Rear Podium / Corridor / Skylight Wing (1:1 per sat_z20_nani.jpg!).
+    Spans X = -22.20..+22.20 m (~full East facade length), projects +5.75 m East (Y = 26.427..32.177),
+    height Z = 0.00..7.12 m (sits cleanly beneath L2 spandrel Z_L2 = 7.80 m):
+      - Zone A (North cap, -22.20..-18.10): weathered dark-grey concrete roof deck + North service steps
+      - Zone B (North wing, -17.85..-3.80): pale off-white ribbed metal roof + recessed corridor glazing
+      - Zone C (Center-South, -3.80..+5.70): 5 bold dark rectangular skylight/ventilation bays + East loading entry
+      - Zone D (South wing, +5.70..+17.70): pale off-white ribbed metal roof + recessed corridor glazing
+      - Zone E (South cap, +17.95..+22.20): weathered dark-grey concrete roof deck + South sloped ramp & stairs!"""
+    Y0 = HD + 0.04       # 26.467 (clean join against tower East wall without Z-fighting)
+    Y1 = HD + 5.75       # 32.177 (+5.75 m East projection matching sat_z20_nani.jpg!)
+    X_N, X_S = -22.20, 22.20
+    X_A1, X_B0 = -18.10, -17.85
+    X_C0, X_C1 = -3.80, 5.70
+    X_D1, X_E0 = 17.70, 17.95
+    Z_ROOF_LO = 6.58
+    Z_ROOF_HI = 6.90
+    Z_PAR_TOP = 7.14
+
+    # Continuous East concrete service sidewalk apron along wing base (meets East service road curb at Y=33.80)
+    g05.lempeng(persegi(X_N - 0.30, Y1 - 0.10, X_S + 2.30, 33.80), -0.04, 0.06, "NANI_Beton_Coping")
+    for gx_e in (-11.0, 11.5):
+        drain_grate(g05, g05_ns, gx_e, 33.42, 0.064, 1.10, 0.34, along_x=True)
+
+    # Full-length dark andesite plinth base + pale coping sill wrapping East, North & South faces
+    g05.balok((X_N, Y0, 0.00), (X_S, Y1, Z_DECK), "NANI_Andesit")
+    g05.balok((X_N - 0.04, Y0, Z_DECK), (X_S + 0.04, Y1 + 0.04, Z_DECK + 0.10), "NANI_Beton_Coping")
+
+    # Structural off-white ACP lower wall band (1.45..2.75) & upper fascia parapet band (5.30..7.14)
+    # (Skip central East service doorway zone X in [-2.60, +4.40] for lower wall so doorway opens to Z_DECK!)
+    g05.balok((X_N, Y0, Z_DECK + 0.10), (X_C0 + 1.20, Y1, 2.75), "NANI_ACP_Putih")
+    g05.balok((X_C1 - 1.30, Y0, Z_DECK + 0.10), (X_S, Y1, 2.75), "NANI_ACP_Putih")
+    # Solid North & South end enclosure blocks (Zone A & Zone E)
+    g05.balok((X_N, Y0, 2.75), (X_A1, Y1, Z_ROOF_LO), "NANI_ACP_Putih")
+    g05.balok((X_E0, Y0, 2.75), (X_S, Y1, Z_ROOF_LO), "NANI_ACP_Putih")
+    # Upper continuous East fascia & North/South return fascia bands (5.30..7.14)
+    g05.balok((X_N, Y1 - 0.42, 5.25), (X_S, Y1, Z_PAR_TOP), "NANI_ACP_Silver_Terang")
+    g05.balok((X_N, Y0, 5.25), (X_N + 0.42, Y1, Z_PAR_TOP), "NANI_ACP_Silver_Terang")
+    g05.balok((X_S - 0.42, Y0, 5.25), (X_S, Y1, Z_PAR_TOP), "NANI_ACP_Silver_Terang")
+    # Crisp pale concrete coping cap wrapping the East wing parapet perimeter
+    g05.balok((X_N - 0.04, Y1 - 0.46, Z_PAR_TOP), (X_S + 0.04, Y1 + 0.05, Z_PAR_TOP + 0.08), "NANI_Beton_Coping")
+    g05.balok((X_N - 0.04, Y0, Z_PAR_TOP), (X_N + 0.46, Y1 + 0.05, Z_PAR_TOP + 0.08), "NANI_Beton_Coping")
+    g05.balok((X_S - 0.46, Y0, Z_PAR_TOP), (X_S + 0.04, Y1 + 0.05, Z_PAR_TOP + 0.08), "NANI_Beton_Coping")
+    # Subtle dark drip trim stripe along fascia mid-height
+    g05.balok((X_N - 0.02, Y1 - 0.02, 5.22), (X_S + 0.02, Y1 + 0.04, 5.32), "NANI_Kusen_Gelap")
+
+    # ---- Zone A & Zone E: Weathered Dark-Grey Concrete End Roof Decks (matches sat_z20_nani.jpg!)
+    for zx0, zx1 in ((X_N + 0.38, X_A1), (X_E0, X_S - 0.38)):
+        g05.balok((zx0, Y0, Z_ROOF_LO), (zx1, Y1 - 0.40, Z_ROOF_HI), "NANI_Beton_Penthouse")
+        # Concrete transverse dividing curb at inner edge
+        edge_x = zx1 if zx0 < 0 else zx0
+        g05.balok((edge_x - 0.16, Y0, Z_ROOF_LO), (edge_x + 0.16, Y1 - 0.36, Z_PAR_TOP), "NANI_Beton_Coping")
+    # Crisp dark expansion reveal slots separating end caps from ribbed bays (visible on satellite!)
+    for rx0, rx1 in ((X_A1, X_B0), (X_D1, X_E0)):
+        g05.balok((rx0, Y0, Z_ROOF_LO - 0.08), (rx1, Y1 - 0.38, Z_ROOF_HI - 0.06), "NANI_Interior_Gelap")
+
+    # ---- Zone B & Zone D: Pale Off-White Ribbed/Corrugated Podium Roofs + Corridor Ribbon Windows!
+    for seg_x0, seg_x1, n_ribs, n_win_bays in (
+        (X_B0, X_C0, 7, 4),
+        (X_C1, X_D1, 6, 3),
+    ):
+        # Sloped pale off-white standing-seam/ribbed metal roof deck (gentle drainage fall from tower -> East!)
+        p_t = [
+            (seg_x0, Y0, Z_ROOF_HI + 0.04),
+            (seg_x1, Y0, Z_ROOF_HI + 0.04),
+            (seg_x1, Y1 - 0.40, Z_ROOF_LO + 0.10),
+            (seg_x0, Y1 - 0.40, Z_ROOF_LO + 0.10),
+        ]
+        g05.bidang(p_t[0], p_t[1], p_t[2], p_t[3], "NANI_Atap_Sayap_Timur")
+        # Solid structural roof soffit beneath
+        g05.balok((seg_x0, Y0, 5.25), (seg_x1, Y1 - 0.42, Z_ROOF_LO + 0.06), "NANI_ACP_Putih")
+        # Crisp transverse standing-seam structural roof ribs (giving authentic ribbed rhythm in sat_z20_nani.jpg!)
+        for rx in np.linspace(seg_x0 + 0.14, seg_x1 - 0.14, n_ribs + 1):
+            g05.batang((float(rx), Y0 + 0.08, Z_ROOF_HI + 0.09), (float(rx), Y1 - 0.44, Z_ROOF_LO + 0.16),
+                       0.16, 0.12, "NANI_ACP_Putih")
+        # Longitudinal central purlin trim
+        g05_ns.batang((seg_x0, (Y0 + Y1) * 0.5, (Z_ROOF_LO + Z_ROOF_HI) * 0.5 + 0.10),
+                      (seg_x1, (Y0 + Y1) * 0.5, (Z_ROOF_LO + Z_ROOF_HI) * 0.5 + 0.10), 0.10, 0.06, "NANI_ACP_Silver_Terang")
+
+        # East Facade recessed ribbon corridor/lab windows + structural dark pilasters + visible corridor interior!
+        bay_span = (seg_x1 - seg_x0) / n_win_bays
+        g05.balok((seg_x0, Y1 - 1.50, 2.75), (seg_x1, Y1 - 1.38, 5.25), "NANI_Dinding_Kantor")
+        g05.balok((seg_x0, Y1 - 1.40, 5.14), (seg_x1, Y1 - 0.18, 5.26), "NANI_Plafon_Kantor")
+        for bi in range(n_win_bays + 1):
+            px = seg_x0 + bi * bay_span
+            # Bold dark-charcoal structural pilaster piers between ribbon bays
+            g05.balok((px - 0.26, Y1 - 0.45, Z_DECK + 0.10), (px + 0.26, Y1 + 0.05, 5.25), "NANI_ACP_Abu_Gelap")
+            if bi < n_win_bays:
+                wx0, wx1 = px + 0.26, px + bay_span - 0.26
+                # Recessed ribbon glass pane + extruded aluminum drip sill + dark mullions
+                g05.balok((wx0, Y1 - 0.28, 2.75), (wx1, Y1 - 0.23, 5.25), "NANI_Kaca_Ribbon")
+                g05.balok((wx0 - 0.02, Y1 - 0.26, 2.72), (wx1 + 0.02, Y1 + 0.06, 2.80), "NANI_Logam_Silver")
+                for mi in range(1, 3):
+                    mx = wx0 + (wx1 - wx0) * mi / 3.0
+                    g05.balok((mx - 0.035, Y1 - 0.26, 2.75), (mx + 0.035, Y1 - 0.17, 5.25), "NANI_Kusen_Gelap")
+                g05.balok((wx0, Y1 - 0.26, 4.55), (wx1, Y1 - 0.17, 4.63), "NANI_Kusen_Gelap")
+                # Subtle warm corridor ceiling light bar visible behind tinted glass
+                if bi % 2 == 0:
+                    g05_ns.batang((wx0 + 0.35, Y1 - 0.78, 5.12), (wx1 - 0.35, Y1 - 0.78, 5.12), 0.14, 0.03, "NANI_LED_Office")
+
+    # ---- Zone C (X = -3.80..+5.70): 5 BOLD DARK RECTANGULAR ROOF SKYLIGHT / VENTILATION BAYS + EAST LOADING ENTRY!
+    # Perimeter roof frame & 6 transverse pale off-white concrete beams forming 5 clear dark bays (1.90 m c/c)
+    g05.balok((X_C0 - 0.18, Y0, 5.25), (X_C1 + 0.18, Y0 + 0.52, Z_PAR_TOP), "NANI_ACP_Putih")
+    g05.balok((X_C0 - 0.18, Y0, Z_PAR_TOP), (X_C1 + 0.18, Y0 + 0.54, Z_PAR_TOP + 0.06), "NANI_Beton_Coping")
+    n_sky = 5
+    sky_pitch = (X_C1 - X_C0) / n_sky  # 1.90 m each!
+    for ki in range(n_sky + 1):
+        bx_c = X_C0 + ki * sky_pitch
+        g05.balok((bx_c - 0.22, Y0 + 0.04, 5.60), (bx_c + 0.22, Y1 - 0.04, Z_PAR_TOP), "NANI_ACP_Putih")
+        g05.balok((bx_c - 0.24, Y0 + 0.04, Z_PAR_TOP), (bx_c + 0.24, Y1 - 0.02, Z_PAR_TOP + 0.07), "NANI_Beton_Coping")
+    for si in range(n_sky):
+        sx0 = X_C0 + si * sky_pitch + 0.22
+        sx1 = X_C0 + (si + 1) * sky_pitch - 0.22   # 1.46 m wide dark skylight/vent well
+        sy0, sy1 = Y0 + 0.52, Y1 - 0.44            # 4.75 m long dark skylight bay!
+        # Deep dark recessed lightwell plenum + dark aluminum perimeter skylight curb
+        g05.balok((sx0, sy0, 5.65), (sx1, sy1, 5.95), "NANI_Interior_Gelap")
+        g05.balok((sx0, sy0, 5.95), (sx0 + 0.10, sy1, 6.86), "NANI_Kusen_Gelap")
+        g05.balok((sx1 - 0.10, sy0, 5.95), (sx1, sy1, 6.86), "NANI_Kusen_Gelap")
+        g05.balok((sx0, sy0, 5.95), (sx1, sy0 + 0.10, 6.86), "NANI_Kusen_Gelap")
+        g05.balok((sx0, sy1 - 0.10, 5.95), (sx1, sy1, 6.86), "NANI_Kusen_Gelap")
+        # Deep dark graphite-slate glazed skylight pane + longitudinal/transverse dark mullions
+        g05.balok((sx0 + 0.08, sy0 + 0.08, 6.66), (sx1 - 0.08, sy1 - 0.08, 6.72), "NANI_Kaca_Piramid")
+        for mx_f in (0.33, 0.67):
+            mx_s = sx0 + (sx1 - sx0) * mx_f
+            g05.balok((mx_s - 0.032, sy0 + 0.08, 6.64), (mx_s + 0.032, sy1 - 0.08, 6.80), "NANI_Kusen_Gelap")
+        for my_f in (0.25, 0.50, 0.75):
+            my_s = sy0 + (sy1 - sy0) * my_f
+            g05.balok((sx0 + 0.08, my_s - 0.036, 6.64), (sx1 - 0.08, my_s + 0.036, 6.82), "NANI_Kusen_Gelap")
+        # 3D ventilation louver blades tucked at East vent rim of each skylight bay
+        for lv_i in range(4):
+            ly_v = sy1 - 0.55 + lv_i * 0.12
+            g05_ns.kotak(((sx0 + sx1) * 0.5, ly_v, 6.86), (sx1 - sx0 - 0.18, 0.075, 0.022), "NANI_Kusen_Gelap", R=(32.0, 0.0, 0.0))
+
+    # Central East Service / Loading Entrance Vestibule beneath the 5 skylight bays (X in [-3.80, +5.70])
+    # Dark recessed vestibule enclosure + wide glazed/aluminum double service doors + side panels
+    g05.balok((X_C0, Y1 - 0.45, Z_DECK + 0.10), (X_C0 + 1.20, Y1 + 0.04, 5.25), "NANI_ACP_Abu_Gelap")
+    g05.balok((X_C1 - 1.30, Y1 - 0.45, Z_DECK + 0.10), (X_C1, Y1 + 0.04, 5.25), "NANI_ACP_Abu_Gelap")
+    g05.balok((X_C0 + 1.20, Y1 - 1.65, Z_DECK), (X_C1 - 1.30, Y1 - 1.48, 5.25), "NANI_Dinding_Kantor")
+    g05.balok((X_C0 + 1.20, Y1 - 1.50, 5.05), (X_C1 - 1.30, Y1 - 0.12, 5.25), "NANI_Putih_Plaster")
+    g05.lempeng(persegi(X_C0 + 1.20, Y1 - 1.55, X_C1 - 1.30, Y1 + 0.04), Z_DECK - 0.04, Z_DECK + 0.02, "NANI_Granit_Tangga")
+    # Clear glazed entrance doors & transom + chrome frame + tubular H-handles
+    cx_e = 0.5 * ((X_C0 + 1.20) + (X_C1 - 1.30))  # +0.90
+    g05.balok((X_C0 + 1.24, Y1 - 0.85, Z_DECK + 0.02), (X_C1 - 1.34, Y1 - 0.80, 4.98), "NANI_Kaca_Lobby")
+    for dx_m in (X_C0 + 1.24, cx_e - 1.25, cx_e, cx_e + 1.25, X_C1 - 1.34):
+        g05.balok((dx_m - 0.05, Y1 - 0.88, Z_DECK + 0.02), (dx_m + 0.05, Y1 - 0.76, 5.02), "NANI_Kusen_Gelap")
+    g05.balok((X_C0 + 1.24, Y1 - 0.88, Z_DECK + 2.68), (X_C1 - 1.34, Y1 - 0.76, Z_DECK + 2.80), "NANI_Kusen_Gelap")
+    for hx_e in (cx_e - 0.18, cx_e + 0.18):
+        g05_ns.silinder((hx_e, Y1 - 0.72, Z_DECK + 0.82), (hx_e, Y1 - 0.72, Z_DECK + 1.58), 0.020, "NANI_Chrome", 8)
+    # Sleek overhanging dark charcoal East loading canopy + silver edge cap + 4 warm recessed downlights
+    g05.balok((X_C0 + 0.25, Y1 - 0.10, 4.62), (X_C1 - 0.25, Y1 + 1.25, 4.94), "NANI_Kanopi_Gelap")
+    g05.balok((X_C0 + 0.22, Y1 - 0.10, 4.94), (X_C1 - 0.22, Y1 + 1.28, 5.00), "NANI_Kanopi_Silver")
+    for lx_c in np.linspace(X_C0 + 1.20, X_C1 - 1.20, 4):
+        g05_ns.silinder((float(lx_c), Y1 + 0.60, 4.59), (float(lx_c), Y1 + 0.60, 4.63), 0.11, "NANI_LED_Warm", 10)
+    # Wide granite steps descending from East service vestibule (Z_DECK=1.35) to concrete apron (Z=0.06)
+    n_st_e = 7
+    h_st_e = (Z_DECK - 0.06) / n_st_e
+    for si in range(n_st_e):
+        sy_st = Y1 + si * 0.22
+        sz_st = Z_DECK - si * h_st_e
+        g05.balok((cx_e - 2.40, Y1, 0.06), (cx_e + 2.40, sy_st + 0.22, sz_st), "NANI_Granit_Tangga")
+        g05_ns.kotak((cx_e, sy_st + 0.18, sz_st + 0.005), (4.76, 0.05, 0.008), "NANI_Taktil_Kuning")
+    # Dark flanking step cheek walls + stainless step railings
+    for sx_c in (cx_e - 2.55, cx_e + 2.55):
+        g05.balok((sx_c - 0.16, Y1, 0.06), (sx_c + 0.16, Y1 + n_st_e * 0.22 + 0.10, Z_DECK + 0.08), "NANI_Andesit")
+        g09.silinder((sx_c, Y1 + 0.08, Z_DECK + 0.92), (sx_c, Y1 + n_st_e * 0.22, 0.98), 0.026, "NANI_Chrome", 8)
+        g09.silinder((sx_c, Y1 + 0.08, Z_DECK + 0.08), (sx_c, Y1 + 0.08, Z_DECK + 0.92), 0.022, "NANI_Chrome", 8)
+        g09.silinder((sx_c, Y1 + n_st_e * 0.22, 0.06), (sx_c, Y1 + n_st_e * 0.22, 0.98), 0.022, "NANI_Chrome", 8)
+
+    # ---- Zone A (North End): Louvered MEP utility door + compact service stairs on North flank
+    g05.balok((X_N + 0.90, Y1 - 0.12, Z_DECK + 0.08), (X_A1 - 0.90, Y1 + 0.02, Z_DECK + 2.35), "NANI_Louver_Gelap")
+    g05.balok((X_N + 0.82, Y1 - 0.06, Z_DECK + 0.08), (X_N + 0.90, Y1 + 0.04, Z_DECK + 2.42), "NANI_Kusen_Gelap")
+    g05.balok((X_A1 - 0.90, Y1 - 0.06, Z_DECK + 0.08), (X_A1 - 0.82, Y1 + 0.04, Z_DECK + 2.42), "NANI_Kusen_Gelap")
+    g05.balok((X_N + 0.82, Y1 - 0.06, Z_DECK + 2.34), (X_A1 - 0.82, Y1 + 0.04, Z_DECK + 2.42), "NANI_Kusen_Gelap")
+
+    # ---- Zone E (South End): Sloped Loading / Accessibility Ramp & Parallel Concrete Steps (matches sat_z20_nani.jpg!)
+    # Upper South landing deck at Z = Z_DECK (1.35 m) on +X side (X = X_S..X_S+2.05, Y = Y1-1.35..Y1)
+    g05.balok((X_S, Y1 - 1.45, 0.04), (X_S + 2.05, Y1, Z_DECK), "NANI_Andesit")
+    g05.lempeng(persegi(X_S, Y1 - 1.45, X_S + 2.05, Y1), Z_DECK - 0.04, Z_DECK + 0.02, "NANI_Granit_Tangga")
+    # Sloped concrete ramp descending from (Y = Y1-1.45, Z = Z_DECK) -> (Y = Y0+0.25, Z = 0.06) along South edge!
+    ry_hi, ry_lo = Y1 - 1.45, Y0 + 0.25
+    rx_in, rx_out = X_S + 0.02, X_S + 1.98
+    r_b = [(rx_in, ry_lo, 0.04), (rx_out, ry_lo, 0.04), (rx_out, ry_hi, 0.04), (rx_in, ry_hi, 0.04)]
+    r_t = [(rx_in, ry_lo, 0.08), (rx_out, ry_lo, 0.08), (rx_out, ry_hi, Z_DECK + 0.02), (rx_in, ry_hi, Z_DECK + 0.02)]
+    g05.bidang(r_t[0], r_t[1], r_t[2], r_t[3], "NANI_Granit_Tangga")
+    g05.bidang(r_b[1], r_b[2], r_t[2], r_t[1], "NANI_Andesit")
+    g05.bidang(r_b[0], r_b[1], r_t[1], r_t[0], "NANI_Andesit")
+    # Outer andesite ramp curb + yellow safety strip + brushed stainless double-rail balustrade!
+    g05.batang((rx_out + 0.10, ry_lo, 0.26), (rx_out + 0.10, ry_hi, Z_DECK + 0.22), 0.22, 0.36, "NANI_Andesit")
+    g05.batang((rx_out + 0.10, ry_lo, 0.44), (rx_out + 0.10, ry_hi, Z_DECK + 0.42), 0.26, 0.06, "NANI_Beton_Coping")
+    g05_ns.batang((rx_out - 0.12, ry_lo, 0.095), (rx_out - 0.12, ry_hi, Z_DECK + 0.035), 0.09, 0.012, "NANI_Taktil_Kuning")
+    # Sloped stainless balustrade climbing alongside South ramp
+    g09.silinder((rx_out + 0.10, ry_lo, 1.00), (rx_out + 0.10, ry_hi, Z_DECK + 1.02), 0.028, "NANI_Chrome", 10)
+    g09.silinder((rx_out + 0.10, ry_lo, 0.62), (rx_out + 0.10, ry_hi, Z_DECK + 0.64), 0.018, "NANI_Chrome", 8)
+    for ft_r in (0.0, 0.33, 0.67, 1.0):
+        yr = ry_lo + (ry_hi - ry_lo) * ft_r
+        zr = 0.44 + (Z_DECK + 0.42 - 0.44) * ft_r
+        g09.silinder((rx_out + 0.10, yr, zr), (rx_out + 0.10, yr, zr + 0.60), 0.022, "NANI_Chrome", 8)
+    railing_stainless(g09, rx_in, Y1 - 0.08, rx_out + 0.10, Y1 - 0.08, Z_DECK + 0.02, h=0.92, post_step=1.10)
+    # Recessed double utility/loading door on South end wall leading out to ramp landing
+    g05.balok((X_S - 0.06, Y1 - 1.32, Z_DECK + 0.02), (X_S + 0.06, Y1 - 0.18, Z_DECK + 2.38), "NANI_Kusen_Gelap")
+    g05.balok((X_S + 0.02, Y1 - 0.78, Z_DECK + 0.02), (X_S + 0.08, Y1 - 0.72, Z_DECK + 2.38), "NANI_Chrome")
+    # Protective yellow-black bollards flanking East service apron entry
+    for bx_ep in (cx_e - 3.30, cx_e + 3.30):
+        _bollard_kuning_hitam(g05, bx_ep, Y1 + 1.35, 0.06)
 
 
 def _louver_bay_3d(g_ns: Geo, p0, p1, z0, z1, along_x=True, pitch=0.19, depth=0.14, thick=0.024, tilt_deg=32.0):
@@ -1369,16 +1657,46 @@ def _airfeel_weather_station(g: Geo, g_ns: Geo, cx: float, cy: float, z0: float)
     g_ns.kotak((cx + 0.38, cy + 0.20, z0 + 2.72), (0.012, 0.14, 0.11), "NANI_Merah_Rambu")
 
 
-def build_rooftop(g: Geo, g_ns: Geo, akar):
-    """Build V2 Rooftop (ZERO solar panels! NE deck 100% EMPTY!):
-    real 3D L11 louvers + steel X-bracing, pyramid internal white space-truss + 3D curb louvers + red beacon,
-    70 detailed VRF AC units + pipe manifolds on Unistrut racks, safety ladder cage, yellow edge rails, scuppers & AirFeel mast!"""
-    # CRITICAL V2: Inset core box 2.45 m from ALL 4 walls so 1.5 m recessed interior rooms stay 100% OPEN!
+def _lantai_mundur(g: Geo, g_ns: Geo):
+    """Lantai mundur krem setinggi 6,4 m di atas parapet attic: 14 jendela per sisi utara/selatan (3+4 dan 4+3).
+    Sisi utara dianggap sama dengan selatan; sisi timur belum punya foto, jadi dibiarkan polos dengan satu pintu."""
+    poly = persegi(-SB_X, SB_Y0, SB_X, SB_Y1)
+    za, zb = Z_L10_1, Z_SB
+    v0, v1 = Z_PARAPET - za + 0.40, Z_PARAPET - za + 1.95
+    y_jdl = [-21.7, -19.8, -17.9, -15.5, -13.6, -11.7, -9.8]
+    y_jdl += [9.5, 11.4, 13.3, 15.2, 17.6, 19.5, 21.4]
+    for i, m in enumerate(muka_semua(g, DETAIL, poly, za)):
+        if i in (1, 3):
+            us = [(y - SB_Y0) if i == 1 else (SB_Y1 - y) for y in y_jdl]
+            m.dinding([(u - 0.66, u + 0.66, v0, v1) for u in us], 0.0, zb - za, "NANI_Krem_Mundur", d=0.26)
+            for u in us:
+                m.balok(u - 0.66, u + 0.66, v0, v1, -0.30, -0.24, "NANI_Interior_Gelap")
+                for du in (-0.63, 0.0, 0.63):
+                    m.balok(u + du - 0.035, u + du + 0.035, v0, v1, -0.24, -0.17, "NANI_Kusen_Putih")
+                for vv in (v0 + 0.035, v0 + 0.95, v1 - 0.035):
+                    m.balok(u - 0.66, u + 0.66, vv - 0.035, vv + 0.035, -0.24, -0.17, "NANI_Kusen_Putih")
+        else:
+            lub = [(m.L * 0.5 - 0.6, m.L * 0.5 + 0.6, 0.12, 2.35)] if i == 2 else []
+            m.dinding(lub, 0.0, zb - za, "NANI_Krem_Mundur", d=0.20)
+            if lub:
+                m.balok(m.L * 0.5 - 0.6, m.L * 0.5 + 0.6, 0.12, 2.35, -0.20, -0.14, "NANI_Louver_Gelap")
+        # Alur bayangan 1,3 m di bawah bibir atap
+        m.balok(0.0, m.L, zb - za - 1.34, zb - za - 1.28, 0.0, 0.03, "NANI_ACP_Abu_Sedang")
+    g.lempeng(persegi(-SB_X + 0.05, SB_Y0 + 0.05, SB_X - 0.05, SB_Y1 - 0.05), zb - 0.30, zb, "NANI_Beton_Atap", mat_sisi="NANI_Krem_Mundur")
+    parapet(g, poly, zb, 0.32, "NANI_Krem_Mundur", tebal=0.30, mat_topi="NANI_Beton_Coping")
+
+
+def build_rooftop(g03: Geo, g04: Geo, g04_ns: Geo, g08: Geo, g08_ns: Geo):
+    """Build V3 Rooftop (ZERO solar panels! NE deck 100% EMPTY!):
+    real 3D L11 louvers + steel X-bracing, dark graphite-slate pyramid glass + internal white space-truss
+    + 3D curb louvers + red beacon, darkened weathered concrete penthouse roofs, 70 detailed VRF AC units
+    + pipe manifolds on Unistrut racks, safety ladder cage, yellow edge rails, scuppers & AirFeel mast!"""
+    # CRITICAL: Inset core box 2.45 m from ALL 4 walls so 1.5 m recessed interior rooms stay 100% OPEN!
     # And inset West L1 to -HD + 5.40 so deep marble lobby + backlit reception counter stay 100% OPEN!
-    g.lempeng(persegi(-HW + 2.45, -HD + 5.40, HW - 2.45, HD - 2.45), Z_DECK, Z_L2, "NANI_Interior_Gelap")
-    g.lempeng(persegi(-HW + 2.45, -HD + 2.45, HW - 2.45, HD - 2.45), Z_L2, Z_L10_1 - 0.45, "NANI_Interior_Gelap")
+    g03.lempeng(persegi(-HW + 2.45, -HD + 5.40, HW - 2.45, HD - 2.45), Z_DECK, Z_L2, "NANI_Interior_Gelap")
+    g03.lempeng(persegi(-HW + 2.45, -HD + 2.45, HW - 2.45, HD - 2.45), Z_L2, Z_L10_1 - 0.45, "NANI_Interior_Gelap")
     # Flat weathered waterproof concrete roof deck at Z = 41.80
-    g.lempeng(persegi(-HW + 0.45, -HD + 0.45, HW - 0.45, HD - 0.45), Z_L10_1 - 0.40, Z_L10_1, "NANI_Beton_Atap")
+    g04.lempeng(persegi(-HW + 0.45, -HD + 0.45, HW - 0.45, HD - 0.45), Z_L10_1 - 0.40, Z_L10_1, "NANI_Beton_Atap")
 
     # Perimeter parapet wall (Z = 41.80..42.10) + crisp pale coping cap (42.10..42.18)
     pw = 0.52
@@ -1388,19 +1706,21 @@ def build_rooftop(g: Geo, g_ns: Geo, akar):
         ((-HW, -HD + pw, Z_L10_1), (-HW + pw, HD - pw, Z_PARAPET)),
         ((HW - pw, -HD + pw, Z_L10_1), (HW, HD - pw, Z_PARAPET)),
     ]:
-        g.balok(box_min, box_max, "NANI_ACP_Silver_Terang")
+        g03.balok(box_min, box_max, "NANI_ACP_Silver_Terang")
         c_min = (box_min[0] - 0.04, box_min[1] - 0.04, Z_PARAPET)
         c_max = (box_max[0] + 0.04, box_max[1] + 0.04, Z_PARAPET + 0.08)
-        g.balok(c_min, c_max, "NANI_Beton_Coping")
+        g03.balok(c_min, c_max, "NANI_Beton_Coping")
 
     # Roof stormwater scuppers along North, South & East parapets
     for sy_sc in (-16.0, -4.0, 8.0, 20.0):
         for sx_sc, sgn_sc in ((-HW + pw, 1), (HW - pw, -1)):
-            g_ns.kotak((sx_sc + sgn_sc * 0.04, sy_sc, Z_L10_1 + 0.14), (0.08, 0.42, 0.24), "NANI_Interior_Gelap")
-            g_ns.kotak((sx_sc + sgn_sc * 0.09, sy_sc, Z_L10_1 + 0.14), (0.03, 0.46, 0.26), "NANI_Galvanis")
+            g08_ns.kotak((sx_sc + sgn_sc * 0.04, sy_sc, Z_L10_1 + 0.14), (0.08, 0.42, 0.24), "NANI_Interior_Gelap")
+            g08_ns.kotak((sx_sc + sgn_sc * 0.09, sy_sc, Z_L10_1 + 0.14), (0.03, 0.46, 0.26), "NANI_Galvanis")
     for sx_sc in (-15.0, -5.0, 5.0, 15.0):
-        g_ns.kotak((sx_sc, HD - pw - 0.04, Z_L10_1 + 0.14), (0.42, 0.08, 0.24), "NANI_Interior_Gelap")
-        g_ns.kotak((sx_sc, HD - pw - 0.09, Z_L10_1 + 0.14), (0.46, 0.03, 0.26), "NANI_Galvanis")
+        g08_ns.kotak((sx_sc, HD - pw - 0.04, Z_L10_1 + 0.14), (0.42, 0.08, 0.24), "NANI_Interior_Gelap")
+        g08_ns.kotak((sx_sc, HD - pw - 0.09, Z_L10_1 + 0.14), (0.46, 0.03, 0.26), "NANI_Galvanis")
+
+    _lantai_mundur(g03, g04_ns)
 
     # ---- 1. West Set-back Mechanical Screen with REAL 3D Angled Louver Blades & Dark Structural X-Bracing!
     for sx0, sx1 in ((-21.0, -6.0), (6.0, 21.0)):
@@ -1408,111 +1728,117 @@ def build_rooftop(g: Geo, g_ns: Geo, akar):
         for bi in range(5):
             bx0, bx1 = float(bay_xs[bi]) + 0.10, float(bay_xs[bi + 1]) - 0.10
             # Tight architectural rain-shedding louvers tilted downward outward (-36° front, +36° back)
-            _louver_bay_3d(g_ns, (bx0, -26.13), (bx1, -26.13), Z_L10_1 + 0.38, Z_L10_1 + 2.30, along_x=True,
+            _louver_bay_3d(g04_ns, (bx0, -26.13), (bx1, -26.13), Z_L10_1 + 0.38, Z_L10_1 + 2.30, along_x=True,
                            pitch=0.145, depth=0.16, thick=0.028, tilt_deg=-36.0)
-            _louver_bay_3d(g_ns, (bx0, -26.13), (bx1, -26.13), Z_L10_1 + 2.41, Z_L11 - 0.12, along_x=True,
+            _louver_bay_3d(g04_ns, (bx0, -26.13), (bx1, -26.13), Z_L10_1 + 2.41, Z_SB - 0.12, along_x=True,
                            pitch=0.145, depth=0.16, thick=0.028, tilt_deg=-36.0)
-            _louver_bay_3d(g_ns, (bx0, -23.87), (bx1, -23.87), Z_L10_1 + 0.38, Z_L10_1 + 2.30, along_x=True,
+            _louver_bay_3d(g04_ns, (bx0, -23.87), (bx1, -23.87), Z_L10_1 + 0.38, Z_L10_1 + 2.30, along_x=True,
                            pitch=0.145, depth=0.16, thick=0.028, tilt_deg=36.0)
-            _louver_bay_3d(g_ns, (bx0, -23.87), (bx1, -23.87), Z_L10_1 + 2.41, Z_L11 - 0.12, along_x=True,
+            _louver_bay_3d(g04_ns, (bx0, -23.87), (bx1, -23.87), Z_L10_1 + 2.41, Z_SB - 0.12, along_x=True,
                            pitch=0.145, depth=0.16, thick=0.028, tilt_deg=36.0)
             # Rear gunmetal steel cross-bracing (subtle X-braces inside cavity — architectural, zero harsh glare!)
-            g_ns.silinder((bx0, -25.15, Z_L10_1 + 0.38), (bx1, -25.15, Z_L11 - 0.14), 0.036, "NANI_L11_Brace", 6)
-            g_ns.silinder((bx1, -25.15, Z_L10_1 + 0.38), (bx0, -25.15, Z_L11 - 0.14), 0.036, "NANI_L11_Brace", 6)
-            g.balok((bx0, -24.85, Z_L10_1 + 0.25), (bx1, -24.65, Z_L11 - 0.18), "NANI_Interior_Gelap")
+            g04_ns.silinder((bx0, -25.15, Z_L10_1 + 0.38), (bx1, -25.15, Z_SB - 0.14), 0.036, "NANI_L11_Brace", 6)
+            g04_ns.silinder((bx1, -25.15, Z_L10_1 + 0.38), (bx0, -25.15, Z_SB - 0.14), 0.036, "NANI_L11_Brace", 6)
+            g04.balok((bx0, -24.85, Z_L10_1 + 0.25), (bx1, -24.65, Z_SB - 0.18), "NANI_Interior_Gelap")
 
         ox = sx0 + 0.08 if sx0 < 0 else sx1 - 0.08
-        _louver_bay_3d(g_ns, (ox, -26.08), (ox, -23.92), Z_L10_1 + 0.38, Z_L11 - 0.12, along_x=False,
+        _louver_bay_3d(g04_ns, (ox, -26.08), (ox, -23.92), Z_L10_1 + 0.38, Z_SB - 0.12, along_x=False,
                        pitch=0.145, depth=0.16, thick=0.028, tilt_deg=(36.0 if sx0 < 0 else -36.0))
         # Structural vertical steel framing posts (5 bays per flank)
         for px in bay_xs:
-            g.balok((float(px) - 0.10, -26.26, Z_L10_1), (float(px) + 0.10, -26.04, Z_L11 + 0.05), "NANI_ACP_Silver_Terang")
-            g.balok((float(px) - 0.08, -23.98, Z_L10_1), (float(px) + 0.08, -23.76, Z_L11 + 0.05), "NANI_ACP_Abu_Sedang")
-        for zr in (Z_L10_1 + 0.35, Z_L10_1 + 2.35, Z_L11 - 0.08):
-            g.balok((sx0 - 0.04, -26.28, zr - 0.06), (sx1 + 0.04, -26.06, zr + 0.06), "NANI_ACP_Silver_Terang")
-            g.balok((sx0 - 0.04, -23.98, zr - 0.06), (sx1 + 0.04, -23.76, zr + 0.06), "NANI_ACP_Abu_Sedang")
-        g.balok((sx0, -26.22, Z_L11), (sx1, -23.80, Z_L11 + 0.06), "NANI_Beton_Penthouse")
+            g04.balok((float(px) - 0.10, -26.26, Z_L10_1), (float(px) + 0.10, -26.04, Z_SB + 0.05), "NANI_ACP_Silver_Terang")
+            g04.balok((float(px) - 0.08, -23.98, Z_L10_1), (float(px) + 0.08, -23.76, Z_SB + 0.05), "NANI_ACP_Abu_Sedang")
+        for zr in (Z_L10_1 + 0.35, Z_L10_1 + 2.35, Z_SB - 0.08):
+            g04.balok((sx0 - 0.04, -26.28, zr - 0.06), (sx1 + 0.04, -26.06, zr + 0.06), "NANI_ACP_Silver_Terang")
+            g04.balok((sx0 - 0.04, -23.98, zr - 0.06), (sx1 + 0.04, -23.76, zr + 0.06), "NANI_ACP_Abu_Sedang")
+        g04.balok((sx0, -26.22, Z_SB), (sx1, -23.80, Z_SB + 0.06), "NANI_Beton_Penthouse")
 
     # ---- 2. West Central Glazed Penthouse Box (X in [-6.0, +6.0], Y in [-26.6, -15.85], Z = 41.80..46.80)
-    g.balok((-6.00, -26.40, Z_L10_1), (6.00, -15.85, Z_PENT_W - 0.25), "NANI_ACP_Abu_Gelap")
-    g.balok((-6.00, -26.60, Z_L10_1), (-4.60, -15.85, Z_PENT_W), "NANI_ACP_Abu_Gelap")
-    g.balok((4.60, -26.60, Z_L10_1), (6.00, -15.85, Z_PENT_W), "NANI_ACP_Abu_Gelap")
-    g.balok((-6.00, -26.60, Z_PENT_W - 0.25), (6.00, -15.85, Z_PENT_W), "NANI_Beton_Penthouse")
-    g.balok((-1.20, -22.20, Z_PENT_W), (0.80, -20.20, Z_PENT_W + 0.48), "NANI_ACP_Abu_Sedang")
-    g.balok((-1.26, -22.26, Z_PENT_W + 0.48), (0.86, -20.14, Z_PENT_W + 0.56), "NANI_Kusen_Gelap")
+    g04.balok((-6.00, -26.40, Z_L10_1), (6.00, -15.85, Z_PENT_W - 0.25), "NANI_ACP_Abu_Gelap")
+    g04.balok((-6.00, -26.60, Z_L10_1), (-4.60, -15.85, Z_PENT_W), "NANI_ACP_Abu_Gelap")
+    g04.balok((4.60, -26.60, Z_L10_1), (6.00, -15.85, Z_PENT_W), "NANI_ACP_Abu_Gelap")
+    g04.balok((-6.00, -26.60, Z_PENT_W - 0.25), (6.00, -15.85, Z_PENT_W), "NANI_Beton_Penthouse")
+    g04.balok((-1.20, -22.20, Z_L11), (0.80, -20.20, Z_L11 + 0.48), "NANI_ACP_Abu_Sedang")
+    g04.balok((-1.26, -22.26, Z_L11 + 0.48), (0.86, -20.14, Z_L11 + 0.56), "NANI_Kusen_Gelap")
     gx0, gx1 = -4.60, 4.60
     gz0, gz1 = Z_L10_1 + 0.30, Z_PENT_W - 0.40
-    g.balok((gx0, -26.52, gz0), (gx1, -26.40, gz1), "NANI_Interior_Gelap")
-    g.balok((gx0, -26.58, gz0), (gx1, -26.52, gz1), "NANI_Kaca_Penthouse")
+    g04.balok((gx0, -26.52, gz0), (gx1, -26.40, gz1), "NANI_Interior_Gelap")
+    g04.balok((gx0, -26.58, gz0), (gx1, -26.52, gz1), "NANI_Kaca_Penthouse")
     nx_p, ny_p = 3, 6
     for ix in range(nx_p + 1):
         px = gx0 + (gx1 - gx0) * ix / nx_p
-        g.balok((px - 0.14, -26.68, gz0 - 0.10), (px + 0.14, -26.50, gz1 + 0.10), "NANI_Kusen_Putih")
+        g04.balok((px - 0.14, -26.68, gz0 - 0.10), (px + 0.14, -26.50, gz1 + 0.10), "NANI_Kusen_Putih")
     for iy in range(ny_p + 1):
         pz = gz0 + (gz1 - gz0) * iy / ny_p
-        g.balok((gx0 - 0.12, -26.68, pz - 0.08), (gx1 + 0.12, -26.50, pz + 0.08), "NANI_Kusen_Putih")
+        g04.balok((gx0 - 0.12, -26.68, pz - 0.08), (gx1 + 0.12, -26.50, pz + 0.08), "NANI_Kusen_Putih")
     for ix in range(nx_p):
         px = gx0 + (gx1 - gx0) * (ix + 0.5) / nx_p
-        g.balok((px - 0.04, -26.63, gz0), (px + 0.04, -26.52, gz1), "NANI_Kusen_Putih")
-    g.balok((-6.15, -27.15, Z_PENT_W - 0.14), (6.15, -26.00, Z_PENT_W + 0.16), "NANI_ACP_Putih")
+        g04.balok((px - 0.04, -26.63, gz0), (px + 0.04, -26.52, gz1), "NANI_Kusen_Putih")
+    g04.balok((-6.15, -27.15, Z_PENT_W - 0.14), (6.15, -26.00, Z_PENT_W + 0.16), "NANI_ACP_Putih")
 
-    # ---- 3. Cruciform Flanking Penthouses (NE roof deck stays 100% EMPTY!)
+    # ---- 3. Cruciform Flanking Penthouses (ALL darkened weathered concrete roofs matching sat_z20_nani.jpg! NE deck 100% EMPTY!)
     penthouses = [
+        (-5.8, -25.6, 5.8, -15.9, "NANI_Beton_Penthouse"),     # West penthouse
         (-16.6, -11.1, -9.8, -1.6, "NANI_Beton_Penthouse"),    # North penthouse
         (9.8, -9.9, 16.3, -0.2, "NANI_Beton_Penthouse"),       # South penthouse
-        (-6.2, 3.75, 6.2, 22.4, "NANI_Beton_Atap"),            # East central penthouse extension
+        (-6.2, 3.75, 6.2, 22.4, "NANI_Beton_Penthouse"),       # East central penthouse extension (weathered dark concrete!)
     ]
     for x0, y0, x1, y1, rmat in penthouses:
-        g.balok((x0, y0, Z_L10_1), (x1, y1, Z_L11 - 0.18), "NANI_ACP_Putih")
-        g.balok((x0 - 0.08, y0 - 0.08, Z_L11 - 0.18), (x1 + 0.08, y1 + 0.08, Z_L11), rmat)
-        g.balok((x0 - 0.08, y0 - 0.08, Z_L11), (x1 + 0.08, y0 + 0.14, Z_L11 + 0.18), "NANI_Beton_Coping")
-        g.balok((x0 - 0.08, y1 - 0.14, Z_L11), (x1 + 0.08, y1 + 0.08, Z_L11 + 0.18), "NANI_Beton_Coping")
-        g.balok((x0 - 0.08, y0 + 0.14, Z_L11), (x0 + 0.14, y1 - 0.14, Z_L11 + 0.18), "NANI_Beton_Coping")
-        g.balok((x1 - 0.14, y0 + 0.14, Z_L11), (x1 + 0.08, y1 - 0.14, Z_L11 + 0.18), "NANI_Beton_Coping")
-    g.balok((-1.4, 15.0, Z_L11), (0.6, 17.0, Z_L11 + 0.42), "NANI_ACP_Abu_Sedang")
-    g.balok((-1.45, 14.95, Z_L11 + 0.42), (0.65, 17.05, Z_L11 + 0.48), "NANI_Kusen_Gelap")
+        g04.balok((x0, y0, Z_SB), (x1, y1, Z_L11 - 0.18), "NANI_ACP_Putih")
+        # Pelat atap tipis yang menjorok 0,9 m (terlihat jelas di foto drone)
+        g04.balok((x0 - 0.90, y0 - 0.90, Z_L11 - 0.30), (x1 + 0.90, y1 + 0.90, Z_L11 - 0.04), "NANI_ACP_Putih")
+        g04.balok((x0 - 0.80, y0 - 0.80, Z_L11 - 0.04), (x1 + 0.80, y1 + 0.80, Z_L11), rmat)
+        g04.balok((x0 - 0.08, y0 - 0.08, Z_L11), (x1 + 0.08, y0 + 0.14, Z_L11 + 0.18), "NANI_ACP_Abu_Gelap")
+        g04.balok((x0 - 0.08, y1 - 0.14, Z_L11), (x1 + 0.08, y1 + 0.08, Z_L11 + 0.18), "NANI_ACP_Abu_Gelap")
+        g04.balok((x0 - 0.08, y0 + 0.14, Z_L11), (x0 + 0.14, y1 - 0.14, Z_L11 + 0.18), "NANI_ACP_Abu_Gelap")
+        g04.balok((x1 - 0.14, y0 + 0.14, Z_L11), (x1 + 0.08, y1 - 0.14, Z_L11 + 0.18), "NANI_ACP_Abu_Gelap")
+    g04.balok((-1.4, 15.0, Z_L11), (0.6, 17.0, Z_L11 + 0.42), "NANI_ACP_Abu_Sedang")
+    g04.balok((-1.45, 14.95, Z_L11 + 0.42), (0.65, 17.05, Z_L11 + 0.48), "NANI_Kusen_Gelap")
 
     # Galvanized rooftop access ladder with cylindrical safety cage climbing East penthouse (+X wall at Y = 7.20)!
-    _rooftop_ladder_cage(g, g_ns, 6.20, 7.20, Z_L10_1, Z_L11, outward_sgn=1)
+    _rooftop_ladder_cage(g08, g08_ns, 6.20, 7.20, Z_SB, Z_L11, outward_sgn=1)
     # Yellow roof-edge maintenance railings near AC service paths & penthouse ladder landing
-    _railing_kuning_atap(g, g_ns, 20.6, 5.2, 20.6, 24.0, Z_L10_1, h=1.05, post_step=2.2)
-    _railing_kuning_atap(g, g_ns, 20.6, -22.8, 20.6, -13.0, Z_L10_1, h=1.05, post_step=2.2)
-    _railing_kuning_atap(g, g_ns, -20.6, -22.8, -20.6, -13.0, Z_L10_1, h=1.05, post_step=2.2)
-    _railing_kuning_atap(g, g_ns, 5.85, 5.2, 5.85, 9.2, Z_L11, h=1.02, post_step=2.0)
+    _railing_kuning_atap(g08, g08_ns, 18.5, 1.0, 18.5, 21.8, Z_SB, h=1.05, post_step=2.2)
+    _railing_kuning_atap(g08, g08_ns, 18.5, -22.8, 18.5, -13.0, Z_SB, h=1.05, post_step=2.2)
+    _railing_kuning_atap(g08, g08_ns, -18.5, -22.8, -18.5, -13.0, Z_SB, h=1.05, post_step=2.2)
+    _railing_kuning_atap(g08, g08_ns, 5.85, 5.2, 5.85, 9.2, Z_L11, h=1.02, post_step=2.0)
 
     # UNAIR iconic AirFeel weather & air-quality monitoring sensor mast on South penthouse roof!
-    _airfeel_weather_station(g, g_ns, 13.2, -5.2, Z_L11)
+    _airfeel_weather_station(g08, g08_ns, 13.2, -5.2, Z_L11)
 
     # ---- 4. Central Stepped Dark-Glass Pyramidal Skylight (19.6 x 19.6 m centered at (0.0, -6.05))
-    g.balok((SK_CX - SK_HALF, SK_CY - SK_HALF, Z_L10_1), (SK_CX + SK_HALF, SK_CY + SK_HALF, Z_L11), "NANI_ACP_Putih")
-    g.balok((SK_CX - SK_HALF, SK_CY - SK_HALF, Z_L11), (SK_CX + SK_HALF, SK_CY + SK_HALF, Z_L11 + 0.40), "NANI_ACP_Putih")
-    g.balok((SK_CX - SK_HALF + 0.55, SK_CY - SK_HALF + 0.55, Z_L11 + 0.40),
-            (SK_CX + SK_HALF - 0.55, SK_CY + SK_HALF - 0.55, Z_L11 + 0.80), "NANI_Interior_Gelap")
+    g04.balok((SK_CX - SK_HALF, SK_CY - SK_HALF, Z_SB), (SK_CX + SK_HALF, SK_CY + SK_HALF, Z_L11), "NANI_ACP_Putih")
+    g04.balok((SK_CX - SK_HALF, SK_CY - SK_HALF, Z_L11), (SK_CX + SK_HALF, SK_CY + SK_HALF, Z_L11 + 0.40), "NANI_ACP_Putih")
+    g04.balok((SK_CX - SK_HALF + 0.55, SK_CY - SK_HALF + 0.55, Z_L11 + 0.40),
+              (SK_CX + SK_HALF - 0.55, SK_CY + SK_HALF - 0.55, Z_L11 + 0.80), "NANI_Interior_Gelap")
     # Real 3D recessed horizontal louver blades inside continuous base curb vent slot (all 4 sides!)
     for sy_l, tilt_s in ((SK_CY - SK_HALF + 0.24, 28.0), (SK_CY + SK_HALF - 0.24, -28.0)):
-        _louver_bay_3d(g_ns, (SK_CX - SK_HALF + 0.30, sy_l), (SK_CX + SK_HALF - 0.30, sy_l),
+        _louver_bay_3d(g04_ns, (SK_CX - SK_HALF + 0.30, sy_l), (SK_CX + SK_HALF - 0.30, sy_l),
                        Z_L11 + 0.42, Z_L11 + 0.78, along_x=True, pitch=0.115, depth=0.12, thick=0.022, tilt_deg=tilt_s)
     for sx_l, tilt_s in ((SK_CX - SK_HALF + 0.24, -28.0), (SK_CX + SK_HALF - 0.24, 28.0)):
-        _louver_bay_3d(g_ns, (sx_l, SK_CY - SK_HALF + 0.30), (sx_l, SK_CY + SK_HALF - 0.30),
+        _louver_bay_3d(g04_ns, (sx_l, SK_CY - SK_HALF + 0.30), (sx_l, SK_CY + SK_HALF - 0.30),
                        Z_L11 + 0.42, Z_L11 + 0.78, along_x=False, pitch=0.115, depth=0.12, thick=0.022, tilt_deg=tilt_s)
     for i in range(5):
         off = -SK_HALF + 0.18 + i * (2.0 * SK_HALF - 0.36) / 4.0
         for sy in (SK_CY - SK_HALF + 0.18, SK_CY + SK_HALF - 0.18):
-            g.kotak((SK_CX + off, sy, Z_L11 + 0.60), (0.34, 0.34, 0.42), "NANI_ACP_Putih")
+            g04.kotak((SK_CX + off, sy, Z_L11 + 0.60), (0.34, 0.34, 0.42), "NANI_ACP_Putih")
         for sx in (SK_CX - SK_HALF + 0.18, SK_CX + SK_HALF - 0.18):
-            g.kotak((sx, SK_CY + off, Z_L11 + 0.60), (0.34, 0.34, 0.42), "NANI_ACP_Putih")
-    g.balok((SK_CX - SK_HALF, SK_CY - SK_HALF, Z_L11 + 0.80), (SK_CX + SK_HALF, SK_CY + SK_HALF, Z_CURB_TOP), "NANI_ACP_Putih")
+            g04.kotak((sx, SK_CY + off, Z_L11 + 0.60), (0.34, 0.34, 0.42), "NANI_ACP_Putih")
+    g04.balok((SK_CX - SK_HALF, SK_CY - SK_HALF, Z_L11 + 0.80), (SK_CX + SK_HALF, SK_CY + SK_HALF, Z_CURB_TOP - 0.06), "NANI_ACP_Putih")
+    # Dark anodized pyramid base curb coping rim (matches crisp dark outer border in sat_z20_nani.jpg!)
+    g04.balok((SK_CX - SK_HALF - 0.04, SK_CY - SK_HALF - 0.04, Z_CURB_TOP - 0.06),
+              (SK_CX + SK_HALF + 0.04, SK_CY + SK_HALF + 0.04, Z_CURB_TOP), "NANI_Kusen_Gelap")
 
     # Dark-lit interior atrium ceiling floor beneath semi-reflective glass (NO opaque inner pyramid!)
-    g.balok((SK_CX - SK_HALF + 0.45, SK_CY - SK_HALF + 0.45, Z_CURB_TOP - 0.25),
-            (SK_CX + SK_HALF - 0.45, SK_CY + SK_HALF - 0.45, Z_CURB_TOP - 0.02), "NANI_Interior_Gelap")
+    g04.balok((SK_CX - SK_HALF + 0.45, SK_CY - SK_HALF + 0.45, Z_CURB_TOP - 0.25),
+              (SK_CX + SK_HALF - 0.45, SK_CY + SK_HALF - 0.45, Z_CURB_TOP - 0.02), "NANI_Interior_Gelap")
     # Warm subtle atrium perimeter LED cove wash & central ring glow visible through tinted glass!
     for hw_l in (7.4, 4.2):
         pts_l = [(SK_CX - hw_l, SK_CY - hw_l, Z_CURB_TOP + 0.05), (SK_CX + hw_l, SK_CY - hw_l, Z_CURB_TOP + 0.05),
                  (SK_CX + hw_l, SK_CY + hw_l, Z_CURB_TOP + 0.05), (SK_CX - hw_l, SK_CY + hw_l, Z_CURB_TOP + 0.05)]
-        g_ns.pipa(pts_l, 0.16, "NANI_LED_Atrium", 6, tutup=True)
+        g04_ns.pipa(pts_l, 0.16, "NANI_LED_Atrium", 6, tutup=True)
 
-    # Visible WHITE internal tubular steel pyramid space-truss (inset 0.50 m beneath tinted glass!)
+    # Visible WHITE internal tubular steel pyramid space-truss (inset 0.50 m beneath dark graphite-slate glass!)
     apex = np.array([SK_CX, SK_CY, Z_APEX])
     corners = [
         np.array([SK_CX - SK_HALF, SK_CY - SK_HALF, Z_CURB_TOP]),
@@ -1526,12 +1852,12 @@ def build_rooftop(g: Geo, g_ns: Geo, akar):
     for i in range(4):
         j = (i + 1) % 4
         # Primary white tubular corner hip chords
-        g_ns.silinder(c_truss[i], apex_truss, 0.105, "NANI_ACP_Putih", 10)
+        g04_ns.silinder(c_truss[i], apex_truss, 0.105, "NANI_ACP_Putih", 10)
         # 3 radial white interior rafters per triangular face
         for ft in (0.25, 0.50, 0.75):
             pb = c_truss[i] * (1.0 - ft) + c_truss[j] * ft
             pt = pb * 0.10 + apex_truss * 0.90
-            g_ns.silinder(pb, pt, 0.068, "NANI_ACP_Putih", 8)
+            g04_ns.silinder(pb, pt, 0.068, "NANI_ACP_Putih", 8)
     # 3 concentric horizontal white tubular steel ring purlins + diagonal space-frame web struts!
     truss_rings = []
     for frac in (0.24, 0.50, 0.76):
@@ -1539,29 +1865,29 @@ def build_rooftop(g: Geo, g_ns: Geo, akar):
         truss_rings.append(ring_pts)
         for i in range(4):
             j = (i + 1) % 4
-            g_ns.silinder(ring_pts[i], ring_pts[j], 0.072, "NANI_ACP_Putih", 8)
+            g04_ns.silinder(ring_pts[i], ring_pts[j], 0.072, "NANI_ACP_Putih", 8)
     # Diagonal inner lower-chord web truss struts linking tiers cleanly
     for ri in range(len(truss_rings) - 1):
         r_lo, r_hi = truss_rings[ri], truss_rings[ri + 1]
         for i in range(4):
             j = (i + 1) % 4
             mid_lo = (r_lo[i] + r_lo[j]) * 0.5
-            g_ns.silinder(mid_lo, r_hi[i], 0.046, "NANI_Putih_Plaster", 6)
-            g_ns.silinder(mid_lo, r_hi[j], 0.046, "NANI_Putih_Plaster", 6)
+            g04_ns.silinder(mid_lo, r_hi[i], 0.046, "NANI_Putih_Plaster", 6)
+            g04_ns.silinder(mid_lo, r_hi[j], 0.046, "NANI_Putih_Plaster", 6)
     # Inner white central apex tension collar hub
-    g_ns.pipa([(SK_CX + 0.65 * math.cos(2 * math.pi * k / 12), SK_CY + 0.65 * math.sin(2 * math.pi * k / 12), Z_APEX - 0.88) for k in range(12)],
-              0.065, "NANI_ACP_Putih", 6, tutup=True)
+    g04_ns.pipa([(SK_CX + 0.65 * math.cos(2 * math.pi * k / 12), SK_CY + 0.65 * math.sin(2 * math.pi * k / 12), Z_APEX - 0.88) for k in range(12)],
+                0.065, "NANI_ACP_Putih", 6, tutup=True)
 
-    # Outer semi-reflective tinted dark-glass pyramid facets (alpha=0.68 BLENDED!)
+    # Outer deep dark graphite-slate tinted glass pyramid facets (alpha=0.75 BLENDED!)
     for i in range(4):
         j = (i + 1) % 4
-        g.bidang(corners[i], corners[j], apex, apex, "NANI_Kaca_Piramid")
+        g04.bidang(corners[i], corners[j], apex, apex, "NANI_Kaca_Piramid")
 
-    # 3 prominent concentric stepped horizontal aluminum rib tiers + crisp brushed drip flashing!
+    # 3 prominent concentric stepped horizontal dark aluminum rib tiers + dark anodized drip flashing!
     for half_w, thick_z, out_w in [
-        (9.80, 0.28, 0.34),
-        (6.80, 0.28, 0.38),
-        (3.55, 0.26, 0.36),
+        (9.80, 0.28, 0.36),
+        (6.80, 0.28, 0.40),
+        (3.55, 0.26, 0.38),
         (0.70, 0.20, 0.24),
     ]:
         frac = 1.0 - (half_w / SK_HALF)
@@ -1574,55 +1900,55 @@ def build_rooftop(g: Geo, g_ns: Geo, akar):
         ]
         for i in range(4):
             j = (i + 1) % 4
-            g.batang(pts_t[i], pts_t[j], out_w, thick_z, "NANI_Kusen_Gelap")
-            # Crisp proud brushed aluminum drip flashing lip along all 3 stepped tiers
+            g04.batang(pts_t[i], pts_t[j], out_w, thick_z, "NANI_Kusen_Gelap")
+            # Subtle dark anodized gunmetal drip flashing lip (matches dark graphite pyramid from top-down!)
             p_a = (pts_t[i][0], pts_t[i][1], z_t + thick_z * 0.54)
             p_b = (pts_t[j][0], pts_t[j][1], z_t + thick_z * 0.54)
-            g.batang(p_a, p_b, out_w * 1.18, 0.055, "NANI_Logam_Silver")
+            g04.batang(p_a, p_b, out_w * 1.18, 0.055, "NANI_L11_Brace")
 
     # 4 bold dark-metal hip ridge caps + radial mullion rafters on all 4 triangular faces!
     for i in range(4):
         j = (i + 1) % 4
-        g.batang(corners[i], apex, 0.26, 0.22, "NANI_Kusen_Gelap")
+        g04.batang(corners[i], apex, 0.26, 0.22, "NANI_Kusen_Gelap")
         for r_k in range(1, 10):
             ft = r_k / 10.0
             pb = corners[i] * (1.0 - ft) + corners[j] * ft
             pt = pb * 0.07 + apex * 0.93
-            g.batang(pb, pt, 0.085, 0.11, "NANI_Kusen_Gelap")
+            g04.batang(pb, pt, 0.085, 0.11, "NANI_Kusen_Gelap")
 
     # Apex cap finial + stainless lightning arrester rod + glowing red aviation obstacle warning beacon!
-    g.silinder((SK_CX, SK_CY, Z_APEX - 0.16), (SK_CX, SK_CY, Z_APEX + 0.18), 0.14, "NANI_Kusen_Gelap", 4, 0.015)
-    g.silinder((SK_CX, SK_CY, Z_APEX + 0.14), (SK_CX, SK_CY, Z_APEX + 0.24), 0.08, "NANI_Chrome", 10)
-    g.silinder((SK_CX, SK_CY, Z_APEX + 0.22), (SK_CX, SK_CY, Z_APEX + 2.26), 0.032, "NANI_Chrome", 8, 0.014)
+    g04.silinder((SK_CX, SK_CY, Z_APEX - 0.16), (SK_CX, SK_CY, Z_APEX + 0.18), 0.14, "NANI_Kusen_Gelap", 4, 0.015)
+    g04.silinder((SK_CX, SK_CY, Z_APEX + 0.14), (SK_CX, SK_CY, Z_APEX + 0.24), 0.08, "NANI_Chrome", 10)
+    g04.silinder((SK_CX, SK_CY, Z_APEX + 0.22), (SK_CX, SK_CY, Z_APEX + 2.26), 0.032, "NANI_Chrome", 8, 0.014)
     for pi in range(3):
         pa = math.radians(pi * 120.0)
-        g_ns.silinder((SK_CX, SK_CY, Z_APEX + 2.12), (SK_CX + math.cos(pa) * 0.09, SK_CY + math.sin(pa) * 0.09, Z_APEX + 2.34), 0.006, "NANI_Chrome", 5)
+        g04_ns.silinder((SK_CX, SK_CY, Z_APEX + 2.12), (SK_CX + math.cos(pa) * 0.09, SK_CY + math.sin(pa) * 0.09, Z_APEX + 2.34), 0.006, "NANI_Chrome", 5)
     # Red aviation warning beacon mounted cleanly on side collar arm
-    g_ns.batang((SK_CX, SK_CY, Z_APEX + 0.44), (SK_CX + 0.24, SK_CY, Z_APEX + 0.44), 0.032, 0.032, "NANI_Galvanis")
-    g.silinder((SK_CX + 0.24, SK_CY, Z_APEX + 0.39), (SK_CX + 0.24, SK_CY, Z_APEX + 0.49), 0.088, "NANI_Kusen_Gelap", 12)
-    g.bola((SK_CX + 0.24, SK_CY, Z_APEX + 0.56), 0.105, "NANI_Beacon_Red", 14, 10)
-    g_ns.pipa([(SK_CX + 0.24 + 0.13 * math.cos(2 * math.pi * k / 12), SK_CY + 0.13 * math.sin(2 * math.pi * k / 12), Z_APEX + 0.55) for k in range(12)],
-              0.008, "NANI_Galvanis", 5, tutup=True)
+    g04_ns.batang((SK_CX, SK_CY, Z_APEX + 0.44), (SK_CX + 0.24, SK_CY, Z_APEX + 0.44), 0.032, 0.032, "NANI_Galvanis")
+    g04.silinder((SK_CX + 0.24, SK_CY, Z_APEX + 0.39), (SK_CX + 0.24, SK_CY, Z_APEX + 0.49), 0.088, "NANI_Kusen_Gelap", 12)
+    g04.bola((SK_CX + 0.24, SK_CY, Z_APEX + 0.56), 0.105, "NANI_Beacon_Red", 14, 10)
+    g04_ns.pipa([(SK_CX + 0.24 + 0.13 * math.cos(2 * math.pi * k / 12), SK_CY + 0.13 * math.sin(2 * math.pi * k / 12), Z_APEX + 0.55) for k in range(12)],
+                0.008, "NANI_Galvanis", 5, tutup=True)
 
     # ---- 5. 4 Rooftop VRF AC Condenser Banks (70 units total; NE deck stays 100% CLEAR & EMPTY!)
     ac_banks = [
         (np.linspace(-15.4, -11.6, 2), np.linspace(-22.4, -13.8, 8)),  # Bank 1 (NW): 16
         (np.linspace(11.5, 16.8, 3), np.linspace(-22.4, -13.8, 7)),    # Bank 2 (SW): 21
-        (np.linspace(10.9, 16.8, 3), np.linspace(5.8, 16.1, 7)),       # Bank 3 (South-Central): 21
-        (np.linspace(12.1, 17.1, 2), np.linspace(18.2, 23.5, 6)),      # Bank 4 (SE): 12
+        (np.linspace(11.3, 17.3, 4), np.linspace(1.6, 7.6, 5)),        # Bank 3 (selatan tengah, satelit): 20
+        (np.linspace(13.3, 17.3, 3), np.linspace(10.0, 16.2, 5)),      # Bank 4 (selatan timur, satelit): 15
     ]
     for xs, ys in ac_banks:
-        g.balok((float(xs[0]) - 0.85, float(ys[0]) - 0.65, Z_L10_1),
-                (float(xs[-1]) + 0.85, float(ys[-1]) + 0.65, Z_L10_1 + 0.10), "NANI_Beton_Coping")
+        g08.balok((float(xs[0]) - 0.85, float(ys[0]) - 0.65, Z_SB),
+                  (float(xs[-1]) + 0.85, float(ys[-1]) + 0.65, Z_SB + 0.10), "NANI_Beton_Coping")
         for ux in xs:
             for uy in ys:
-                ac_unit_vrf(g, g_ns, float(ux), float(uy), Z_L10_1 + 0.10, sx=0.98, sy=0.72, h=1.35)
+                ac_unit_vrf(g08, g08_ns, float(ux), float(uy), Z_SB + 0.10, sx=0.98, sy=0.72, h=1.35)
 
     # Bundled insulated copper/gray refrigerant pipe manifolds on galvanized Unistrut racks into penthouse walls!
-    _pipe_rack_segment(g, g_ns, [(-13.5, -22.2), (-13.5, -11.05)], Z_L10_1 + 0.42, Z_L10_1)
-    _pipe_rack_segment(g, g_ns, [(14.1, -22.2), (14.1, -9.85)], Z_L10_1 + 0.42, Z_L10_1)
-    _pipe_rack_segment(g, g_ns, [(17.0, 10.9), (6.15, 10.9)], Z_L10_1 + 0.42, Z_L10_1)
-    _pipe_rack_segment(g, g_ns, [(14.6, 23.6), (14.6, 20.4), (6.15, 20.4)], Z_L10_1 + 0.42, Z_L10_1)
+    _pipe_rack_segment(g08, g08_ns, [(-13.5, -22.2), (-13.5, -11.05)], Z_SB + 0.42, Z_SB)
+    _pipe_rack_segment(g08, g08_ns, [(14.1, -22.2), (14.1, -9.85)], Z_SB + 0.42, Z_SB)
+    _pipe_rack_segment(g08, g08_ns, [(17.0, 8.8), (6.15, 8.8)], Z_SB + 0.42, Z_SB)
+    _pipe_rack_segment(g08, g08_ns, [(12.0, 16.6), (12.0, 12.4), (6.15, 12.4)], Z_SB + 0.42, Z_SB)
 
 
 def _boom_barrier_ramp(g: Geo, g_ns: Geo, px: float, py: float, z0: float, dir_x: float = -1.0, raise_deg: float = 32.0):
@@ -1660,74 +1986,76 @@ def _rambu_no_entry(g: Geo, g_ns: Geo, x: float, y: float, z0: float):
     g_ns.kotak((x, y - 0.040, z0 + 2.15), (0.38, 0.018, 0.095), "NANI_ACP_Putih")
 
 
-def build_forecourt_boulevard_walkway(g: Geo, g_ns: Geo, akar):
-    """Build V2 Plinth, Ramps, Worn Asphalt + Grates, Grand Steps w/ Tactile Nosing,
-    Canopy + Turnbuckle Tie-Rods, Layered Foliage, Monument Uplights/Grooves/Beveled Medallion,
-    3 Animated Flags, Hollow Guardhouses w/ Interior + AC + Boom Barriers + NO ENTRY + 2 UNAIR E-Bikes,
-    Ornate Boulevard Lamps & Coffered Walkway w/ Gusset Bolts."""
+def build_forecourt_boulevard_walkway(
+    g01: Geo, g01_ns: Geo, g02: Geo, g06: Geo, g09: Geo,
+    g10_poles: Geo, g11_semak: Geo, g12_bikes: Geo, g12_bikes_ns: Geo,
+    emblem_specs: list, flag_specs_out: list,
+):
+    """Build V3 Modularized Tapak (01), Plinth/Ramp/Monument (02), Drop-off Canopy & Signage (06),
+    Micro Railings/Nosing/Uplights (09), Flagpoles (10), Tropical Hedges/Bougainvillea (11) & 2 UNAIR E-Bikes (12)."""
 
-    # ================================================================== 0. TIDY PARCEL BASE (NO giant 120m/2000m plane in GLB!)
-    g.lempeng(persegi(-42.0, -68.0, 42.0, 48.0), -0.18, -0.04, "NANI_Aspal")
-    # East service road matching sat_z20_nani.jpg (worn asphalt + center dashes + edge lines)
-    g.lempeng(persegi(-42.0, 31.2, 42.0, 38.8), -0.04, -0.01, "NANI_Aspal")
-    g.lempeng(persegi(-42.0, 30.8, 42.0, 31.2), -0.04, 0.08, "NANI_Beton_Coping")
-    g.lempeng(persegi(-42.0, 38.8, 42.0, 39.2), -0.04, 0.08, "NANI_Beton_Coping")
+    # ================================================================== 0. TIDY PARCEL BASE & EAST SERVICE ROAD (01_Tapak)
+    g01.lempeng(persegi(-42.0, -68.0, 42.0, 48.0), -0.18, -0.04, "NANI_Aspal")
+    # East service road shifted cleanly past the new 5.75 m East rear podium wing (matching sat_z20_nani.jpg!)
+    g01.lempeng(persegi(-42.0, 34.2, 42.0, 41.6), -0.04, -0.01, "NANI_Aspal")
+    g01.lempeng(persegi(-42.0, 33.8, 42.0, 34.2), -0.04, 0.08, "NANI_Beton_Coping")
+    g01.lempeng(persegi(-42.0, 41.6, 42.0, 42.0), -0.04, 0.08, "NANI_Beton_Coping")
     for dx_l in np.arange(-38.0, 39.0, 5.2):
-        g.kotak((dx_l, 35.0, 0.005), (2.4, 0.14, 0.015), "NANI_Garis_Aspal")
-    g.kotak((0.0, 31.55, 0.005), (82.0, 0.12, 0.015), "NANI_Garis_Aspal")
-    g.kotak((0.0, 38.45, 0.005), (82.0, 0.12, 0.015), "NANI_Garis_Aspal")
-    # Subtle side concrete curb sidewalks flanking tower
-    g.lempeng(persegi(-27.0, -35.8, -22.5, 31.0), -0.04, 0.04, "NANI_Beton_Coping")
-    g.lempeng(persegi(22.5, -35.8, 27.0, 31.0), -0.04, 0.04, "NANI_Beton_Coping")
+        g01.kotak((dx_l, 37.9, 0.005), (2.4, 0.14, 0.015), "NANI_Garis_Aspal")
+    g01.kotak((0.0, 34.55, 0.005), (82.0, 0.12, 0.015), "NANI_Garis_Aspal")
+    g01.kotak((0.0, 41.25, 0.005), (82.0, 0.12, 0.015), "NANI_Garis_Aspal")
+    # Side concrete curb sidewalks flanking tower (joining cleanly with East service road curb!)
+    g01.lempeng(persegi(-27.0, -35.8, -22.5, 33.8), -0.04, 0.04, "NANI_Beton_Coping")
+    g01.lempeng(persegi(22.5, -35.8, 27.0, 33.8), -0.04, 0.04, "NANI_Beton_Coping")
 
-    # ================================================================== 1. ANDESITE PLINTH, DRIVEWAY DECK & RAMPS
-    g.balok((-HW - 0.25, -HD, 0.0), (HW + 0.25, HD + 0.10, Z_DECK), "NANI_Andesit")
-    g.balok((-22.8, -31.8, 0.0), (22.8, -HD, Z_DECK - 0.04), "NANI_Andesit")
-    g.lempeng(persegi(-22.5, -31.55, 22.5, -HD), Z_DECK - 0.04, Z_DECK, "NANI_Aspal")
+    # ================================================================== 1. ANDESITE PLINTH, DRIVEWAY DECK & RAMPS (02_Plinth)
+    g02.balok((-HW - 0.25, -HD, 0.0), (HW + 0.25, HD + 0.10, Z_DECK), "NANI_Andesit")
+    g02.balok((-22.8, -31.8, 0.0), (22.8, -HD, Z_DECK - 0.04), "NANI_Andesit")
+    g02.lempeng(persegi(-22.5, -31.55, 22.5, -HD), Z_DECK - 0.04, Z_DECK, "NANI_Aspal")
     # Subtle worn lane guide lines on drop-off driveway deck
-    g_ns.kotak((0.0, -31.18, Z_DECK + 0.006), (31.0, 0.12, 0.012), "NANI_Garis_Aspal")
+    g09.kotak((0.0, -31.18, Z_DECK + 0.006), (31.0, 0.12, 0.012), "NANI_Garis_Aspal")
     for dx_d in np.arange(-14.0, 15.0, 3.6):
-        g_ns.kotak((dx_d, -29.80, Z_DECK + 0.006), (1.8, 0.10, 0.012), "NANI_Garis_Aspal")
-    g.balok((-22.9, -31.92, Z_DECK - 0.06), (22.9, -31.48, Z_DECK + 0.08), "NANI_Beton_Coping")
+        g09.kotak((dx_d, -29.80, Z_DECK + 0.006), (1.8, 0.10, 0.012), "NANI_Garis_Aspal")
+    g02.balok((-22.9, -31.92, Z_DECK - 0.06), (22.9, -31.48, Z_DECK + 0.08), "NANI_Beton_Coping")
 
     # North & South sloped asphalt vehicle ramps (Y=-36.4, Z=0.0 -> Y=-31.5, Z=1.35) + edge lines + drainage grates!
     for rx0, rx1 in ((-22.5, -16.0), (16.0, 22.5)):
         bm_pts_b = [(rx0, -36.4, 0.0), (rx1, -36.4, 0.0), (rx1, -31.5, 0.0), (rx0, -31.5, 0.0)]
         bm_pts_t = [(rx0, -36.4, 0.03), (rx1, -36.4, 0.03), (rx1, -31.5, Z_DECK), (rx0, -31.5, Z_DECK)]
-        g.bidang(bm_pts_t[0], bm_pts_t[1], bm_pts_t[2], bm_pts_t[3], "NANI_Aspal")
-        g.bidang(bm_pts_b[0], bm_pts_b[3], bm_pts_t[3], bm_pts_t[0], "NANI_Andesit")
-        g.bidang(bm_pts_b[1], bm_pts_t[1], bm_pts_t[2], bm_pts_b[2], "NANI_Andesit")
+        g02.bidang(bm_pts_t[0], bm_pts_t[1], bm_pts_t[2], bm_pts_t[3], "NANI_Aspal")
+        g02.bidang(bm_pts_b[0], bm_pts_b[3], bm_pts_t[3], bm_pts_t[0], "NANI_Andesit")
+        g02.bidang(bm_pts_b[1], bm_pts_t[1], bm_pts_t[2], bm_pts_b[2], "NANI_Andesit")
         # Ramp white edge guide stripes climbing cleanly along slope
         for ex in (rx0 + 0.28, rx1 - 0.28):
-            g_ns.batang((ex, -36.4, 0.042), (ex, -31.5, Z_DECK + 0.012), 0.11, 0.012, "NANI_Garis_Aspal")
+            g09.batang((ex, -36.4, 0.042), (ex, -31.5, Z_DECK + 0.012), 0.11, 0.012, "NANI_Garis_Aspal")
         # Recessed cast-iron stormwater drainage grate at bottom of ramp!
-        drain_grate(g, g_ns, (rx0 + rx1) * 0.5, -36.58, 0.028, 5.60, 0.42, along_x=True)
+        drain_grate(g02, g09, (rx0 + rx1) * 0.5, -36.58, 0.028, 5.60, 0.42, along_x=True)
         for wx in (rx0 - 0.18, rx1 + 0.18):
             p_a = (wx, -36.4, 0.28)
             p_b = (wx, -31.5, Z_DECK + 0.34)
-            g.batang(p_a, p_b, 0.36, 0.42, "NANI_Andesit")
-            g.batang((wx, -36.4, 0.49), (wx, -31.5, Z_DECK + 0.56), 0.42, 0.08, "NANI_Beton_Coping")
+            g02.batang(p_a, p_b, 0.36, 0.42, "NANI_Andesit")
+            g02.batang((wx, -36.4, 0.49), (wx, -31.5, Z_DECK + 0.56), 0.42, 0.08, "NANI_Beton_Coping")
 
-    railing_stainless(g, -15.8, -31.70, -4.6, -31.70, Z_DECK + 0.08, h=0.92, post_step=1.85)
-    railing_stainless(g, 4.6, -31.70, 15.8, -31.70, Z_DECK + 0.08, h=0.92, post_step=1.85)
+    railing_stainless(g09, -15.8, -31.70, -4.6, -31.70, Z_DECK + 0.08, h=0.92, post_step=1.85)
+    railing_stainless(g09, 4.6, -31.70, 15.8, -31.70, Z_DECK + 0.08, h=0.92, post_step=1.85)
 
     # ================================================================== 2. CENTRAL GRAND GRANITE STEPS, TACTILE NOSING & URNS
-    g.lempeng(persegi(-5.4, -27.20, 5.4, -HD), Z_DECK, Z_L1, "NANI_Granit_Tangga")
+    g02.lempeng(persegi(-5.4, -27.20, 5.4, -HD), Z_DECK, Z_L1, "NANI_Granit_Tangga")
     # Hex marble apron transition flush inside upper grand landing right before lobby doors
-    g.lempeng(persegi(-2.50, -27.18, 2.50, -HD), Z_L1 - 0.02, Z_L1 + 0.006, "NANI_Marmer_Lobby_Hex")
+    g02.lempeng(persegi(-2.50, -27.18, 2.50, -HD), Z_L1 - 0.02, Z_L1 + 0.006, "NANI_Marmer_Lobby_Hex")
     h_step = (Z_L1 - Z_DECK) / 6.0
-    tangga(g, (0.0, -29.24, Z_DECK), (0, 1), 10.6, 6, "NANI_Granit_Tangga", tanjak=h_step, injak=0.34)
+    tangga(g02, (0.0, -29.24, Z_DECK), (0, 1), 10.6, 6, "NANI_Granit_Tangga", tanjak=h_step, injak=0.34)
     # Yellow stainless tactile stair nosing strips along all 6 steps + top/bottom warning bars!
     for si in range(6):
         sy_n = -29.24 + si * 0.34 + 0.04
         sz_n = Z_DECK + (si + 1) * h_step + 0.004
-        g_ns.kotak((0.0, sy_n, sz_n), (10.50, 0.065, 0.010), "NANI_Taktil_Kuning")
-    g_ns.kotak((0.0, -29.42, Z_DECK + 0.008), (10.50, 0.24, 0.010), "NANI_Taktil_Kuning")
-    g_ns.kotak((0.0, -27.08, Z_L1 + 0.008), (10.50, 0.24, 0.010), "NANI_Taktil_Kuning")
+        g09.kotak((0.0, sy_n, sz_n), (10.50, 0.065, 0.010), "NANI_Taktil_Kuning")
+    g09.kotak((0.0, -29.42, Z_DECK + 0.008), (10.50, 0.24, 0.010), "NANI_Taktil_Kuning")
+    g09.kotak((0.0, -27.08, Z_L1 + 0.008), (10.50, 0.24, 0.010), "NANI_Taktil_Kuning")
 
     for sx in (-5.58, 5.58):
-        g.balok((sx - 0.28, -29.55, Z_DECK), (sx + 0.28, -HD, Z_L1 + 0.14), "NANI_Andesit")
-        g.balok((sx - 0.32, -29.60, Z_L1 + 0.14), (sx + 0.32, -HD, Z_L1 + 0.22), "NANI_Beton_Coping")
+        g02.balok((sx - 0.28, -29.55, Z_DECK), (sx + 0.28, -HD, Z_L1 + 0.14), "NANI_Andesit")
+        g02.balok((sx - 0.32, -29.60, Z_L1 + 0.14), (sx + 0.32, -HD, Z_L1 + 0.22), "NANI_Beton_Coping")
     for ux, uy, uz, usc, sd in [
         (-5.58, -29.35, Z_L1 + 0.22, 0.85, 11),
         (5.58, -29.35, Z_L1 + 0.22, 0.85, 22),
@@ -1736,17 +2064,17 @@ def build_forecourt_boulevard_walkway(g: Geo, g_ns: Geo, akar):
         (-16.1, -31.55, Z_DECK + 0.08, 0.92, 55),
         (16.1, -31.55, Z_DECK + 0.08, 0.92, 66),
     ]:
-        pot_urn_bougainvillea(g, g_ns, ux, uy, uz, scale=usc, seed=sd)
+        pot_urn_bougainvillea(g02, g11_semak, ux, uy, uz, scale=usc, seed=sd)
 
-    # ================================================================== 3. CANTILEVERED DROP-OFF CANOPY + 4 TURNBUCKLE TIE-RODS
+    # ================================================================== 3. CANTILEVERED DROP-OFF CANOPY + 4 TURNBUCKLE TIE-RODS (06)
     cy0, cy1 = -31.30, -HD
     cz0, cz1 = 6.20, 6.62
-    g.balok((-5.60, cy0, cz0), (5.60, cy1, cz1 - 0.06), "NANI_Kanopi_Gelap")
-    g.balok((-5.64, cy0 - 0.03, cz0 + 0.21), (5.64, cy1, cz0 + 0.26), "NANI_Kusen_Gelap")
-    g.balok((-5.62, cy0 - 0.01, cz1 - 0.06), (5.62, cy1, cz1), "NANI_Kanopi_Silver")
+    g06.balok((-5.60, cy0, cz0), (5.60, cy1, cz1 - 0.06), "NANI_Kanopi_Gelap")
+    g06.balok((-5.64, cy0 - 0.03, cz0 + 0.21), (5.64, cy1, cz0 + 0.26), "NANI_Kusen_Gelap")
+    g06.balok((-5.62, cy0 - 0.01, cz1 - 0.06), (5.62, cy1, cz1), "NANI_Kanopi_Silver")
     for lx in (-4.1, -1.4, 1.4, 4.1):
         for ly in (-29.8, -27.9):
-            g.silinder((lx, ly, cz0 - 0.025), (lx, ly, cz0 + 0.01), 0.14, "NANI_LED_Warm", 14)
+            g06.silinder((lx, ly, cz0 - 0.025), (lx, ly, cz0 + 0.01), 0.14, "NANI_LED_Warm", 14)
 
     # EXACT preserved 4 diagonal tie-rod anchors + machined central turnbuckle sleeves + stainless clevis pins!
     tie_pairs = [
@@ -1757,40 +2085,40 @@ def build_forecourt_boulevard_walkway(g: Geo, g_ns: Geo, akar):
     ]
     for p_bot, p_top in tie_pairs:
         pb_v, pt_v = Vector(p_bot), Vector(p_top)
-        g.silinder(p_bot, p_top, 0.044, "NANI_Chrome", 12)
+        g06.silinder(p_bot, p_top, 0.044, "NANI_Chrome", 12)
         # Machined central turnbuckle sleeve + twin locking jam-nuts at t = 0.36 along rod
         t_tb0, t_tb1 = pb_v.lerp(pt_v, 0.30), pb_v.lerp(pt_v, 0.42)
-        g.silinder(tuple(t_tb0), tuple(t_tb1), 0.066, "NANI_Logam_Silver", 6)
-        g_ns.silinder(tuple(pb_v.lerp(pt_v, 0.285)), tuple(t_tb0), 0.056, "NANI_Chrome", 6)
-        g_ns.silinder(tuple(t_tb1), tuple(pb_v.lerp(pt_v, 0.435)), 0.056, "NANI_Chrome", 6)
+        g06.silinder(tuple(t_tb0), tuple(t_tb1), 0.066, "NANI_Logam_Silver", 6)
+        g09.silinder(tuple(pb_v.lerp(pt_v, 0.285)), tuple(t_tb0), 0.056, "NANI_Chrome", 6)
+        g09.silinder(tuple(t_tb1), tuple(pb_v.lerp(pt_v, 0.435)), 0.056, "NANI_Chrome", 6)
         # Lower bolted steel clevis gusset bracket + protruding stainless clevis pin
-        g.kotak((p_bot[0], p_bot[1], p_bot[2] + 0.04), (0.28, 0.34, 0.08), "NANI_Metal_Gelap_Teks")
-        g.kotak((p_bot[0], p_bot[1] + 0.02, p_bot[2] + 0.16), (0.06, 0.24, 0.22), "NANI_Logam_Silver")
-        g_ns.silinder((p_bot[0] - 0.08, p_bot[1] + 0.02, p_bot[2] + 0.18), (p_bot[0] + 0.08, p_bot[1] + 0.02, p_bot[2] + 0.18), 0.028, "NANI_Chrome", 10)
+        g06.kotak((p_bot[0], p_bot[1], p_bot[2] + 0.04), (0.28, 0.34, 0.08), "NANI_Metal_Gelap_Teks")
+        g06.kotak((p_bot[0], p_bot[1] + 0.02, p_bot[2] + 0.16), (0.06, 0.24, 0.22), "NANI_Logam_Silver")
+        g09.silinder((p_bot[0] - 0.08, p_bot[1] + 0.02, p_bot[2] + 0.18), (p_bot[0] + 0.08, p_bot[1] + 0.02, p_bot[2] + 0.18), 0.028, "NANI_Chrome", 10)
         # Upper bolted gusset plate + protruding stainless clevis pin embedded solidly into pier / blue fin face
-        g.kotak((p_top[0], p_top[1] + 0.01, p_top[2]), (0.28, 0.14, 0.34), "NANI_Metal_Gelap_Teks")
-        g.kotak((p_top[0], p_top[1] - 0.09, p_top[2]), (0.06, 0.22, 0.22), "NANI_Logam_Silver")
-        g_ns.silinder((p_top[0] - 0.08, p_top[1] - 0.10, p_top[2]), (p_top[0] + 0.08, p_top[1] - 0.10, p_top[2]), 0.028, "NANI_Chrome", 10)
+        g06.kotak((p_top[0], p_top[1] + 0.01, p_top[2]), (0.28, 0.14, 0.34), "NANI_Metal_Gelap_Teks")
+        g06.kotak((p_top[0], p_top[1] - 0.09, p_top[2]), (0.06, 0.22, 0.22), "NANI_Logam_Silver")
+        g09.silinder((p_top[0] - 0.08, p_top[1] - 0.10, p_top[2]), (p_top[0] + 0.08, p_top[1] - 0.10, p_top[2]), 0.028, "NANI_Chrome", 10)
 
-    # ================================================================== 4. TWO-TIER LAYERED TROPICAL HEDGE PLANTERS
+    # ================================================================== 4. TWO-TIER LAYERED TROPICAL HEDGE PLANTERS (02 masonry + 11 foliage)
     for px0, px1, sd in ((-15.9, -4.6, 210), (4.6, 15.9, 220)):
-        g.balok((px0, -33.8, 0.0), (px1, -31.8, Z_DECK), "NANI_Andesit")
-        g.balok((px0 - 0.05, -33.86, Z_DECK - 0.04), (px1 + 0.05, -33.66, Z_DECK + 0.06), "NANI_Beton_Coping")
-        hedge_bar(g_ns, px0 + 0.45, -33.30, px1 - 0.45, -32.25, Z_DECK, h=0.66, w=0.88, seed=sd, layered_tropical=True)
-    g.balok((-4.6, -33.8, 0.0), (4.6, -31.8, Z_DECK), "NANI_Andesit")
-    g.balok((-4.65, -33.86, Z_DECK - 0.04), (4.65, -31.76, Z_DECK + 0.06), "NANI_Beton_Coping")
-    g.lempeng(persegi(-4.5, -33.7, 4.5, -31.85), Z_DECK, Z_DECK + 0.07, "NANI_Granit_Tangga")
+        g02.balok((px0, -33.8, 0.0), (px1, -31.8, Z_DECK), "NANI_Andesit")
+        g02.balok((px0 - 0.05, -33.86, Z_DECK - 0.04), (px1 + 0.05, -33.66, Z_DECK + 0.06), "NANI_Beton_Coping")
+        hedge_bar(g11_semak, px0 + 0.45, -33.30, px1 - 0.45, -32.25, Z_DECK, h=0.66, w=0.88, seed=sd, layered_tropical=True)
+    g02.balok((-4.6, -33.8, 0.0), (4.6, -31.8, Z_DECK), "NANI_Andesit")
+    g02.balok((-4.65, -33.86, Z_DECK - 0.04), (4.65, -31.76, Z_DECK + 0.06), "NANI_Beton_Coping")
+    g02.lempeng(persegi(-4.5, -33.7, 4.5, -31.85), Z_DECK, Z_DECK + 0.07, "NANI_Granit_Tangga")
 
     for px0, px1, sd in ((-15.9, -7.85, 230), (7.85, 15.9, 240)):
-        g.balok((px0, -35.8, 0.0), (px1, -33.8, 0.72), "NANI_Andesit")
-        g.balok((px0 - 0.05, -35.86, 0.68), (px1 + 0.05, -35.66, 0.78), "NANI_Beton_Coping")
-        hedge_bar(g_ns, px0 + 0.40, -35.30, px1 - 0.40, -34.25, 0.72, h=0.60, w=0.86, seed=sd, layered_tropical=True)
-    # Dense multi-tone bougainvillea & variegated tropical accents flanking monument wall!
+        g02.balok((px0, -35.8, 0.0), (px1, -33.8, 0.72), "NANI_Andesit")
+        g02.balok((px0 - 0.05, -35.86, 0.68), (px1 + 0.05, -35.66, 0.78), "NANI_Beton_Coping")
+        hedge_bar(g11_semak, px0 + 0.40, -35.30, px1 - 0.40, -34.25, 0.72, h=0.60, w=0.86, seed=sd, layered_tropical=True)
+    # Dense realistic crimson-coral bougainvillea & ixora accents flanking monument wall!
     for sx, sd_f in ((-13.8, 101), (-11.2, 102), (-9.0, 103), (9.0, 104), (11.2, 105), (13.8, 106)):
-        semak_daun_3d(g_ns, (sx, -34.85, 1.24), 0.76, 0.56, 0.52,
+        semak_daun_3d(g11_semak, (sx, -34.85, 1.24), 0.76, 0.56, 0.52,
                       "NANI_Bougainvillea", "NANI_Bougainvillea_2", "NANI_Bougainvillea_3", n_cards=28, seed=sd_f)
 
-    # ================================================================== 5. 3 SILVER FLAGPOLES + ANIMATED 3D FLAGS (PRESERVED!)
+    # ================================================================== 5. 3 SILVER FLAGPOLES + ANIMATED 3D FLAGS (10_Bendera_3_Animasi_3D)
     flag_specs = [
         (-2.80, 11.40, 1.85, 1.22,
          [(0.0, 0.34, 0.0, 1.0, "#184285"), (0.34, 0.67, 0.0, 1.0, "#f2be1a"), (0.67, 1.0, 0.0, 1.0, "#184285")],
@@ -1804,142 +2132,142 @@ def build_forecourt_boulevard_walkway(g: Geo, g_ns: Geo, akar):
     ]
     for fx, z_top, fw, fh, stripes, fname, ph in flag_specs:
         fy = -32.65
-        g.kotak((fx, fy, Z_DECK + 0.11), (0.42, 0.42, 0.08), "NANI_Metal_Gelap_Teks")
-        g.silinder((fx, fy, Z_DECK + 0.14), (fx, fy, Z_DECK + 0.32), 0.14, "NANI_Chrome", 14)
-        g.silinder((fx, fy, Z_DECK + 0.30), (fx, fy, z_top), 0.085, "NANI_Chrome", 16, 0.036)
-        g.bola((fx, fy, z_top + 0.08), 0.085, "NANI_Emas_Bezel", 12, 10)
-        buat_kain_bendera_3d(fname, akar, (fx, fy, z_top - 0.10), fw, fh, stripes, phase=ph, droop=0.62)
+        g10_poles.kotak((fx, fy, Z_DECK + 0.11), (0.42, 0.42, 0.08), "NANI_Metal_Gelap_Teks")
+        g10_poles.silinder((fx, fy, Z_DECK + 0.14), (fx, fy, Z_DECK + 0.32), 0.14, "NANI_Chrome", 14)
+        g10_poles.silinder((fx, fy, Z_DECK + 0.30), (fx, fy, z_top), 0.085, "NANI_Chrome", 16, 0.036)
+        g10_poles.bola((fx, fy, z_top + 0.08), 0.085, "NANI_Emas_Bezel", 12, 10)
+        flag_specs_out.append((fname, (fx, fy, z_top - 0.10), fw, fh, stripes, ph))
 
-    # ================================================================== 6. CONCRETE MONUMENT SIGNAGE WALL (GROOVES, UPLIGHTS, STANDOFFS, BEVELED MEDALLION!)
-    g.balok((-7.85, -34.96, 0.00), (7.85, -34.24, 0.72), "NANI_Andesit")
-    g.balok((-7.90, -35.02, 0.68), (7.90, -34.18, 0.76), "NANI_Beton_Coping")
+    # ================================================================== 6. CONCRETE MONUMENT SIGNAGE WALL (02 masonry + 06 signage/emblem + 09 micro)
+    g02.balok((-7.85, -34.96, 0.00), (7.85, -34.24, 0.72), "NANI_Andesit")
+    g02.balok((-7.90, -35.02, 0.68), (7.90, -34.18, 0.76), "NANI_Beton_Coping")
     # Hidden warm linear LED wall-washer uplights tucked along stone coping shelf!
     for ux0, ux1 in ((-7.45, -1.15), (-0.85, 0.85), (1.15, 7.45)):
-        g_ns.balok((ux0, -34.98, 0.76), (ux1, -34.90, 0.805), "NANI_Kusen_Gelap")
-        g_ns.balok((ux0 + 0.08, -34.965, 0.80), (ux1 - 0.08, -34.915, 0.818), "NANI_LED_Warm")
+        g09.balok((ux0, -34.98, 0.76), (ux1, -34.90, 0.805), "NANI_Kusen_Gelap")
+        g09.balok((ux0 + 0.08, -34.965, 0.80), (ux1 - 0.08, -34.915, 0.818), "NANI_LED_Warm")
 
     # Left Panel: concrete frame + horizontal cast-concrete reveal grooves + Royal Blue plate + standoff 3D text!
-    g.balok((-7.60, -34.82, 0.72), (-1.00, -34.38, 2.55), "NANI_Beton_Monumen")
+    g02.balok((-7.60, -34.82, 0.72), (-1.00, -34.38, 2.55), "NANI_Beton_Monumen")
     for z_grv in (0.94, 1.24, 2.45):
-        g_ns.balok((-7.59, -34.835, z_grv - 0.012), (-1.01, -34.812, z_grv + 0.012), "NANI_Kusen_Gelap")
-    g.balok((-7.38, -34.835, 1.38), (-1.22, -34.76, 2.38), "NANI_Biru_Solid")
-    m_sign_l = Muka(g, DETAIL, (-7.60, -34.82), (-1.00, -34.82), 0.0)
+        g09.balok((-7.59, -34.835, z_grv - 0.012), (-1.01, -34.812, z_grv + 0.012), "NANI_Kusen_Gelap")
+    g02.balok((-7.38, -34.835, 1.38), (-1.22, -34.76, 2.38), "NANI_Biru_Solid")
+    m_sign_l = Muka(g06, DETAIL, (-7.60, -34.82), (-1.00, -34.82), 0.0)
     m_sign_l.tulis("GEDUNG NANI", 3.30, 1.88, 0.58, "NANI_Sign_Silver", tebal=0.065, n=0.042, lebar_maks=5.55, tebal_huruf=0.010)
     m_sign_l.tulis("FAKULTAS FARMASI", 3.30, 1.06, 0.30, "NANI_Metal_Gelap_Teks", tebal=0.048, n=0.036, lebar_maks=5.35, tebal_huruf=0.007)
     # Stainless standoff pins behind lettering
     for px_s in np.linspace(-6.60, -1.95, 11):
-        g_ns.silinder((float(px_s), -34.88, 1.88), (float(px_s), -34.82, 1.88), 0.012, "NANI_Chrome", 6)
+        g09.silinder((float(px_s), -34.88, 1.88), (float(px_s), -34.82, 1.88), 0.012, "NANI_Chrome", 6)
     for px_s in np.linspace(-6.45, -2.10, 10):
-        g_ns.silinder((float(px_s), -34.86, 1.06), (float(px_s), -34.81, 1.06), 0.009, "NANI_Chrome", 6)
+        g09.silinder((float(px_s), -34.86, 1.06), (float(px_s), -34.81, 1.06), 0.009, "NANI_Chrome", 6)
 
     # Center Vertical Bi-Color Emblem Pillar w/ BEVELED stepped gold-and-navy medallion ring!
-    g.balok((-1.00, -34.90, 0.72), (-0.60, -34.30, 3.25), "NANI_Biru_Solid")
-    g.balok((-0.60, -34.90, 0.72), (1.00, -34.30, 3.25), "NANI_ACP_Putih")
-    g.balok((-1.04, -34.94, 3.23), (1.04, -34.26, 3.30), "NANI_Beton_Coping")
-    buat_emblem_lingkaran("Emblem_Monumen_UNAIR", akar, (0.20, -34.91, 2.12), 0.62,
-                          TEX_DIR / "emblem_unair_circle.png", rim_width=0.060, rim_depth=0.030, beveled_ring=True)
+    g02.balok((-1.00, -34.90, 0.72), (-0.60, -34.30, 3.25), "NANI_Biru_Solid")
+    g02.balok((-0.60, -34.90, 0.72), (1.00, -34.30, 3.25), "NANI_ACP_Putih")
+    g02.balok((-1.04, -34.94, 3.23), (1.04, -34.26, 3.30), "NANI_Beton_Coping")
+    emblem_specs.append(("Emblem_Monumen_UNAIR", (0.20, -34.91, 2.12), 0.62, TEX_DIR / "emblem_unair_circle.png",
+                         dict(rim_width=0.060, rim_depth=0.030, beveled_ring=True)))
 
     # Right Panel: cast concrete reveal grooves neatly between text lines + standoff bulleted lab lines!
-    g.balok((1.00, -34.82, 0.72), (7.60, -34.38, 2.55), "NANI_Beton_Monumen")
-    g.balok((1.00, -34.84, 0.72), (7.60, -34.80, 0.84), "NANI_Biru_Solid")
+    g02.balok((1.00, -34.82, 0.72), (7.60, -34.38, 2.55), "NANI_Beton_Monumen")
+    g02.balok((1.00, -34.84, 0.72), (7.60, -34.80, 0.84), "NANI_Biru_Solid")
     for z_grv in (0.94, 1.375, 1.845, 2.34):
-        g_ns.balok((1.01, -34.835, z_grv - 0.012), (7.59, -34.812, z_grv + 0.012), "NANI_Kusen_Gelap")
-    m_sign_r = Muka(g, DETAIL, (1.00, -34.82), (7.60, -34.82), 0.0)
+        g09.balok((1.01, -34.835, z_grv - 0.012), (7.59, -34.812, z_grv + 0.012), "NANI_Kusen_Gelap")
+    m_sign_r = Muka(g06, DETAIL, (1.00, -34.82), (7.60, -34.82), 0.0)
     lab_lines = [
         (2.08, "LABORATORIUM MULTI-PURPOSE", 0.185),
         (1.61, "PUI-PT SKIN AND COSMETIC TECHNOLOGY (SCT)", 0.148),
         (1.14, "AIRLANGGA HEALTH PROMOTION CENTER (AHPC)", 0.148),
     ]
     for z_ln, txt, h_ln in lab_lines:
-        g.silinder((1.28, -34.888, z_ln), (1.28, -34.835, z_ln), 0.052, "NANI_Sign_Silver", 12)
-        g_ns.silinder((1.28, -34.84, z_ln), (1.28, -34.81, z_ln), 0.010, "NANI_Chrome", 6)
+        g06.silinder((1.28, -34.888, z_ln), (1.28, -34.835, z_ln), 0.052, "NANI_Sign_Silver", 12)
+        g09.silinder((1.28, -34.84, z_ln), (1.28, -34.81, z_ln), 0.010, "NANI_Chrome", 6)
         tulis_kiri(m_sign_r, txt, 0.44, z_ln, h_ln, "NANI_Sign_Silver", tebal=0.048, n=0.032, lebar_maks=6.00, tebal_huruf=0.011)
         for px_s in np.linspace(1.65, 6.85, 8):
-            g_ns.silinder((float(px_s), -34.86, z_ln), (float(px_s), -34.815, z_ln), 0.008, "NANI_Chrome", 6)
+            g09.silinder((float(px_s), -34.86, z_ln), (float(px_s), -34.815, z_ln), 0.008, "NANI_Chrome", 6)
 
-    g.balok((-7.64, -34.86, 2.55), (-1.00, -34.34, 2.61), "NANI_Beton_Coping")
-    g.balok((1.00, -34.86, 2.55), (7.64, -34.34, 2.61), "NANI_Beton_Coping")
+    g02.balok((-7.64, -34.86, 2.55), (-1.00, -34.34, 2.61), "NANI_Beton_Coping")
+    g02.balok((1.00, -34.86, 2.55), (7.64, -34.34, 2.61), "NANI_Beton_Coping")
 
-    # ================================================================== 7. HOLLOW GUARDHOUSES W/ INTERIORS, SPLIT-AC, BOOM BARRIERS, NO ENTRY & UNAIR E-BIKES!
+    # ================================================================== 7. HOLLOW GUARDHOUSES W/ INTERIORS, SPLIT-AC, BOOM BARRIERS, NO ENTRY (01_Tapak) & 2 UNAIR E-BIKES (12)
     for gx, gy, is_south in ((-20.9, -38.4, False), (20.9, -38.4, True)):
         # Andesite skirt base & flat overhanging white concrete roof slab
-        g.balok((gx - 1.70, gy - 1.70, 0.0), (gx + 1.70, gy + 1.70, 0.80), "NANI_Andesit")
-        g.balok((gx - 2.10, gy - 2.10, 2.92), (gx + 2.10, gy + 2.10, 3.16), "NANI_ACP_Putih")
-        g.balok((gx - 2.12, gy - 2.12, 2.86), (gx + 2.12, gy + 2.12, 2.92), "NANI_Beton_Coping")
+        g01.balok((gx - 1.70, gy - 1.70, 0.0), (gx + 1.70, gy + 1.70, 0.80), "NANI_Andesit")
+        g01.balok((gx - 2.10, gy - 2.10, 2.92), (gx + 2.10, gy + 2.10, 3.16), "NANI_ACP_Putih")
+        g01.balok((gx - 2.12, gy - 2.12, 2.86), (gx + 2.12, gy + 2.12, 2.92), "NANI_Beton_Coping")
         # Floor inside guardhouse + warm ceiling downlight
-        g.balok((gx - 1.54, gy - 1.54, 0.10), (gx + 1.54, gy + 1.54, 0.82), "NANI_Granit_Tangga")
-        g_ns.silinder((gx, gy, 2.82), (gx, gy, 2.86), 0.18, "NANI_LED_Warm", 12)
+        g01.balok((gx - 1.54, gy - 1.54, 0.10), (gx + 1.54, gy + 1.54, 0.82), "NANI_Granit_Tangga")
+        g01_ns.silinder((gx, gy, 2.82), (gx, gy, 2.86), 0.18, "NANI_LED_Warm", 12)
         # Interior security desk, monitor & chair visible clearly through window!
-        g_ns.balok((gx - 0.90, gy - 1.45, 0.82), (gx + 0.90, gy - 0.88, 1.52), "NANI_Resepsionis_Kayu")
-        g_ns.kotak((gx - 0.25, gy - 1.15, 1.72), (0.48, 0.04, 0.30), "NANI_Bollard_Hitam")
-        g_ns.silinder((gx + 0.32, gy - 0.55, 0.82), (gx + 0.32, gy - 0.55, 1.24), 0.045, "NANI_Kusen_Gelap", 8)
-        g_ns.kotak((gx + 0.32, gy - 0.55, 1.26), (0.46, 0.44, 0.06), "NANI_Bollard_Hitam")
-        g_ns.kotak((gx + 0.32, gy - 0.35, 1.58), (0.42, 0.06, 0.48), "NANI_Bollard_Hitam")
+        g01_ns.balok((gx - 0.90, gy - 1.45, 0.82), (gx + 0.90, gy - 0.88, 1.52), "NANI_Resepsionis_Kayu")
+        g01_ns.kotak((gx - 0.25, gy - 1.15, 1.72), (0.48, 0.04, 0.30), "NANI_Bollard_Hitam")
+        g01_ns.silinder((gx + 0.32, gy - 0.55, 0.82), (gx + 0.32, gy - 0.55, 1.24), 0.045, "NANI_Kusen_Gelap", 8)
+        g01_ns.kotak((gx + 0.32, gy - 0.55, 1.26), (0.46, 0.44, 0.06), "NANI_Bollard_Hitam")
+        g01_ns.kotak((gx + 0.32, gy - 0.35, 1.58), (0.42, 0.06, 0.48), "NANI_Bollard_Hitam")
 
         t_w = 0.16
         # Hollow plaster walls with TRUE open window cutout so interior reads vividly!
         if is_south:
             # Back (+Y), Right (+X), Front (-Y) solid walls
-            g.balok((gx - 1.66, gy + 1.66 - t_w, 0.80), (gx + 1.66, gy + 1.66, 2.92), "NANI_Putih_Plaster")
-            g.balok((gx + 1.66 - t_w, gy - 1.66, 0.80), (gx + 1.66, gy + 1.66, 2.92), "NANI_Putih_Plaster")
-            g.balok((gx - 1.66, gy - 1.66, 0.80), (gx + 1.66, gy - 1.66 + t_w, 2.92), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy + 1.66 - t_w, 0.80), (gx + 1.66, gy + 1.66, 2.92), "NANI_Putih_Plaster")
+            g01.balok((gx + 1.66 - t_w, gy - 1.66, 0.80), (gx + 1.66, gy + 1.66, 2.92), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy - 1.66, 0.80), (gx + 1.66, gy - 1.66 + t_w, 2.92), "NANI_Putih_Plaster")
             # Left (-X) wall split around sliding window opening (Y in [gy-0.78, gy+0.78], Z in [1.05, 2.22])
-            g.balok((gx - 1.66, gy - 1.66, 0.80), (gx - 1.66 + t_w, gy + 1.66, 1.05), "NANI_Putih_Plaster")
-            g.balok((gx - 1.66, gy - 1.66, 2.22), (gx - 1.66 + t_w, gy + 1.66, 2.92), "NANI_Putih_Plaster")
-            g.balok((gx - 1.66, gy - 1.66, 1.05), (gx - 1.66 + t_w, gy - 0.78, 2.22), "NANI_Putih_Plaster")
-            g.balok((gx - 1.66, gy + 0.78, 1.05), (gx - 1.66 + t_w, gy + 1.66, 2.22), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy - 1.66, 0.80), (gx - 1.66 + t_w, gy + 1.66, 1.05), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy - 1.66, 2.22), (gx - 1.66 + t_w, gy + 1.66, 2.92), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy - 1.66, 1.05), (gx - 1.66 + t_w, gy - 0.78, 2.22), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy + 0.78, 1.05), (gx - 1.66 + t_w, gy + 1.66, 2.22), "NANI_Putih_Plaster")
             # Clear sliding aluminum window on -X side
-            g.balok((gx - 1.62, gy - 0.78, 1.05), (gx - 1.59, gy + 0.78, 2.22), "NANI_Kaca_Lobby")
-            g.balok((gx - 1.66, gy - 0.03, 1.05), (gx - 1.57, gy + 0.03, 2.22), "NANI_Kusen_Gelap")
+            g01.balok((gx - 1.62, gy - 0.78, 1.05), (gx - 1.59, gy + 0.78, 2.22), "NANI_Kaca_Lobby")
+            g01.balok((gx - 1.66, gy - 0.03, 1.05), (gx - 1.57, gy + 0.03, 2.22), "NANI_Kusen_Gelap")
             # UNAIR Royal Blue front door on -Y face
-            g.balok((gx - 0.50, gy - 1.742, 0.14), (gx + 0.50, gy - 1.66, 2.28), "NANI_Biru_Solid")
-            g.balok((gx - 0.57, gy - 1.755, 0.12), (gx - 0.48, gy - 1.65, 2.34), "NANI_Kusen_Putih")
-            g.balok((gx + 0.48, gy - 1.755, 0.12), (gx + 0.57, gy - 1.65, 2.34), "NANI_Kusen_Putih")
-            g.balok((gx - 0.57, gy - 1.755, 2.26), (gx + 0.57, gy - 1.65, 2.34), "NANI_Kusen_Putih")
-            g.balok((gx - 0.30, gy - 1.754, 1.40), (gx + 0.30, gy - 1.735, 2.02), "NANI_Kaca_Ribbon")
-            g.silinder((gx + 0.36, gy - 1.795, 1.05), (gx + 0.36, gy - 1.740, 1.05), 0.032, "NANI_Sign_Silver", 10)
+            g01.balok((gx - 0.50, gy - 1.742, 0.14), (gx + 0.50, gy - 1.66, 2.28), "NANI_Biru_Solid")
+            g01.balok((gx - 0.57, gy - 1.755, 0.12), (gx - 0.48, gy - 1.65, 2.34), "NANI_Kusen_Putih")
+            g01.balok((gx + 0.48, gy - 1.755, 0.12), (gx + 0.57, gy - 1.65, 2.34), "NANI_Kusen_Putih")
+            g01.balok((gx - 0.57, gy - 1.755, 2.26), (gx + 0.57, gy - 1.65, 2.34), "NANI_Kusen_Putih")
+            g01.balok((gx - 0.30, gy - 1.754, 1.40), (gx + 0.30, gy - 1.735, 2.02), "NANI_Kaca_Ribbon")
+            g01.silinder((gx + 0.36, gy - 1.795, 1.05), (gx + 0.36, gy - 1.740, 1.05), 0.032, "NANI_Sign_Silver", 10)
             # Side-mounted split-AC outdoor condenser unit on outer +X wall w/ conduit!
             ac_x, ac_sgn = gx + 1.88, 1
         else:
             # Back (+Y), Left (-X), Right (+X) solid walls
-            g.balok((gx - 1.66, gy + 1.66 - t_w, 0.80), (gx + 1.66, gy + 1.66, 2.92), "NANI_Putih_Plaster")
-            g.balok((gx - 1.66, gy - 1.66, 0.80), (gx - 1.66 + t_w, gy + 1.66, 2.92), "NANI_Putih_Plaster")
-            g.balok((gx + 1.66 - t_w, gy - 1.66, 0.80), (gx + 1.66, gy + 1.66, 2.92), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy + 1.66 - t_w, 0.80), (gx + 1.66, gy + 1.66, 2.92), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy - 1.66, 0.80), (gx - 1.66 + t_w, gy + 1.66, 2.92), "NANI_Putih_Plaster")
+            g01.balok((gx + 1.66 - t_w, gy - 1.66, 0.80), (gx + 1.66, gy + 1.66, 2.92), "NANI_Putih_Plaster")
             # Front (-Y) wall split around sliding window opening (X in [gx-0.90, gx+0.90], Z in [1.05, 2.22])
-            g.balok((gx - 1.66, gy - 1.66, 0.80), (gx + 1.66, gy - 1.66 + t_w, 1.05), "NANI_Putih_Plaster")
-            g.balok((gx - 1.66, gy - 1.66, 2.22), (gx + 1.66, gy - 1.66 + t_w, 2.92), "NANI_Putih_Plaster")
-            g.balok((gx - 1.66, gy - 1.66, 1.05), (gx - 0.90, gy - 1.66 + t_w, 2.22), "NANI_Putih_Plaster")
-            g.balok((gx + 0.90, gy - 1.66, 1.05), (gx + 1.66, gy - 1.66 + t_w, 2.22), "NANI_Putih_Plaster")
-            g.balok((gx - 0.90, gy - 1.62, 1.05), (gx + 0.90, gy - 1.59, 2.22), "NANI_Kaca_Lobby")
-            g.balok((gx - 0.03, gy - 1.66, 1.05), (gx + 0.03, gy - 1.57, 2.22), "NANI_Kusen_Gelap")
-            g.balok((gx + 1.66, gy - 0.45, 0.14), (gx + 1.745, gy + 0.45, 2.22), "NANI_ACP_Abu_Gelap")
+            g01.balok((gx - 1.66, gy - 1.66, 0.80), (gx + 1.66, gy - 1.66 + t_w, 1.05), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy - 1.66, 2.22), (gx + 1.66, gy - 1.66 + t_w, 2.92), "NANI_Putih_Plaster")
+            g01.balok((gx - 1.66, gy - 1.66, 1.05), (gx - 0.90, gy - 1.66 + t_w, 2.22), "NANI_Putih_Plaster")
+            g01.balok((gx + 0.90, gy - 1.66, 1.05), (gx + 1.66, gy - 1.66 + t_w, 2.22), "NANI_Putih_Plaster")
+            g01.balok((gx - 0.90, gy - 1.62, 1.05), (gx + 0.90, gy - 1.59, 2.22), "NANI_Kaca_Lobby")
+            g01.balok((gx - 0.03, gy - 1.66, 1.05), (gx + 0.03, gy - 1.57, 2.22), "NANI_Kusen_Gelap")
+            g01.balok((gx + 1.66, gy - 0.45, 0.14), (gx + 1.745, gy + 0.45, 2.22), "NANI_ACP_Abu_Gelap")
             ac_x, ac_sgn = gx - 1.88, -1
 
         # Split-AC outdoor unit w/ wall brackets, circular fan shroud & PVC conduit piping!
-        g.kotak((ac_x, gy + 0.25, 1.85), (0.32, 0.78, 0.56), "NANI_AC_Body")
-        g_ns.silinder((ac_x + ac_sgn * 0.16, gy + 0.15, 1.85), (ac_x + ac_sgn * 0.185, gy + 0.15, 1.85), 0.21, "NANI_AC_Fan", 14)
-        g_ns.batang((gx + ac_sgn * 1.66, gy - 0.05, 1.56), (ac_x, gy - 0.05, 1.56), 0.04, 0.04, "NANI_Galvanis")
-        g_ns.batang((gx + ac_sgn * 1.66, gy + 0.55, 1.56), (ac_x, gy + 0.55, 1.56), 0.04, 0.04, "NANI_Galvanis")
-        g_ns.pipa([(ac_x - ac_sgn * 0.08, gy + 0.65, 1.72), (ac_x - ac_sgn * 0.08, gy + 0.78, 1.72),
-                   (gx + ac_sgn * 1.70, gy + 0.78, 0.85)], 0.025, "NANI_ACP_Putih", 6, ujung=True)
+        g01.kotak((ac_x, gy + 0.25, 1.85), (0.32, 0.78, 0.56), "NANI_AC_Body")
+        g01_ns.silinder((ac_x + ac_sgn * 0.16, gy + 0.15, 1.85), (ac_x + ac_sgn * 0.185, gy + 0.15, 1.85), 0.21, "NANI_AC_Fan", 14)
+        g01_ns.batang((gx + ac_sgn * 1.66, gy - 0.05, 1.56), (ac_x, gy - 0.05, 1.56), 0.04, 0.04, "NANI_Galvanis")
+        g01_ns.batang((gx + ac_sgn * 1.66, gy + 0.55, 1.56), (ac_x, gy + 0.55, 1.56), 0.04, 0.04, "NANI_Galvanis")
+        g01_ns.pipa([(ac_x - ac_sgn * 0.08, gy + 0.65, 1.72), (ac_x - ac_sgn * 0.08, gy + 0.78, 1.72),
+                     (gx + ac_sgn * 1.70, gy + 0.78, 0.85)], 0.025, "NANI_ACP_Putih", 6, ujung=True)
 
     # Boom barriers (palang parkir), yellow/black safety bollards & red circular NO ENTRY traffic signs!
-    _boom_barrier_ramp(g, g_ns, -15.65, -36.65, 0.02, dir_x=-1.0, raise_deg=32.0)
-    _boom_barrier_ramp(g, g_ns, 15.65, -36.65, 0.02, dir_x=1.0, raise_deg=32.0)
+    _boom_barrier_ramp(g01, g01_ns, -15.65, -36.65, 0.02, dir_x=-1.0, raise_deg=32.0)
+    _boom_barrier_ramp(g01, g01_ns, 15.65, -36.65, 0.02, dir_x=1.0, raise_deg=32.0)
     for bx_b in (-22.75, -15.65, 15.65, 22.75):
-        _bollard_kuning_hitam(g, bx_b, -37.25, 0.02)
-    _rambu_no_entry(g, g_ns, -22.85, -35.85, 0.02)
-    _rambu_no_entry(g, g_ns, 22.85, -35.85, 0.02)
+        _bollard_kuning_hitam(g01, bx_b, -37.25, 0.02)
+    _rambu_no_entry(g01, g01_ns, -22.85, -35.85, 0.02)
+    _rambu_no_entry(g01, g01_ns, 22.85, -35.85, 0.02)
 
-    # 2 Iconic Yellow UNAIR Electric Bikes parked neatly near NANI's North ramp / forecourt side (clear of signage!)
-    buat_sepeda_listrik_unair(g, g_ns, -12.5, -37.25, 0.02, rot_deg=-22.0)
-    buat_sepeda_listrik_unair(g, g_ns, -13.85, -37.35, 0.02, rot_deg=-16.0)
+    # 2 Iconic Yellow UNAIR Electric Bikes parked neatly near NANI's North ramp / forecourt side (12_Perabot!)
+    buat_sepeda_listrik_unair(g12_bikes, g12_bikes_ns, -12.5, -37.25, 0.02, rot_deg=-22.0)
+    buat_sepeda_listrik_unair(g12_bikes, g12_bikes_ns, -13.85, -37.35, 0.02, rot_deg=-16.0)
 
-    # ================================================================== 8. FORECOURT APRON, CURBS, GRATES & BOULEVARD
-    g.lempeng(persegi(-28.0, -42.0, 28.0, -35.8), -0.04, 0.02, "NANI_Paving_Herringbone")
+    # ================================================================== 8. FORECOURT APRON, CURBS, GRATES & BOULEVARD (01_Tapak)
+    g01.lempeng(persegi(-28.0, -42.0, 28.0, -35.8), -0.04, 0.02, "NANI_Paving_Herringbone")
     for ax0, ax1 in ((-22.5, -16.0), (16.0, 22.5)):
-        g.lempeng(persegi(ax0, -41.6, ax1, -36.3), 0.00, 0.028, "NANI_Aspal")
-    g.lempeng(persegi(-27.5, -41.45, 27.5, -41.10), 0.015, 0.032, "NANI_Kuning_Kerb")
+        g01.lempeng(persegi(ax0, -41.6, ax1, -36.3), 0.00, 0.028, "NANI_Aspal")
+    g01.lempeng(persegi(-27.5, -41.45, 27.5, -41.10), 0.015, 0.032, "NANI_Kuning_Kerb")
 
     curb_mats = ("NANI_Biru_Solid", "NANI_Kuning_Kerb", "NANI_Putih_Kerb")
     blk_w = 0.65
@@ -1947,93 +2275,152 @@ def build_forecourt_boulevard_walkway(g: Geo, g_ns: Geo, akar):
     for bi in range(n_blk):
         bx0 = -30.0 + bi * blk_w
         cm = curb_mats[bi % 3]
-        g.balok((bx0, -42.18, -0.04), (bx0 + blk_w - 0.01, -41.88, 0.16), cm)
-        g.balok((bx0, -56.62, -0.04), (bx0 + blk_w - 0.01, -56.32, 0.16), cm)
+        g01.balok((bx0, -42.18, -0.04), (bx0 + blk_w - 0.01, -41.88, 0.16), cm)
+        g01.balok((bx0, -56.62, -0.04), (bx0 + blk_w - 0.01, -56.32, 0.16), cm)
 
-    g.lempeng(persegi(-32.0, -56.4, 32.0, -42.1), -0.05, 0.00, "NANI_Paving_Boulevard")
+    g01.lempeng(persegi(-32.0, -56.4, 32.0, -42.1), -0.05, 0.00, "NANI_Paving_Boulevard")
     # Recessed cast-iron stormwater grates along boulevard curbs
     for gx_d in (-15.0, -5.0, 5.0, 15.0):
-        drain_grate(g, g_ns, gx_d, -42.34, 0.006, 0.90, 0.34, along_x=True)
+        drain_grate(g01, g01_ns, gx_d, -42.34, 0.006, 0.90, 0.34, along_x=True)
     for gx_d in (-12.0, 0.0, 12.0):
-        drain_grate(g, g_ns, gx_d, -56.16, 0.006, 0.90, 0.34, along_x=True)
+        drain_grate(g01, g01_ns, gx_d, -56.16, 0.006, 0.90, 0.34, along_x=True)
 
-    g.balok((-30.0, -50.35, -0.02), (30.0, -48.15, 0.14), "NANI_Beton_Coping")
-    g.lempeng(persegi(-29.7, -50.10, 29.7, -48.40), 0.02, 0.16, "NANI_Rumput")
+    g01.balok((-30.0, -50.35, -0.02), (30.0, -48.15, 0.14), "NANI_Beton_Coping")
+    g01.lempeng(persegi(-29.7, -50.10, 29.7, -48.40), 0.02, 0.16, "NANI_Rumput")
     for dx_tile in np.arange(-28.5, 29.0, 1.55):
-        g.kotak((dx_tile, -49.25, 0.175), (0.86, 0.86, 0.03), "NANI_Putih_Kerb", R=(0, 0, 45))
-        g.kotak((dx_tile, -49.25, 0.184), (0.48, 0.48, 0.025), "NANI_Paving_Boulevard", R=(0, 0, 45))
+        g01.kotak((dx_tile, -49.25, 0.175), (0.86, 0.86, 0.03), "NANI_Putih_Kerb", R=(0, 0, 45))
+        g01.kotak((dx_tile, -49.25, 0.184), (0.48, 0.48, 0.025), "NANI_Paving_Boulevard", R=(0, 0, 45))
 
     for lx in (-22.0, -11.0, 0.0, 11.0, 22.0):
-        lampu_boulevard_kembar(g, g_ns, lx, -49.25, 0.16)
+        lampu_boulevard_kembar(g01, g01_ns, lx, -49.25, 0.16)
 
-    # ================================================================== 9. BOULEVARD COVERED PEDESTRIAN WALKWAY (GUSSET BOLTS & COFFERED CEILING!)
-    g.lempeng(persegi(-26.0, -61.5, 26.0, -56.5), -0.04, 0.12, "NANI_Granit_Tangga")
+    # ================================================================== 9. BOULEVARD COVERED PEDESTRIAN WALKWAY (01_Tapak)
+    g01.lempeng(persegi(-26.0, -61.5, 26.0, -56.5), -0.04, 0.12, "NANI_Granit_Tangga")
     pier_xs = np.linspace(-22.0, 22.0, 9)
     for px in pier_xs:
         for py in (-57.15, -59.85):
-            g.balok((px - 0.30, py - 0.30, 0.12), (px + 0.30, py + 0.30, 2.75), "NANI_Andesit")
+            g01.balok((px - 0.30, py - 0.30, 0.12), (px + 0.30, py + 0.30, 2.75), "NANI_Andesit")
             for bz in (2.12, 2.44):
-                g.balok((px - 0.315, py - 0.315, bz), (px + 0.315, py + 0.315, bz + 0.12), "NANI_Beton_Coping")
-            g.balok((px - 0.34, py - 0.34, 2.75), (px + 0.34, py + 0.34, 2.95), "NANI_Beton_Coping")
+                g01.balok((px - 0.315, py - 0.315, bz), (px + 0.315, py + 0.315, bz + 0.12), "NANI_Beton_Coping")
+            g01.balok((px - 0.34, py - 0.34, 2.75), (px + 0.34, py + 0.34, 2.95), "NANI_Beton_Coping")
             # Visible bolted steel gusset plates + hex bolt heads!
-            g.kotak((px, py, 3.20), (0.14, 0.28, 0.52), "NANI_Metal_Gelap_Teks")
-            g.kotak((px, py, 2.97), (0.34, 0.34, 0.04), "NANI_Metal_Gelap_Teks")
+            g01.kotak((px, py, 3.20), (0.14, 0.28, 0.52), "NANI_Metal_Gelap_Teks")
+            g01.kotak((px, py, 2.97), (0.34, 0.34, 0.04), "NANI_Metal_Gelap_Teks")
             for sgn_b in (-0.085, 0.085):
                 for bz_b in (3.08, 3.30):
                     for by_b in (-0.08, 0.08):
-                        g_ns.silinder((px + sgn_b, py + by_b, bz_b), (px + sgn_b * 1.18, py + by_b, bz_b), 0.016, "NANI_Chrome", 6)
-        g.balok((px - 0.09, -59.95, 3.18), (px + 0.09, -57.05, 3.46), "NANI_ACP_Putih")
-        g.batang((px, -59.75, 2.92), (px, -58.50, 3.30), 0.06, 0.06, "NANI_Metal_Gelap_Teks")
-        g.batang((px, -57.25, 2.92), (px, -58.50, 3.30), 0.06, 0.06, "NANI_Metal_Gelap_Teks")
+                        g01_ns.silinder((px + sgn_b, py + by_b, bz_b), (px + sgn_b * 1.18, py + by_b, bz_b), 0.016, "NANI_Chrome", 6)
+        g01.balok((px - 0.09, -59.95, 3.18), (px + 0.09, -57.05, 3.46), "NANI_ACP_Putih")
+        g01.batang((px, -59.75, 2.92), (px, -58.50, 3.30), 0.06, 0.06, "NANI_Metal_Gelap_Teks")
+        g01.batang((px, -57.25, 2.92), (px, -58.50, 3.30), 0.06, 0.06, "NANI_Metal_Gelap_Teks")
 
-    g.balok((-24.0, -60.20, 3.16), (24.0, -59.55, 3.36), "NANI_ACP_Putih")
-    g.balok((-24.0, -57.45, 3.34), (24.0, -56.80, 3.54), "NANI_ACP_Putih")
+    g01.balok((-24.0, -60.20, 3.16), (24.0, -59.55, 3.36), "NANI_ACP_Putih")
+    g01.balok((-24.0, -57.45, 3.34), (24.0, -56.80, 3.54), "NANI_ACP_Putih")
     p_rw = [(-24.3, -60.6, 3.22), (24.3, -60.6, 3.22), (24.3, -56.3, 3.74), (-24.3, -56.3, 3.74)]
     p_rb = [(-24.3, -60.6, 3.12), (24.3, -60.6, 3.12), (24.3, -56.3, 3.64), (-24.3, -56.3, 3.64)]
-    g.bidang(p_rw[0], p_rw[1], p_rw[2], p_rw[3], "NANI_Corrugated_Roof")
-    g.bidang(p_rb[0], p_rb[3], p_rb[2], p_rb[1], "NANI_Putih_Plaster")
+    g01.bidang(p_rw[0], p_rw[1], p_rw[2], p_rw[3], "NANI_Corrugated_Roof")
+    g01.bidang(p_rb[0], p_rb[3], p_rb[2], p_rb[1], "NANI_Putih_Plaster")
     for rx_s in pier_xs:
-        g.batang((rx_s, -60.55, 3.25), (rx_s, -56.35, 3.77), 0.10, 0.06, "NANI_Kusen_Gelap")
-    g.batang((-24.3, -60.6, 3.18), (24.3, -60.6, 3.18), 0.14, 0.18, "NANI_Kusen_Gelap")
-    g.batang((-24.3, -56.3, 3.70), (24.3, -56.3, 3.70), 0.14, 0.18, "NANI_Kusen_Gelap")
+        g01.batang((rx_s, -60.55, 3.25), (rx_s, -56.35, 3.77), 0.10, 0.06, "NANI_Kusen_Gelap")
+    g01.batang((-24.3, -60.6, 3.18), (24.3, -60.6, 3.18), 0.14, 0.18, "NANI_Kusen_Gelap")
+    g01.batang((-24.3, -56.3, 3.70), (24.3, -56.3, 3.70), 0.14, 0.18, "NANI_Kusen_Gelap")
     # Recessed coffered white ceiling bays with warm glowing circular downlights + dark trim rings!
     for bi in range(len(pier_xs) - 1):
         cx_bay = float((pier_xs[bi] + pier_xs[bi + 1]) * 0.5)
         bw_c = float(pier_xs[bi + 1] - pier_xs[bi]) - 0.55
-        g_ns.balok((cx_bay - bw_c * 0.5, -59.52, 3.24), (cx_bay + bw_c * 0.5, -59.40, 3.31), "NANI_ACP_Putih")
-        g_ns.balok((cx_bay - bw_c * 0.5, -57.60, 3.44), (cx_bay + bw_c * 0.5, -57.48, 3.51), "NANI_ACP_Putih")
-        g_ns.silinder((cx_bay, -58.50, 3.34), (cx_bay, -58.50, 3.40), 0.19, "NANI_Kusen_Gelap", 14)
-        g_ns.silinder((cx_bay, -58.50, 3.33), (cx_bay, -58.50, 3.38), 0.14, "NANI_LED_Warm", 14)
+        g01_ns.balok((cx_bay - bw_c * 0.5, -59.52, 3.24), (cx_bay + bw_c * 0.5, -59.40, 3.31), "NANI_ACP_Putih")
+        g01_ns.balok((cx_bay - bw_c * 0.5, -57.60, 3.44), (cx_bay + bw_c * 0.5, -57.48, 3.51), "NANI_ACP_Putih")
+        g01_ns.silinder((cx_bay, -58.50, 3.34), (cx_bay, -58.50, 3.40), 0.19, "NANI_Kusen_Gelap", 14)
+        g01_ns.silinder((cx_bay, -58.50, 3.33), (cx_bay, -58.50, 3.38), 0.14, "NANI_LED_Warm", 14)
 
 
-# ------------------------------------------------------------------ Master Assembly
+# ------------------------------------------------------------------ Master Assembly (12 Numbered Modular Parts + 5 Outliner Collections)
 def build_gedung_nani():
     kit.bersih()
     kit.AKTIF["t"] = DETAIL
     daftar_material_nani()
 
+    root_coll = bpy.context.scene.collection
     akar = akar_bangunan("Gedung_NANI_Farmasi", lantai=10, tinggi_lantai=H_TYP)
-    g = Geo()
-    g_ns = Geo()
 
-    build_west_front(g, g_ns, akar)
-    build_north_south_sides(g, g_ns)
-    build_east_rear(g, g_ns)
-    build_rooftop(g, g_ns, akar)
-    build_forecourt_boulevard_walkway(g, g_ns, akar)
+    c_tapak = _new_coll("NANI_01_Tapak", root_coll)
+    c_plinth = _new_coll("NANI_02_Plinth_Menara", root_coll)
+    c_atap = _new_coll("NANI_03_Atap_Sayap_Kanopi", root_coll)
+    c_det = _new_coll("NANI_04_Interior_MEP_Detail", root_coll)
+    c_veg = _new_coll("NANI_05_Vegetasi_Perabot", root_coll)
 
-    objek("Gedung_NANI_Mesh", g, akar)
-    ob_ns = objek("Gedung_NANI_FineDetail_NoShadow", g_ns, akar)
-    ob_ns.visible_shadow = False
+    # Dedicated Geo accumulators for clean 12-part masterplan-ready modularization
+    g01, g01_ns = Geo(), Geo()
+    g02 = Geo()
+    g03 = Geo()
+    g04, g04_ns = Geo(), Geo()
+    g05, g05_ns = Geo(), Geo()
+    g06 = Geo()
+    g07 = Geo()
+    g08, g08_ns = Geo(), Geo()
+    g09 = Geo()
+    g10_poles = Geo()
+    g11_semak = Geo()
+    g12_bikes, g12_bikes_ns = Geo(), Geo()
+    emblem_specs = []
+    flag_specs_out = []
 
-    # High-detail GLB props (flanking sides, walkway bays & boulevard edges — NEVER blocking signage/canopy!)
+    build_west_front(g03, g06, g07, g09, emblem_specs)
+    build_north_south_sides(g03, g07, g09)
+    build_east_rear(g03, g07, g09)
+    build_east_podium_wing(g05, g05_ns, g09)
+    build_rooftop(g03, g04, g04_ns, g08, g08_ns)
+    build_forecourt_boulevard_walkway(
+        g01, g01_ns, g02, g06, g09,
+        g10_poles, g11_semak, g12_bikes, g12_bikes_ns,
+        emblem_specs, flag_specs_out,
+    )
+
+    # ---- 01..09 Architectural Mesh Parts
+    p01 = _make_part("01_Tapak_Jalan_Boulevard_PosJaga", g01, akar, c_tapak, shadow=True)
+    _make_part("01b_Tapak_Mikro_NoShadow", g01_ns, p01, c_tapak, shadow=False)
+
+    _make_part("02_Plinth_Ramp_Monumen_NANI", g02, akar, c_plinth, shadow=True)
+    _make_part("03_Menara_10L_Fasad_Jendela", g03, akar, c_plinth, shadow=True)
+
+    p04 = _make_part("04_Atap_Louver3D_Piramida_Kaca", g04, akar, c_atap, shadow=True)
+    _make_part("04b_Louver3D_SpaceTruss_NoShadow", g04_ns, p04, c_atap, shadow=False)
+
+    p05 = _make_part("05_Sayap_Podium_Timur_Skylight", g05, akar, c_atap, shadow=True)
+    _make_part("05b_Sayap_Timur_Mikro_NoShadow", g05_ns, p05, c_atap, shadow=False)
+
+    p06 = _make_part("06_Kanopi_Signage_Emblem_UNAIR", g06, akar, c_atap, shadow=True)
+    for ename, ecenter, erad, epath, ekw in emblem_specs:
+        buat_emblem_lingkaran(ename, p06, ecenter, erad, epath, coll=c_atap, **ekw)
+
+    _make_part("07_Interior_Lobi_Lab_Terlihat", g07, akar, c_det, shadow=True)
+
+    p08 = _make_part("08_MEP_70AC_Tangga_AirFeel", g08, akar, c_det, shadow=True)
+    _make_part("08b_MEP_Mikro_NoShadow", g08_ns, p08, c_det, shadow=False)
+
+    _make_part("09_Detail_Mikro_Railing_Awning_NoShadow", g09, akar, c_det, shadow=False)
+
+    # ---- 10. 3 Animated Waving 3D Flags + Tapered Poles (100% preserving all 3 Shape Key Actions!)
+    p10 = bpy.data.objects.new("10_Bendera_3_Animasi_3D", None)
+    p10.parent = akar
+    c_veg.objects.link(p10)
+    _make_part("10a_Tiang_Bendera_3", g10_poles, p10, c_veg, shadow=True)
+    for fname, forigin, fw, fh, fstripes, fph in flag_specs_out:
+        buat_kain_bendera_3d(fname, p10, forigin, fw, fh, fstripes, phase=fph, droop=0.62, coll=c_veg)
+
+    # ---- 11. Vegetation (Planter Hedges/Bougainvillea + Optimized pohon_peneduh DECIMATE 0.30 + Royal Palms)
+    p11 = bpy.data.objects.new("11_Vegetasi_Pohon_Palem_GLBv2", None)
+    p11.parent = akar
+    c_veg.objects.link(p11)
+    _make_part("11a_Semak_Planter_Bougainvillea", g11_semak, p11, c_veg, shadow=False)
+
     pohon_glb = GLB_V2_DIR / "alam" / "pohon_peneduh_detail.glb"
     palem_glb = GLB_V2_DIR / "alam" / "palem_raja_detail.glb"
     sampah_glb = GLB_V2_DIR / "perabot" / "tempat_sampah_detail.glb"
     bangku_glb = GLB_V2_DIR / "perabot" / "bangku_detail.glb"
     hidran_glb = GLB_V2_DIR / "perabot" / "hidran_detail.glb"
 
-    instance_glb_prop(pohon_glb, akar, [
+    instance_glb_prop(pohon_glb, p11, c_veg, [
         (-26.8, -36.0, 0.04, 20.0, 0.96),
         (26.8, -36.0, 0.04, 155.0, 0.98),
         (-27.2, -16.0, 0.04, 75.0, 1.05),
@@ -2043,28 +2430,46 @@ def build_gedung_nani():
         (-28.5, -55.0, 0.02, 50.0, 0.88),
         (28.5, -55.0, 0.02, 210.0, 0.90),
     ])
-    instance_glb_prop(palem_glb, akar, [
+    instance_glb_prop(palem_glb, p11, c_veg, [
         (-24.6, -40.8, 0.02, 15.0, 0.92),
         (24.6, -40.8, 0.02, 190.0, 0.94),
         (-25.6, -54.8, 0.02, 85.0, 0.86),
         (25.6, -54.8, 0.02, 260.0, 0.86),
     ])
-    instance_glb_prop(sampah_glb, akar, [
-        (-18.2, -40.6, 0.02, 0.0, 1.0),
-        (18.2, -40.6, 0.02, 180.0, 1.0),
-        (-8.8, -57.6, 0.12, 0.0, 1.0),
-        (8.8, -57.6, 0.12, 0.0, 1.0),
+
+    # ---- 12. Street Furniture (2 Yellow UNAIR E-Bikes + Benches + Bins + Fire Hydrant)
+    p12 = bpy.data.objects.new("12_Perabot_Sepeda_Bangku_Hidran_GLBv2", None)
+    p12.parent = akar
+    c_veg.objects.link(p12)
+    _make_part("12a_Sepeda_Listrik_UNAIR", g12_bikes, p12, c_veg, shadow=True)
+    _make_part("12b_Sepeda_Mikro_NoShadow", g12_bikes_ns, p12, c_veg, shadow=False)
+
+    # Logical real-world pedestrian placements along the shaded West covered boulevard walkway
+    # (piers at X = -22, -16.5, -11, -5.5, 0, +5.5, +11, +16.5, +22; outer pier line Y = -59.85,
+    #  inner pier line Y = -57.15; clear walking corridor Y in [-59.35, -57.45] = 1.90 m wide!):
+    # - 2 three-bin sorting sets tucked discreetly along outer walkway edge beside North & South bays,
+    #   rot_z=180° so back sits flush against outer curb (Y=-60.0) & openings/labels face INWARD (+Y)!
+    #   (ZERO trash bins in vehicle ramp driveways, boom gates, or middle of boulevard!)
+    instance_glb_prop(sampah_glb, p12, c_veg, [
+        (-18.20, -59.80, 0.12, 180.0, 1.0),
+        (18.20, -59.80, 0.12, 180.0, 1.0),
     ])
-    instance_glb_prop(bangku_glb, akar, [
-        (-14.0, -58.85, 0.12, 0.0, 1.0),
-        (-5.5, -58.85, 0.12, 0.0, 1.0),
-        (5.5, -58.85, 0.12, 0.0, 1.0),
-        (14.0, -58.85, 0.12, 0.0, 1.0),
+    # - 4 shaded benches dead-center inside structural bays (Bays 2, 3, 6, 7 — NEVER overlapping piers!),
+    #   backrests flush along outer pier line (Y=-59.70), rot_z=0° so seats face +Y toward boulevard & NANI!
+    instance_glb_prop(bangku_glb, p12, c_veg, [
+        (-13.75, -59.70, 0.12, 0.0, 1.0),
+        (-8.25, -59.70, 0.12, 0.0, 1.0),
+        (8.25, -59.70, 0.12, 0.0, 1.0),
+        (13.75, -59.70, 0.12, 0.0, 1.0),
     ])
-    instance_glb_prop(hidran_glb, akar, [
+    instance_glb_prop(hidran_glb, p12, c_veg, [
         (-15.2, -39.6, 0.02, 0.0, 1.0),
     ])
 
+    bpy.context.view_layer.update()
+    top_names = sorted(ch.name for ch in akar.children)
+    print(f"[NANI] Top-level named parts under Gedung_NANI_Farmasi ({len(top_names)}): {top_names}")
+    assert len(akar.children) == 12, f"Expected 12 top-level parts, got {len(akar.children)}: {top_names}"
     return akar
 
 
@@ -2137,8 +2542,8 @@ def export_and_render():
                 pass
 
     # Save blend & export GLB FIRST (CRITICAL: export_apply=False to preserve 3 waving flag Shape Keys, NO 2000m plane!)
-    out_blend = OUT_DIR / "gedung_nani_detail.blend"
-    out_glb = OUT_DIR / "gedung_nani_detail.glb"
+    out_glb = Path(os.environ.get("NANI_OUT", str(OUT_DIR / "gedung_nani_detail.glb")))
+    out_blend = out_glb.with_suffix(".blend")
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))
     bpy.ops.export_scene.gltf(
         filepath=str(out_glb),
@@ -2156,7 +2561,7 @@ def export_and_render():
     # THEN add render-only 2000x2000 m horizon plane & golden-afternoon Surabaya atmosphere!
     _tambah_horizon_render_only(scene)
 
-    render_dir = OUT_DIR / "renders" / "gedung_nani"
+    render_dir = Path(os.environ.get("NANI_RENDER_DIR", str(OUT_DIR / "renders" / "gedung_nani_v4")))
     render_dir.mkdir(parents=True, exist_ok=True)
     scene.render.engine = 'BLENDER_EEVEE'
     scene.render.resolution_x = 1440
@@ -2210,7 +2615,11 @@ def export_and_render():
     scene.collection.objects.link(cam_o)
     scene.camera = cam_o
 
+    pilih = [n for n in os.environ.get("NANI_ONLY", "").split(",") if n]
+
     def shoot(pos, tgt, name, lens=26.0, ortho_scale=None, roll_rot=None):
+        if pilih and name not in pilih:
+            return
         if ortho_scale is not None:
             cam.type = 'ORTHO'
             cam.ortho_scale = ortho_scale
@@ -2226,20 +2635,23 @@ def export_and_render():
         bpy.ops.render.render(write_still=True)
         print(f"[NANI] Rendered {name}")
 
-    # 10 Mandatory V2 Arch-Viz QA Views
-    shoot((0.0, -90.0, 15.0), (0.0, -14.0, 24.0), "01_front_west_hero.png", lens=21.0)
-    shoot((-66.0, -72.0, 42.0), (0.0, -4.0, 24.5), "02_aerial_nw_34.png", lens=27.0)
-    shoot((64.0, -72.0, 38.0), (0.0, -6.0, 24.0), "03_aerial_sw_34.png", lens=26.0)
-    shoot((52.0, 76.0, 26.0), (0.0, 12.0, 25.0), "04_east_rear_34.png", lens=26.0)
-    shoot((-88.0, -2.0, 24.0), (0.0, -2.0, 24.5), "05_north_side.png", lens=25.0)
-    shoot((88.0, -4.0, 24.0), (0.0, -2.0, 24.5), "06_south_side.png", lens=25.0)
+    # 10 Mandatory V3 Arch-Viz QA Views
+    shoot((0.0, -90.0, 15.0), (0.0, -14.0, 29.0), "01_front_west_hero.png", lens=18.5)
+    shoot((-72.0, -78.0, 58.0), (0.0, -4.0, 29.0), "02_aerial_nw_34.png", lens=26.0)
+    shoot((72.0, -80.0, 60.0), (0.0, -6.0, 29.0), "03_aerial_sw_34.png", lens=26.0)
+    shoot((60.0, 88.0, 44.0), (2.0, 10.0, 27.0), "04_east_rear_34.png", lens=24.0)
+    shoot((-88.0, -2.0, 24.0), (0.0, -2.0, 30.0), "05_north_side.png", lens=22.0)
+    shoot((88.0, -4.0, 24.0), (0.0, -2.0, 30.0), "06_south_side.png", lens=22.0)
     # Top-down matching sat_z20_nani.jpg (North UP = -X, East RIGHT = +Y, West LEFT = -Y!)
-    shoot((0.0, -10.0, 130.0), (0.0, -10.0, 0.0), "07_topdown_satellite_match.png",
-          ortho_scale=106.0, roll_rot=(0.0, 0.0, math.pi * 0.5))
-    shoot((9.2, -50.2, 3.85), (2.2, -33.2, 3.75), "08_closeup_signage_plinth_canopy.png", lens=18.0)
-    shoot((-8.0, -68.0, 44.5), (0.0, -16.0, 44.8), "09_closeup_crown_pyramid.png", lens=36.0)
-    # NEW 10th view: Pyramid white space-truss + AirFeel mast + AC pipe manifolds + East penthouse safety ladder cage + L11 louver screen!
-    shoot((34.5, 11.5, 57.0), (2.5, -5.5, 45.8), "10_closeup_arch_detail.png", lens=24.0)
+    shoot((0.0, -9.5, 130.0), (0.0, -9.5, 0.0), "07_topdown_satellite_match.png",
+          ortho_scale=108.0, roll_rot=(0.0, 0.0, math.pi * 0.5))
+    # Unobstructed closeup framing monument wall, 3 flags, canopy, e-bikes & clear "FAKULTAS FARMASI" lobby sign!
+    shoot((4.4, -51.0, 3.90), (-0.2, -33.2, 3.85), "08_closeup_signage_plinth_canopy.png", lens=17.5)
+    shoot((-10.0, -74.0, 56.0), (0.0, -16.0, 52.0), "09_closeup_crown_pyramid.png", lens=36.0)
+    # 10th view: Pyramid white space-truss + AirFeel mast + AC pipe manifolds + East penthouse safety ladder cage + L11 louver screen!
+    shoot((38.0, 14.0, 68.0), (2.5, -5.5, 54.0), "10_closeup_arch_detail.png", lens=24.0)
+    # Sudut yang sama dengan foto drone Desember 2025, untuk dibandingkan langsung
+    shoot((267.3, -132.4, 27.0), (22.4, -0.5, 43.0), "11_foto_des2025_selatan.png", lens=142.0)
 
 
 if __name__ == "__main__":

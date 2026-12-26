@@ -1,7 +1,31 @@
 r"""
 Gedung Kuliah Bersama (GKB) NANO — Fakultas Teknologi Maju dan Multidisiplin (FTMM)
 Universitas Airlangga Kampus C (MERR-C), Surabaya
-Standalone Ultra-Detail 3D Builder + 9-Angle Visual QA Suite
+Builder 3D mandiri, V5 (26 Des 2026).
+Yang berubah dari V4, diukur dari video 2024, foto drone Des 2025, dan satelit z=20: tinggi antarlantai 3,80 -> 4,05 m,
+lantai mundur berkaca di atas attic (dulu hanya kotak kaca kecil), piramida bertritisan 22 m di atasnya, dak AC dan
+atap surya naik ke atas lantai mundur, petak jendela utara/selatan, dan dinding kaca di tengah sisi selatan.
+Taksiran: sisi barat/utara/timur lantai mundur dan bagian tengah fasad utara belum punya foto dekat.
+
+Seluruh struktur dipecah rapi menjadi 12 bagian bernama (`01_...` s/d `12_...`) di bawah
+`GKB_NANO_FTMM_UNAIR` dan 5 Outliner Collection agar siap integrasi masterplan & audit GLB:
+  [NANO_01_Tapak]
+    01_Tapak_Jalan_Ramp_Promenade
+  [NANO_02_Struktur_Fasad]
+    02_Podium_Lobi_Tangga_C60_Eksterior
+    03_Menara_10L_Fasad_Jendela
+  [NANO_03_Atap_Signage]
+    04_Atap_Konservatori_Piramida_MERO
+    05_Atap_PLTS_Panel_Surya
+    06_Pylon_Signage_Emblem_UNAIR
+  [NANO_04_Annex_Interior_MEP]
+    07_Sayap_Annex_Selatan_Ramp_Timur
+    08_Interior_Lobi_Ruang_Terlihat
+    09_MEP_60AC_Tangga_Pipa
+    10_Detail_Mikro_Railing_Awning_NoShadow  (visible_shadow=False)
+  [NANO_05_Vegetasi_Perabot]
+    11_Vegetasi_Pohon_Palem_GLBv2
+    12_Perabot_Sepeda_Bangku_Hidran_GLBv2
 
 Koordinat lokal (`muka="-Y"`, pusat `(0, 0)`, permukaan jalan `Z = 0.00 m`):
   - `-Y` (`Y = -26.422 m`) : Fasad DEPAN / BARAT (menghadap Boulevard Maliboronair)
@@ -14,6 +38,7 @@ Referensi 1:1:
   - Google Street View (`u04`, `u05`, `sv06`) & frame video (`f_045`, `f_047`)
 """
 import math
+import os
 import sys
 from pathlib import Path
 import numpy as np
@@ -46,14 +71,20 @@ ZP = Z_PODIUM
 
 Z_L1 = Z_PODIUM + 5.20             # 6.56 m
 Z_L2 = Z_L1                        # 6.56 m
-H_TYP = 3.80
+H_TYP = 4.05                       # diukur dari foto drone Des 2025 dan video 2024 (kembar NANI; sebelumnya 3,80)
 N_TYP = 8                          # L2..L9
-Z_BEAM0 = Z_L2 + N_TYP * H_TYP     # 36.96 m
-Z_BEAM1 = Z_BEAM0 + 1.10           # 38.06 m
-Z_ROOF = Z_BEAM0 + 0.80            # 37.76 m
-Z_PARAPET = Z_BEAM1 + 2.50         # 40.56 m
-Z_PYLON_TOP = Z_PARAPET + 4.40     # 44.96 m
-
+Z_BEAM0 = Z_L2 + N_TYP * H_TYP     # 38.96 m
+Z_BEAM1 = Z_BEAM0 + 1.10           # 40.06 m
+Z_PARAPET = Z_BEAM1 + 4.30         # 44.36 m puncak attic
+Z_TERAS = Z_PARAPET - 0.45         # teras keliling lantai mundur
+VC10 = Z_BEAM1 + 2.35              # pusat jendela dan huruf attic
+# Lantai mundur (dinding kaca + piramida di atasnya), denah dari satelit z=20, tinggi dari foto
+SB_X, SB_Y0, SB_Y1 = 19.10, -24.10, 23.60
+Z_SB = Z_PARAPET + 6.40            # 50.76 m
+Z_ROOF = Z_SB                      # dak tempat AC, panel surya, dan piramida berdiri
+Z_PYLON_TOP = Z_SB + 0.90          # 51.66 m
+Z_TRITIS = Z_ROOF + 3.30           # sisi bawah tritisan piramida
+Z_PUNCAK = Z_SB + 13.70            # 64.46 m puncak piramida
 
 def _srgb_to_lin(hx: str):
     hx = hx.lstrip("#")
@@ -290,7 +321,7 @@ def daftar_material_nano():
              tint_hex="#c8eaff", rough_val=0.05, metallic=0.18, coat=0.85, coat_rough=0.02, norm_strength=0.10, ubin=3.8, alpha_val=0.62, dua_sisi=True)
     buat_pbr("NANO_Kaca_Lobby", tint_hex="#b8d5ea", rough_val=0.04, metallic=0.04, coat=0.85, alpha_val=0.18, dua_sisi=True)
     buat_pbr("NANO_Kaca_Skylight", tint_hex="#9bc0dc", rough_val=0.08, metallic=0.14, coat=0.80, alpha_val=0.44, dua_sisi=True)
-    buat_pbr("NANO_Kaca_Conservatory", tint_hex="#9cc5e0", rough_val=0.05, metallic=0.10, coat=0.85, alpha_val=0.34, dua_sisi=True)
+    buat_pbr("NANO_Kaca_Conservatory", tint_hex="#7d979f", rough_val=0.05, metallic=0.10, coat=0.85, alpha_val=0.80, dua_sisi=True)
     buat_pbr("NANO_Kaca_Balustrade", tint_hex="#c4dfef", rough_val=0.06, metallic=0.06, coat=0.80, alpha_val=0.38, dua_sisi=True)
     buat_pbr("NANO_Kaca_Pergola", tint_hex="#c6ddef", rough_val=0.12, metallic=0.10, coat=0.55, alpha_val=0.54, dua_sisi=True)
 
@@ -395,16 +426,92 @@ def daftar_material_nano():
              ubin=1.0, alpha_from_tex=True, clip_uv=True, dua_sisi=True)
 
 
-# ------------------------------------------------------------------ HELPER GEOMETRI
+# ------------------------------------------------------------------ HELPER GEOMETRI & OUTLINER
 
-def uv_quad_object(nama: str, induk, bl, br, tr, tl, mat_name: str):
+def _new_coll(name: str, parent_coll):
+    c = bpy.data.collections.new(name)
+    parent_coll.children.link(c)
+    return c
+
+
+def _link_obj(ob, coll):
+    for old_c in list(ob.users_collection):
+        old_c.objects.unlink(ob)
+    coll.objects.link(ob)
+    return ob
+
+
+def _make_part(name: str, g: Geo, parent, coll, shadow=True):
+    ob = objek(name, g, parent)
+    ob.visible_shadow = shadow
+    _link_obj(ob, coll)
+    return ob
+
+
+def _tengah_kaca_selatan(g: Geo, g_micro: Geo, g_in: Geo, xw: float):
+    """Bagian tengah sisi selatan: dinding kaca, 4 sirip biru, 1 pilar gelap (video 2024 `19_vid1_2024_acc_elevated_profile`)."""
+    z0, z1, xg = ZP + 1.00, Z_BEAM0, xw - 0.30
+    g_in.balok((xw - 1.90, -7.86, z0), (xw - 1.80, 7.86, z1), "NANO_Dinding_Interior")
+    g.balok((xg - 0.05, -7.86, z0), (xg, 7.86, z1), "NANO_Kaca_Spine")
+    for fl in range(N_TYP + 1):
+        zf = Z_L2 + fl * H_TYP
+        if zf < z1 - 0.1:
+            g_in.balok((xw - 1.82, -7.84, zf - 0.16), (xg - 0.12, 7.84, zf + 0.08), "NANO_ACP_Abu_Terang")
+        for zz in (zf, zf + 0.5 * H_TYP):
+            if zz < z1 - 0.1:
+                g_micro.balok((xg, -7.86, zz - 0.04), (xg + 0.07, 7.86, zz + 0.04), "NANO_Mullion")
+    # Tangga di balik kaca, terlihat di kedua ujung
+    for s in (-1, 1):
+        for fl in range(N_TYP):
+            zf, h2 = Z_L2 + fl * H_TYP, 0.5 * H_TYP
+            for ya, yb, za, dx in ((5.1, 7.5, zf, 1.35), (7.5, 5.1, zf + h2, 0.75)):
+                g_in.batang((xw - dx, s * ya, za), (xw - dx, s * yb, za + h2), 0.50, 0.14, "NANO_Beton_Curb")
+                g_micro.batang((xw - dx + 0.24, s * ya, za + 0.95), (xw - dx + 0.24, s * yb, za + h2 + 0.95), 0.05, 0.05, "NANO_Stainless")
+    for yc, hw in ((-4.23, 0.57), (-2.32, 0.52), (2.32, 0.52), (4.23, 0.57)):
+        g.balok((xg - 0.02, yc - hw, 0.00), (xw + 0.45, yc + hw, z1 + 0.05), "NANO_ACP_Biru")
+    g.balok((xg - 0.02, -0.87, 0.00), (xw + 0.20, 0.87, z1), "NANO_ACP_Charcoal")
+
+
+def _lantai_mundur(g: Geo, g_micro: Geo):
+    """Lantai mundur setinggi 6,4 m di atas attic. Selatan: 5 panel kaca + dinding polos (dari foto).
+    Barat, utara, timur: belum ada foto dekat, dibuat dinding polos."""
+    poly = persegi(-SB_X, SB_Y0, SB_X, SB_Y1)
+    za, h = Z_TERAS, Z_SB - Z_TERAS
+    for i, m in enumerate(muka_semua(g, DETAIL, poly, za)):
+        lub = []
+        if i == 1:
+            u0 = -21.10 - SB_Y0
+            lub = [(u0 + 4.20 * k, u0 + 4.20 * k + 3.75, 0.55, h - 0.95) for k in range(5)]
+            lub.append((26.6, 27.3, 1.20, 1.90))
+        m.dinding(lub, 0.0, h, "NANO_ACP_Putih", d=0.32)
+        for ua, ub, va, vb in lub:
+            m.balok(ua, ub, va, vb, -0.24, -0.18, "NANO_Kaca_Conservatory" if ub - ua > 1 else "NANO_Interior_Gelap")
+            if ub - ua > 1:
+                for vv in (va + 0.03, vb - 0.03):
+                    m.balok(ua, ub, vv - 0.03, vv + 0.03, -0.18, -0.10, "NANO_Mullion")
+        m.balok(0.0, m.L, h - 0.78, h - 0.72, 0.0, 0.03, "NANO_ACP_Abu_Sedang")
+        if i == 1:
+            # Selubung saluran udara di ujung timur dinding polos
+            m.balok(28.7, 36.5, 1.0, 3.7, 0.0, 0.70, "NANO_ACP_Abu_Terang")
+    # Sekat belakang dan lantai ruang kaca, supaya tidak tembus pandang ke rongga kosong
+    g.balok((14.0, -21.6, za), (14.3, 0.0, Z_SB - 0.30), "NANO_ACP_Putih")
+    for yy in (-21.6, -0.1):
+        g.balok((14.0, yy, za), (SB_X - 0.30, yy + 0.1, Z_SB - 0.30), "NANO_ACP_Putih")
+    g.lempeng(persegi(-SB_X + 0.05, SB_Y0 + 0.05, SB_X - 0.05, SB_Y1 - 0.05), Z_SB - 0.30, Z_SB, "NANO_Beton_Atap", mat_sisi="NANO_ACP_Putih")
+    parapet(g, poly, Z_SB, 0.45, "NANO_ACP_Putih", tebal=0.40, mat_topi="NANO_ACP_Putih_Coping")
+    # Dinding pemisah dak AC dan atap surya (terlihat di satelit)
+    g.balok((-SB_X + 0.4, 7.05, Z_SB), (SB_X - 0.4, 7.30, Z_SB + 0.80), "NANO_ACP_Putih")
+
+
+def uv_quad_object(nama: str, induk, bl, br, tr, tl, mat_name: str, coll=None,
+                   uvs=((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))):
     """Buat quad ber-UV [0..1] eksak dari sudut bottom-left, bottom-right, top-right, top-left."""
     me = bpy.data.meshes.new(nama)
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
     v = [bm.verts.new(p) for p in (bl, br, tr, tl)]
     f = bm.faces.new(v)
-    for loop, uv in zip(f.loops, ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))):
+    for loop, uv in zip(f.loops, uvs):
         loop[uv_layer].uv = uv
     bm.normal_update()
     bm.to_mesh(me)
@@ -412,7 +519,7 @@ def uv_quad_object(nama: str, induk, bl, br, tr, tl, mat_name: str):
     me.materials.append(bpy.data.materials[mat_name])
     ob = bpy.data.objects.new(nama, me)
     ob.parent = induk
-    bpy.context.scene.collection.objects.link(ob)
+    (coll if coll is not None else bpy.context.scene.collection).objects.link(ob)
     return ob
 
 
@@ -435,7 +542,7 @@ def semak_daun_3d(g: Geo, pos, rx=0.42, ry=0.42, tinggi=0.45, n_leaf=52, seed=1)
         )
 
 
-def instance_glb_prop(glb_path: Path, induk, placements):
+def instance_glb_prop(glb_path: Path, induk, placements, coll=None):
     if not glb_path.exists():
         print(f"[WARN] Prop GLB tidak ditemukan: {glb_path}")
         return
@@ -451,21 +558,47 @@ def instance_glb_prop(glb_path: Path, induk, placements):
                 img.pack()
             except Exception:
                 pass
+    # Optimasi polycount daun pohon_peneduh_detail.glb (DECIMATE COLLAPSE 0.30 + hapus loose verts sebelum instancing!)
+    if "pohon_peneduh" in glb_path.stem.lower():
+        for o in mesh_obs:
+            if "tajuk" in o.name.lower() or "tajuk" in o.data.name.lower():
+                mod = o.modifiers.new("OptDecimate", 'DECIMATE')
+                mod.decimate_type = 'COLLAPSE'
+                mod.ratio = 0.30
+                bpy.context.view_layer.update()
+                dg = bpy.context.evaluated_depsgraph_get()
+                me_dec = bpy.data.meshes.new_from_object(
+                    o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg
+                )
+                bm_c = bmesh.new()
+                bm_c.from_mesh(me_dec)
+                loose_v = [v for v in bm_c.verts if not v.link_faces]
+                if loose_v:
+                    bmesh.ops.delete(bm_c, geom=loose_v, context='VERTS')
+                    bm_c.to_mesh(me_dec)
+                bm_c.free()
+                old_me = o.data
+                me_dec.name = f"{old_me.name}_Opt"
+                o.data = me_dec
+                o.modifiers.remove(mod)
+                if old_me.users == 0:
+                    bpy.data.meshes.remove(old_me)
     templates = [(o.data, o.matrix_world.copy()) for o in mesh_obs]
     for o in imported:
         bpy.data.objects.remove(o, do_unlink=True)
+    target_coll = coll if coll is not None else bpy.context.scene.collection
     for idx, (px, py, pz, rdeg, sc) in enumerate(placements):
         root_m = Matrix.Translation((px, py, pz)) @ Matrix.Rotation(math.radians(rdeg), 4, 'Z') @ Matrix.Scale(sc, 4)
         for m_i, (me, rel_m) in enumerate(templates):
-            ob = bpy.data.objects.new(f"{glb_path.stem}_{idx}_{m_i}", me)
+            ob = bpy.data.objects.new(f"{glb_path.stem}_{idx:02d}_{m_i}", me)
             ob.matrix_world = root_m @ rel_m
             ob.parent = induk
-            bpy.context.scene.collection.objects.link(ob)
+            target_coll.objects.link(ob)
 
 
 def tambah_ribbon_window(g: Geo, face: str, wall_pos: float, u0: float, u1: float, z0: float, z1: float,
                          n_panes: int, recess: float = 0.28, is_tall_l1: bool = False,
-                         g_micro: Geo = None, rng_occ=None, awning_panes=None):
+                         g_micro: Geo = None, rng_occ=None, awning_panes=None, g_int: Geo = None):
     """
     Jendela pita recessed (-0.28 m) dengan RONGGA INTERIOR 1.50 m NYATA:
       - Plafon akustik putih matte + panel LED linear kantor hangat (~45% menyala via seeded RNG)
@@ -482,6 +615,7 @@ def tambah_ribbon_window(g: Geo, face: str, wall_pos: float, u0: float, u1: floa
     zc = 0.5 * (z0 + z1)
     room_depth = 1.50
     gm = g_micro if g_micro is not None else g
+    gi = g_int if g_int is not None else g
 
     if along_x:
         n_out = np.array([0.0, sign_n, 0.0], float)
@@ -501,16 +635,16 @@ def tambah_ribbon_window(g: Geo, face: str, wall_pos: float, u0: float, u1: floa
         else:
             target.kotak((pos_n, u_c, z_c), (w_d, w_u, w_z), mat)
 
-    # 1. Rongga interior 1.50 m di belakang kaca (-recess .. -recess - room_depth)
+    # 1. Rongga interior 1.50 m di belakang kaca (-recess .. -recess - room_depth) -> masuk g_int (08_Interior_...)!
     d_back = -(recess + room_depth)
     d_mid = -(recess + room_depth * 0.5)
     # Lantai interior (di bawah sill) + plafon akustik matte off-white (di atas head)
-    _box(uc, d_mid, z0 + 0.015, span + 0.04, room_depth + 0.08, 0.05, "NANO_Dinding_Interior")
-    _box(uc, d_mid, z1 - 0.015, span + 0.04, room_depth + 0.08, 0.05, "NANO_Ceiling_Akustik")
+    _box(uc, d_mid, z0 + 0.015, span + 0.04, room_depth + 0.08, 0.05, "NANO_Dinding_Interior", target=gi)
+    _box(uc, d_mid, z1 - 0.015, span + 0.04, room_depth + 0.08, 0.05, "NANO_Ceiling_Akustik", target=gi)
     # Dinding belakang ruang + sekat samping kiri/kanan
-    _box(uc, d_back - 0.03, zc, span + 0.04, 0.06, h + 0.04, "NANO_Dinding_Interior")
-    _box(u0 + 0.02, d_mid, zc, 0.06, room_depth + 0.08, h + 0.04, "NANO_Dinding_Interior")
-    _box(u1 - 0.02, d_mid, zc, 0.06, room_depth + 0.08, h + 0.04, "NANO_Dinding_Interior")
+    _box(uc, d_back - 0.03, zc, span + 0.04, 0.06, h + 0.04, "NANO_Dinding_Interior", target=gi)
+    _box(u0 + 0.02, d_mid, zc, 0.06, room_depth + 0.08, h + 0.04, "NANO_Dinding_Interior", target=gi)
+    _box(u1 - 0.02, d_mid, zc, 0.06, room_depth + 0.08, h + 0.04, "NANO_Dinding_Interior", target=gi)
 
     # Sekat vertikal internal & pencahayaan LED hangat per sub-ruang (~45% menyala!)
     n_rooms = 1 if n_panes <= 3 else 2
@@ -520,7 +654,7 @@ def tambah_ribbon_window(g: Geo, face: str, wall_pos: float, u0: float, u1: floa
         ruc = 0.5 * (ru0 + ru1)
         rspan = ru1 - ru0
         if r_i > 0:
-            _box(ru0, d_mid, zc, 0.08, room_depth + 0.02, h + 0.02, "NANO_Dinding_Interior")
+            _box(ru0, d_mid, zc, 0.08, room_depth + 0.02, h + 0.02, "NANO_Dinding_Interior", target=gi)
         is_lit = (rng_occ.random() < 0.45) if rng_occ is not None else False
         if is_lit:
             # 2 panel troffer LED linear kantor hangat lebar di plafon akustik (terbaca jelas dari sudut jalan!)
@@ -906,10 +1040,33 @@ def tambah_quad_uv(g: Geo, p0, p1, p2, p3, mat: str, uv0=(0, 0), uv1=(1, 0), uv2
 
 
 def buat_gkb_nano(t=DETAIL):
+    scene = bpy.context.scene
+    root_coll = scene.collection
     daftar_material_nano()
     akar = akar_bangunan("GKB_NANO_FTMM_UNAIR", lantai=10, tinggi_lantai=3.8)
-    g = Geo()
-    g_micro = Geo()  # Mikro-detail non-struktural: visible_shadow = False agar shadow pool EEVEE tetap prima!
+
+    # 5 Outliner Collections sesuai standar modular ACC V2.1
+    c_tapak = _new_coll("NANO_01_Tapak", root_coll)
+    c_str = _new_coll("NANO_02_Struktur_Fasad", root_coll)
+    c_atap = _new_coll("NANO_03_Atap_Signage", root_coll)
+    c_annex = _new_coll("NANO_04_Annex_Interior_MEP", root_coll)
+    c_veg = _new_coll("NANO_05_Vegetasi_Perabot", root_coll)
+
+    # 10 Geo accumulators + 2 sub-part Geo untuk 11 (Vegetasi) & 12 (Perabot)
+    g01 = Geo()       # 01_Tapak_Jalan_Ramp_Promenade
+    g02 = Geo()       # 02_Podium_Lobi_Tangga_C60_Eksterior
+    g03 = Geo()       # 03_Menara_10L_Fasad_Jendela
+    g04 = Geo()       # 04_Atap_Konservatori_Piramida_MERO
+    g05 = Geo()       # 05_Atap_PLTS_Panel_Surya
+    g06 = Geo()       # 06_Pylon_Signage_Emblem_UNAIR
+    g07 = Geo()       # 07_Sayap_Annex_Selatan_Ramp_Timur
+    g08 = Geo()       # 08_Interior_Lobi_Ruang_Terlihat
+    g09 = Geo()       # 09_MEP_60AC_Tangga_Pipa
+    g_micro = Geo()   # 10_Detail_Mikro_Railing_Awning_NoShadow (visible_shadow = False)
+    g11_bush = Geo()  # 11b_Semak_Planter_3D -> di bawah 11_Vegetasi_Pohon_Palem_GLBv2
+    g12_furn = Geo()  # 12b_Sepeda_Kiosk_Lampu_UNAIR -> di bawah 12_Perabot_Sepeda_Bangku_Hidran_GLBv2
+    children_02 = []  # Sub-objek UV/Font di bawah 02_Podium_Lobi_Tangga_C60_Eksterior
+    children_06 = []  # Sub-objek Emblem UV di bawah 06_Pylon_Signage_Emblem_UNAIR
     rng_occ = np.random.default_rng(202602)
 
     # Tepat 14 upper awning sashes terbuka miring 18° ke luar (4 W, 4 N, 4 S, 2 E)
@@ -920,7 +1077,8 @@ def buat_gkb_nano(t=DETAIL):
         ('+Y', 3, 1): {2}, ('+Y', 6, 2): {1},
     }
 
-    # ================================================================== 1. TAPAK, JALAN, BOULEVARD & MARKA
+    # ================================================================== 1. TAPAK, JALAN, BOULEVARD & MARKA (-> g01)
+    g = g01
     # Aspal jalan dasar (menyeluruh di bawah area kampus sekitar gedung, Z = 0.00 m)
     g.balok((-44.0, -56.0, -0.14), (48.0, 44.0, 0.00), "NANO_Aspal")
     # Apron boulevard checkerboard Maliboronair di Barat (-Y = -54.0..-43.4, Z = 0.00..0.02 m)
@@ -1001,7 +1159,7 @@ def buat_gkb_nano(t=DETAIL):
     g.balok((-30.0, -28.0, 0.01), (-28.8, 30.0, 0.16), "NANO_Granit_Step")
     g.balok((-29.85, -27.7, 0.14), (-28.95, 29.7, 0.20), "NANO_Rumput")
     for s_i, ry in enumerate(np.linspace(-25.0, 27.0, 12)):
-        semak_daun_3d(g, (-29.4, ry, 0.18), 0.34, 0.55, 0.36, n_leaf=22, seed=900 + s_i)
+        semak_daun_3d(g11_bush, (-29.4, ry, 0.18), 0.34, 0.55, 0.36, n_leaf=22, seed=900 + s_i)
     # Zebra crosswalk NW junction (Y = -33..-30, across North road)
     for k in range(7):
         xc = -34.0 + k * 1.4
@@ -1036,19 +1194,21 @@ def buat_gkb_nano(t=DETAIL):
         g.silinder((bx, -43.10, Z_SIDEWALK + 0.56), (bx, -43.10, Z_SIDEWALK + 0.61), 0.095, "NANO_Safety_Yellow", 12)
 
     # ================================================================== 2. CORE STRUKTUR UTAMA & PLINTH ANDESIT (NAIK +1.36 m!)
-    # Pondasi podium solid batu andesit/granit di bawah seluruh menara utama (Z = 0.00 -> Z_PODIUM = 1.36 m)
+    # Pondasi podium solid batu andesit/granit di bawah seluruh menara utama (Z = 0.00 -> Z_PODIUM = 1.36 m -> g02)
+    g = g02
     g.balok((-HX - 0.18, -HY - 0.18, 0.00), (HX + 0.18, HY + 0.18, Z_PODIUM), "NANO_Andesit")
-    # Core atas (L2..L9, Z=Z_PODIUM+5.05..Z_ROOF) di-inset 1.95 m agar rongga kamar 1.50 m (+0.28 m recess) di SEMUA 4 sisi
+    # Core atas (L2..L9, Z=Z_PODIUM+5.05..Z_TERAS -> g03) di-inset 1.95 m agar rongga kamar 1.50 m (+0.28 m recess) di SEMUA 4 sisi
     # DAN galeri lift spine barat (2.25 m dalam di belakang kaca biru) 100% BEBAS tidak tertelan!
-    g.balok((-HX + 1.95, -HY + 1.95, ZP + 5.05), (-4.20, HY - 1.95, Z_ROOF), "NANO_ACP_Putih")
-    g.balok((4.20, -HY + 1.95, ZP + 5.05), (HX - 1.95, HY - 1.95, Z_ROOF), "NANO_ACP_Putih")
-    g.balok((-4.20, -HY + 2.95, ZP + 5.05), (4.20, HY - 1.95, Z_ROOF), "NANO_ACP_Putih")
+    g = g03
+    g.balok((-HX + 1.95, -HY + 1.95, ZP + 5.05), (-4.20, HY - 1.95, Z_TERAS), "NANO_ACP_Putih")
+    g.balok((4.20, -HY + 1.95, ZP + 5.05), (HX - 1.95, HY - 1.95, Z_TERAS), "NANO_ACP_Putih")
+    g.balok((-4.20, -HY + 2.95, ZP + 5.05), (4.20, HY - 1.95, Z_TERAS), "NANO_ACP_Putih")
     # L1 core dipisah kiri/kanan/belakang (inset 1.85 m supaya jendela tinggi L1 punya ruang 1.5 m & lobby terbuka!)
     g.balok((-HX + 1.85, -HY + 1.85, ZP), (-4.40, HY - 1.85, ZP + 5.05), "NANO_ACP_Putih")
     g.balok((4.40, -HY + 1.85, ZP), (HX - 1.85, HY - 1.85, ZP + 5.05), "NANO_ACP_Putih")
     g.balok((-4.40, -19.80, ZP), (4.40, HY - 1.85, ZP + 5.05), "NANO_ACP_Putih")
-    # Slab atap datar utama (Z = Z_ROOF) + parapet lantai 10
-    g.balok((-HX + 0.65, -HY + 0.65, Z_ROOF - 0.30), (HX - 0.65, HY - 0.65, Z_ROOF), "NANO_Beton_Atap")
+    # Slab atap datar utama (Z = Z_TERAS) + parapet lantai 10
+    g.balok((-HX + 0.65, -HY + 0.65, Z_TERAS - 0.30), (HX - 0.65, HY - 0.65, Z_TERAS), "NANO_Beton_Atap")
     # Perimeter L10 white parapet (thickness 0.65 m, height Z=Z_BEAM1..Z_PARAPET)
     g.balok((-HX, -HY, Z_BEAM1), (HX, -HY + 0.65, Z_PARAPET - 0.28), "NANO_ACP_Putih")
     g.balok((-HX, HY - 0.65, Z_BEAM1), (HX, HY, Z_PARAPET - 0.28), "NANO_ACP_Putih")
@@ -1063,7 +1223,8 @@ def buat_gkb_nano(t=DETAIL):
     ]:
         g.balok((ax, ay, Z_PARAPET - 0.28), (bx, by, Z_PARAPET), "NANO_ACP_Putih_Coping")
 
-    # Plinth batu andesit gelap split-face (Z = 0.00..Z_PODIUM+1.00 m) keliling dasar dinding
+    # Plinth batu andesit gelap split-face (Z = 0.00..Z_PODIUM+1.00 m) keliling dasar dinding (-> g02)
+    g = g02
     for sx in (-1, 1):
         g.balok((sx * HX - (0.0 if sx < 0 else 0.30), -HY - 0.12, 0.0), (sx * HX + (0.30 if sx < 0 else 0.0), HY + 0.12, ZP + 1.00), "NANO_Andesit")
     g.balok((-HX - 0.12, HY - 0.20, 0.0), (HX + 0.12, HY + 0.20, ZP + 1.00), "NANO_Andesit")
@@ -1073,7 +1234,8 @@ def buat_gkb_nano(t=DETAIL):
     g.balok((-HX - 0.22, -HY + 0.20, ZP - 0.04), (-HX + 0.04, HY + 0.20, ZP + 0.06), "NANO_Beton_Curb")
     g.balok((HX - 0.04, -HY + 0.20, ZP - 0.04), (HX + 0.22, HY + 0.20, ZP + 0.06), "NANO_Beton_Curb")
 
-    # ================================================================== 3. 4 CORNER PIERS (ZEBRA ASIMETRIS 72%/28%)
+    # ================================================================== 3. 4 CORNER PIERS (ZEBRA ASIMETRIS 72%/28% -> g03)
+    g = g03
     for sx in (-1, 1):
         for sy in (-1, 1):
             px0 = -HX - 0.20 if sx < 0 else HX - 2.80
@@ -1090,7 +1252,8 @@ def buat_gkb_nano(t=DETAIL):
                 g.balok((px0 + 0.05, py0 + 0.05, zf + 1.90), (px1 - 0.05, py1 - 0.05, zf + 2.95), "NANO_ACP_Abu_Banding")
                 g.balok((px0, py0, zf + 2.95), (px1, py1, zf + H_TYP), "NANO_ACP_Abu_Terang")
             # Zone beam L9-L10 & L10 parapet medium-gray + crisp white coping
-            g.balok((px0, py0, Z_BEAM0), (px1, py1, Z_PARAPET - 0.28), "NANO_ACP_Abu_Sedang")
+            g.balok((px0, py0, Z_BEAM0), (px1, py1, Z_BEAM1), "NANO_ACP_Abu_Banding")
+            g.balok((px0, py0, Z_BEAM1), (px1, py1, Z_PARAPET - 0.28), "NANO_ACP_Putih")
             g.balok((px0 - 0.06, py0 - 0.06, Z_PARAPET - 0.28), (px1 + 0.06, py1 + 0.06, Z_PARAPET), "NANO_ACP_Putih_Coping")
 
     # ================================================================== 4. FASAD DEPAN / BARAT (-Y = -26.422 m)
@@ -1102,9 +1265,9 @@ def buat_gkb_nano(t=DETAIL):
         # Medium-Gray Intermediate Pier (1.35 m, +0.18 m proud)
         gx0, gx1 = sorted((sgn * 13.932, sgn * 12.582))
         g.balok((gx0, -HY - 0.18, ZP + 1.00), (gx1, -HY + 0.35, Z_BEAM0), "NANO_ACP_Abu_Sedang")
-        # Dark-Charcoal Flanking Pier (1.35 m, +0.60 m proud, runs straight up to crown pylon Z_PYLON_TOP!)
+        # Dark-Charcoal Flanking Pier (1.35 m, +0.60 m proud; bagian atas Z_PARAPET..Z_PYLON_TOP ada di g06 Pylon!)
         cx0, cx1 = sorted((sgn * 5.532, sgn * 4.182))
-        g.balok((cx0, -HY - 0.60, 0.00), (cx1, -HY + 0.45, Z_PYLON_TOP), "NANO_ACP_Charcoal")
+        g.balok((cx0, -HY - 0.60, 0.00), (cx1, -HY + 0.45, Z_PARAPET), "NANO_ACP_Charcoal")
 
         # Outer Bay (4.20 m: 3 panes L2-L9, 2 tall panes L1) & Inner Bay (7.05 m: 5 panes L2-L9, 3 tall panes L1)
         for loc_b, (u_a, u_b, np_typ, np_l1) in enumerate([
@@ -1114,21 +1277,23 @@ def buat_gkb_nano(t=DETAIL):
             bay_idx = loc_b if sgn < 0 else (3 - loc_b)
             ua, ub = sorted((u_a, u_b))
             tambah_ribbon_window(g, '-Y', -HY, ua, ub, ZP + 1.05, ZP + 4.75, np_l1, recess=0.28, is_tall_l1=True,
-                                 g_micro=g_micro, rng_occ=rng_occ)
+                                 g_micro=g_micro, rng_occ=rng_occ, g_int=g08)
             g.balok((ua, -HY - 0.02, ZP + 4.75), (ub, -HY + 0.35, Z_L2), "NANO_ACP_Putih")
             for fl in range(N_TYP):
                 zf = Z_L2 + fl * H_TYP
                 g.balok((ua, -HY - 0.04, zf), (ub, -HY + 0.35, zf + 1.90), "NANO_ACP_Putih")
                 tambah_ribbon_window(g, '-Y', -HY, ua, ub, zf + 1.90, zf + H_TYP, np_typ, recess=0.28,
                                      g_micro=g_micro, rng_occ=rng_occ,
-                                     awning_panes=AWNING_SLOTS.get(('-Y', fl, bay_idx)))
+                                     awning_panes=AWNING_SLOTS.get(('-Y', fl, bay_idx)), g_int=g08)
 
         # Horizontal Royal-Blue Portal Beam (breaks at central spine! covers [4.18..19.68])
         px_a, px_b = sorted((sgn * 19.682, sgn * 5.532))
         g.balok((px_a, -HY - 0.55, Z_BEAM0), (px_b, -HY + 0.35, Z_BEAM1), "NANO_ACP_Biru")
 
     # Central West Sky-Blue Glass Curtain Wall Spine (8.364 m, X in [-4.182, +4.182], recessed -0.55 m)
+    # Interior galeri lift spine masuk g08 (08_Interior_Lobi_Ruang_Terlihat)!
     y_spine_glass = -HY + 0.55
+    g = g08
     g.balok((-4.182, -HY + 2.80, ZP + 4.95), (4.182, -HY + 2.94, Z_BEAM0), "NANO_Dinding_Interior")
     g.balok((-4.182, y_spine_glass + 0.06, ZP + 4.95), (-4.06, -HY + 2.85, Z_BEAM0), "NANO_Dinding_Interior")
     g.balok((4.06, y_spine_glass + 0.06, ZP + 4.95), (4.182, -HY + 2.85, Z_BEAM0), "NANO_Dinding_Interior")
@@ -1149,7 +1314,8 @@ def buat_gkb_nano(t=DETAIL):
             for lx_sp in (-2.7, -0.9, 0.9, 2.7):
                 g_micro.silinder((lx_sp, y_spine_glass + 1.15, zf + H_TYP - 0.255),
                                  (lx_sp, y_spine_glass + 1.15, zf + H_TYP - 0.235), 0.14, "NANO_LED_Office", 10)
-    # Curtain wall panel L2..L9 + transom lines per floor
+    # Curtain wall panel L2..L9 + transom lines per floor (-> g03)
+    g = g03
     g.balok((-4.182, y_spine_glass - 0.02, ZP + 4.95), (4.182, y_spine_glass + 0.04, Z_BEAM1), "NANO_Kaca_Spine")
     for fl in range(N_TYP + 1):
         zf = Z_L2 + fl * H_TYP
@@ -1168,36 +1334,40 @@ def buat_gkb_nano(t=DETAIL):
     for fx_c in (-2.082, +2.082):
         g.balok((fx_c - 0.40, -HY - 0.50, ZP + 4.95), (fx_c + 0.40, y_spine_glass + 0.08, Z_BEAM0 + 0.05), "NANO_ACP_Biru")
 
-    # West Central Crown Pylon (Z_PARAPET..Z_PYLON_TOP, W = 11.064 m)
-    g.balok((-5.532, -HY - 0.60, Z_PYLON_TOP - 0.75), (5.532, -HY + 1.20, Z_PYLON_TOP), "NANO_ACP_Charcoal")
-    g.balok((-4.182, -HY - 0.46, Z_PARAPET), (4.182, -HY + 1.20, Z_PARAPET + 0.22), "NANO_ACP_Charcoal")
-    g.balok((-5.532, -HY + 0.05, Z_PARAPET), (5.532, -HY + 1.20, Z_PYLON_TOP - 0.75), "NANO_ACP_Charcoal")
+    # West Central Crown Pylon (Z_PARAPET..Z_PYLON_TOP, W = 11.064 m -> g06 Signage/Pylon!)
+    g = g06
+    g.balok((-5.532, -HY - 0.60, Z_PYLON_TOP - 0.75), (5.532, -HY + 2.40, Z_PYLON_TOP), "NANO_ACP_Charcoal")
+    g.balok((-4.182, -HY - 0.46, Z_PARAPET), (4.182, -HY + 2.40, Z_PARAPET + 0.22), "NANO_ACP_Charcoal")
+    g.balok((-5.532, -HY + 0.05, Z_PARAPET), (5.532, -HY + 2.40, Z_PYLON_TOP - 0.75), "NANO_ACP_Charcoal")
     for sgn in (-1, 1):
         cx0, cx1 = sorted((sgn * 5.532, sgn * 4.182))
-        g.balok((cx0, -HY - 0.60, Z_PARAPET), (cx1, -HY + 1.20, Z_PYLON_TOP), "NANO_ACP_Charcoal")
-    uv_quad_object(
+        g.balok((cx0, -HY - 0.60, Z_PARAPET), (cx1, -HY + 2.40, Z_PYLON_TOP), "NANO_ACP_Charcoal")
+    children_06.append(uv_quad_object(
         "Emblem_NANO_Pylon", akar,
         (-4.182, -HY - 0.28, Z_PARAPET + 0.22),
         (+4.182, -HY - 0.28, Z_PARAPET + 0.22),
         (+4.182, -HY - 0.28, Z_PYLON_TOP - 0.75),
         (-4.182, -HY - 0.28, Z_PYLON_TOP - 0.75),
         "NANO_Emblem_Pylon",
-    )
+        uvs=[(0.21, 0.06), (0.79, 0.06), (0.79, 0.94), (0.21, 0.94)], coll=c_atap,
+    ))
 
-    # Signage Barat (-Y): 3D royal-blue "NANO" + 2 vertical dark vents + FTMM/UPKK L2 signage (dark charcoal backing sesuai v1_18.jpg!)
-    g.tulisan("NANO", (-13.35, -HY - 0.04, Z_BEAM1 + 1.27), 1.35, "NANO_Biru_Huruf", tebal=0.16, arah="xz", lebar_maks=8.2)
+    # Signage Barat (-Y): 3D royal-blue "NANO" + 2 vertical dark vents + FTMM/UPKK L2 signage (V4 FIX: 100% bebas clipping kanopi & tie-rod di 01 & 08!)
+    g.tulisan("NANO", (-13.35, -HY - 0.04, VC10), 1.85, "NANO_Biru_Huruf", tebal=0.16, arah="xz", lebar_maks=9.4)
     for vx in (8.5, 11.0):
-        g.kotak((vx, -HY - 0.03, Z_BEAM1 + 1.27), (0.68, 0.14, 1.48), "NANO_Louver")
-        g.kotak((vx, -HY - 0.08, Z_BEAM1 + 1.27), (0.76, 0.06, 1.56), "NANO_ACP_Charcoal")
-    # 2 lines raised white 3D metallic letters on Left/North L2 dark-charcoal ACP fascia (1:1 v1_18.jpg!)
-    g.balok((-18.02, -HY - 0.22, ZP + 5.50), (-5.66, -HY - 0.18, ZP + 6.76), "NANO_ACP_Abu_Gelap")
-    g.balok((-18.08, -HY - 0.20, ZP + 5.44), (-5.60, -HY - 0.17, ZP + 6.82), "NANO_ACP_Charcoal")
-    g.tulisan("FAKULTAS TEKNOLOGI MAJU DAN MULTIDISIPLIN (FTMM)", (-11.84, -HY - 0.23, ZP + 6.38),
-              0.37, "NANO_Putih_Huruf", tebal=0.055, arah="xz", lebar_maks=11.8)
-    g.tulisan("UNIT PENDIDIKAN KEBANGSAAN DAN KARAKTER (UPKK)", (-11.84, -HY - 0.23, ZP + 5.82),
-              0.33, "NANO_Putih_Huruf", tebal=0.055, arah="xz", lebar_maks=11.8)
+        g.kotak((vx, -HY - 0.03, VC10), (0.68, 0.14, 1.90), "NANO_Louver")
+        g.kotak((vx, -HY - 0.08, VC10), (0.76, 0.06, 1.98), "NANO_ACP_Charcoal")
+    # V4 FIX: Papan nama dark-grey + 2 baris huruf 3D putih digeser ke kiri (-X) & dinaikkan rapi ke atas spandrel L2
+    # sehingga 100% baris (FTMM) & KARAKTER (UPKK) terbaca bebas dari tepi kanopi & tie-rod di 01 & 08!
+    g.balok((-17.65, -HY - 0.22, ZP + 6.32), (-7.30, -HY - 0.18, ZP + 7.05), "NANO_ACP_Abu_Gelap")
+    g.balok((-17.72, -HY - 0.20, ZP + 6.27), (-7.23, -HY - 0.17, ZP + 7.09), "NANO_ACP_Charcoal")
+    g.tulisan("FAKULTAS TEKNOLOGI MAJU DAN MULTIDISIPLIN (FTMM)", (-12.48, -HY - 0.23, ZP + 6.86),
+              0.27, "NANO_Putih_Huruf", tebal=0.055, arah="xz", lebar_maks=9.20)
+    g.tulisan("UNIT PENDIDIKAN KEBANGSAAN DAN KARAKTER (UPKK)", (-12.48, -HY - 0.23, ZP + 6.53),
+              0.25, "NANO_Putih_Huruf", tebal=0.055, arah="xz", lebar_maks=8.80)
 
-    # ================================================================== 5. FASAD UTARA (-X) & SELATAN (+X) (52.844 m)
+    # ================================================================== 5. FASAD UTARA (-X) & SELATAN (+X) (52.844 m -> g03)
+    g = g03
     for face, sgn in [('-X', -1), ('+X', 1)]:
         xw = sgn * HX
         g.balok((xw - 0.35 if sgn > 0 else xw - 0.55, -23.422, Z_BEAM0),
@@ -1206,17 +1376,19 @@ def buat_gkb_nano(t=DETAIL):
             py0, py1 = sorted((sy * 23.422, sy * 21.872))
             g.balok((xw - 0.35 if sgn > 0 else xw - 0.55, py0, 0.00),
                     (xw + 0.55 if sgn > 0 else xw + 0.35, py1, Z_BEAM1), "NANO_ACP_Biru")
-            gy0, gy1 = sorted((sy * 16.072, sy * 14.722))
-            g.balok((xw - 0.35 if sgn > 0 else xw - 0.16, gy0, ZP + 1.00),
-                    (xw + 0.16 if sgn > 0 else xw + 0.35, gy1, Z_BEAM0), "NANO_ACP_Abu_Terang")
+            # Dua pilar per sayap, menerus dari plinth sampai balok (video 2024, foto drone Des 2025)
+            for g_a, g_b in ((17.07, 15.86), (9.06, 7.86)):
+                gy0, gy1 = sorted((sy * g_a, sy * g_b))
+                g.balok((xw - 0.35 if sgn > 0 else xw - 0.16, gy0, ZP + 1.00),
+                        (xw + 0.16 if sgn > 0 else xw + 0.35, gy1, Z_BEAM0), "NANO_ACP_Abu_Terang")
             for loc_b, (va, vb, np_typ, np_l1) in enumerate([
-                (sy * 21.872, sy * 16.072, 4, 3),
-                (sy * 14.722, sy * 6.022, 6, 4),
+                (sy * 21.872, sy * 17.07, 4, 3),
+                (sy * 15.86, sy * 9.06, 6, 4),
             ]):
                 bay_idx = loc_b if sy < 0 else (3 - loc_b)
                 y0, y1 = sorted((va, vb))
                 tambah_ribbon_window(g, face, xw, y0, y1, ZP + 1.05, ZP + 4.75, np_l1, recess=0.28, is_tall_l1=True,
-                                     g_micro=g_micro, rng_occ=rng_occ)
+                                     g_micro=g_micro, rng_occ=rng_occ, g_int=g08)
                 g.balok((xw - 0.35 if sgn > 0 else xw - 0.02, y0, ZP + 4.75),
                         (xw + 0.02 if sgn > 0 else xw + 0.35, y1, Z_L2), "NANO_ACP_Putih")
                 for fl in range(N_TYP):
@@ -1225,43 +1397,47 @@ def buat_gkb_nano(t=DETAIL):
                             (xw + 0.04 if sgn > 0 else xw + 0.35, y1, zf + 1.90), "NANO_ACP_Putih")
                     tambah_ribbon_window(g, face, xw, y0, y1, zf + 1.90, zf + H_TYP, np_typ, recess=0.28,
                                          g_micro=g_micro, rng_occ=rng_occ,
-                                         awning_panes=AWNING_SLOTS.get((face, fl, bay_idx)))
+                                         awning_panes=AWNING_SLOTS.get((face, fl, bay_idx)), g_int=g08)
 
-        # Central Solid White Spine (12.044 m, Y in [-6.022, +6.022]) with EXACTLY 4 Royal-Blue Vertical Fins!
-        g.balok((xw - 0.35 if sgn > 0 else xw - 0.08, -6.022, ZP + 1.00),
-                (xw + 0.08 if sgn > 0 else xw + 0.35, +6.022, Z_BEAM0), "NANO_ACP_Putih")
-        for ch_c in (-2.68, 0.0, +2.68):
-            g.balok((xw - 0.14 if sgn > 0 else xw + 0.01, ch_c - 0.865, ZP + 1.00),
-                    (xw - 0.01 if sgn > 0 else xw + 0.14, ch_c + 0.865, Z_BEAM0), "NANO_ACP_Abu_Terang")
+        if sgn > 0:
+            _tengah_kaca_selatan(g, g_micro, g08, xw)
+            continue
+        # Sisi utara: bagian tengah tertutup pohon di semua foto, jadi masih dinding polos + 4 sirip biru
+        g.balok((xw - 0.08, -7.86, ZP + 1.00), (xw + 0.35, +7.86, Z_BEAM0), "NANO_ACP_Putih")
+        for ch_c in (-3.28, 0.0, +3.28):
+            g.balok((xw + 0.01, ch_c - 0.865, ZP + 1.00), (xw + 0.14, ch_c + 0.865, Z_BEAM0), "NANO_ACP_Abu_Terang")
             for fl in range(N_TYP + 1):
-                zf = Z_L2 + fl * H_TYP
-                g.kotak((xw + sgn * 0.02, ch_c, zf), (0.06, 1.73, 0.05), "NANO_ACP_Abu_Sedang")
-        for fy_c in (-4.02, -1.34, +1.34, +4.02):
-            g.balok((xw - 0.35 if sgn > 0 else xw - 0.45, fy_c - 0.475, 0.00),
-                    (xw + 0.45 if sgn > 0 else xw + 0.35, fy_c + 0.475, Z_BEAM0 + 0.05), "NANO_ACP_Biru")
+                g.kotak((xw - 0.02, ch_c, Z_L2 + fl * H_TYP), (0.06, 1.73, 0.05), "NANO_ACP_Abu_Sedang")
+        for fy_c, fw in ((-4.23, 0.57), (-2.32, 0.52), (2.32, 0.52), (4.23, 0.57)):
+            g.balok((xw - 0.45, fy_c - fw, 0.00), (xw + 0.35, fy_c + fw, Z_BEAM0 + 0.05), "NANO_ACP_Biru")
 
-    # North (-X) parapet signage: royal-blue 3D "UNAIR" centered at Y=0 + circular UNAIR logo near NE corner
-    g.tulisan("UNAIR", (-HX - 0.04, 0.0, Z_BEAM1 + 1.25), 1.48, "NANO_Biru_Huruf", tebal=0.16, arah="-yz", lebar_maks=9.0)
-    uv_quad_object(
+    # North (-X) parapet signage: royal-blue 3D "UNAIR" centered at Y=0 + circular UNAIR logo near NE corner (-> g06!)
+    g = g06
+    g.tulisan("UNAIR", (-HX - 0.04, 0.0, VC10), 1.70, "NANO_Biru_Huruf", tebal=0.16, arah="-yz", lebar_maks=9.0)
+    children_06.append(uv_quad_object(
         "Emblem_UNAIR_North_NE", akar,
-        (-HX - 0.05, 20.42, Z_BEAM1 + 0.35),
-        (-HX - 0.05, 18.58, Z_BEAM1 + 0.35),
-        (-HX - 0.05, 18.58, Z_BEAM1 + 2.19),
-        (-HX - 0.05, 20.42, Z_BEAM1 + 2.19),
+        (-HX - 0.05, 20.42, VC10 - 0.92),
+        (-HX - 0.05, 18.58, VC10 - 0.92),
+        (-HX - 0.05, 18.58, VC10 + 0.92),
+        (-HX - 0.05, 20.42, VC10 + 0.92),
         "NANO_Emblem_Circle",
-    )
+        coll=c_atap,
+    ))
 
-    # South (+X) parapet: 6 small punched dark rectangular windows across L10
-    for wy in (-17.5, -13.0, -8.5, +8.5, +13.0, +17.5):
-        g.balok((HX + 0.005, wy - 0.78, Z_BEAM1 + 0.76), (HX + 0.035, wy + 0.78, Z_BEAM1 + 1.68), "NANO_Interior_Gelap")
-        g.balok((HX + 0.045, wy - 0.76, Z_BEAM1 + 0.78), (HX + 0.065, wy + 0.76, Z_BEAM1 + 1.66), "NANO_Kaca_Ribbon")
-        g.balok((HX + 0.00, wy - 0.86, Z_BEAM1 + 1.66), (HX + 0.11, wy + 0.86, Z_BEAM1 + 1.75), "NANO_Mullion")
-        g.balok((HX + 0.00, wy - 0.86, Z_BEAM1 + 0.69), (HX + 0.12, wy + 0.86, Z_BEAM1 + 0.78), "NANO_Mullion")
-        g.balok((HX + 0.00, wy - 0.86, Z_BEAM1 + 0.78), (HX + 0.10, wy - 0.76, Z_BEAM1 + 1.66), "NANO_Mullion")
-        g.balok((HX + 0.00, wy + 0.76, Z_BEAM1 + 0.78), (HX + 0.10, wy + 0.86, Z_BEAM1 + 1.66), "NANO_Mullion")
-        g.balok((HX + 0.055, wy - 0.025, Z_BEAM1 + 0.78), (HX + 0.095, wy + 0.025, Z_BEAM1 + 1.66), "NANO_Mullion")
+    # Selatan (+X): sepuluh jendela kecil attic (posisi dari foto drone; sisi utara tertutup huruf UNAIR)
+    g = g03
+    for wy in (-20.1, -15.4, -10.6, -5.7, -2.2, 2.2, 5.7, 10.6, 15.4, 20.1):
+        z0, z1, w = VC10 - 0.98, VC10 + 0.98, 0.58
+        g.balok((HX + 0.005, wy - w, z0), (HX + 0.035, wy + w, z1), "NANO_Interior_Gelap")
+        g.balok((HX + 0.040, wy - w, z0), (HX + 0.055, wy + w, z1), "NANO_Kaca_Ribbon")
+        for ya, yb, za, zb in ((-w - 0.08, w + 0.08, z1, z1 + 0.08), (-w - 0.08, w + 0.08, z0 - 0.08, z0),
+                               (-w - 0.08, -w, z0, z1), (w, w + 0.08, z0, z1), (-0.03, 0.03, z0, z1), (-w, w, VC10 - 0.03, VC10 + 0.03)):
+            g.balok((HX, wy + ya, za), (HX + 0.10, wy + yb, zb), "NANO_Mullion")
 
-    # ================================================================== 6. FASAD BELAKANG / TIMUR (+Y = +26.422 m) + BLOK SERVIS/RAMP
+    # Lantai mundur di atas attic
+    _lantai_mundur(g04, g_micro)
+
+    # ================================================================== 6. FASAD BELAKANG / TIMUR (+Y = +26.422 m -> g03) + BLOK SERVIS/RAMP (-> g07)
     for sgn in (-1, 1):
         bx0, bx1 = sorted((sgn * 19.682, sgn * 18.132))
         g.balok((bx0, HY - 0.35, 0.00), (bx1, HY + 0.55, Z_BEAM1), "NANO_ACP_Biru")
@@ -1278,7 +1454,7 @@ def buat_gkb_nano(t=DETAIL):
                 if fl >= 1:
                     tambah_ribbon_window(g, '+Y', HY, ua, ub, zf + 1.90, zf + H_TYP, np_typ, recess=0.28,
                                          g_micro=g_micro, rng_occ=rng_occ,
-                                         awning_panes=AWNING_SLOTS.get(('+Y', fl, bay_idx)))
+                                         awning_panes=AWNING_SLOTS.get(('+Y', fl, bay_idx)), g_int=g08)
                 else:
                     g.balok((ua, HY - 0.35, zf + 1.90), (ub, HY + 0.02, zf + H_TYP), "NANO_ACP_Abu_Terang")
     g.balok((-19.682, HY - 0.35, Z_BEAM0), (19.682, HY + 0.55, Z_BEAM1), "NANO_ACP_Biru")
@@ -1286,7 +1462,8 @@ def buat_gkb_nano(t=DETAIL):
     for fx_c in (-2.082, +2.082):
         g.balok((fx_c - 0.40, HY - 0.20, ZP + 7.60), (fx_c + 0.40, HY + 0.45, Z_BEAM0 + 0.05), "NANO_ACP_Biru")
 
-    # Attached East Service / Stair / Ramp Block (Y in [+26.422, +34.40], X in [-19.5, +22.482], Z = 0..8.0 m)
+    # Attached East Service / Stair / Ramp Block (Y in [+26.422, +34.40], X in [-19.5, +22.482], Z = 0..8.0 m -> g07!)
+    g = g07
     g.balok((-19.5, HY, 0.00), (22.482, 30.50, 7.60), "NANO_ACP_Putih")
     g.balok((-19.5, HY, 0.00), (22.482, 30.50, 1.00), "NANO_Andesit")
     # Stepped metal roof above inner service bay (Y = 26.422..30.55)
@@ -1337,10 +1514,11 @@ def buat_gkb_nano(t=DETAIL):
     g.kotak((22.02, 34.46, 4.26), (0.96, 0.05, 1.36), "NANO_ACP_Charcoal")
 
     # ================================================================== 7. ATAP 1:1 DENGAN sat_z20_nano.jpg
-    # 7A. Central-West Open Wireframe Pyramidal Space-Frame Skylight Truss
-    px_c, py_c = 0.0, -3.5
-    curb_hw = 10.5
-    z_curb0, z_curb1 = Z_ROOF, Z_ROOF + 2.00
+    # 7A. Central-West Open Wireframe Pyramidal Space-Frame Skylight Truss (-> g04)
+    g = g04
+    px_c, py_c = 0.0, -6.0
+    curb_hw = 9.4
+    z_curb0, z_curb1 = Z_ROOF, Z_ROOF + 2.50
     g.balok((px_c - curb_hw, py_c - curb_hw, z_curb0), (px_c + curb_hw, py_c - 8.5, z_curb1), "NANO_Beton_Curb")
     g.balok((px_c - curb_hw, py_c + 8.5, z_curb0), (px_c + curb_hw, py_c + curb_hw, z_curb1), "NANO_Beton_Curb")
     g.balok((px_c - curb_hw, py_c - 8.5, z_curb0), (px_c - 8.5, py_c + 8.5, z_curb1), "NANO_Beton_Curb")
@@ -1358,22 +1536,19 @@ def buat_gkb_nano(t=DETAIL):
             g.batang((xa, ya, Z_ROOF + 1.10), (xb, yb, Z_ROOF + 1.10), 0.07, 0.07, "NANO_Baja_Putih")
             g.batang((xb, ya, Z_ROOF + 1.10), (xa, yb, Z_ROOF + 1.10), 0.07, 0.07, "NANO_Baja_Putih")
 
-    apex = np.array([px_c, py_c, Z_ROOF + 12.40], float)
-    corners_base = [
-        np.array([px_c - curb_hw + 0.15, py_c - curb_hw + 0.15, z_curb1 + 0.08]),
-        np.array([px_c + curb_hw - 0.15, py_c - curb_hw + 0.15, z_curb1 + 0.08]),
-        np.array([px_c + curb_hw - 0.15, py_c + curb_hw - 0.15, z_curb1 + 0.08]),
-        np.array([px_c - curb_hw + 0.15, py_c + curb_hw - 0.15, z_curb1 + 0.08]),
-    ]
-    # Perimeter brushed-steel skylight maintenance gutter around outer curb rim + 4 corner drains
-    for k in range(4):
-        c_o0 = [px_c - curb_hw - 0.18, px_c + curb_hw + 0.18, px_c + curb_hw + 0.18, px_c - curb_hw - 0.18][k]
-        c_o1 = [px_c + curb_hw + 0.18, px_c + curb_hw + 0.18, px_c - curb_hw - 0.18, px_c - curb_hw - 0.18][k]
-        y_o0 = [py_c - curb_hw - 0.18, py_c - curb_hw - 0.18, py_c + curb_hw + 0.18, py_c + curb_hw + 0.18][k]
-        y_o1 = [py_c - curb_hw - 0.18, py_c + curb_hw + 0.18, py_c + curb_hw + 0.18, py_c - curb_hw - 0.18][k]
-        g.batang((c_o0, y_o0, z_curb1 - 0.04), (c_o1, y_o1, z_curb1 - 0.04), 0.34, 0.18, "NANO_Stainless")
-        g.batang((c_o0, y_o0, z_curb1 + 0.04), (c_o1, y_o1, z_curb1 + 0.04), 0.22, 0.06, "NANO_Interior_Gelap")
-        g.silinder((c_o0, y_o0, Z_ROOF), (c_o0, y_o0, z_curb1 - 0.05), 0.058, "NANO_Galvanized", 8)
+    apex = np.array([px_c, py_c, Z_PUNCAK], float)
+    # Tritisan putih lebar 22 m: pelat terang di atas, sisi bawah gelap, bertumpu pada kolom pendek
+    hw_e, hw_i, z_e1 = 11.0, 8.7, Z_TRITIS + 0.42
+    for x0, y0, x1, y1 in ((-hw_e, -hw_e, hw_e, -hw_i), (-hw_e, hw_i, hw_e, hw_e), (-hw_e, -hw_i, -hw_i, hw_i), (hw_i, -hw_i, hw_e, hw_i)):
+        g.balok((px_c + x0, py_c + y0, Z_TRITIS + 0.06), (px_c + x1, py_c + y1, z_e1), "NANO_ACP_Putih_Coping")
+        g.balok((px_c + x0 + 0.12 * (x0 == -hw_e), py_c + y0 + 0.12 * (y0 == -hw_e), Z_TRITIS),
+                (px_c + x1 - 0.12 * (x1 == hw_e), py_c + y1 - 0.12 * (y1 == hw_e), Z_TRITIS + 0.06), "NANO_Baja_Gelap")
+    for k in range(5):
+        s_k = -9.0 + k * 4.5
+        for cx_k, cy_k in ((s_k, -9.0), (s_k, 9.0), (-9.0, s_k), (9.0, s_k)):
+            g.kotak((px_c + cx_k, py_c + cy_k, 0.5 * (z_curb1 + Z_TRITIS)), (0.32, 0.32, Z_TRITIS - z_curb1), "NANO_ACP_Putih")
+    c_b = 9.75
+    corners_base = [np.array([px_c + sx * c_b, py_c + sy * c_b, z_e1 + 0.12]) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
 
     mero_nodes = {}
     def _reg_node(pt, rad):
@@ -1436,11 +1611,12 @@ def buat_gkb_nano(t=DETAIL):
     g_micro.bola(b_top + np.array([0, 0, 0.12]), 0.105, "NANO_Beacon_Red", n=12, m=8)
     g_micro.silinder(b_top + np.array([0, 0, 0.22]), b_top + np.array([0, 0, 0.42]), 0.015, "NANO_Stainless", 6, r2=0.002)
 
-    # 7B. East-Half Hipped White Metal Roof + 8 Solar PV (PLTS) Banks
+    # 7B. East-Half Hipped White Metal Roof + 8 Solar PV (PLTS) Banks (-> g05)
+    g = g05
     hx0, hx1 = -17.5, 17.5
-    hy0, hy1 = 9.5, 24.5
+    hy0, hy1 = 8.0, 23.0
     rx0, rx1 = -10.5, 10.5
-    ry_mid = 17.0
+    ry_mid = 15.5
     ze, zr = Z_ROOF + 1.10, Z_ROOF + 4.80
     # Supporting white perimeter attic wall beneath eave
     g.balok((hx0 + 0.2, hy0 + 0.2, Z_ROOF), (hx1 - 0.2, hy1 - 0.2, ze), "NANO_ACP_Putih")
@@ -1489,8 +1665,8 @@ def buat_gkb_nano(t=DETAIL):
     pv_banks_x = [(-9.5, -7.5, 2), (-6.0, -2.0, 4), (-0.5, 3.2, 3), (4.8, 8.5, 3)]
     for side in (-1, 1):
         # side = -1 -> West (-Y) slope (Y in [11.0, 16.2]); side = +1 -> East (+Y) slope (Y in [17.8, 23.0])
-        y_low = 11.0 if side < 0 else 23.0
-        y_hi = 16.2 if side < 0 else 17.8
+        y_low = 9.5 if side < 0 else 21.5
+        y_hi = 14.7 if side < 0 else 16.3
         # Outward unit normal of slope
         if side < 0:
             nrm_s = np.array([0.0, -slope_dz, slope_dy], float)
@@ -1546,11 +1722,11 @@ def buat_gkb_nano(t=DETAIL):
     n_fl = np.array([math.sin(tilt), 0.0, math.cos(tilt)], float)
     for row_x in (-16.2, -13.6):
         n_mod = 10
-        y_vals = np.linspace(-3.5, 8.0, n_mod + 1)
+        y_vals = np.linspace(-6.7, 4.8, n_mod + 1)
         # Longitudinal A-frame rails + legs
         for side_h, dx_r, dz_r in [(-0.78, -0.78, 0.38), (0.78, 0.78, 0.84)]:
-            g.batang((row_x + dx_r, -3.4, Z_ROOF + dz_r), (row_x + dx_r, 7.9, Z_ROOF + dz_r), 0.055, 0.055, "NANO_PLTS_Frame")
-            for ly_r in (-3.2, -0.4, 2.4, 5.2, 7.7):
+            g.batang((row_x + dx_r, -6.6, Z_ROOF + dz_r), (row_x + dx_r, 4.7, Z_ROOF + dz_r), 0.055, 0.055, "NANO_PLTS_Frame")
+            for ly_r in (-6.4, -3.6, -0.8, 2.0, 4.5):
                 g.batang((row_x + dx_r, ly_r, Z_ROOF), (row_x + dx_r, ly_r, Z_ROOF + dz_r), 0.055, 0.055, "NANO_PLTS_Frame")
         for i in range(n_mod):
             ya, yb = y_vals[i] + 0.03, y_vals[i + 1] - 0.03
@@ -1564,28 +1740,29 @@ def buat_gkb_nano(t=DETAIL):
 
     # Galvanized DC solar cable conduit trays + 2 gray PV combiner/inverter cabinets!
     # Tray along West eave wall of hipped roof connecting all 4 West PV banks -> East inverter cabinet
-    g.batang((-10.0, 9.25, Z_ROOF + 0.30), (9.0, 9.25, Z_ROOF + 0.30), 0.22, 0.07, "NANO_Galvanized")
-    g.batang((-10.0, 9.25, Z_ROOF + 0.35), (9.0, 9.25, Z_ROOF + 0.35), 0.08, 0.04, "NANO_Rubber_Black")
+    g.batang((-10.0, 7.75, Z_ROOF + 0.30), (9.0, 7.75, Z_ROOF + 0.30), 0.22, 0.07, "NANO_Galvanized")
+    g.batang((-10.0, 7.75, Z_ROOF + 0.35), (9.0, 7.75, Z_ROOF + 0.35), 0.08, 0.04, "NANO_Rubber_Black")
     for x_drop in (-8.5, -4.0, 1.3, 6.6):
-        g.batang((x_drop, 9.25, Z_ROOF + 0.32), (x_drop, 9.52, ze + 0.05), 0.08, 0.08, "NANO_Galvanized")
+        g.batang((x_drop, 7.75, Z_ROOF + 0.32), (x_drop, 8.02, ze + 0.05), 0.08, 0.08, "NANO_Galvanized")
     # Tray along North flat-deck PV array -> North inverter cabinet
-    g.batang((-16.2, 8.20, Z_ROOF + 0.22), (-11.2, 8.20, Z_ROOF + 0.22), 0.20, 0.06, "NANO_Galvanized")
+    g.batang((-16.2, 6.70, Z_ROOF + 0.22), (-11.2, 6.70, Z_ROOF + 0.22), 0.20, 0.06, "NANO_Galvanized")
     for tx_n in (-16.2, -13.6):
-        g.batang((tx_n, -3.4, Z_ROOF + 0.16), (tx_n, 8.20, Z_ROOF + 0.16), 0.14, 0.05, "NANO_Galvanized")
-        g.batang((tx_n, -3.4, Z_ROOF + 0.20), (tx_n, 8.20, Z_ROOF + 0.20), 0.06, 0.03, "NANO_Rubber_Black")
+        g.batang((tx_n, -6.6, Z_ROOF + 0.16), (tx_n, 6.70, Z_ROOF + 0.16), 0.14, 0.05, "NANO_Galvanized")
+        g.batang((tx_n, -6.6, Z_ROOF + 0.20), (tx_n, 6.70, Z_ROOF + 0.20), 0.06, 0.03, "NANO_Rubber_Black")
     # 2 Gray PV Combiner/Inverter Cabinets (facing -Y catwalk!) — digeser ke X=7.6 agar bersih terpisah dari tangga!
-    tambah_combiner_cabinet(g, 7.6, 9.08, Z_ROOF, rot_deg=0.0)
-    tambah_combiner_cabinet(g, -11.4, 8.95, Z_ROOF, rot_deg=0.0)
+    tambah_combiner_cabinet(g, 7.6, 7.58, Z_ROOF, rot_deg=0.0)
+    tambah_combiner_cabinet(g, -11.4, 7.45, Z_ROOF, rot_deg=0.0)
     # Panel detail belakang kabinet agar tetap rapi dari sisi atap pelana timur
-    g.kotak((7.6, 9.31, Z_ROOF + 1.02), (0.64, 0.025, 0.36), "NANO_Louver")
-    g.kotak((-11.4, 9.18, Z_ROOF + 1.02), (0.64, 0.025, 0.36), "NANO_Louver")
+    g.kotak((7.6, 7.81, Z_ROOF + 1.02), (0.64, 0.025, 0.36), "NANO_Louver")
+    g.kotak((-11.4, 7.68, Z_ROOF + 1.02), (0.64, 0.025, 0.36), "NANO_Louver")
     # Conduit riser tying East cabinet cleanly to rooftop cable tray & North cabinet to tray
-    g.silinder((7.35, 9.25, Z_ROOF + 0.30), (7.35, 9.10, Z_ROOF + 0.56), 0.032, "NANO_Galvanized", 8)
-    g.silinder((-11.4, 8.20, Z_ROOF + 0.22), (-11.4, 8.75, Z_ROOF + 0.55), 0.032, "NANO_Galvanized", 8)
+    g.silinder((7.35, 7.75, Z_ROOF + 0.30), (7.35, 7.60, Z_ROOF + 0.56), 0.032, "NANO_Galvanized", 8)
+    g.silinder((-11.4, 6.70, Z_ROOF + 0.22), (-11.4, 7.25, Z_ROOF + 0.55), 0.032, "NANO_Galvanized", 8)
 
-    # Galvanized steel rooftop maintenance catwalk + bright YELLOW safety handrail along Y=8.05 service aisle!
+    # Galvanized steel rooftop maintenance catwalk + bright YELLOW safety handrail along Y=8.05 service aisle! (-> g09 MEP!)
     # Berakhir tepat di X=12.55 dan menyambung mulus ke tangga baja naik ke landing pintu kaca Taman Diskusi L11!
-    cw_x0, cw_x1, cw_yc = -11.8, 12.55, 8.05
+    g = g09
+    cw_x0, cw_x1, cw_yc = -11.8, 12.55, 6.55
     g.balok((cw_x0, cw_yc - 0.48, Z_ROOF + 0.16), (cw_x1, cw_yc + 0.48, Z_ROOF + 0.21), "NANO_Galvanized")
     # Grating cross-ribs & support feet
     for cx_r in np.linspace(cw_x0 + 0.2, cw_x1 - 0.2, 48):
@@ -1604,20 +1781,20 @@ def buat_gkb_nano(t=DETAIL):
     # 7D. 3 VRV AC Condenser Banks (60 unit!) + Tangki Air Putih + Unistrut Refrigerant Pipe Headers!
     # NW Bank: 2 rows x 10 units + water tank at (-11.5, -19.5)
     for rx in (-16.6, -14.1):
-        for idx_y, ry in enumerate(np.linspace(-20.0, -6.2, 10)):
+        for idx_y, ry in enumerate(np.linspace(-20.0, -9.2, 8)):
             tambah_unit_vrv(g, rx, ry, Z_ROOF, rot_deg=90.0, g_micro=g_micro, blade_rot=(idx_y * 37.0 + rx * 11.0) % 360.0)
     # NW Bank Unistrut rack + bundled insulated copper/gray refrigerant pipes -> pyramid curb wall hood
-    for ry_u in np.linspace(-19.5, -6.5, 6):
+    for ry_u in np.linspace(-19.5, -9.4, 5):
         g.kotak((-15.35, ry_u, Z_ROOF + 0.42), (0.95, 0.07, 0.07), "NANO_Galvanized")
         for sx_u in (-0.42, 0.42):
             g.kotak((-15.35 + sx_u, ry_u, Z_ROOF + 0.21), (0.06, 0.06, 0.42), "NANO_Galvanized")
     for ox_p, zp_p, rp_p, mat_p in [(-0.22, 0.51, 0.055, "NANO_Pipe_Insul"), (-0.06, 0.50, 0.036, "NANO_Pipe_Copper"),
                                      (0.10, 0.50, 0.036, "NANO_Pipe_Copper"), (0.26, 0.51, 0.052, "NANO_Pipe_Insul")]:
-        g.silinder((-15.35 + ox_p, -20.2, Z_ROOF + zp_p), (-15.35 + ox_p, -5.8, Z_ROOF + zp_p), rp_p, mat_p, 8)
+        g.silinder((-15.35 + ox_p, -20.2, Z_ROOF + zp_p), (-15.35 + ox_p, -8.4, Z_ROOF + zp_p), rp_p, mat_p, 8)
     # Branch header into NW pyramid curb penetration hood
-    g.balok((-15.65, -6.0, Z_ROOF + 0.35), (-15.05, -5.2, Z_ROOF + 0.90), "NANO_Galvanized")
-    g.silinder((-15.35, -5.2, Z_ROOF + 0.52), (-10.50, -5.2, Z_ROOF + 0.52), 0.058, "NANO_Pipe_Insul", 8)
-    g.silinder((-15.35, -5.36, Z_ROOF + 0.52), (-10.50, -5.36, Z_ROOF + 0.52), 0.036, "NANO_Pipe_Copper", 8)
+    g.balok((-15.65, -8.6, Z_ROOF + 0.35), (-15.05, -7.8, Z_ROOF + 0.90), "NANO_Galvanized")
+    g.silinder((-15.35, -8.0, Z_ROOF + 0.52), (-9.40, -8.0, Z_ROOF + 0.52), 0.058, "NANO_Pipe_Insul", 8)
+    g.silinder((-15.35, -8.16, Z_ROOF + 0.52), (-9.40, -8.16, Z_ROOF + 0.52), 0.036, "NANO_Pipe_Copper", 8)
 
     g.silinder((-11.5, -19.5, Z_ROOF), (-11.5, -19.5, Z_ROOF + 0.25), 0.82, "NANO_Beton_Curb", 16)
     g.silinder((-11.5, -19.5, Z_ROOF + 0.25), (-11.5, -19.5, Z_ROOF + 1.85), 0.75, "NANO_Toren_Putih", 24)
@@ -1634,8 +1811,8 @@ def buat_gkb_nano(t=DETAIL):
     for oy_p, zp_p, rp_p, mat_p in [(-0.22, 0.51, 0.055, "NANO_Pipe_Insul"), (-0.06, 0.50, 0.036, "NANO_Pipe_Copper"),
                                      (0.10, 0.50, 0.036, "NANO_Pipe_Copper"), (0.26, 0.51, 0.052, "NANO_Pipe_Insul")]:
         g.silinder((-8.6, -19.1 + oy_p, Z_ROOF + zp_p), (8.4, -19.1 + oy_p, Z_ROOF + zp_p), rp_p, mat_p, 8)
-    g.silinder((0.0, -18.9, Z_ROOF + 0.52), (0.0, -14.0, Z_ROOF + 0.52), 0.058, "NANO_Pipe_Insul", 8)
-    g.silinder((0.18, -18.9, Z_ROOF + 0.52), (0.18, -14.0, Z_ROOF + 0.52), 0.036, "NANO_Pipe_Copper", 8)
+    g.silinder((0.0, -18.9, Z_ROOF + 0.52), (0.0, -15.4, Z_ROOF + 0.52), 0.058, "NANO_Pipe_Insul", 8)
+    g.silinder((0.18, -18.9, Z_ROOF + 0.52), (0.18, -15.4, Z_ROOF + 0.52), 0.036, "NANO_Pipe_Copper", 8)
 
     # SW Bank: 2 rows x 9 units + Unistrut rack + headers routing into mechanical bulkhead!
     for rx in (13.3, 15.6):
@@ -1650,28 +1827,26 @@ def buat_gkb_nano(t=DETAIL):
         g.silinder((14.45 + ox_p, -20.5, Z_ROOF + zp_p), (14.45 + ox_p, -6.0, Z_ROOF + zp_p), rp_p, mat_p, 8)
     g.balok((14.08, -6.4, Z_ROOF + 0.30), (14.82, -5.98, Z_ROOF + 0.88), "NANO_Galvanized")
 
-    # 7E. South-Center Mechanical Penthouse / Stair Bulkhead
-    g.balok((12.0, -6.0, Z_ROOF), (16.6, 3.0, Z_ROOF + 3.00), "NANO_ACP_Putih")
-    g.balok((11.88, -6.12, Z_ROOF + 3.00), (16.72, 3.12, Z_ROOF + 3.22), "NANO_ACP_Putih_Coping")
-    g.kotak((14.3, -6.04, Z_ROOF + 1.45), (1.10, 0.08, 2.20), "NANO_Louver")
+    # 7E. South-Center Mechanical Penthouse / Stair Bulkhead (-> g04)
+    g = g04
+    g.balok((12.0, -6.0, Z_ROOF), (16.6, 3.0, Z_ROOF + 1.10), "NANO_ACP_Putih")
+    g.balok((11.88, -6.12, Z_ROOF + 1.10), (16.72, 3.12, Z_ROOF + 1.24), "NANO_ACP_Putih_Coping")
+    g.kotak((14.3, -6.04, Z_ROOF + 0.60), (1.10, 0.08, 0.80), "NANO_Louver")
 
-    # 7F. Level 11 Glazed Rooftop Conservatory (Taman Diskusi — South Side, 8 panoramic glass bays!)
-    cx_a, cx_b = 17.5, 21.85
-    cy_a, cy_b = -19.0, 8.5
-    z_cf = Z_PARAPET + 0.14
-    z_cr0, z_cr1 = Z_PARAPET + 3.40, Z_PARAPET + 3.72
-    g.balok((cx_a, cy_a, Z_ROOF), (cx_b, cy_b, Z_PARAPET), "NANO_ACP_Putih")
-    g.balok((cx_a - 0.20, cy_a - 0.20, z_cr0), (cx_b + 0.30, cy_b + 0.20, z_cr1), "NANO_ACP_Putih_Coping")
-    g.balok((cx_a + 0.24, cy_a + 0.24, z_cr0 - 0.05), (cx_b - 0.24, cy_b - 0.24, z_cr0), "NANO_ACP_Charcoal")
+    # 7F. Isi ruang di balik lima panel kaca lantai mundur (dulu salah dibaca sebagai kotak kaca kecil di tepi attic)
+    cx_a, cx_b, cy_a, cy_b = 14.40, 18.90, -21.2, -0.4
+    z_cf, z_cr0 = Z_TERAS + 0.14, Z_SB - 1.10
     for sx_w in np.linspace(cx_a + 0.42, cx_b - 0.42, 16):
         g_micro.balok((sx_w - 0.055, cy_a + 0.32, z_cr0 - 0.14), (sx_w + 0.055, cy_b - 0.32, z_cr0 - 0.05), "NANO_Wood_Slat")
-    g.balok((cx_a + 0.25, cy_a + 0.25, Z_PARAPET), (cx_b - 0.25, cy_b - 0.25, z_cf), "NANO_Granit_Step")
-    for p_i, p_y in enumerate((-15.4, -10.2, -5.0, 0.4)):
+    # Interior lantai, planter indoor & meja diskusi konservatori -> g08!
+    g = g08
+    g.balok((cx_a + 0.25, cy_a + 0.25, Z_TERAS), (cx_b - 0.25, cy_b - 0.25, z_cf), "NANO_Granit_Step")
+    for p_i, p_y in enumerate((-18.8, -14.0, -9.2, -4.4)):
         g.balok((cx_a + 0.55, p_y - 0.92, z_cf), (cx_a + 1.42, p_y + 0.92, z_cf + 0.56), "NANO_Pot_Gelap")
         g.balok((cx_a + 0.62, p_y - 0.85, z_cf + 0.52), (cx_a + 1.35, p_y + 0.85, z_cf + 0.58), "NANO_Tanah")
         semak_daun_3d(g, (cx_a + 0.98, p_y, z_cf + 0.58), 0.38, 0.72, 0.68, n_leaf=40, seed=700 + p_i)
-    for t_y in (-14.8, -10.0, -5.2, -0.4, 3.6):
-        tx_c = 20.15
+    for t_y in (-18.6, -14.4, -10.2, -6.0, -2.2):
+        tx_c = 17.20
         g.balok((tx_c - 0.55, t_y - 0.78, z_cf), (tx_c + 0.55, t_y - 0.62, z_cf + 0.72), "NANO_Beton_Meja")
         g.balok((tx_c - 0.55, t_y + 0.62, z_cf), (tx_c + 0.55, t_y + 0.78, z_cf + 0.72), "NANO_Beton_Meja")
         g.balok((tx_c - 0.68, t_y - 1.12, z_cf + 0.72), (tx_c + 0.68, t_y + 1.12, z_cf + 0.80), "NANO_Wood_Slat")
@@ -1679,80 +1854,31 @@ def buat_gkb_nano(t=DETAIL):
             g.balok((tx_c + sb_x - 0.16, t_y - 0.92, z_cf), (tx_c + sb_x + 0.16, t_y - 0.78, z_cf + 0.42), "NANO_Beton_Meja")
             g.balok((tx_c + sb_x - 0.16, t_y + 0.78, z_cf), (tx_c + sb_x + 0.16, t_y + 0.92, z_cf + 0.42), "NANO_Beton_Meja")
             g.balok((tx_c + sb_x - 0.21, t_y - 1.00, z_cf + 0.42), (tx_c + sb_x + 0.21, t_y + 1.00, z_cf + 0.48), "NANO_Wood_Slat")
-    for p_y in (-16.2, -11.7, -7.2, -2.7, 1.8, 6.2):
-        for px_pd in (19.05, 20.55):
-            g_micro.silinder((px_pd, p_y, Z_PARAPET + 2.28), (px_pd, p_y, z_cr0 - 0.12), 0.014, "NANO_Baja_Gelap", 6)
-            g_micro.silinder((px_pd, p_y, Z_PARAPET + 2.12), (px_pd, p_y, Z_PARAPET + 2.32), 0.24, "NANO_Baja_Gelap", 12, r2=0.07)
-            g_micro.silinder((px_pd, p_y, Z_PARAPET + 2.10), (px_pd, p_y, Z_PARAPET + 2.15), 0.19, "NANO_Pendant_Warm", 12)
+    for p_y in (-19.0, -14.9, -10.8, -6.7, -2.6):
+        for px_pd in (16.3, 17.8):
+            g_micro.silinder((px_pd, p_y, Z_TERAS + 2.28), (px_pd, p_y, z_cr0 - 0.12), 0.014, "NANO_Baja_Gelap", 6)
+            g_micro.silinder((px_pd, p_y, Z_TERAS + 2.12), (px_pd, p_y, Z_TERAS + 2.32), 0.24, "NANO_Baja_Gelap", 12, r2=0.07)
+            g_micro.silinder((px_pd, p_y, Z_TERAS + 2.10), (px_pd, p_y, Z_TERAS + 2.15), 0.19, "NANO_Pendant_Warm", 12)
 
-    n_win_c = 8
-    y_edges = np.linspace(cy_a + 0.45, cy_b - 0.45, n_win_c + 1)
-    g.balok((cx_a, cy_a, Z_PARAPET), (cx_a + 0.28, y_edges[7], Z_PARAPET + 0.72), "NANO_ACP_Putih")
-    for k in range(n_win_c + 1):
-        g.balok((cx_a, y_edges[k] - 0.16, Z_PARAPET + (0.72 if k < 7 else 0.0)), (cx_a + 0.30, y_edges[k] + 0.16, z_cr0 + 0.02), "NANO_ACP_Putih")
-    for k in range(n_win_c):
-        ya, yb = y_edges[k] + 0.16, y_edges[k + 1] - 0.16
-        if k == 7:
-            g.balok((cx_a + 0.10, ya, z_cf + 0.02), (cx_a + 0.16, yb, Z_PARAPET + 2.48), "NANO_Kaca_Lobby")
-            g.balok((cx_a + 0.10, ya, Z_PARAPET + 2.52), (cx_a + 0.16, yb, z_cr0 - 0.06), "NANO_Kaca_Conservatory")
-            g.kotak((cx_a + 0.13, 0.5 * (ya + yb), Z_PARAPET + 2.50), (0.14, yb - ya + 0.04, 0.08), "NANO_Stainless")
-            yc_d = 0.5 * (ya + yb)
-            for hy_d in (yc_d - 0.16, yc_d + 0.16):
-                g.silinder((cx_a - 0.06, hy_d, z_cf + 0.85), (cx_a - 0.06, hy_d, z_cf + 1.55), 0.018, "NANO_Stainless", 8)
-                g.silinder((cx_a - 0.06, hy_d, z_cf + 0.92), (cx_a + 0.10, hy_d, z_cf + 0.92), 0.012, "NANO_Stainless", 6)
-                g.silinder((cx_a - 0.06, hy_d, z_cf + 1.48), (cx_a + 0.10, hy_d, z_cf + 1.48), 0.012, "NANO_Stainless", 6)
-        else:
-            g.balok((cx_a + 0.10, ya, Z_PARAPET + 0.76), (cx_a + 0.18, yb, z_cr0 - 0.06), "NANO_Kaca_Conservatory")
-    g.balok((16.15, 4.95, Z_PARAPET - 0.12), (17.52, 8.55, Z_PARAPET + 0.12), "NANO_Galvanized")
-    for lx_s in (16.25, 17.35):
-        for ly_s in (5.05, 8.45):
-            g.silinder((lx_s, ly_s, Z_ROOF), (lx_s, ly_s, Z_PARAPET - 0.12), 0.055, "NANO_Galvanized", 8)
-    for k_st in range(11):
-        fx_st = k_st / 10.0
-        xs_t = 12.60 + fx_st * (16.05 - 12.60)
-        zs_t = (Z_ROOF + 0.22) + fx_st * (Z_PARAPET + 0.06 - (Z_ROOF + 0.22))
-        g.kotak((xs_t, 8.05, zs_t), (0.28, 0.90, 0.045), "NANO_Galvanized")
-    for sy_st in (8.05 - 0.47, 8.05 + 0.47):
-        g.batang((12.55, sy_st, Z_ROOF + 0.18), (16.15, sy_st, Z_PARAPET + 0.02), 0.055, 0.16, "NANO_Galvanized")
-        g.batang((12.55, sy_st, Z_ROOF + 1.24), (16.15, sy_st, Z_PARAPET + 1.08), 0.028, 0.028, "NANO_Safety_Yellow")
-        g.batang((12.55, sy_st, Z_ROOF + 0.72), (16.15, sy_st, Z_PARAPET + 0.56), 0.022, 0.022, "NANO_Safety_Yellow")
-        g.silinder((16.15, sy_st, Z_PARAPET + 0.08), (16.15, sy_st, Z_PARAPET + 1.08), 0.024, "NANO_Safety_Yellow", 8)
-        g.silinder((14.35, sy_st, 0.5 * (Z_ROOF + 0.20 + Z_PARAPET + 0.04)),
-                   (14.35, sy_st, 0.5 * (Z_ROOF + 1.24 + Z_PARAPET + 1.08)), 0.022, "NANO_Safety_Yellow", 8)
-    g.batang((16.15, 8.52, Z_PARAPET + 1.08), (17.50, 8.52, Z_PARAPET + 1.08), 0.028, 0.028, "NANO_Safety_Yellow")
-    g.batang((16.15, 4.98, Z_PARAPET + 1.08), (17.50, 4.98, Z_PARAPET + 1.08), 0.028, 0.028, "NANO_Safety_Yellow")
-    g.batang((16.15, 4.98, Z_PARAPET + 1.08), (16.15, 7.58, Z_PARAPET + 1.08), 0.028, 0.028, "NANO_Safety_Yellow")
-    g.silinder((16.15, 4.98, Z_PARAPET + 0.08), (16.15, 4.98, Z_PARAPET + 1.08), 0.024, "NANO_Safety_Yellow", 8)
-    g.silinder((16.15, 8.52, Z_PARAPET + 0.08), (16.15, 8.52, Z_PARAPET + 1.08), 0.024, "NANO_Safety_Yellow", 8)
-    for gy_c in (cy_a, cy_b):
-        g.balok((cx_a, gy_c - 0.16, Z_PARAPET), (cx_b, gy_c + 0.16, Z_PARAPET + 0.72), "NANO_ACP_Putih")
-        g.balok((cx_a, gy_c - 0.16, Z_PARAPET + 0.72), (cx_a + 0.30, gy_c + 0.16, z_cr0 + 0.02), "NANO_ACP_Putih")
-        g.balok((cx_b - 0.30, gy_c - 0.16, Z_PARAPET + 0.72), (cx_b, gy_c + 0.16, z_cr0 + 0.02), "NANO_ACP_Putih")
-        g.balok((cx_a + 0.30, gy_c - 0.04, Z_PARAPET + 0.76), (cx_b - 0.30, gy_c + 0.04, z_cr0 - 0.06), "NANO_Kaca_Conservatory")
-        g.balok((0.5 * (cx_a + cx_b) - 0.08, gy_c - 0.10, Z_PARAPET + 0.72), (0.5 * (cx_a + cx_b) + 0.08, gy_c + 0.10, z_cr0 + 0.02), "NANO_Mullion")
-    for k in range(n_win_c + 1):
-        g.balok((cx_b - 0.34, y_edges[k] - 0.16, Z_PARAPET), (cx_b + 0.04, y_edges[k] + 0.16, z_cr0 + 0.02), "NANO_ACP_Putih")
-    for k in range(n_win_c):
-        ya, yb = y_edges[k] + 0.16, y_edges[k + 1] - 0.16
-        g.balok((cx_b - 0.24, ya, Z_PARAPET + 0.12), (cx_b - 0.14, yb, z_cr0 - 0.06), "NANO_Kaca_Conservatory")
-        g.kotak((cx_b - 0.12, 0.5 * (ya + yb), Z_PARAPET + 0.22), (0.14, yb - ya, 0.10), "NANO_Mullion")
-        g.kotak((cx_b - 0.12, 0.5 * (ya + yb), z_cr0 - 0.10), (0.14, yb - ya, 0.10), "NANO_Mullion")
-
-    # 7G. 4 Corner Franklin Lightning Rod Masts + East Ridge Arresters
+    # 7G. 4 Corner Franklin Lightning Rod Masts (-> g04) + East Ridge Arresters (-> g05)
     for lx in (-HX + 0.45, HX - 0.45):
         for ly in (-HY + 0.45, HY - 0.45):
             g.silinder((lx, ly, Z_PARAPET), (lx, ly, Z_PARAPET + 0.18), 0.12, "NANO_Baja_Gelap", 10)
             g.silinder((lx, ly, Z_PARAPET + 0.18), (lx, ly, Z_PARAPET + 3.05), 0.028, "NANO_Stainless", 8)
             g.silinder((lx, ly, Z_PARAPET + 2.95), (lx, ly, Z_PARAPET + 3.25), 0.015, "NANO_Stainless", 6, r2=0.002)
     for ax in (-8.5, 8.5):
-        g.silinder((ax, ry_mid, zr), (ax, ry_mid, zr + 2.10), 0.024, "NANO_Stainless", 8)
+        g05.silinder((ax, ry_mid, zr), (ax, ry_mid, zr + 2.10), 0.024, "NANO_Stainless", 8)
 
     # ================================================================== 8. ELEVATED ASPAL DROP-OFF DRIVEWAY + RAMP UTARA + RAMP SELATAN + OPEN T-JUNCTION KE GANG SERVIS ANNEX, TANGGA AGUNG, MONUMEN C60, KANOPI & LOBBY!
-    # --- 8A. Elevated Asphalt Drop-Off Deck (X in [-14.00, +12.30], Y = -32.72..-27.72, Z = Z_PODIUM = 1.36 m)
+    # --- 8A. Elevated Asphalt Drop-Off Deck (X in [-14.00, +12.30], Y = -32.72..-27.72, Z = Z_PODIUM = 1.36 m -> g02!)
+    g = g02
     g.balok((-14.00, -32.85, 0.00), (12.30, -26.42, Z_PODIUM - 0.04), "NANO_Andesit")
     g.balok((-14.00, -32.72, Z_PODIUM - 0.04), (12.30, -27.72, Z_PODIUM), "NANO_Aspal")
     # Pale granite front curb along drop-off West edge (Y = -32.86..-32.72)
     g.balok((-14.00, -32.86, Z_PODIUM - 0.04), (12.30, -32.72, Z_PODIUM + 0.01), "NANO_Granit_Step")
+
+    # North & South Sloped Asphalt Entry/Exit Ramps + Flat South Exit Driveway (-> g01 Tapak!)
+    g = g01
 
     # North Sloped Asphalt Entry Ramp (X = -24.40 -> -14.00, length 10.40 m, slope 12.9%, Y = -32.72..-27.72)
     ramp_len_n = math.hypot(10.40, Z_PODIUM - 0.018)
@@ -1868,7 +1994,8 @@ def buat_gkb_nano(t=DETAIL):
     g.silinder((-24.55, -33.71, 2.28), (-24.55, -33.69, 2.28), 0.21, "NANO_Sign_Biru", 20)
     g.kotak((-24.55, -33.715, 2.28), (0.28, 0.015, 0.06), "NANO_Rambu_Putih")
 
-    # Flat Center Facade Sidewalk (X in [-14.00, +12.30], Y in [-27.72, -26.42], Z = 0.00 -> Z_PODIUM+0.14 = 1.50 m)
+    # Flat Center Facade Sidewalk + Sloped Sidewalks + Stairs + Wheelchair Ramp + C60 Monument (-> g02 Podium!)
+    g = g02
     g.balok((-14.00, -27.72, 0.00), (12.30, -26.42, Z_PODIUM), "NANO_Andesit")
     g.balok((-14.00, -27.72, Z_PODIUM), (12.30, -26.42, Z_PODIUM + 0.14), "NANO_Granit_Step")
 
@@ -2026,21 +2153,22 @@ def buat_gkb_nano(t=DETAIL):
         g.balok((px1_w - 0.34, -35.26, Z_PODIUM + 0.16), (px1_w + 0.08, -33.10, Z_PODIUM + 0.25), "NANO_Beton_Curb")
         # Soil bed inside slim front planter retaining wall
         g.balok((px0_w + 0.28, -35.26, Z_PODIUM + 0.04), (px1_w - 0.28, -33.10, Z_PODIUM + 0.14), "NANO_Tanah")
-        # Lush clipped green tropical shrubs staggered neatly inside Y=-34.65..-33.75 (0 shrubs in asphalt!)
+        # Lush clipped green tropical shrubs staggered neatly inside Y=-34.65..-33.75 (0 shrubs in asphalt! -> g11_bush)
         for idx_sh, sx_sh in enumerate(np.linspace(px0_w + 1.2, px1_w - 1.2, 6)):
             sy_sh = -34.65 if idx_sh % 2 == 0 else -33.75
-            semak_daun_3d(g, (sx_sh, sy_sh, Z_PODIUM + 0.14), 0.70, 0.56, 0.72, n_leaf=44, seed=int(sd_p + abs(sx_sh) * 7))
+            semak_daun_3d(g11_bush, (sx_sh, sy_sh, Z_PODIUM + 0.14), 0.70, 0.56, 0.72, n_leaf=44, seed=int(sd_p + abs(sx_sh) * 7))
         # Crisp white square concrete bollard/pillar at lower corner of each retaining wall (v1_06!)
         g.balok((bx_corn - 0.17, -35.98, Z_LOWER), (bx_corn + 0.17, -35.64, Z_PODIUM + 0.09), "NANO_ACP_Putih")
         g.balok((bx_corn - 0.19, -36.00, Z_PODIUM + 0.09), (bx_corn + 0.19, -35.62, Z_PODIUM + 0.15), "NANO_Granit_Step")
-    # Manicured ornamental bonsai/topiary shrubs right beside left & right stairs (v1_06!)
+    # Manicured ornamental bonsai/topiary shrubs right beside left & right stairs (v1_06! -> g11_bush)
     for tx_b, sd_b in [(-8.65, 411), (8.65, 412)]:
-        g.silinder((tx_b, -34.25, Z_PODIUM + 0.14), (tx_b, -34.25, Z_PODIUM + 1.35), 0.075, "NANO_Wood_Dark", 8)
-        g.silinder((tx_b, -34.25, Z_PODIUM + 0.85), (tx_b + 0.35, -34.10, Z_PODIUM + 1.55), 0.048, "NANO_Wood_Dark", 8)
-        semak_daun_3d(g, (tx_b, -34.25, Z_PODIUM + 1.25), 0.68, 0.58, 0.42, n_leaf=46, seed=sd_b)
-        semak_daun_3d(g, (tx_b + 0.35, -34.10, Z_PODIUM + 1.52), 0.48, 0.44, 0.32, n_leaf=34, seed=sd_b + 10)
+        g11_bush.silinder((tx_b, -34.25, Z_PODIUM + 0.14), (tx_b, -34.25, Z_PODIUM + 1.35), 0.075, "NANO_Wood_Dark", 8)
+        g11_bush.silinder((tx_b, -34.25, Z_PODIUM + 0.85), (tx_b + 0.35, -34.10, Z_PODIUM + 1.55), 0.048, "NANO_Wood_Dark", 8)
+        semak_daun_3d(g11_bush, (tx_b, -34.25, Z_PODIUM + 1.25), 0.68, 0.58, 0.42, n_leaf=46, seed=sd_b)
+        semak_daun_3d(g11_bush, (tx_b + 0.35, -34.10, Z_PODIUM + 1.52), 0.48, 0.44, 0.32, n_leaf=34, seed=sd_b + 10)
 
-    # --- 8G. NW Lower Checkerboard Terrace — 5 UNAIR Electric Bikes, Charging Pedestal & Drinking Water Kiosk (v1_01, v1_14, v1_16, vid2 02:17!)
+    # --- 8G. NW Lower Checkerboard Terrace — 5 UNAIR Electric Bikes, Charging Pedestal & Drinking Water Kiosk (-> g12_furn!)
+    g = g12_furn
     for bi_k, bx_k in enumerate(np.linspace(-17.4, -10.8, 5)):
         # 5 yellow UNAIR Electric Bikes parked perpendicular to dark granite retaining wall on Z_LOWER=0.34!
         tambah_sepeda_unair(g, g_micro, bx_k, -37.05, Z_LOWER, rot_deg=0.0)
@@ -2063,8 +2191,9 @@ def buat_gkb_nano(t=DETAIL):
     g.silinder((kx_w + 0.10, ky_w - 0.35, Z_LOWER + 1.30), (kx_w + 0.10, ky_w - 0.35, Z_LOWER + 1.40), 0.022, "NANO_Stainless", 8)
     g.tulisan("AIR MINUM", (kx_w, ky_w - 0.42, Z_LOWER + 2.10), 0.125, "NANO_Putih_Huruf", tebal=0.015, arah="xz")
 
-    # --- 8H. Double-height Lobby Curtain Wall & Interior (ALL shifted to Z_PODIUM + 0.30 = 1.66 m, 2 cream-white steps v3_04!)
+    # --- 8H. Double-height Lobby Interior (-> g08) & Exterior Curtain Wall / Doorway (-> g02)
     z_lob = Z_PODIUM + 0.30
+    g = g08
     g.balok((-4.4, -26.5, z_lob - 0.08), (4.4, -19.8, z_lob), "NANO_Marmer_Lobby")
     g.balok((-4.4, -26.5, ZP + 4.92), (4.4, -19.8, ZP + 5.05), "NANO_ACP_Putih")
     for lx_in in (-2.4, 0.0, 2.4):
@@ -2083,9 +2212,12 @@ def buat_gkb_nano(t=DETAIL):
         g_micro.kotak((ex - 0.035, -20.31, z_lob + 2.52), (0.055, 0.02, 0.055),
                       "NANO_Led_Amber" if idx_e % 2 == 0 else "NANO_Led_Red")
         g_micro.kotak((ex + 0.035, -20.31, z_lob + 2.52), (0.055, 0.02, 0.055), "NANO_Led_Red")
-    g.balok((-2.35, -20.28, ZP + 3.86), (2.35, -20.20, ZP + 4.46), "NANO_ACP_Biru")
-    g.balok((-2.40, -20.26, ZP + 3.81), (2.40, -20.20, ZP + 4.51), "NANO_Stainless")
-    g.tulisan("FTMM UNAIR", (0.0, -20.31, ZP + 4.16), 0.38, "NANO_LED_Warm", tebal=0.04, arah="xz", lebar_maks=4.2)
+    # V4 FIX: Papan resepsionis "FTMM UNAIR" ditempatkan rapi di ZP+3.72..ZP+4.28 (Z=5.08..5.64 m)
+    # sementara molekul gantung C60 dinaikkan & dimajukan ke (0.0, -24.85, ZP+4.04=5.40 m, R=0.46)
+    # sehingga KEDUANYA terbaca 100% terpisah jelas tanpa saling menutupi di 11_closeup_dropoff_asphalt.png!
+    g.balok((-2.35, -20.28, ZP + 3.72), (2.35, -20.20, ZP + 4.28), "NANO_ACP_Biru")
+    g.balok((-2.40, -20.26, ZP + 3.68), (2.40, -20.20, ZP + 4.32), "NANO_Stainless")
+    g.tulisan("FTMM UNAIR", (0.0, -20.31, ZP + 4.00), 0.36, "NANO_LED_Warm", tebal=0.04, arah="xz", lebar_maks=4.2)
 
     g.balok((-1.75, -22.25, z_lob), (1.75, -21.45, z_lob + 0.10), "NANO_Andesit")
     g_micro.balok((-1.72, -22.28, z_lob + 0.05), (1.72, -22.22, z_lob + 0.10), "NANO_LED_Warm")
@@ -2094,36 +2226,56 @@ def buat_gkb_nano(t=DETAIL):
     g.balok((-1.30, -22.28, z_lob + 0.58), (1.30, -22.24, z_lob + 0.96), "NANO_ACP_Putih")
     g.tulisan("FTMM", (0.0, -22.30, z_lob + 0.77), 0.22, "NANO_Biru_Huruf", tebal=0.02, arah="xz", lebar_maks=2.2)
 
-    g.silinder((0.0, -23.75, ZP + 3.70), (0.0, -23.75, ZP + 4.95), 0.014, "NANO_Stainless", 8)
-    tambah_buckyball_c60(g, (0.0, -23.75, ZP + 3.06), R=0.62, bar_w=0.017, bar_d=0.024, inner_ratio=0.84,
-                         mat="NANO_C60_Silver", add_hubs=True, hub_r=0.022, g_micro=g_micro)
+    # Hanging interior C60 chandelier + machined ceiling canopy rosette (cleanly above FTMM UNAIR in view 11!)
+    g.silinder((0.0, -24.85, ZP + 4.48), (0.0, -24.85, ZP + 4.95), 0.015, "NANO_Stainless", 8)
+    g.silinder((0.0, -24.85, ZP + 4.89), (0.0, -24.85, ZP + 4.95), 0.10, "NANO_Stainless", 12)
+    tambah_buckyball_c60(g, (0.0, -24.85, ZP + 4.04), R=0.46, bar_w=0.015, bar_d=0.022, inner_ratio=0.84,
+                         mat="NANO_C60_Silver", add_hubs=True, hub_r=0.019, g_micro=g_micro)
 
+    # Exterior lobby glass curtain wall + UPGRADED sliding glass doors (bottom kickplate rails + crisp stainless pull handles -> g02!)
+    g = g02
     g.balok((-4.18, -26.22, z_lob), (4.18, -26.16, ZP + 4.95), "NANO_Kaca_Lobby")
-    for mx in (-4.14, -2.08, -0.96, 0.0, 0.96, 2.08, 4.14):
+    for mx in (-4.14, -2.08, -0.96, 0.96, 2.08, 4.14):
         g.kotak((mx, -26.20, 0.5 * (z_lob + ZP + 4.95)), (0.06, 0.12, ZP + 4.95 - z_lob), "NANO_Stainless")
+    # Center mullion only ABOVE sliding doorway header; crisp slim meeting-stile gasket between sliding glass leaves!
+    g.kotak((0.0, -26.20, 0.5 * (z_lob + 2.36 + ZP + 4.95)), (0.06, 0.12, ZP + 4.95 - (z_lob + 2.36)), "NANO_Stainless")
+    g.kotak((0.0, -26.20, z_lob + 1.125), (0.024, 0.075, 2.25), "NANO_ACP_Charcoal")
+    # Slim vertical stainless edge stiles framing both sliding glass leaves
+    for st_x in (-0.935, -0.028, 0.028, 0.935):
+        g.kotak((st_x, -26.20, z_lob + 1.125), (0.032, 0.080, 2.25), "NANO_Stainless")
+    # Transom bar + sleek automatic sliding-door overhead track & dark infrared motion sensor bar
     g.kotak((0.0, -26.20, z_lob + 2.25), (8.36, 0.12, 0.07), "NANO_Stainless")
+    g.balok((-2.08, -26.27, z_lob + 2.25), (2.08, -26.13, z_lob + 2.36), "NANO_Stainless")
+    g.balok((-0.24, -26.30, z_lob + 2.27), (0.24, -26.26, z_lob + 2.35), "NANO_ACP_Charcoal")
+    # Full-width brushed stainless bottom kickplate trim across sliding doors + slim base channel on sidelights!
+    g.balok((-0.94, -26.245, z_lob), (-0.018, -26.155, z_lob + 0.16), "NANO_Stainless")
+    g.balok(( 0.018, -26.245, z_lob), ( 0.94, -26.155, z_lob + 0.16), "NANO_Stainless")
+    g.balok((-4.14, -26.240, z_lob), (-0.96, -26.160, z_lob + 0.08), "NANO_Stainless")
+    g.balok(( 0.96, -26.240, z_lob), ( 4.14, -26.160, z_lob + 0.08), "NANO_Stainless")
+    # Crisp architectural back-to-back vertical stainless pull handles + machined rosettes & grip collars!
     for hx in (-0.15, 0.15):
-        g.silinder((hx, -26.35, z_lob + 0.65), (hx, -26.35, z_lob + 1.63), 0.022, "NANO_Stainless", 10)
-        for hz in (z_lob + 0.75, z_lob + 1.53):
-            g.silinder((hx, -26.35, hz), (hx, -26.21, hz), 0.015, "NANO_Stainless", 8)
-            g.silinder((hx, -26.22, hz), (hx, -26.18, hz), 0.028, "NANO_Stainless", 8)
-    for pf_x in (-0.88, -0.06, 0.06, 0.88):
-        g.kotak((pf_x, -26.21, z_lob + 0.07), (0.14, 0.09, 0.11), "NANO_Stainless")
+        for hy_bar, hy_stem in [(-26.34, -26.22), (-26.06, -26.18)]:
+            g.silinder((hx, hy_bar, z_lob + 0.62), (hx, hy_bar, z_lob + 1.72), 0.025, "NANO_Stainless", 12)
+            for hz in (z_lob + 0.74, z_lob + 1.60):
+                g.silinder((hx, hy_bar, hz), (hx, hy_stem, hz), 0.017, "NANO_Stainless", 8)
+                g.silinder((hx, hy_bar, hz - 0.025), (hx, hy_bar, hz + 0.025), 0.030, "NANO_ACP_Charcoal", 10)
+                g.silinder((hx, -26.23, hz), (hx, -26.17, hz), 0.032, "NANO_Stainless", 10)
     for dx_d in (-0.48, +0.48):
-        uv_quad_object(
+        children_02.append(uv_quad_object(
             f"Decal_Lobby_UNAIR_{'L' if dx_d < 0 else 'R'}", akar,
             (dx_d - 0.32, -26.25, z_lob + 1.12),
             (dx_d + 0.32, -26.25, z_lob + 1.12),
             (dx_d + 0.32, -26.25, z_lob + 1.76),
             (dx_d - 0.32, -26.25, z_lob + 1.76),
             "NANO_Emblem_Circle",
-        )
+            coll=c_str,
+        ))
 
-    # 2 dark fluted urn pots perched cleanly on raised facade sidewalk outside canopy columns (v3_03/v3_04!)
+    # 2 dark fluted urn pots perched cleanly on raised facade sidewalk outside canopy columns (pot -> g02, foliage -> g11_bush!)
     for px_u, sd in [(-5.55, 101), (+5.55, 102)]:
         g.bubut([(0.24, 0.0), (0.38, 0.45), (0.42, 0.88), (0.36, 0.96), (0.30, 0.94), (0.28, 0.82)],
                 "NANO_Pot_Gelap", 20, (px_u, -27.25, Z_PODIUM + 0.14))
-        semak_daun_3d(g, (px_u, -27.25, Z_PODIUM + 1.04), 0.46, 0.46, 0.56, n_leaf=56, seed=sd)
+        semak_daun_3d(g11_bush, (px_u, -27.25, Z_PODIUM + 1.04), 0.46, 0.46, 0.56, n_leaf=56, seed=sd)
 
     # Charcoal-Black Coffered Drop-Off Canopy (shifted cleanly +Z_PODIUM -> Z = 5.46..6.11 m!)
     zc0, zc1 = ZP + 4.10, ZP + 4.75
@@ -2218,7 +2370,8 @@ def buat_gkb_nano(t=DETAIL):
         ob_m.location = (cx_f, my_c - _ped_apothem(cz_f) - dy_off, cz_f)
         ob_m.rotation_euler = rot_m.to_euler()
         ob_m.parent = akar
-        bpy.context.scene.collection.objects.link(ob_m)
+        c_str.objects.link(ob_m)
+        children_02.append(ob_m)
 
     # Crisp bright white-silver "C60" matching v1_06 & v3_10 with subtle dark drop-shadow behind!
     _add_font_3d("C", mx_c - 0.14, Z_PODIUM + 1.32, 0.42, "NANO_C60_Text_Light", 0.032)
@@ -2240,16 +2393,38 @@ def buat_gkb_nano(t=DETAIL):
     tambah_buckyball_c60(g, (mx_c, my_c, Z_PODIUM + ped_h + 1.02), R=0.98, bar_w=0.024, bar_d=0.036, inner_ratio=0.84,
                          mat="NANO_C60_Silver", add_hubs=True, hub_r=0.040, g_micro=g_micro)
 
-    # ================================================================== 9. GEDUNG ANNEX PUTIH SELATAN & PERGOLA SEPEDA & NORTH SHED
-    # South White Annex Building (X in [+27.19, +41.57], Y in [-20.14, +22.54], service alley 4.71 m!)
+    # ================================================================== 9. GEDUNG ANNEX PUTIH SELATAN (-> g07) & PERGOLA SEPEDA & NORTH SHED (-> g01) & LAMPU (-> g12_furn)
+    # South White Annex Building (X in [+27.19, +41.57], Y in [-20.14, +22.54], service alley 4.71 m! -> g07)
+    g = g07
     g.balok((27.19, -20.14, 0.00), (41.57, 15.0, 6.50), "NANO_Annex_Putih")
     g.balok((27.19, -20.14, 0.00), (41.57, 15.0, 0.85), "NANO_Andesit")
     g.balok((27.05, -20.30, 6.45), (41.72, 15.15, 6.80), "NANO_ACP_Putih_Coping")
-    # Small rooftop details on Annex (2 compact HVAC units + skylight hatch)
+    # Small rooftop details on Annex (2 compact HVAC units + skylight hatch + V4 3 dark mechanical vents/skylights & crisp roof panel joints per sat_z20_nano.jpg!)
     tambah_unit_vrv(g, 31.5, 4.0, 6.80, rot_deg=0.0, g_micro=g_micro, blade_rot=15.0)
     tambah_unit_vrv(g, 33.4, 4.0, 6.80, rot_deg=0.0, g_micro=g_micro, blade_rot=72.0)
+    # Insulated refrigerant/condensate conduit linking the 2 compact VRV units toward East mechanical vent curb
+    g.silinder((31.5, 4.45, 7.05), (33.4, 4.45, 7.05), 0.036, "NANO_Pipe_Insul", 8)
+    g.silinder((32.45, 4.45, 7.05), (32.45, 11.0, 7.05), 0.038, "NANO_Pipe_Insul", 8)
+    # Existing primary dark skylight/vent hatch (SW roof)
     g.balok((35.5, -10.0, 6.80), (39.5, -5.0, 7.25), "NANO_ACP_Charcoal")
     g.balok((35.7, -9.8, 7.24), (39.3, -5.2, 7.30), "NANO_Louver")
+    # V4 ADDITION: 3 crisp dark mechanical vents / skylight curbs along southern/eastern half of South Annex roof (sat_z20_nano.jpg!)
+    for (vx_a, vy_a, sx_a, sy_a, h_a, has_glass) in [
+        (38.2,  4.8, 1.55, 1.15, 0.42, True),   # Southern-mid skylight / exhaust vent curb
+        (38.2, 10.6, 1.45, 1.10, 0.40, False),  # Southeastern dark mechanical exhaust louver curb
+        (32.4, 11.5, 1.20, 1.05, 0.38, False),  # Northeastern Annex roof access/exhaust vent curb
+    ]:
+        g.balok((vx_a - sx_a * 0.5, vy_a - sy_a * 0.5, 6.80), (vx_a + sx_a * 0.5, vy_a + sy_a * 0.5, 6.80 + h_a), "NANO_ACP_Charcoal")
+        g.balok((vx_a - sx_a * 0.54, vy_a - sy_a * 0.54, 6.80 + h_a - 0.05), (vx_a + sx_a * 0.54, vy_a + sy_a * 0.54, 6.80 + h_a + 0.02), "NANO_Galvanized")
+        g.balok((vx_a - sx_a * 0.44, vy_a - sy_a * 0.44, 6.80 + h_a), (vx_a + sx_a * 0.44, vy_a + sy_a * 0.44, 6.80 + h_a + 0.055),
+                "NANO_Kaca_Skylight" if has_glass else "NANO_Louver")
+    # V4 ADDITION: Crisp standing-seam / roof panel joint lines across South Annex main white roof & East cream roof (in g_micro!)
+    for jx_a in np.linspace(28.2, 40.6, 6):
+        g_micro.balok((jx_a - 0.028, -19.95, 6.802), (jx_a + 0.028, 14.85, 6.820), "NANO_ACP_Abu_Terang")
+    for jy_a in (-13.0, -3.5, 6.0):
+        g_micro.balok((27.35, jy_a - 0.032, 6.802), (41.40, jy_a + 0.032, 6.822), "NANO_ACP_Abu_Sedang")
+    for jx_e in np.linspace(28.2, 40.6, 6):
+        g_micro.balok((jx_e - 0.025, 15.15, 4.682), (jx_e + 0.025, 22.38, 4.698), "NANO_ACP_Abu_Terang")
     # Lower East flat loading bay + steel roll-up loading shutter + yellow/black bumper bollards!
     g.balok((27.19, 15.0, 0.00), (41.57, 22.54, 4.45), "NANO_Annex_Krem")
     g.balok((27.05, 14.9, 4.42), (41.72, 22.68, 4.68), "NANO_ACP_Putih_Coping")
@@ -2284,7 +2459,8 @@ def buat_gkb_nano(t=DETAIL):
     g.balok((41.60, -22.10, 0.00), (43.20, -20.30, 0.34), "NANO_Granit_Step")
     g.balok((41.72, -21.98, 0.28), (43.08, -20.42, 0.32), "NANO_Tanah")
 
-    # SW Covered Bike/Walkway Pergola (X in [+22.80, +29.00], Y in [-38.80, -33.60], 1:1 sat_z20_nano.jpg!)
+    # SW Covered Bike/Walkway Pergola (X in [+22.80, +29.00], Y in [-38.80, -33.60], 1:1 sat_z20_nano.jpg! -> g01 Tapak)
+    g = g01
     g.balok((22.80, -38.80, 0.06), (29.00, -33.60, 0.16), "NANO_Paving_Herr")
     for px_p in (23.05, 25.90, 28.75):
         for py_p in (-38.55, -33.85):
@@ -2295,32 +2471,35 @@ def buat_gkb_nano(t=DETAIL):
         np.array([(22.80, -38.80, 2.82), (29.00, -38.80, 3.02), (29.00, -33.60, 3.02), (22.80, -33.60, 2.82)], float),
         np.array([[0, 1, 2, 3]], int), "NANO_Kaca_Pergola",
     )
-    # Steel EV bike charging dock rail + 2 charger posts + 2 yellow UNAIR Electric Bikes!
+    # Steel EV bike charging dock rail + 2 charger posts + 2 yellow UNAIR Electric Bikes! (-> g12_furn Perabot!)
+    g = g12_furn
     g.balok((23.45, -35.05, 0.16), (28.35, -34.85, 0.24), "NANO_Baja_Gelap")
     for rx_b in (24.3, 25.9):
         g.kotak((rx_b, -34.95, 0.68), (0.18, 0.16, 0.90), "NANO_ACP_Putih")
         g.kotak((rx_b, -35.035, 0.96), (0.14, 0.02, 0.22), "NANO_ACP_Biru")
         g_micro.kotak((rx_b, -35.045, 1.02), (0.045, 0.02, 0.045), "NANO_Led_Amber")
         tambah_sepeda_unair(g, g_micro, rx_b, -36.45, 0.16, rot_deg=0.0)
-    # Remaining minimalist steel bike rack loops on East side
+    # Remaining minimalist steel bike rack loops on East side (-> g12_furn)
     for rx_r in (27.4, 28.0):
         g.batang((rx_r, -37.0, 0.16), (rx_r, -37.0, 0.85), 0.032, 0.032, "NANO_Stainless")
         g.batang((rx_r, -35.8, 0.16), (rx_r, -35.8, 0.85), 0.032, 0.032, "NANO_Stainless")
         g.batang((rx_r, -37.0, 0.85), (rx_r, -35.8, 0.85), 0.032, 0.032, "NANO_Stainless")
 
-    # North Walkway Shed Canopy with Royal-Blue Planter Curbs (sesuai sv06!)
+    # North Walkway Shed Canopy with Royal-Blue Planter Curbs (sesuai sv06! -> g01 Tapak, semak -> g11_bush)
+    g = g01
     g.balok((-25.5, -18.5, 0.06), (-23.2, 16.5, 0.34), "NANO_ACP_Biru")
     g.balok((-25.2, -18.2, 0.28), (-23.5, 16.2, 0.38), "NANO_Rumput")
     for sy_n in np.linspace(-16.5, 14.5, 7):
         g.kotak((-24.35, sy_n, 1.55), (0.28, 0.28, 2.48), "NANO_ACP_Abu_Sedang")
         g.kotak((-24.35, sy_n, 0.55), (0.38, 0.38, 0.42), "NANO_Andesit")
-        semak_daun_3d(g, (-24.35, sy_n + 2.2, 0.38), 0.52, 0.90, 0.44, n_leaf=24, seed=int(1200 + sy_n))
+        semak_daun_3d(g11_bush, (-24.35, sy_n + 2.2, 0.38), 0.52, 0.90, 0.44, n_leaf=24, seed=int(1200 + sy_n))
     g.tambah(
         np.array([(-25.8, -18.8, 2.86), (-23.0, -18.8, 2.72), (-23.0, 16.8, 2.72), (-25.8, 16.8, 2.86)], float),
         np.array([[0, 1, 2, 3]], int), "NANO_Atap_Service",
     )
 
-    # Twin-Globe Classic Boulevard Street Lamps (sesuai u05, digeser bersih dari warm sidewalk -43.4!)
+    # Twin-Globe Classic Boulevard Street Lamps (sesuai u05, digeser bersih dari warm sidewalk -43.4! -> g12_furn Perabot!)
+    g = g12_furn
     lamp_spots = [(-17.5, -45.2), (-17.5, -51.8), (14.5, -45.2), (14.5, -51.8), (-29.4, -12.0), (-29.4, 14.0)]
     for lx_s, ly_s in lamp_spots:
         g.silinder((lx_s, ly_s, 0.02), (lx_s, ly_s, 4.35), 0.075, "NANO_Baja_Gelap", 10, r2=0.05)
@@ -2329,14 +2508,40 @@ def buat_gkb_nano(t=DETAIL):
             g.silinder((lx_s, gy_l, 4.25), (lx_s, gy_l, 4.48), 0.04, "NANO_Baja_Gelap", 8)
             g.bola((lx_s, gy_l, 4.65), 0.22, "NANO_Lampu_Globe", 14, 10)
 
-    objek("GKB_NANO_Mesh", g, akar)
-    ob_micro = objek("GKB_NANO_Micro_NoShadow", g_micro, akar)
-    ob_micro.visible_shadow = False
+    # ================================================================== RAKIT 10 PART MESH BERNOMOR + NESTING SUB-OBJEK
+    ob01 = _make_part("01_Tapak_Jalan_Ramp_Promenade", g01, akar, c_tapak)
+    ob02 = _make_part("02_Podium_Lobi_Tangga_C60_Eksterior", g02, akar, c_str)
+    ob03 = _make_part("03_Menara_10L_Fasad_Jendela", g03, akar, c_str)
+    ob04 = _make_part("04_Atap_Konservatori_Piramida_MERO", g04, akar, c_atap)
+    ob05 = _make_part("05_Atap_PLTS_Panel_Surya", g05, akar, c_atap)
+    ob06 = _make_part("06_Pylon_Signage_Emblem_UNAIR", g06, akar, c_atap)
+    ob07 = _make_part("07_Sayap_Annex_Selatan_Ramp_Timur", g07, akar, c_annex)
+    ob08 = _make_part("08_Interior_Lobi_Ruang_Terlihat", g08, akar, c_annex)
+    ob09 = _make_part("09_MEP_60AC_Tangga_Pipa", g09, akar, c_annex)
+    ob10 = _make_part("10_Detail_Mikro_Railing_Awning_NoShadow", g_micro, akar, c_annex, shadow=False)
 
-    # ================================================================== 10. VEGETASI & PERABOT DETAIL glb_v2
+    # Nesting semua emblem, decal, dan teks C60 ke parent bernomor masing-masing sambil menjaga matrix_world eksak!
+    bpy.context.view_layer.update()
+    for ch in children_02:
+        mw = ch.matrix_world.copy()
+        ch.parent = ob02
+        ch.matrix_world = mw
+        _link_obj(ch, c_str)
+    for ch in children_06:
+        mw = ch.matrix_world.copy()
+        ch.parent = ob06
+        ch.matrix_world = mw
+        _link_obj(ch, c_atap)
+
+    # ================================================================== 11. VEGETASI (POHON PENEDUH TEROPTIMASI, PALEM RAJA, SEMAK 3D)
+    p11 = bpy.data.objects.new("11_Vegetasi_Pohon_Palem_GLBv2", None)
+    p11.parent = akar
+    c_veg.objects.link(p11)
+    _make_part("11b_Semak_Planter_3D", g11_bush, p11, c_veg)
+
     pohon_glb = GLB_V2_DIR / "alam" / "pohon_peneduh_detail.glb"
     instance_glb_prop(
-        pohon_glb, akar,
+        pohon_glb, p11,
         [
             (-26.2, -37.0, 0.04, 25.0, 0.96),
             (-26.5, -49.5, 0.04, 145.0, 1.04),
@@ -2348,44 +2553,60 @@ def buat_gkb_nano(t=DETAIL):
             (-12.0,  43.2, 0.08, 175.0, 0.88),
             ( 18.0,  43.2, 0.08, 40.0, 0.94),
         ],
+        coll=c_veg,
     )
     palem_glb = GLB_V2_DIR / "alam" / "palem_raja_detail.glb"
     instance_glb_prop(
-        palem_glb, akar,
+        palem_glb, p11,
         [
             (-19.8, -34.20, Z_PODIUM + 0.14, 15.0, 0.62),
             ( 14.4, -34.20, Z_PODIUM + 0.14, 130.0, 0.62),
             (-22.8,  -8.0, 0.06, 240.0, 0.60),
             (-22.8,   9.5, 0.06, 65.0, 0.60),
         ],
+        coll=c_veg,
     )
+
+    # ================================================================== 12. PERABOT (SEPEDA UNAIR, KIOSK, LAMPU, BANGKU, SAMPAH, HIDRAN glb_v2)
+    p12 = bpy.data.objects.new("12_Perabot_Sepeda_Bangku_Hidran_GLBv2", None)
+    p12.parent = akar
+    c_veg.objects.link(p12)
+    _make_part("12b_Sepeda_Kiosk_Lampu_UNAIR", g12_furn, p12, c_veg)
+
     sampah_glb = GLB_V2_DIR / "perabot" / "tempat_sampah_detail.glb"
     instance_glb_prop(
-        sampah_glb, akar,
+        sampah_glb, p12,
         [
             (-8.4, -27.22, Z_PODIUM + 0.14, 0.0, 1.0),
             ( 8.4, -27.22, Z_PODIUM + 0.14, 0.0, 1.0),
         ],
+        coll=c_veg,
     )
     bangku_glb = GLB_V2_DIR / "perabot" / "bangku_detail.glb"
     instance_glb_prop(
-        bangku_glb, akar,
+        bangku_glb, p12,
         [
             ( 10.5, -38.6, Z_LOWER, 0.0, 1.0),
             ( 16.5, -38.6, Z_LOWER, 0.0, 1.0),
             (-12.5, -51.6, 0.02, 180.0, 1.0),
             ( 11.2, -51.6, 0.02, 180.0, 1.0),
         ],
+        coll=c_veg,
     )
     hidran_glb = GLB_V2_DIR / "perabot" / "hidran_detail.glb"
     instance_glb_prop(
-        hidran_glb, akar,
+        hidran_glb, p12,
         [
             (-20.9, -36.5, Z_LOWER, -90.0, 1.0),   # persis di samping Air Minum kiosk (v1_14!)
             (-23.6, -21.2, 0.07, -90.0, 1.0),
         ],
+        coll=c_veg,
     )
 
+    bpy.context.view_layer.update()
+    top_names = sorted(c.name for c in akar.children)
+    assert len(top_names) == 12, f"Expected 12 top-level parts under GKB_NANO_FTMM_UNAIR, got {len(top_names)}: {top_names}"
+    print(f"[NANO] Top-level named parts under GKB_NANO_FTMM_UNAIR ({len(top_names)}): {top_names}")
     return akar
 
 
@@ -2407,7 +2628,7 @@ def export_and_render():
             except Exception:
                 pass
 
-    out_glb = OUT_DIR / "gkb_nano_detail.glb"
+    out_glb = Path(os.environ.get("NANO_OUT", str(OUT_DIR / "gkb_nano_detail.glb")))
     bpy.ops.export_scene.gltf(
         filepath=str(out_glb),
         export_format='GLB',
@@ -2419,13 +2640,13 @@ def export_and_render():
     )
     print(f"[NANO] Exported {out_glb} ({out_glb.stat().st_size / (1024 * 1024):.2f} MB)")
 
-    out_blend = OUT_DIR / "gkb_nano_detail.blend"
+    out_blend = out_glb.with_suffix(".blend")
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))
     print(f"[NANO] Saved {out_blend}")
 
     # Render 10 angles 1440x900 EEVEE AgX
     # PENTING: Bidang horizon 2000x2000 m ditambahkan SETELAH export GLB & save .blend!
-    render_dir = OUT_DIR / "renders" / "gkb_nano"
+    render_dir = Path(os.environ.get("NANO_RENDER_DIR", str(OUT_DIR / "renders" / "gkb_nano_v5")))
     render_dir.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
 
@@ -2518,7 +2739,6 @@ def export_and_render():
     scene.camera = cam_o
 
     # Optional render filter env var for fast targeted micro-re-renders while still rebuilding .glb/.blend
-    import os
     only_views = {v.strip() for v in os.environ.get("NANO_ONLY", "").split(",") if v.strip()}
 
     def shoot(pos, tgt, name, lens=28, ortho_scale=None):
@@ -2537,12 +2757,12 @@ def export_and_render():
         print(f"[NANO] Rendered {name}")
 
     # 10 sudut wajib audit QA V3 (Elevated Plinth + Stepped C60 Monument 1:1 v1_06.jpg!)
-    shoot((0.0, -80.0, 10.5), (0.0, -24.0, 22.8), "01_front_west_hero.png", lens=26)
-    shoot((-56.0, -64.0, 43.4), (0.0, -2.0, 19.4), "02_aerial_nw_34.png", lens=28)
-    shoot((66.0, -70.0, 44.0), (8.0, -6.0, 16.0), "03_aerial_sw_34.png", lens=28)
-    shoot((-44.0, 74.0, 35.4), (2.0, 8.0, 18.4), "04_east_rear_34.png", lens=26)
-    shoot((-78.0, 0.0, 22.4), (0.0, 0.0, 21.8), "05_north_side.png", lens=26)
-    shoot((80.0, -2.0, 27.4), (4.0, 0.0, 21.8), "06_south_side.png", lens=26)
+    shoot((0.0, -86.0, 14.0), (0.0, -24.0, 28.5), "01_front_west_hero.png", lens=22)
+    shoot((-70.0, -78.0, 62.0), (0.0, -2.0, 28.0), "02_aerial_nw_34.png", lens=27)
+    shoot((78.0, -80.0, 62.0), (6.0, -6.0, 27.0), "03_aerial_sw_34.png", lens=27)
+    shoot((-58.0, 84.0, 52.0), (2.0, 8.0, 27.0), "04_east_rear_34.png", lens=25)
+    shoot((-88.0, 0.0, 26.0), (0.0, 0.0, 29.0), "05_north_side.png", lens=22)
+    shoot((90.0, -2.0, 30.0), (4.0, 0.0, 29.0), "06_south_side.png", lens=22)
     if not only_views or "07_topdown_satellite_match.png" in only_views:
         cam.type = 'ORTHO'
         cam.ortho_scale = 118.0
@@ -2555,8 +2775,10 @@ def export_and_render():
     # 08: Straight-on hero match of v1_06.jpg (warm striped apron, 2 promenade steps, checker terrace,
     # 6 L/R dark stairs, 4 white-edged ceremonial C60 steps, ramp w/ rail, dark planters, NW bikes & canopy!)
     shoot((-0.8, -50.2, 2.55), (-0.2, -33.2, 3.55), "08_closeup_canopy_buckyball.png", lens=24)
-    shoot((-28.0, -40.0, 58.4), (2.0, 6.0, 41.4), "09_closeup_crown_rooftop_plts.png", lens=26)
-    shoot((1.2, 12.2, 41.76), (15.5, -2.5, 41.86), "10_closeup_arch_detail.png", lens=21)
+    shoot((-34.0, -46.0, 72.0), (2.0, 4.0, 52.0), "09_closeup_crown_rooftop_plts.png", lens=26)
+    shoot((44.0, -34.0, 49.5), (16.0, -8.0, 49.0), "10_closeup_arch_detail.png", lens=28)
+    # Sudut yang sama dengan video 2024 (`19_vid1_2024_acc_elevated_profile.jpg`)
+    shoot((112.0, -44.0, 25.0), (22.5, -9.0, 44.0), "13_foto_2024_selatan.png", lens=52)
     # 11: Elevated asphalt drop-off driveway close-up matching v3_04.jpg!
     shoot((-2.4, -33.4, 2.75), (2.4, -26.8, 3.05), "11_closeup_dropoff_asphalt.png", lens=24)
     # 12: Long flared South exit ramp + concrete apron + SW bike pergola + South Annex!

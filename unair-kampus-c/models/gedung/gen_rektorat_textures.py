@@ -62,7 +62,9 @@ def fbm_tileable(size: int, base_freq: int = 8, octaves: int = 4, seed: int = 1)
 
 
 def gen_genteng_maroon(size: int = 1024):
-    """Deep maroon-brown corrugated Javanese clay roof tiles (14 cols x 10 rows)."""
+    """Warm rich chestnut-terracotta brown corrugated Javanese clay roof tiles (14 cols x 10 rows).
+    Calibrated for Blender 5.2 AgX to render in #723d33-#7d463a matching 2025-2026 drone & sat_z20!
+    """
     cols, rows = 14, 10
     y = np.linspace(0, 1, size, endpoint=False)[:, None]
     x = np.linspace(0, 1, size, endpoint=False)[None, :]
@@ -77,30 +79,33 @@ def gen_genteng_maroon(size: int = 1024):
     wave = 0.5 + 0.5 * np.sin(2.0 * math.pi * (u_col - 0.25))
     flute = 0.65 * wave + 0.35 * (wave ** 2)
     # Course overlap step (sharp drop at bottom of each tile)
-    overlap = np.where(v_row < 0.08, v_row / 0.08, 1.0 - 0.22 * v_row)
+    overlap = np.where(v_row < 0.08, v_row / 0.08, 1.0 - 0.20 * v_row)
     # Vertical side seam groove
     seam_x = np.exp(-((np.minimum(u_col, 1.0 - u_col) / 0.045) ** 2))
     h = np.clip(0.55 * flute + 0.35 * overlap - 0.16 * seam_x, 0.0, 1.0)
 
-    # Subtle micro noise & per-tile variation
+    # Subtle micro noise, macro weathering patches & per-tile variation
     rng = np.random.default_rng(42)
-    tile_var = rng.uniform(-0.07, 0.07, (rows, cols)).astype(np.float32)
+    tile_var = rng.uniform(-0.08, 0.08, (rows, cols)).astype(np.float32)
+    tile_warm = rng.uniform(-0.05, 0.06, (rows, cols)).astype(np.float32)
     t_jitter = tile_var[row_idx, col_idx]
+    t_warm = tile_warm[row_idx, col_idx]
     micro = fbm_tileable(size, 16, 4, seed=101)
+    macro = fbm_tileable(size, 4, 3, seed=109)
     h = np.clip(h + (micro - 0.5) * 0.06, 0.0, 1.0)
 
-    # Deep dark maroon-brown calibrated for AgX (never salmon!)
-    # Base RGB around (76, 38, 33) with darker valleys/overlaps
-    ao_groove = np.clip(0.62 + 0.38 * overlap - 0.28 * seam_x + 0.14 * (flute - 0.5), 0.30, 1.15)
-    weather = 1.0 - 0.12 * (micro > 0.62) * (micro - 0.62) / 0.38
+    # Authentic warm rich chestnut-terracotta brown (#723d33 - #7d463a under AgX)
+    # Slightly warmer terracotta-chestnut base so AgX doesn't pull it purplish-black
+    ao_groove = np.clip(0.68 + 0.34 * overlap - 0.24 * seam_x + 0.12 * (flute - 0.5), 0.38, 1.12)
+    weather = 1.0 - 0.14 * np.clip((macro - 0.56) / 0.44, 0.0, 1.0) - 0.06 * np.clip((micro - 0.64) / 0.36, 0.0, 1.0)
 
-    r = np.clip((78.0 + t_jitter * 95.0) * ao_groove * weather, 22, 135)
-    g = np.clip((39.0 + t_jitter * 52.0) * ao_groove * weather, 12, 80)
-    b = np.clip((34.0 + t_jitter * 45.0) * ao_groove * weather, 10, 72)
+    r = np.clip((132.0 + t_jitter * 115.0 + t_warm * 55.0) * ao_groove * weather, 46, 185)
+    g = np.clip((73.0 + t_jitter * 66.0 + t_warm * 22.0) * ao_groove * weather, 25, 114)
+    b = np.clip((58.0 + t_jitter * 50.0 - t_warm * 12.0) * ao_groove * weather, 20, 92)
 
     diff = Image.fromarray(np.stack([r, g, b], axis=-1).astype(np.uint8), "RGB")
-    norm = height_to_normal(h, strength=5.5)
-    rough = np.clip((0.58 + 0.24 * (1.0 - flute) + 0.14 * micro) * 255.0, 120, 238).astype(np.uint8)
+    norm = height_to_normal(h, strength=5.0)
+    rough = np.clip((0.62 + 0.20 * (1.0 - flute) + 0.14 * micro) * 255.0, 140, 242).astype(np.uint8)
 
     diff.save(os.path.join(OUT_DIR, "genteng_maroon_d.png"))
     norm.save(os.path.join(OUT_DIR, "genteng_maroon_n.png"))
@@ -344,6 +349,144 @@ def gen_transom_frosted_logo():
     Image.fromarray(out, "RGBA").save(os.path.join(OUT_DIR, "emblem_transom_frosted.png"))
 
 
+def gen_dak_beton(size: int = 1024):
+    """Bright light-grey weathered concrete terrace & mechanical roof deck (per sat_z20 & nw_3)."""
+    n_grid = 4
+    y = np.linspace(0, n_grid, size, endpoint=False)[:, None]
+    x = np.linspace(0, n_grid, size, endpoint=False)[None, :]
+    fx, fy = x % 1.0, y % 1.0
+    seam = (np.minimum(fx, 1.0 - fx) < 0.009) | (np.minimum(fy, 1.0 - fy) < 0.009)
+
+    n1 = fbm_tileable(size, 6, 4, seed=801)
+    n2 = fbm_tileable(size, 24, 3, seed=802)
+    stain = np.clip((n1 - 0.48) * 1.4, 0.0, 1.0)
+    v = 204.0 - 24.0 * stain + (n2 - 0.5) * 14.0
+    v = np.where(seam, v * 0.72, v)
+    r = np.clip(v + 2.0, 110, 236)
+    g = np.clip(v + 3.0, 112, 238)
+    b = np.clip(v + 1.0, 110, 234)
+
+    Image.fromarray(np.stack([r, g, b], axis=-1).astype(np.uint8), "RGB").save(
+        os.path.join(OUT_DIR, "dak_beton_d.png")
+    )
+    h = np.where(seam, 0.25, 0.72 + (n2 - 0.5) * 0.16)
+    height_to_normal(np.clip(h, 0, 1), strength=1.8).save(os.path.join(OUT_DIR, "dak_beton_n.png"))
+    rough = np.clip((0.76 + 0.14 * stain + 0.06 * n2) * 255.0, 170, 245).astype(np.uint8)
+    Image.fromarray(rough, "L").save(os.path.join(OUT_DIR, "dak_beton_r.png"))
+
+
+def gen_aspal_jalan(size: int = 1024):
+    """Realistic weathered dark-charcoal campus asphalt with fine mineral aggregate."""
+    n1 = fbm_tileable(size, 8, 4, seed=811)
+    n2 = fbm_tileable(size, 64, 3, seed=812)
+    rng = np.random.default_rng(813)
+    speck = rng.normal(0.0, 6.0, (size, size)).astype(np.float32)
+
+    base = 60.0 + (n1 - 0.5) * 18.0 + (n2 - 0.5) * 14.0 + speck
+    r = np.clip(base, 32, 98)
+    g = np.clip(base + 1.5, 34, 100)
+    b = np.clip(base + 4.0, 36, 106)
+    Image.fromarray(np.stack([r, g, b], axis=-1).astype(np.uint8), "RGB").save(
+        os.path.join(OUT_DIR, "aspal_jalan_d.png")
+    )
+    h = np.clip(0.5 + (n2 - 0.5) * 0.4 + speck * 0.015, 0, 1)
+    height_to_normal(h, strength=2.6).save(os.path.join(OUT_DIR, "aspal_jalan_n.png"))
+    rough = np.clip((0.82 + 0.12 * (n1 - 0.5)) * 255.0, 185, 246).astype(np.uint8)
+    Image.fromarray(rough, "L").save(os.path.join(OUT_DIR, "aspal_jalan_r.png"))
+
+
+def gen_louver_mep(size: int = 512):
+    """Crisp industrial metallic HVAC condenser louver grille."""
+    slats = 24
+    y = np.linspace(0, slats, size, endpoint=False)[:, None]
+    x = np.linspace(0, 1, size, endpoint=False)[None, :]
+    fy = y % 1.0
+    # Louver slat highlight on top edge, deep dark slot beneath
+    slat_h = np.where(fy < 0.35, 0.15 + fy * 0.2, 0.35 + (fy - 0.35) * 0.95)
+    # Vertical structural mullions at 0, 0.5, 1.0
+    mull = (np.minimum(x, 1.0 - x) < 0.03) | (np.abs(x - 0.5) < 0.02)
+    h = np.where(mull, 0.92, slat_h)
+    v = np.where(mull, 138.0, 36.0 + 110.0 * slat_h)
+    r = np.clip(v, 22, 168)
+    g = np.clip(v + 3.0, 24, 172)
+    b = np.clip(v + 7.0, 28, 178)
+    Image.fromarray(np.stack([r, g, b], axis=-1).astype(np.uint8), "RGB").save(
+        os.path.join(OUT_DIR, "louver_mep_d.png")
+    )
+    height_to_normal(np.clip(h, 0, 1), strength=4.0).save(os.path.join(OUT_DIR, "louver_mep_n.png"))
+    rough = np.clip((np.where(mull, 0.40, 0.55 - 0.12 * slat_h)) * 255.0, 80, 190).astype(np.uint8)
+    Image.fromarray(rough, "L").save(os.path.join(OUT_DIR, "louver_mep_r.png"))
+
+
+def gen_medali_plaza(size: int = 1024):
+    """Large circular patterned stone medallion for the two lower diamond-paved forecourts
+    (exact match to 2026_nov_plaza_high_topdown_drone.jpg & 2025_dec_aerial_rear_side_nw_4.jpg).
+    """
+    img = Image.new("RGB", (size, size), (222, 217, 206))
+    draw = ImageDraw.Draw(img)
+    cx, cy = size // 2, size // 2
+
+    # Outer square granite frame + recessed dark accent ring
+    m0 = int(size * 0.025)
+    draw.rectangle([m0, m0, size - m0, size - m0], fill=(216, 211, 199), outline=(92, 96, 102), width=14)
+    r1 = int(size * 0.455)
+    r2 = int(size * 0.415)
+    r3 = int(size * 0.365)
+    r4 = int(size * 0.250)
+    r5 = int(size * 0.115)
+
+    draw.ellipse([cx - r1, cy - r1, cx + r1, cy + r1], fill=(54, 58, 64))
+    draw.ellipse([cx - r2, cy - r2, cx + r2, cy + r2], fill=(212, 207, 196))
+    draw.ellipse([cx - r3, cy - r3, cx + r3, cy + r3], fill=(64, 68, 74))
+
+    # 16 radial geometric stone wedges in outer ring
+    for i in range(16):
+        a0 = math.radians(i * 22.5)
+        a1 = math.radians(i * 22.5 + 11.25)
+        a2 = math.radians(i * 22.5 - 11.25)
+        pts = [
+            (cx + math.cos(a2) * r4, cy + math.sin(a2) * r4),
+            (cx + math.cos(a0) * r3 * 0.96, cy + math.sin(a0) * r3 * 0.96),
+            (cx + math.cos(a1) * r4, cy + math.sin(a1) * r4),
+        ]
+        col = (224, 218, 206) if i % 2 == 0 else (152, 154, 156)
+        draw.polygon(pts, fill=col, outline=(52, 56, 62))
+
+    # Inner dark circle + 8-pointed pale stone floral rosette
+    draw.ellipse([cx - r4, cy - r4, cx + r4, cy + r4], fill=(56, 60, 66), outline=(222, 217, 205), width=8)
+    for i in range(8):
+        a0 = math.radians(i * 45.0)
+        al = math.radians(i * 45.0 - 16.0)
+        ar = math.radians(i * 45.0 + 16.0)
+        tip = r4 * (0.92 if i % 2 == 0 else 0.74)
+        mid = r5 * 0.95
+        pts = [
+            (cx, cy),
+            (cx + math.cos(al) * mid, cy + math.sin(al) * mid),
+            (cx + math.cos(a0) * tip, cy + math.sin(a0) * tip),
+            (cx + math.cos(ar) * mid, cy + math.sin(ar) * mid),
+        ]
+        col = (228, 223, 212) if i % 2 == 0 else (178, 173, 162)
+        draw.polygon(pts, fill=col, outline=(48, 52, 58))
+    draw.ellipse([cx - int(r5 * 0.55), cy - int(r5 * 0.55), cx + int(r5 * 0.55), cy + int(r5 * 0.55)],
+                 fill=(226, 220, 208), outline=(52, 56, 62), width=6)
+
+    # 4 corner triangular stone inlays
+    for dx_s in (-1, 1):
+        for dy_s in (-1, 1):
+            px = cx + dx_s * int(size * 0.41)
+            py = cy + dy_s * int(size * 0.41)
+            lr = int(size * 0.036)
+            draw.ellipse([px - lr, py - lr, px + lr, py + lr], fill=(64, 68, 74), outline=(218, 212, 200), width=4)
+
+    arr = np.array(img, dtype=np.float32)
+    grain = (fbm_tileable(size, 24, 3, seed=821) - 0.5) * 14.0
+    arr = np.clip(arr + grain[:, :, None], 0, 255).astype(np.uint8)
+    Image.fromarray(arr, "RGB").save(os.path.join(OUT_DIR, "medali_plaza_d.png"))
+    lum = np.mean(arr, axis=-1) / 255.0
+    height_to_normal(lum, strength=1.5).save(os.path.join(OUT_DIR, "medali_plaza_n.png"))
+
+
 if __name__ == "__main__":
     gen_genteng_maroon()
     gen_marmer_grigio()
@@ -353,4 +496,8 @@ if __name__ == "__main__":
     gen_rumput_emerald()
     gen_plester_halus()
     gen_transom_frosted_logo()
-    print("Generated all PBR textures in:", OUT_DIR)
+    gen_dak_beton()
+    gen_aspal_jalan()
+    gen_louver_mep()
+    gen_medali_plaza()
+    print("Generated all V2 PBR textures in:", OUT_DIR)
