@@ -170,6 +170,7 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 - 5 gedung hero berdetail tinggi: Rektorat UNAIR (`11,75 MB`), Masjid Ulul 'Azmi (`8,57 MB`), GKB NANO / FTMM (`32,47 MB`), Gedung NANI / Farmasi (`32,84 MB`), dan ACC UNAIR (`22,81 MB`).
 - Dokumentasi *post-mortem* dan QA checklist 4-gate di `unair-kampus-c/QA_CHECKLIST_GEDUNG.md`.
 - Catatan: [[25-Proyek-UNAIR-Kampus-C]], [[Ref-UNAIR-Kampus-C]].
+- **Revisi 26 Desember 2026:** lima gedung detail dibetulkan lalu dipasang ke *masterplan* (`49,42 MB`, 819.826 segitiga), empat gedung yang hilang ditambahkan, dan sumber foto dicantumkan di `THIRD_PARTY_NOTICES.md`. Ukuran di atas adalah ukuran sebelum revisi.
 
 ## Inventaris File & Ukuran Eksak
 
