@@ -1,5 +1,7 @@
 # Gate 1 Visual & Metric Audit — Gedung #4: Airlangga Convention Center (ACC) UNAIR
 
+> Foto, potongan video, dan citra satelit yang disebut di sini milik pihak lain dan hanya tersimpan di laptop, tidak ikut di repositori. Sumbernya ada di `THIRD_PARTY_NOTICES.md`.
+
 - **OSM Way ID:** `119517918` (`48` unique vertices / `49` raw closed ring)
 - **Coordinates:** `(-7.264583, 112.783829)` · local campus center `(-236.05, 192.29)`
 - **Bounding Box (local m):** `X = [-54.68, +54.32]` (`109.00 m`) × `Y = [-46.15, +49.36]` (`95.51 m`)

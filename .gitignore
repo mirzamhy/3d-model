@@ -86,3 +86,10 @@ unair-kampus-c/references/masjid/
 unair-kampus-c/references/masjid_ulul_azmi/
 unair-kampus-c/references/photos/
 unair-kampus-c/references/unair_c_*_sheet.png
+
+# UNAIR Kampus C: third-party photos, video frames, and satellite imagery stay on the local machine (see THIRD_PARTY_NOTICES.md)
+unair-kampus-c/references/acc/best_frames/
+unair-kampus-c/references/acc/sarpras_photos/
+unair-kampus-c/references/acc/sheets/
+unair-kampus-c/references/satellite/
+unair-kampus-c/references/sat_unair_c_*.jpg

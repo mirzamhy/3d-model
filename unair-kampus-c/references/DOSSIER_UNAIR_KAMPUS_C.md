@@ -102,6 +102,9 @@ Dokumen acuan produksi 3D penuh (**1 unit = 1 meter**, Z-up Blender → Y-up glT
 ---
 
 ## 4. Aset Referensi Tersedia di Folder Ini
+
+> Citra satelit, foto, dan lembar kontak hanya tersimpan di laptop, tidak ikut di repositori. Sumbernya ada di `THIRD_PARTY_NOTICES.md`.
+
 * **Data Vektor OSM Mentah:** [osm_unair_c_full.json](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/references/osm_unair_c_full.json) (2.841 elemen geometri mentah, siap diekstrusi langsung di Blender/Three.js)
 * **Metrik Terstruktur:** [unair_c_metrics.json](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/references/unair_c_metrics.json) (koordinat lokal meter, dimensi, luas, tingkat lantai, gerbang, POI)
 * **Blueprint CAD Metrik (2000×1600):** [unair_c_blueprint.png](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/references/unair_c_blueprint.png)
