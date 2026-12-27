@@ -1,16 +1,26 @@
-"""Panel samping dan buntut abu-abu NMAX."""
+"""Panel samping dan buntut abu-abu NMAX. Pojok ditriangulasi dari f19+f23+f27, garisnya dibaca di f23 lalu dijatuhkan ke permukaan lewat pojok itu."""
 import numpy as np
-from .garis import G, geser, dekat, rata
-from .tambal import panel, pot, garis as lurus, sambung
+from .garis import jangkar, turun
+from .tambal import panel, sambung, medan, loft
 S = {}
+FB = jangkar([(.2461,1.1161,.6443), (.2542,1.142,.6922,.5), (.2451,1.1733,.7268), (.2042,1.3619,.7886), (.1763,1.3498,.8032), (.1475,1.4552,.7646), (.2171,1.2339,.6433), (.1875,1.3399,.7041), (.1766,.8526,.6115), (.219,.9622,.6116), (.227,1.1123,.7333)], 1.5e-3)
+FS = jangkar([(.1631,.231,.5382), (.1422,.28,.6012), (.1346,.3732,.4581), (.0923,.4662,.5133,.6), (.2288,.8844,.5609), (.2324,.9914,.5119), (.1314,.3844,.3955,.5), (.1718,.5968,.442,.5), (.2155,.7941,.3967,.5), (.1901,.7392,.5592), (.1766,.8526,.6115), (.219,.9622,.6116)], 2e-3); print('sisa FB', np.abs(FB.sisa).round(1).tolist(), 'FS', np.abs(FS.sisa).round(1).tolist())
 def buntut():
-    T1, T2, R, Bb, B2, K = (G(n) for n in ('bT1','bT2','bR','bB','bB2','bK')); a = rata(T1[0], B2[0]); m = rata(T1[-1], T2[0]); r = rata(T2[-1], R[0]); u = rata(R[-1], Bb[0]); j = rata(Bb[-1], B2[-1]); T = sambung(geser(T1, a, m), geser(T2, m, r)); R = geser(R, r, u); Bw = sambung(geser(Bb, u, j), geser(B2, a, j)[::-1]); t0, p0 = dekat(Bw, K[0]); t1, p1 = dekat(R, K[-1]); K = geser(K, p0, None); K = sambung(K, lurus(K[-1], pot(R, .12, .12, 2)[0], n=4))
-    S.update(T=T, R=R, B=Bw, K=K); tr = dekat(R, K[-1])[0]
-    panel('Buntut_Sisi', [dict(sisi=[T, pot(R, 0, tr), K[::-1], pot(Bw, t0, 1)], n=(41, 11), gembung=.002), dict(sisi=[K, pot(R, tr, 1), pot(Bw, 0, t0), K[:1]], n=(41, 21), gembung=.002)], 'Cat', tajam=[K], r=.006)
+    L = lambda uv, n=41: turun(FB, 23, uv, n)
+    Ta = L([(1082,607.5),(1100,598),(1150,578),(1200,559),(1220,549),(1250,533)]); Tb = L([(1250,533),(1280,519),(1310,508),(1350,497),(1380,488),(1398,485)]); R = L([(1398,485),(1415,490.5),(1440,500),(1467,509)], 15)
+    Kb = L([(1290,535),(1300,530),(1320,522),(1350,508),(1380,499),(1410,495),(1440,503),(1467,509)]); Ka = L([(1253,593),(1260,577),(1270,560),(1280,547),(1290,535)], 21); M = L([(1250,533),(1270,533),(1290,535)], 9)
+    B1 = L([(1467,509),(1458,513),(1440,524),(1395,550),(1350,578),(1328,590)]); B2 = L([(1328,590),(1300,596),(1275,595),(1253,593)], 15); B3 = L([(1253,593),(1220,593.5),(1190,597.5),(1170,605),(1153,609),(1120,608.5),(1082,607.5)])
+    md = medan(FB, [Ta, Tb, R, B1, B2, B3], [(sambung(Ka, Kb), .0034, .030, .45, .12)])
+    S.update(T=sambung(Ta, Tb), R=R, B=sambung(B1, sambung(B2, B3)), K=sambung(Ka, Kb))
+    panel('Buntut_Sisi', [dict(sisi=[sambung(Ta, Tb), R, sambung(B1, sambung(B2, B3)), Ta[:1]], n=(85, 23), medan=md)], 'Cat')
+    w = sambung(B1, B2); loft('Buntut_Bibir', [w+[-.0035, 0, .004], w+[-.0060, 0, -.004], w+[-.0190, 0, -.013], w+[-.0400, 0, -.016]], 'Plastik', cermin=True, tebal=.002, sudut=50)
 def samping():
-    A, Bq, C, D, E, F, g1 = (G(n) for n in ('sA','sB','sC','sD','sE','sF','sG')); r1, r2 = G('sr'), G('sr2')
-    q = [rata(g1[-1], A[0]), rata(A[-1], Bq[0]), rata(Bq[-1], C[0]), rata(C[-1], D[0]), rata(D[-1], E[0]), rata(E[-1], F[0]), rata(F[-1], g1[0])]
-    A, Bq, C, D, E, F, g1 = geser(A, q[0], q[1]), geser(Bq, q[1], q[2]), geser(C, q[2], q[3]), geser(D, q[3], q[4]), geser(E, q[4], q[5]), geser(F, q[5], q[6]), geser(g1, q[6], q[0]); m = rata(r1[-1], r2[0]); tg, pg = dekat(g1, r1[0]-[0, .05, 0]); Rr = sambung(lurus(pg, r1[0], n=8), geser(r1, None, m), geser(r2, m, q[3]))
-    S.update(sA=sambung(A, Bq), sC=C, sD=D, sF=F, sE=E, sG=g1, sR=Rr)
-    panel('Panel_Samping', [dict(sisi=[sambung(A, Bq), C, Rr[::-1], pot(g1, tg, 1)], n=(61, 13), gembung=.001), dict(sisi=[Rr, D, sambung(E, F), pot(g1, 0, tg)], n=(61, 13), gembung=.001)], 'Cat_Samping', tajam=[Rr], r=.006)
+    L = lambda uv, n=41: turun(FS, 23, uv, n)
+    a = L([(716,614),(728,617),(760,635),(790,653),(815,664),(832,667)]); at = L([(832,667),(850,664),(900,648),(960,628),(1010,612),(1040,609),(1082,608),(1153,609)], 61); bl = L([(1153,609),(1120,625),(1104,637),(1106,646),(1122,653),(1172,671)], 31)
+    ap = L([(832,667),(815,676),(795,691),(774,705)], 15); cr = L([(774,705),(800,697),(850,680.5),(900,666),(950,651),(990,643),(1012,641),(1040,644),(1080,652),(1120,663),(1172,671)], 61); ca = L([(740,717),(757,711),(774,705)], 9)
+    ki = sambung(L([(740,717),(720,700),(700,684),(685,668)], 15), sambung(L([(685,668),(684,652),(686,640)], 9), L([(686,640),(700,623),(716,614)], 9)))
+    bk = L([(1172,671),(1150,691),(1137,702),(1125,708),(1100,715),(1070,732),(1046,745)], 31); bw = sambung(L([(1046,745),(1000,734),(950,719),(922,715),(900,717),(850,730),(800,741),(781,744)], 51), L([(781,744),(772,742),(760,733),(740,717)], 11))
+    S.update(sA=sambung(a, at), sC=bl, sD=bk, sE=bw, sR=cr, ki=ki)
+    md = medan(FS, [a, at, bl, bk, bw, ki], [(cr, .0055, .024, .15, .12)])
+    panel('Panel_Samping', [dict(sisi=[a, ap, ca[::-1], ki], n=(25, 13), medan=md), dict(sisi=[at, bl, cr[::-1], ap[::-1]], n=(61, 13), medan=md), dict(sisi=[cr, bk, bw, ca], n=(61, 25), medan=md)], 'Cat_Samping', tajam=())
 def bangun(): buntut(); samping()

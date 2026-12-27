@@ -263,7 +263,7 @@ def make_mat(name, col=(200, 200, 200), rough=0.45, metal=0.0, coat=0.0, coat_ro
     if img:
         t = nt.nodes.new("ShaderNodeTexImage")
         t.image = load_img(img, "sRGB")
-        if emit > 0.0 and name in ("Display_LCD", "Meter"):
+        if emit > 0.0 and name in ("Display_LCD", "Meter", "Layar"):
             nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
             nt.links.new(t.outputs["Color"], bsdf.inputs["Emission Color"])
         else:

@@ -61,3 +61,40 @@ def bidang(k, uv, x=None, s=None, z=None):
     """Titik di sinar foto k yang memotong bidang x= / s= / z= tertentu (koordinat motor asli)."""
     from .panel import KAM
     c = KAM[f'f{k}']; R = np.array(c['R']); p = np.array(c['pos']); uv = np.atleast_2d(np.array(uv, float)); d = np.c_[(uv-c['pp'])/c['f'], np.ones(len(uv))]@R; a, v = next((i, v) for i, v in enumerate((x, s, z)) if v is not None); return p+d*((np.asarray(v)-p[a])/d[:, a])[:, None]
+
+def serasi(g, W, k=25, lam=1e-3, sisa=.15, lapor=False):
+    """Buang derau kedalaman antar garis. g = {nama: titik}, W = {nama: bobot (angka atau fungsi titik->bobot)}. Permukaan mulus x = f(s,z) dicocokkan ke titik berbobot,
+    lalu tiap titik digeser SEPANJANG SINAR foto k (letak di foto tetap) sampai tinggal 'sisa' bagian selisihnya."""
+    Q = {n: padat(g[n], 25) for n in W}; A = np.vstack(list(Q.values())); w0 = np.concatenate([np.broadcast_to(w(Q[n]) if callable(w) else w, 25).astype(float) for n, w in W.items()]); c = A[:, 1:]; n = len(A)
+    U = lambda q: (lambda r: .5*r*np.log(np.maximum(r, 1e-16)))(((q[:, None]-c[None])**2).sum(2)); K0 = U(c); H = np.c_[np.ones(n), c]; V = w0.copy()
+    for _ in range(5): M = np.zeros((n+3, n+3)); M[:n, :n] = K0+np.diag(lam/V); M[:n, n:] = H; M[n:, :n] = H.T; w = np.linalg.solve(M, np.r_[A[:, 0], 0, 0, 0]); e = K0@w[:n]+H@w[n:]-A[:, 0]; V = w0*np.clip(1/(1+(e/.006)**2), .02, 1)
+    f = lambda q: U(q)@w[:n]+w[n]+q@w[n+1:]; cam = np.array(KAM[f'f{k}']['pos']); cam = cam*[-1 if cam[0] < 0 else 1, 1, 1]; o = dict(g)
+    for m in W:
+        P = g[m]; r = P[:, 0]-f(P[:, 1:]); r2 = np.polynomial.chebyshev.chebval(np.linspace(-1, 1, len(P)), np.polynomial.chebyshev.chebfit(np.linspace(-1, 1, len(P)), r, 2)); X = P.copy(); d = P-cam; d /= np.linalg.norm(d, axis=1)[:, None]
+        if lapor: print('serasi', m, 'rms %.1f mm, maks %.1f mm' % (1000*np.sqrt((r**2).mean()), 1000*np.abs(r).max()))
+        for _ in range(12): X = X-d*np.clip((X[:, 0]-f(X[:, 1:])-r2*sisa)/np.where(np.abs(d[:, 0]) < .3, .3*np.sign(d[:, 0]+1e-9), d[:, 0]), -.006, .006)[:, None]*.7
+        o[m] = X
+    return o
+def _sinar(k, uv):
+    c = KAM[f'f{k}']; R = np.array(c['R']); uv = np.atleast_2d(np.array(uv, float)); d = np.c_[(uv-[1000, 562.5])/5741, np.ones(len(uv))]@R; return np.array(c['pos']), d/np.linalg.norm(d, axis=1)[:, None]
+def _halusi2(P, n):
+    from .panel import halusi
+    return halusi(np.c_[np.array(P, float), np.zeros(len(P))], n)[:, :2]
+def pasang(ka, A, kb, B, n=25, der=5, lapor=None):
+    """Garis yang sama dibaca di dua foto: tiap titik foto A dicari pasangannya di garis foto B lewat sinar terdekat (urut), lalu dicocokkan kurva derajat rendah. -> titik di sisi +x."""
+    a, b = _halusi2(A, n), _halusi2(B, 400); pa, da = _sinar(ka, a); pb, db = _sinar(kb, b); w = pb-pa; X = []; err = []; j0 = 0
+    for i, d in enumerate(da):
+        nn = np.cross(d, db); L = np.linalg.norm(nn, axis=1); e = np.abs(nn@w)/np.maximum(L, 1e-9); g = np.abs(np.arange(400)/399-i/(n-1)); j = (e+g*.0006).argmin() if 0 < i < n-1 else (0 if i == 0 else 399); q = db[j]; M = np.array([[1, -d@q], [d@q, -1]]); t = np.linalg.solve(M, [d@w, q@w]); X.append((pa+d*t[0]+pb+q*t[1])/2); err.append(e[j]*1000)
+    X = np.array(X); t = np.linspace(-1, 1, n); c = np.polynomial.chebyshev; W = np.ones(n); W[[0, -1]] = 6; K = c.chebfit(t, X, der, w=W); Y = c.chebval(np.linspace(-1, 1, 61), K).T; Y[:, 0] = np.abs(Y[:, 0])
+    if lapor: print('pasang', lapor, 'galat sinar rata %.2f mm, maks %.2f mm; sisa kurva %.2f mm' % (np.mean(err), max(err), 1000*np.linalg.norm(c.chebval(t, K).T-X, axis=1).mean()))
+    return Y
+def jangkar(P, lam=2e-5):
+    """Permukaan mulus |x| = f(s,z) lewat titik yang ditriangulasi dari beberapa foto. P = [(|x|,s,z[,bobot])]"""
+    A = np.array([(*map(abs, p[:1]), *p[1:3]) for p in P], float); w0 = np.array([p[3] if len(p) > 3 else 1. for p in P]); c = A[:, 1:]; n = len(A)
+    U = lambda q: (lambda r: .5*r*np.log(np.maximum(r, 1e-16)))(((q[:, None]-c[None])**2).sum(2)); H = np.c_[np.ones(n), c]; M = np.zeros((n+3, n+3)); M[:n, :n] = U(c)+np.diag(lam/w0); M[:n, n:] = H; M[n:, :n] = H.T; w = np.linalg.solve(M, np.r_[A[:, 0], 0, 0, 0])
+    f = lambda q: (lambda q: U(q)@w[:n]+w[n]+q@w[n+1:])(np.atleast_2d(q)); f.sisa = 1000*(A[:, 0]-f(c)); return f
+def turun(f, k, uv, n=0):
+    """Titik foto k dijatuhkan ke permukaan f sepanjang sinarnya -> titik di sisi +x."""
+    uv = _halusi2(uv, n) if n else uv; o, d = _sinar(k, uv); a = 1 if o[0] > 0 else -1; t = (a*.2-o[0])/d[:, 0]
+    for _ in range(30): X = o+d*t[:, None]; t = t-(X[:, 0]*a-f(X[:, 1:]))*a/d[:, 0]*.8
+    return (o+d*t[:, None])*[a, 1, 1]

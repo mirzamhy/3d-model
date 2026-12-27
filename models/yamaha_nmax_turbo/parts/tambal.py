@@ -15,7 +15,13 @@ def halus(P, n=40):
     from .panel import halusi
     return halusi(np.asarray(P), n)
 def ubah(bid, f): return [dict(b, sisi=[np.array([f(np.array(p, float)) for p in np.atleast_2d(c)]) for c in b['sisi']]) for b in bid]
+class Tetap(np.ndarray):
+    """Sisi bidang yang titiknya sudah dibagi sendiri; tidak dibagi ulang rata."""
+def tetap(P): return np.array(P, float).view(Tetap)
 def contoh(P, n):
+    if isinstance(P, Tetap):
+        if len(P) != n: raise ValueError(f'sisi tetap {len(P)} titik, diminta {n}')
+        return np.array(P)
     P = np.atleast_2d(np.array(P, float))
     if len(P) == 1: return np.repeat(P, n, 0)
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; t = np.linspace(0, L[-1], n); return np.stack([np.interp(t, L, P[:, k]) for k in range(3)], 1)
@@ -75,6 +81,8 @@ def jahit(bidang, tajam=(), kunci=(), *, simetris=False, lapis=160):
         u = np.linalg.solve(M, np.c_[R, np.ones(len(idx))]); s = u[:, 3]; s = s/max(s.max(), 1e-9)
         # setengah tegang, setengah Coons: jarak titik tetap merata
         V[idx] = u[:, :3]*.6+Vb[idx]*.4+N[idx]*(GB[idx]*s)[:, None]
+    for z, b in enumerate(bidang):                                                   # bidang bermedan: titik dalam ikut satu permukaan |x| = f(s,z)
+        if b.get('medan'): m_ = np.zeros(n, bool); m_[[i for q, y in zip(F, Z) if y == z for i in q]] = True; tep = np.zeros(n, bool); tep[[i for e, c in jm.items() if c == 1 for i in e]] = True; m_ &= ~tep; V[m_] = b['medan'](V[m_])
     ts = [tuple(e) for e, c in jm.items() if c == 2 and any(tj[list(e), i].all() for i in range(tj.shape[1]))]
     return V, F, Z, ts
 def panel(nama, bidang, mat='Cat', *, tajam=(), kunci=(), simetris=False, celah=.0010, tebal=.0024, bevel=.0009, r=.0022, sudut=30., keluar=(1, 0, 0), parent=None, lokal=None, cermin=True, uv=0.):
@@ -99,6 +107,15 @@ def panel(nama, bidang, mat='Cat', *, tajam=(), kunci=(), simetris=False, celah=
     if lokal is not None: me.transform(lokal)
     ob = bpy.data.objects.new(nama, me); common.STATE['ROOT_COL'].objects.link(ob); return _akhiri(ob, mat, cermin and not simetris, tebal, bevel, sudut, uv, parent)
 
+def medan(f, tepi, punggung=()):
+    """Medan panel: x = f(s,z) + punggungan lembut di garis lipat. punggung = [(garis, tinggi, lebar, naik, turun)]; hilang di tepi panel."""
+    E = np.vstack([np.atleast_2d(np.array(t, float)) for t in tepi])[:, 1:]
+    def jarak(q, P): a, b = P[:-1], P[1:]; ab = b-a; t = np.clip(((q[:, None]-a)*ab).sum(2)/np.maximum((ab**2).sum(1), 1e-12), 0, 1); d = np.linalg.norm(q[:, None]-(a+ab*t[..., None]), axis=2); i = d.argmin(1); r = np.arange(len(q)); return d[r, i], (i+t[r, i])/len(a)
+    def g(V):
+        q = V[:, 1:]; x = f(q); w = np.clip(np.linalg.norm(q[:, None]-E[None], axis=2).min(1)/.014, 0, 1); w = w*w*(3-2*w)
+        for P, h, l, a, b in punggung: d, t = jarak(q, np.array(P, float)[:, 1:]); x = x+h*np.exp((.005-np.hypot(d, .005))/l)*w*np.clip(t/a, 0, 1)*np.clip((1-t)/b, 0, 1)
+        return np.c_[x, q]
+    return g
 def sub(b, u0, u1, v0, v1, naik=(0, 0, 0)):
     """Bidang baru: potongan (u,v) dari bidang b."""
     G = coons(*b['sisi'], 61, 61)+np.array(naik); f = lambda i: int(round(i*60)); a, c, d, e = f(u0), f(u1), f(v0), f(v1)
