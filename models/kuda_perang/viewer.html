@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><title>Kuda Perang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#17151a;color:#e9e2d6;font:14px system-ui,sans-serif;overflow:hidden}
+#k{position:fixed;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 32px)}
+button{font:inherit;color:inherit;background:#2a262d;border:1px solid #5a4a2c;border-radius:6px;padding:10px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#7a1a1e;border-color:#c9964a}
+#s{position:fixed;left:16px;top:16px}
+</style>
+<div id="s">Memuat…</div><div id="k"></div>
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.append(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x17151a); sc.fog = new THREE.Fog(0x17151a, 8, 18);
+sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .03).texture; sc.environmentIntensity = .45;
+const cam = new THREE.PerspectiveCamera(30, 1, .05, 60); cam.position.set(3.4, 1.55, 5.0);
+const o = new OrbitControls(cam, r.domElement); o.target.set(0, 1.08, 0); o.enableDamping = true; o.maxPolarAngle = 1.56; o.minDistance = .6; o.maxDistance = 9;
+const sun = new THREE.DirectionalLight(0xfff0dc, 3.2); sun.position.set(3.5, 5, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2.4, bottom: -2 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .01;
+const tepi = new THREE.DirectionalLight(0xbcd0ff, 1.8); tepi.position.set(-4, 3, -4); sc.add(sun, tepi);
+const lt = new THREE.Mesh(new THREE.CircleGeometry(20, 64), new THREE.MeshStandardMaterial({ color: 0x3a3532, roughness: .9 })); lt.rotation.x = -Math.PI / 2; lt.receiveShadow = true; sc.add(lt);
+const ukur = () => { r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 48 : 30; cam.updateProjectionMatrix(); }; addEventListener('resize', ukur); ukur();
+const tombol = (t, f, a = false) => { const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', a); b.onclick = () => f(b); k.append(b); return b; };
+new GLTFLoader().load('kuda_perang.glb', g => {
+  sc.add(g.scene);
+  const zirah = [], an = Math.min(16, r.capabilities.getMaxAnisotropy());
+  g.scene.traverse(m => {
+    if (/^(Zirah|Pelana|Kain|Kekang)/.test(m.name)) zirah.push(m);
+    if (!m.isMesh) return;
+    m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+    for (const p of ['map', 'normalMap', 'roughnessMap']) if (m.material[p]) m.material[p].anisotropy = an;
+  });
+  const mix = new THREE.AnimationMixer(g.scene), aksi = {}; let kini;
+  const main = (n, b) => { const a = aksi[n]; if (kini && kini !== a) { a.reset().play(); kini.crossFadeTo(a, .4); } else a.play(); kini = a; for (const q of Object.values(tb)) q.setAttribute('aria-pressed', q === b); };
+  const tb = {};
+  for (const c of g.animations) { aksi[c.name] = mix.clipAction(c); tb[c.name] = tombol(c.name === 'Diam' ? 'Diam' : 'Angkat kaki', b => main(c.name, b)); }
+  tombol('Zirah', b => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); zirah.forEach(m => m.visible = v); }, true);
+  main('Diam', tb.Diam); s.textContent = '';
+  let waktu = null; const jam = new THREE.Clock();
+  window.seek = t => { waktu = t; mix.setTime(t); r.render(sc, cam); };
+  window.uji = { r, sc, cam, o, mix, main, tb, zirah };
+  r.setAnimationLoop(() => { const d = jam.getDelta(); if (waktu === null) mix.update(d); o.update(); r.render(sc, cam); });
+}, undefined, e => { s.textContent = 'GLB gagal dimuat. Buka lewat server lokal, bukan langsung dari berkas.'; console.error(e); });
+</script>
