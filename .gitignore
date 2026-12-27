@@ -68,6 +68,23 @@ models/honda_beat/renders/
 models/honda_beat/inspeksi/
 models/yamaha_nmax_turbo/textures/
 models/yamaha_nmax_turbo/renders/
+models/toyota_avanza/textures/
+models/toyota_avanza/renders/
+models/mitsubishi_pajero_sport/textures/
+models/mitsubishi_pajero_sport/renders/
+models/honda_brio/textures/
+models/honda_brio/renders/
+models/honda_hrv/textures/
+models/honda_hrv/renders/
+models/honda_brio/.log
+models/yamaha_nmax_turbo/inspeksi/
+models/toyota_gr86_custom/renders/
+models/toyota_gr86_custom/inspect/
+
+# Creatures: intermediate meshes are rebuilt by semua.sh
+models/kuda_perang/data/
+models/kuda_perang/renders/inspect/
+models/beruang_v2/data/
 
 # UNAIR Kampus C raw scraped references, heavy per-angle raw PNGs, and reproducible texture caches
 unair-kampus-c/textures/
