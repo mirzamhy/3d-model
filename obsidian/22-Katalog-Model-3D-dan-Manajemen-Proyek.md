@@ -7,7 +7,7 @@ tags:
   - storage
   - moc
 created: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 <!-- c2f:catalog:start -->
@@ -18,7 +18,7 @@ updated: 2026-12-25
 > [!INFO] Sinkronisasi Otomatis
 > Catatan ini dibuat otomatis oleh `node cli/clay2final.mjs catalog`. Setiap kali kamu menambah model `.glb` baru atau membuat proyek video lewat `clay2final init`, jalankan ulang perintah tersebut. Catatan manual di bawah penanda `c2f:catalog:end` akan tetap dipertahankan.
 
-**Ringkasan Cepat:** `686` file `.glb` terindeks (total **1.85 GB**, `2` sample *CC0* siap deploy) · **414.78 MB** *Tier 2* (aman hapus) · **567.65 MB** *Tier 2b* (render mahal) · **58.89 MB** *Tier 3* (draft/WAV terverifikasi) · **39.38 MB** *Perlu Tinjauan Manual*.
+**Ringkasan Cepat:** `696` file `.glb` terindeks (total **2.22 GB**, `2` sample *CC0* siap deploy) · **2.35 GB** *Tier 2* (aman hapus) · **567.65 MB** *Tier 2b* (render mahal) · **83.47 MB** *Tier 3* (draft/WAV terverifikasi) · **101.66 MB** *Perlu Tinjauan Manual*.
 
 ---
 
@@ -58,10 +58,14 @@ node cli/clay2final.mjs init nama-video-baru --model skyline_r34
 | `ferrari` | Referensi Lokal (Master PBR)<br/>`repo` · Referensi Lokal (Non-Deploy) | [references/ferrari.glb](file:///C:/Mirza%20Personal/3d-studio-lab/references/ferrari.glb) (1.60 MB) | 51 mesh · 358,788 tris · 17 mat<br/>2.26×4.53×1.24 m | — | [[21-Breakdown-Clay-MatCap-dan-Pass-CGI]] | `--model ferrari` |
 | `acc_unair` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [unair-kampus-c/models/buildings/acc_unair.glb](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/buildings/acc_unair.glb) (0.59 MB) | 6 mesh · 348 tris · 6 mat<br/>85.98×83.5×20 m | — | — | `--model acc_unair` |
 | `acc_unair_detail` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [unair-kampus-c/models/gedung/acc_unair_detail.glb](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/gedung/acc_unair_detail.glb) (29.49 MB) | 50 mesh · 74,333 tris · 77 mat<br/>162×139.01×34.43 m | — | — | `--model acc_unair_detail` |
+| `beruang` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/beruang/beruang.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/beruang/beruang.glb) (41.88 MB) | 3 mesh · 480,448 tris · 2 mat<br/>0.71×1.88×1.19 m | — | — | `--model beruang` |
+| `beruang_v2` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/beruang_v2/beruang_v2.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/beruang_v2/beruang_v2.glb) (64.84 MB) | 3 mesh · 734,588 tris · 2 mat<br/>1.01×2.55×1.49 m | — | — | `--model beruang_v2` |
 | `gedung_nani_detail` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [unair-kampus-c/models/gedung/gedung_nani_detail.glb](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/gedung/gedung_nani_detail.glb) (32.80 MB) | 38 mesh · 295,998 tris · 111 mat<br/>84×116×67.87 m | — | — | `--model gedung_nani_detail` |
 | `gkb_nano_detail` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [unair-kampus-c/models/gedung/gkb_nano_detail.glb](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/gedung/gkb_nano_detail.glb) (31.64 MB) | 30 mesh · 255,561 tris · 111 mat<br/>92×105.46×67.62 m | — | — | `--model gkb_nano_detail` |
 | `gkb_nano_ftmm` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [unair-kampus-c/models/buildings/gkb_nano_ftmm.glb](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/buildings/gkb_nano_ftmm.glb) (1.18 MB) | 10 mesh · 3,124 tris · 10 mat<br/>66.74×47.1×47.31 m | — | — | `--model gkb_nano_ftmm` |
 | `honda_beat` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/honda_beat/honda_beat.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_beat/honda_beat.glb) (48.63 MB) | 202 mesh · 893,576 tris · 55 mat<br/>0.83×1.87×1.19 m | — | — | `--model honda_beat` |
+| `honda_brio` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/honda_brio/honda_brio.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_brio/honda_brio.glb) (23.20 MB) | 885 mesh · 887,167 tris · 84 mat<br/>1.98×3.81×1.6 m | — | — | `--model honda_brio` |
+| `honda_hrv` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/honda_hrv/honda_hrv.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_hrv/honda_hrv.glb) (31.12 MB) | 1007 mesh · 1,009,754 tris · 86 mat<br/>2.03×4.39×1.58 m | — | — | `--model honda_hrv` |
 | `honda_scoopy` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/honda_scoopy/honda_scoopy.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_scoopy/honda_scoopy.glb) (46.31 MB) | 218 mesh · 744,279 tris · 54 mat<br/>0.69×1.86×1.23 m | — | — | `--model honda_scoopy` |
 | `honda_vario_160` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/honda_vario_160/honda_vario_160.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_vario_160/honda_vario_160.glb) (31.89 MB) | 101 mesh · 103,314 tris · 33 mat<br/>0.72×1.85×1.27 m | [build_vario160.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_vario_160/build_vario160.py) | — | `--model honda_vario_160` |
 | `honda_vario_160_clay` | Proyek Video (Clay)<br/>`repo` · Belum diverifikasi | [models/honda_vario_160/honda_vario_160_clay.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_vario_160/honda_vario_160_clay.glb) (3.84 MB) | 100 mesh · 170,348 tris · 33 mat<br/>0.72×1.96×1.27 m | [build_vario160.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_vario_160/build_vario160.py) | — | `--model honda_vario_160_clay` |
@@ -73,8 +77,10 @@ node cli/clay2final.mjs init nama-video-baru --model skyline_r34
 | `kerudung_semi_wanita_K3` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/kerudung/semi_wanita_K3.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/kerudung/semi_wanita_K3.glb) (17.43 MB) | 2 mesh · 217,482 tris · 2 mat<br/>1.18×0.33×1.67 m | — | — | `--model kerudung_semi_wanita_K3` |
 | `kerudung_semi_wanita_K4` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/kerudung/semi_wanita_K4.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/kerudung/semi_wanita_K4.glb) (9.65 MB) | 2 mesh · 217,331 tris · 2 mat<br/>1.18×0.33×1.67 m | — | — | `--model kerudung_semi_wanita_K4` |
 | `kerudung_semi_wanita_K5` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/kerudung/semi_wanita_K5.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/kerudung/semi_wanita_K5.glb) (17.48 MB) | 2 mesh · 217,749 tris · 2 mat<br/>1.18×0.33×1.67 m | — | — | `--model kerudung_semi_wanita_K5` |
+| `kuda_perang` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/kuda_perang/kuda_perang.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/kuda_perang/kuda_perang.glb) (27.97 MB) | 10 mesh · 504,520 tris · 14 mat<br/>0.81×2.5×2.14 m | — | — | `--model kuda_perang` |
 | `masjid_ulul_azmi` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [unair-kampus-c/models/buildings/masjid_ulul_azmi.glb](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/buildings/masjid_ulul_azmi.glb) (0.83 MB) | 6 mesh · 1,584 tris · 6 mat<br/>47.05×36.2×30 m | — | — | `--model masjid_ulul_azmi` |
 | `masjid_ulul_azmi_detail` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [unair-kampus-c/models/gedung/masjid_ulul_azmi_detail.glb](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/gedung/masjid_ulul_azmi_detail.glb) (11.60 MB) | 31 mesh · 98,324 tris · 78 mat<br/>77.44×75.98×28.8 m | — | — | `--model masjid_ulul_azmi_detail` |
+| `mitsubishi_pajero_sport` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/mitsubishi_pajero_sport/mitsubishi_pajero_sport.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/mitsubishi_pajero_sport/mitsubishi_pajero_sport.glb) (28.78 MB) | 1050 mesh · 1,085,260 tris · 87 mat<br/>2.16×4.85×1.83 m | — | — | `--model mitsubishi_pajero_sport` |
 | `polos_pria` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/polos_pria.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/polos_pria.glb) (4.31 MB) | 1 mesh · 70,624 tris · 1 mat<br/>1.28×0.32×1.78 m | — | — | `--model polos_pria` |
 | `polos_pria_P11` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/rambut/sederhana/polos_pria_P11.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/rambut/sederhana/polos_pria_P11.glb) (5.16 MB) | 2 mesh · 94,594 tris · 3 mat<br/>1.28×0.32×1.81 m | — | — | `--model polos_pria_P11` |
 | `polos_pria_P12` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/rambut/sederhana/polos_pria_P12.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/rambut/sederhana/polos_pria_P12.glb) (5.15 MB) | 2 mesh · 94,332 tris · 3 mat<br/>1.28×0.32×1.8 m | — | — | `--model polos_pria_P12` |
@@ -98,6 +104,7 @@ node cli/clay2final.mjs init nama-video-baru --model skyline_r34
 | `polos_wanita_W21` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/rambut/sederhana/polos_wanita_W21.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/rambut/sederhana/polos_wanita_W21.glb) (12.08 MB) | 2 mesh · 102,182 tris · 3 mat<br/>1.18×0.33×1.67 m | — | — | `--model polos_wanita_W21` |
 | `polos_wanita_W6` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/rambut/sederhana/polos_wanita_W6.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/rambut/sederhana/polos_wanita_W6.glb) (10.09 MB) | 2 mesh · 96,564 tris · 3 mat<br/>1.18×0.33×1.66 m | — | — | `--model polos_wanita_W6` |
 | `polos_wanita_W7` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/rambut/sederhana/polos_wanita_W7.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/rambut/sederhana/polos_wanita_W7.glb) (10.20 MB) | 2 mesh · 97,444 tris · 3 mat<br/>1.18×0.35×1.66 m | — | — | `--model polos_wanita_W7` |
+| `porsche_911_gt3rs` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/porsche_911_gt3rs/porsche_911_gt3rs.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/porsche_911_gt3rs/porsche_911_gt3rs.glb) (19.45 MB) | 363 mesh · 739,700 tris · 57 mat<br/>2.13×4.57×1.41 m | — | — | `--model porsche_911_gt3rs` |
 | `rambut_semi_pria_P11` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/rambut/semi_pria_P11.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/rambut/semi_pria_P11.glb) (18.26 MB) | 2 mesh · 313,318 tris · 3 mat<br/>1.28×0.33×1.81 m | — | — | `--model rambut_semi_pria_P11` |
 | `rambut_semi_pria_P12` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/rambut/semi_pria_P12.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/rambut/semi_pria_P12.glb) (15.93 MB) | 2 mesh · 276,276 tris · 3 mat<br/>1.28×0.33×1.8 m | — | — | `--model rambut_semi_pria_P12` |
 | `rambut_semi_pria_P14` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/rambut/semi_pria_P14.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/rambut/semi_pria_P14.glb) (21.48 MB) | 2 mesh · 366,362 tris · 3 mat<br/>1.28×0.33×1.8 m | — | — | `--model rambut_semi_pria_P14` |
@@ -142,7 +149,10 @@ node cli/clay2final.mjs init nama-video-baru --model skyline_r34
 | `semi_wanita` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/semi_wanita.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/semi_wanita.glb) (5.03 MB) | 1 mesh · 97,552 tris · 1 mat<br/>1.18×0.33×1.66 m | — | — | `--model semi_wanita` |
 | `stick_pria` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/stick_pria.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/stick_pria.glb) (2.35 MB) | 1 mesh · 27,168 tris · 1 mat<br/>1.28×0.34×1.78 m | — | — | `--model stick_pria` |
 | `stick_wanita` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/manekin/stick_wanita.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/manekin/stick_wanita.glb) (2.35 MB) | 1 mesh · 27,168 tris · 1 mat<br/>1.17×0.32×1.66 m | — | — | `--model stick_wanita` |
+| `toyota_avanza` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/toyota_avanza/toyota_avanza.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/toyota_avanza/toyota_avanza.glb) (21.33 MB) | 681 mesh · 692,755 tris · 78 mat<br/>2.03×4.41×1.7 m | — | — | `--model toyota_avanza` |
+| `toyota_gr86_custom` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/toyota_gr86_custom/toyota_gr86_custom.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/toyota_gr86_custom/toyota_gr86_custom.glb) (17.26 MB) | 334 mesh · 665,008 tris · 50 mat<br/>2.03×4.43×1.32 m | — | — | `--model toyota_gr86_custom` |
 | `unair_kampus_c_full` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [unair-kampus-c/models/unair_kampus_c_full.glb](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/unair_kampus_c_full.glb) (49.42 MB) | 122 mesh · 815,806 tris · 343 mat<br/>1181.7×1369.73×67.87 m | [build_unair_kampus_c.py](file:///C:/Mirza%20Personal/3d-studio-lab/unair-kampus-c/models/build_unair_kampus_c.py) | — | `--model unair_kampus_c_full` |
+| `yamaha_nmax_turbo` | Proyek Video (Master PBR)<br/>`repo` · Belum diverifikasi | [models/yamaha_nmax_turbo/yamaha_nmax_turbo.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/yamaha_nmax_turbo/yamaha_nmax_turbo.glb) (45.44 MB) | 203 mesh · 869,439 tris · 55 mat<br/>0.75×1.93×1.27 m | — | — | `--model yamaha_nmax_turbo` |
 | `glb/alam` (36 file) | Aset Kota (versi lama, dibekukan)<br/>`repo` | [models/kota/glb/alam](file:///C:/Mirza%20Personal/3d-studio-lab/models/kota/glb/alam) (12.87 MB) | — | [bangun.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/kota/bangun.py) | [[23-Aset-Kota-dan-Miniatur]] | `catalog --json` |
 | `glb_v2/alam` (39 file) | Aset Kota<br/>`repo` | [models/kota/glb_v2/alam](file:///C:/Mirza%20Personal/3d-studio-lab/models/kota/glb_v2/alam) (15.55 MB) | — | [bangun.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/kota/bangun.py) | [[23-Aset-Kota-dan-Miniatur]] | `catalog --json` |
 | `glb_v2/kendaraan` (63 file) | Aset Kota<br/>`repo` | [models/kota/glb_v2/kendaraan](file:///C:/Mirza%20Personal/3d-studio-lab/models/kota/glb_v2/kendaraan) (70.77 MB) | — | [bangun.py](file:///C:/Mirza%20Personal/3d-studio-lab/models/kota/bangun.py) | [[23-Aset-Kota-dan-Miniatur]] | `catalog --json` |
@@ -218,21 +228,21 @@ Kenapa `clay2final render` sudah hemat ruang? Karena setiap frame dari Headless 
 | **Tier 3 — HAPUS OPSIONAL (`--include-drafts`)** | Draft MP4 non-`final` yang **sudah ada master lebih baru** di folder sama, serta `.wav` yang namanya **eksplisit disebut** di skrip `make_audio.py` lokal | Hapus dengan `--include-drafts` setelah `final.mp4` lolos `verify`. |
 | **Perlu Tinjauan Manual** | WAV non-VO yang tidak disebut di skrip generator, `final*_v*.mp4`, atau draft tanpa master lebih baru | **Tidak pernah dihapus otomatis.** |
 
-### Audit Disk Workspace Saat Ini (`2026-12-25`)
+### Audit Disk Workspace Saat Ini (`2026-12-27`)
 
 | Folder | Total Ukuran | Tier 2 (Aman) | Tier 2b (Render Mahal) | Tier 3 (Draft/WAV Valid) | Perlu Tinjauan |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `models/` | 2.46 GB | 10.56 MB | 0 B | 0 B | 0 B |
-| `unair-kampus-c/` | 1.68 GB | 74.83 MB | 0 B | 0 B | 0 B |
+| `models/` | 3.30 GB | 10.61 MB | 0 B | 0 B | 0 B |
+| `projects/` | 2.27 GB | 1.91 GB | 0 B | 33.37 MB | 62.27 MB |
+| `unair-kampus-c/` | 2.15 GB | 111.79 MB | 0 B | 0 B | 0 B |
 | `dan-cooper/` | 883.14 MB | 17.30 MB | 567.65 MB | 26.02 MB | 0 B |
 | `final-lap/` | 792.63 MB | 277.07 MB | 0 B | 14.56 MB | 39.38 MB |
 | `juanda-airport/` | 165.05 MB | 28.31 MB | 0 B | 5.86 MB | 0 B |
-| `projects/` | 121.95 MB | 0 B | 0 B | 8.79 MB | 0 B |
 | `video-skyline/` | 30.01 MB | 6.71 MB | 0 B | 3.66 MB | 0 B |
-| `obsidian/` | 25.03 MB | 0 B | 0 B | 0 B | 0 B |
+| `obsidian/` | 28.20 MB | 0 B | 0 B | 0 B | 0 B |
 | `references/` | 15.49 MB | 0 B | 0 B | 0 B | 0 B |
 | `vendor/` | 14.76 MB | 0 B | 0 B | 0 B | 0 B |
-| **TOTAL TERPANTAU** | **4.86 GB** | **414.78 MB** | **567.65 MB** | **58.89 MB** | **39.38 MB** |
+| **TOTAL TERPANTAU** | **8.31 GB** | **2.35 GB** | **567.65 MB** | **83.47 MB** | **101.66 MB** |
 
 > [!WARNING] Dry-Run Default & Pengaman `--all`
 > Perintah `node cli/clay2final.mjs clean` **tidak pernah menghapus file** tanpa flag `--apply`, dan menghapus dari root repo wajib menambah `--all`:
@@ -249,7 +259,10 @@ Kenapa `clay2final render` sudah hemat ruang? Karena setiap frame dari Headless 
 
 | Folder | Proyek | Struktur | Ukuran | Model Referensi | Status | Catatan Obsidian |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| `projects/gr86-tol-malam/` | gr86-tol-malam | video, frame | 42.05 MB | Model baru | Produksi / Draft | — |
 | `projects/kota-miniatur/` | Kota Miniatur | reference, model, video, frame | 121.95 MB | Model baru | Produksi / Draft | [[Proyek-kota-miniatur]] |
+| `projects/makasih-tuhan/` | makasih-tuhan | model, video, frame | 774.57 MB | Model baru | Produksi / Draft | — |
+| `projects/makasih-tuhan-baru/` | makasih-tuhan-baru | model, video, frame | 1.35 GB | Model baru | Produksi / Draft | — |
 | `video-skyline/` | Nissan Skyline GT-R R34 Reel *(Arsip Lab)* | Struktur lama | 30.01 MB | — | Final MP4 ada | [[10-Bedah-Recreate-Video-Contoh-Skyline-R34]] |
 | `juanda-airport/` | Bandara Internasional Juanda v3 *(Arsip Lab)* | Struktur lama | 165.05 MB | — | Final MP4 ada | [[11-Bedah-Recreate-Video-Bandara-Juanda]] |
 | `final-lap/` | The Final Lap (Abu Dhabi 2021) *(Arsip Lab)* | Struktur lama | 792.63 MB | — | Final MP4 ada | [[13-Proyek-The-Final-Lap]] |

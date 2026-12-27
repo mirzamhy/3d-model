@@ -159,6 +159,11 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 - Honda Scoopy Stylish Brown selesai: diukur dari foto resmi AHM, lolos uji melayang, tabrakan, dan simetri.
 - Honda BeAT Deluxe biru doff selesai: lebar sama dengan data resmi, lolos uji yang sama.
 - Yamaha NMAX Turbo (*WIP*): kalibrasi 36 sudut, garis fitur 3D, titik muka, dan kulit awal sudah dimulai (`models/yamaha_nmax_turbo/CATATAN-LANJUT.md`).
+- 26 Desember 2026: Yamaha NMAX Turbo selesai (biru-abu doff, pelek perunggu). Ukuran selisih paling besar 4 mm dari data resmi, lolos uji melayang, tabrakan, dan putaran setang. `CATATAN-LANJUT.md` diganti `README.md` di folder yang sama.
+- 26 Desember 2026: Toyota Avanza 1.5 G CVT selesai (`models/toyota_avanza/`), mobil pertama. Bodi, kabin tiga baris, dan poros untuk pintu, bagasi, setir, dan roda. Panjang lebih 16 mm dari data resmi, ukuran lain selisih paling besar 3 mm.
+- 26 Desember 2026: Mitsubishi Pajero Sport Dakar Ultimate selesai (`models/mitsubishi_pajero_sport/`), mobil kedua. Kabin hitam-marun tiga baris, layar tegak, dan poros untuk pintu, bagasi, setir, dan roda. Panjang lebih 23 mm dari data resmi, ukuran lain selisih paling besar 3 mm.
+- 27 Desember 2026: Honda Brio RS CVT selesai (`models/honda_brio/`), mobil ketiga. Kabin hitam berjahit jingga, speedometer berbingkai merah, dan poros untuk pintu, bagasi, setir, dan roda. Panjang sama dengan data resmi, lebar bodi lebih 3 mm.
+- 27 Desember 2026: Honda HR-V RS e:HEV selesai (`models/honda_hrv/`), mobil keempat. Kabin hitam berlis merah, atap kaca, dan poros untuk pintu, bagasi, setir, dan roda. Panjang lebih 8 mm dan tinggi kurang 8 mm dari data resmi, lebar bodi kurang 1 mm.
 - Catatan: [[24-Alur-Kerja-Kendaraan-Detail]].
 
 ### Manekin Rambut & Kerudung

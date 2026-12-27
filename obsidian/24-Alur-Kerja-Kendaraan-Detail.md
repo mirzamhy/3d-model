@@ -114,10 +114,126 @@ Tiga uji pertama bisa jalan bersamaan karena memakai CPU. Render tetap satu per 
 - **Uji jarak bebas harus padat.** Menguji titik sudut muka saja meloloskan tabrakan di tengah muka yang besar.
 - **Hasil render dihitung berkasnya.** Skrip yang diputus batas waktu tetap tampak sukses. Render akhir sekarang satu gambar per proses, lalu berkasnya diperiksa.
 
+## Hasil NMAX Turbo
+
+![[attachments/kendaraan/nmax_turbo.jpg]]
+
+- Model: [yamaha_nmax_turbo.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/yamaha_nmax_turbo/yamaha_nmax_turbo.glb), 47,7 MB, 869 ribu segitiga, varian Turbo Indonesia biru-abu doff dengan pelek perunggu.
+- Panjang 1,933 m (resmi 1,935 m), lebar sampai ujung tuas 0,741 m (resmi 0,740 m), tinggi tanpa spion 1,201 m (resmi 1,200 m), tinggi jok 0,766 m (resmi 0,770 m).
+- Lolos uji: tidak ada kelompok melayang, ban tidak menabrak bodi, putaran setang 38 derajat ke dua sisi. Poros kemudi dan kabel sengaja menembus tutup dek.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/yamaha_nmax_turbo/README.md).
+
+![[attachments/kendaraan/nmax_turbo_detail.jpg]]
+
+### Pelajaran baru dari NMAX
+
+- **Foto putar 36 sudut paling berguna.** Kamera semua sudut dikalibrasi sekaligus, lalu garis bodi cukup dibaca di satu foto. Kedalamannya dicari dari foto tetangganya (`ukur/lacak.py`).
+- **Pasangan foto harus beda sudut cukup lebar.** Dua foto yang hampir searah memberi kedalaman yang meleset jauh.
+- **Satu panel, satu permukaan.** Panel yang dijahit dari banyak bidang kecil muncul lipatan palsu. Buntut baru mulus setelah dibuat sebagai satu bidang dengan punggung lembut (`medan` di `parts/tambal.py`).
+- **Garis yang berdekatan butuh pasangan titik yang dikunci.** Dua lipatan kowl hanya berjarak 8 mm. Jalanya miring sampai titiknya dipasangkan satu-satu (`tetap`).
+- **Pembulatan tepi harus lebih kecil dari jarak jalanya.** Kalau tidak, muncul goresan gelap di lipatan.
+- **Penampang jangan terlalu jarang titiknya.** Segitiga yang panjang dan tipis membuat bayangan bergerigi seperti sisir.
+- **Perbaikan bisa merusak tempat lain.** Dinding roda yang dilebarkan untuk menutup celah ternyata menembus sayap bawah. Setelah mengubah satu bagian, lihat lagi bagian di sekitarnya dari dekat.
+
 ## Motor berikutnya
 
 - [x] Honda Scoopy
 - [x] Honda BeAT
-- [ ] Yamaha NMAX Turbo (*WIP*: kalibrasi 36 sudut & kulit awal sudah dimulai, status lanjutan di [CATATAN-LANJUT.md](file:///C:/Mirza%20Personal/3d-studio-lab/models/yamaha_nmax_turbo/CATATAN-LANJUT.md))
+- [x] Yamaha NMAX Turbo
 
 Scoopy dan BeAT satu keluarga dengan Vario, tetapi bagian yang dipakai ulang tetap dicocokkan dulu dengan fotonya. NMAX diukur dari awal.
+
+## Hasil Toyota Avanza
+
+![[attachments/kendaraan/avanza.jpg]]
+
+- Model: [toyota_avanza.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/toyota_avanza/toyota_avanza.glb), 22,4 MB, 934 ribu segitiga, tipe 1.5 G CVT abu-abu metalik. Mobil pertama di seri ini.
+- Panjang 4,411 m (resmi 4,395 m), lebar tanpa spion 1,733 m (resmi 1,730 m), tinggi 1,700 m, jarak sumbu 2,750 m (keduanya sama dengan data resmi).
+- Kabin lengkap: dasbor, speedometer, setir, tuas CVT, panel pintu, tiga baris jok, sabuk, plafon, dan bagasi.
+- Pintu, spion, pintu bagasi, setir, dan roda punya poros sendiri. Lolos uji: tidak ada bagian lepas, pintu terbuka 65 derajat dan bagasi 80 derajat tanpa menabrak bodi.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/toyota_avanza/README.md).
+
+![[attachments/kendaraan/avanza_detail.jpg]]
+
+### Pelajaran baru dari Avanza
+
+- **Kabin diukur dari panorama 360 derajat.** Panorama dipecah menjadi enam muka kubus. Titik kameranya satu, jadi arah tiap piksel pasti. Kedalamannya dikunci dari permukaan bodi yang sudah jadi dan foto dasbor lain.
+- **Lapisan dalam diturunkan dari bodi luar.** Panel pintu, pilar, dan plafon memakai permukaan luar yang digeser ke dalam. Dengan begitu lapisannya tidak menembus keluar.
+- **Buka semua pintu sebelum bilang selesai.** Trim yang menembus ruang roda, engsel yang salah letak, dan bingkai bagasi yang belum ada baru ketahuan setelah pintunya diputar.
+- **Engsel di garis kulit luar.** Poros pintu yang terlalu ke dalam membuat tepi pintu menembus spatbor.
+- **Zebra untuk sudut membulat.** Garis tepi bumper belakang sudah pas dengan foto, tetapi permukaan di antaranya bergelombang. Titik tengahnya sekarang mengikuti satu permukaan sudut (`_ikut_sudut` di `parts/buntut.py`).
+- **Sisi kiri dan kanan tidak selalu cermin.** Tutup bensin hanya ada di kiri. Cek foto kedua sisi.
+- **Simpan hasil bangun sekali.** Render dan uji membaca berkas `.blend` yang tersimpan (`b.sh`), jadi tidak perlu membangun ulang satu menit setiap kali.
+- **Lihat lagi render besar setelah menambah pengisi celah.** Karet di atas pintu sempat menembus atap dan tidak terbaca oleh uji angka.
+
+## Hasil Mitsubishi Pajero Sport
+
+![[attachments/kendaraan/pajero.jpg]]
+
+- Model: [mitsubishi_pajero_sport.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/mitsubishi_pajero_sport/mitsubishi_pajero_sport.glb), 30,2 MB, 1,38 juta segitiga, tipe Dakar Ultimate 4x4 AT model tahun 2026, putih mutiara.
+- Panjang 4,848 m (resmi 4,825 m), lebar tanpa spion 1,815 m (sama), tinggi 1,832 m (resmi 1,835 m), jarak sumbu 2,800 m (sama). Selisih panjang 23 mm belum ketemu sebabnya.
+- Kabin hitam dan marun: layar tegak 12,6 inci, speedometer digital, panel AC, setir, tuas transmisi, jok berjahit ketupat, tiga baris, plafon dengan *sunroof*, dan bagasi.
+- Pintu, spion, pintu bagasi, setir, dan roda punya poros sendiri. Pintu diuji sampai 65 derajat, bagasi 80 derajat, dan roda depan belok 25 derajat tanpa menabrak bodi.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/mitsubishi_pajero_sport/README.md).
+
+![[attachments/kendaraan/pajero_detail.jpg]]
+
+### Pelajaran baru dari Pajero
+
+- **Batas warna jok harus jatuh di garis jaring.** Kolom dan baris titik ditaruh tepat di batas marun dan hitam. Kalau tidak, tepinya bergerigi.
+- **Cari sebab panel yang memutih di bahannya.** Panel AC tampak putih karena gambar pancarannya hanya disambung untuk bahan "Layar" dan "Meter". Mengubah lampu tidak akan menolong. `parts/common.py` di Avanza kemungkinan punya batasan yang sama.
+- **Garis terang tajam di jok bisa berasal dari lampu studio.** Bidang lampu area memotong kabin. Lampu titik menghilangkannya.
+- **Kaca perlu permukaan sendiri.** Kaca yang mengikuti titik ukur bergelombang 1–3 mm. Satu polinomial per kaca membuat pantulannya mulus.
+- **Cek kiri dan kanan setelah dicerminkan.** Kaca spion kiri sempat tidak ada dan tulisan ban kanan terbalik.
+- **Permukaan bergelombang: cari dulu titik yang bertentangan.** Di sudut bumper belakang, satu titik lipatan tepi dan dua deret denah saling tarik. Membuang titik itu lebih baik daripada menghaluskan semuanya, yang menggeser tepi sampai 9 mm.
+- **Garis yang benar dari samping belum tentu benar dari depan.** Ujung spatbor pas di foto samping, tetapi 3–5 cm terlalu keluar di titik lampu depan sehingga ada celah hitam. Cek setiap ujung panel di minimal dua foto dari arah berbeda.
+- **Jalankan uji tabrakan juga dalam keadaan tertutup.** Saku pintu ternyata menembus jok depan, dan itu tidak terlihat di render.
+- **Bangun penuh lebih dari 100 detik dijalankan di latar.** Kabin punya bangun sendiri (`kb.sh`) supaya perbaikan jok dan dasbor cepat dicek.
+
+## Hasil Honda Brio
+
+![[attachments/kendaraan/brio.jpg]]
+
+- Model: [honda_brio.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_brio/honda_brio.glb), 24,3 MB, 1,17 juta segitiga, tipe RS CVT *facelift* 2023, Phoenix Orange Pearl dengan atap hitam.
+- Panjang 3,810 m (sama dengan data resmi), lebar bodi 1,683 m (resmi 1,680 m), tinggi atap 1,486 m (resmi 1,485 m), jarak sumbu 2,405 m (sama).
+- Kabin hitam berjahit jingga: speedometer berbingkai merah dengan MID, layar 7 inci, AC digital, setir, tuas CVT, jok depan bersandaran kepala menyatu, bangku belakang, dan bagasi.
+- Pintu, spion, pintu bagasi, setir, dan roda punya poros sendiri. Pintu diuji sampai 65 derajat, bagasi 80 derajat, dan roda depan belok 25 derajat tanpa menabrak bodi.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_brio/README.md).
+
+![[attachments/kendaraan/brio_detail.jpg]]
+
+### Pelajaran baru dari Brio
+
+- **Bangun dibagi tiga dan jalan bersamaan.** Bodi, gril-lampu-roda-kolong, dan kabin dibangun terpisah (`penuh.sh`), lalu digabung (`satu.sh`). Memperbaiki kabin tidak perlu membangun bodi lagi.
+- **Kabin dijepit ke dalam kulit bodi.** `parts/jepit.py` mengukur kulit luar yang sudah jadi, lalu menarik masuk titik kabin yang keluar. Sebelumnya ada yang menembus sampai 6–10 cm di pilar dan rel atap.
+- **Tanya nama bagiannya, jangan menebak dari gambar.** `ukur/apa.py` menembakkan sinar dari kamera render dan menyebut semua bagian di piksel itu. Lampu mundur yang gelap ternyata tertutup alas merah, bukan soal bahan atau cahaya.
+- **Dua foto bisa berselisih di sambungan.** Garis atas dan garis belakang jendela beda 9 mm di titik temunya, jadi tepinya patah. Satu lengkung untuk keduanya menyelesaikannya.
+- **Foto samping tidak bisa dipakai untuk permukaan yang hampir sejajar sinarnya.** Bingkai pintu di dekat atap meleset sampai 8 cm. Garisnya sekarang diturunkan dari tepi bukaan jendela.
+- **Lihat keluar dari dalam kabin.** Bodi oranye mengintip di ujung pilar A dan pilar C. Celahnya dihitung dari kamera kabin (58 cm² menjadi 0 di pilar A).
+
+## Hasil Honda HR-V
+
+![[attachments/kendaraan/hrv.jpg]]
+
+- Model: [honda_hrv.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_hrv/honda_hrv.glb), 32,6 MB, 1,32 juta segitiga, tipe RS e:HEV *facelift* 2025, Blazing Red Pearl dengan atap hitam.
+- Panjang 4,393 m (resmi 4,385 m), lebar bodi 1,789 m (resmi 1,790 m), tinggi dengan antena 1,582 m (resmi 1,590 m), jarak sumbu 2,610 m (sama).
+- Kabin hitam berlis merah: meter TFT, layar 8 inci, AC putar tiga kenop, konsol dengan rem parkir elektrik, jok berlubang halus dengan huruf RS timbul, bangku belakang 60:40, dan bagasi.
+- Pintu, spion, pintu bagasi, setir, dan roda punya poros sendiri. Pintu diuji sampai 65 derajat, bagasi 80 derajat, dan roda depan belok 20 derajat.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/honda_hrv/README.md).
+
+![[attachments/kendaraan/hrv_detail.jpg]]
+
+### Pelajaran baru dari HR-V
+
+- **Ukur kedalaman dari dua foto yang berseberangan.** Tepi bawah pintu bagasi yang diukur dari dua foto di sisi kiri tidak bisa dipercaya, karena arah pandangnya hampir sama. Foto kiri dan kanan memberi selisih 1–2 mm.
+- **Benda di garis tengah mobil bisa diukur dari satu foto.** Letak kiri-kanannya sudah pasti nol. Dua foto sepakat bahwa pelat belakang 57 mm lebih dalam daripada tebakan pertama, jadi ceruknya ikut didalamkan.
+- **Titik engsel dicari dengan hitungan.** Skrip mencoba 30 letak engsel per pintu dan menghitung tabrakan di tiga sudut bukaan. Letak perkiraan dari foto menabrak spatbor.
+- **Buka pintunya, lalu lihat ke dalam.** Di balik engsel ternyata kosong. Tiang pintu, karet, dan engsel ditambahkan setelah itu.
+- **Hitung ulang ukuran akhir terhadap titik foto.** Antena ternyata 14 mm lebih pendek dan baru ketahuan di tabel ukuran.
+
+## Mobil berikutnya
+
+- [x] Toyota Avanza
+- [x] Mitsubishi Pajero Sport
+- [x] Honda Brio
+- [x] Honda HR-V
