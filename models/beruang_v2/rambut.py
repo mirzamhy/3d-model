@@ -1,4 +1,5 @@
-"""Bulu grizzly sebagai lembar jambul berujung runcing -> data/bulu.npz dan textures/helai.png. python rambut.py [pengali kerapatan]"""
+"""Bulu grizzly sebagai lembar jambul berujung runcing -> data/bulu.npz dan textures/helai.png. python rambut.py [pengali kerapatan]
+python rambut.py ringan -> data/bulu_ringan.npz: lembar lebih sedikit, lebih lebar, dan dua ruas saja."""
 import os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "parts"))
 import numpy as np
@@ -9,6 +10,7 @@ from bentuk import Paralel
 from corak import S
 from raster import fbm
 
+RINGAN = "ringan" in sys.argv
 KOL = 8  # kolom 0-4 jambul badan, 5-7 bulu pendek lurus untuk muka
 rng = np.random.default_rng(31)
 
@@ -42,6 +44,10 @@ def tekstur(res=1024):
     Image.fromarray((np.stack([s, s, s, out[..., 1]], -1) * 255 + .5).astype(np.uint8)).save("textures/helai.png")
 
 
+lebih_lebar = lambda h: np.interp(h, [.010, .045], [2.3, 2.1])
+lebih_panjang = lambda h: np.interp(h, [.010, .045], [1.4, 1.12])
+
+
 def sebar(V, F, N, kali):
     """Akar bulu: acak di permukaan, kerapatan mengikuti ukuran lembar, lalu yang terlalu berimpit dibuang."""
     T = np.vstack([F[:, [0, 1, 2]], F[F[:, 2] != F[:, 3]][:, [0, 2, 3]]])
@@ -50,6 +56,9 @@ def sebar(V, F, N, kali):
     h = corak.panjang(c)
     lebar = np.interp(h, [.004, .010, .020, .045, .090], [.0036, .0052, .0082, .0170, .0260])
     lapis = np.interp(h, [.004, .010, .020, .045, .090], [4.0, 5.4, 6.8, 9.6, 9.8]) * kali
+    if RINGAN:
+        lebar, h = lebar * lebih_lebar(h), h * lebih_panjang(h)
+        lapis = np.interp(h, [.004, .010, .020, .045, .090], [2.2, 2.6, 3.2, 4.8, 5.2]) * kali
     n = luas * lapis / (lebar * h)
     jml = rng.poisson(n)
     i = np.repeat(np.arange(len(T)), jml)
@@ -64,39 +73,46 @@ def sebar(V, F, N, kali):
 def main():
     global rng
     t0 = time.time()
-    tekstur()
+    if not RINGAN:
+        tekstur()
     d = np.load("data/badan.npz")
     V, F, N = d["V"], d["F"], d["N"]
-    A = lembar(*sebar(V, F, N, float(sys.argv[1]) if len(sys.argv) > 1 else 1.0))
+    A = lembar(*sebar(V, F, N, float(sys.argv[1]) if len(sys.argv) > 1 and not RINGAN else 1.0))
     # lapisan tambahan di perut, dengan acakan sendiri supaya bulu lain tidak berubah
     rng = np.random.default_rng(77)
     p, n = sebar(V, F, N, 1.6)
     k = rng.random(len(p)) < corak.perut(p) * S(.25, -.15, n[:, 2])
     B = lembar(p[k], n[k])
     B["F"] = B["F"] + len(A["V"])
-    np.savez("data/bulu.npz", **{q: np.concatenate([A[q], B[q]]) for q in A})
+    np.savez("data/bulu_ringan.npz" if RINGAN else "data/bulu.npz", **{q: np.concatenate([A[q], B[q]]) for q in A})
     print(f"bulu: {len(A['akar'])} lembar + {len(B['akar'])} di perut, {(len(A['F']) + len(B['F'])) * 2} segitiga, {time.time()-t0:.0f}s")
 
 
 def lembar(p, N):
     larang = (corak.hidung(p, .036) > .05) | (corak.mulut(p) > .55) | (corak.mulut_dalam(p)[0] > .05) | ((p[:, 2] < .016) | (p[:, 2] < .038) & (N[:, 2] < -.35))
     larang |= corak.garis_mata(p, .0028) > .45
+    if RINGAN:                                         # moncong dan jari cukup dari tekstur; sisanya harus rapat supaya tidak belang
+        muka = corak.letak(p)[5]
+        larang |= rng.random(len(p)) > S(.018, .030, corak.panjang(p)) * (1 - muka) + S(.0085, .0125, corak.panjang(p)) * muka
     p, N = p[~larang], N[~larang]
     m = len(p)
     L = corak.panjang(p) * np.clip(1 + rng.normal(0, .16, m), .6, 1.5)
     lebar = np.interp(L, [.004, .010, .020, .045, .090], [.0036, .0052, .0082, .0170, .0260]) * (1 + rng.normal(0, .15, m))
+    if RINGAN:
+        L0 = corak.panjang(p)
+        L, lebar = L * lebih_panjang(L0), lebar * lebih_lebar(L0)
     D = corak.arah(p, N)
     W0 = np.cross(N, D)
     # belokan kecil yang bersama-sama dalam satu gerombol, plus acak per lembar
     z = (fbm(p * 11, 3, 71) - .5) * 1.25 + rng.normal(0, .16, m)
     D = D * np.cos(z)[:, None] + W0 * np.sin(z)[:, None]
-    n = 4
-    t = np.array((0, .30, .66, 1.0))
+    n = 3 if RINGAN else 4
+    t = np.array((0, .45, 1.0) if RINGAN else (0, .30, .66, 1.0))
     angkat = np.interp(L, [.004, .012, .03, .06, .09], [.12, .14, .20, .27, .31]) * np.clip(1 + rng.normal(0, .25, m), .4, 1.6)
     angkat = angkat * (.55 + 1.0 * fbm(p * 9, 2, 72))
     tel, at = corak.telinga(p)                         # pinggir telinga: bulu berdiri, bukan terlipat
     angkat = angkat + tel * .42 * S(.026, .046, at)
-    prof = np.array((0, .55, .92, 1.0))                # tegak di akar, rebah di ujung
+    prof = np.array((0, .72, 1.0) if RINGAN else (0, .55, .92, 1.0))                # tegak di akar, rebah di ujung
     X = p[:, None] + D[:, None] * (L[:, None] * t)[..., None] + N[:, None] * ((angkat * L)[:, None] * prof)[..., None]
     X[..., 2] -= (L[:, None] * .16 * t ** 2) * (1 - np.abs(N[:, 2]))[:, None]
     X[:, 0] -= N * .0015
@@ -123,7 +139,7 @@ def lembar(p, N):
     miring = rng.normal(0, .22, m)[:, None, None]
     W, U = W * np.cos(miring) + U * np.sin(miring), U * np.cos(miring) - W * np.sin(miring)
     U *= np.sign((U * N[:, None]).sum(2))[..., None]
-    b = (lebar[:, None] * np.array((.85, 1.0, 1.0, .85)) / 2)[..., None]
+    b = (lebar[:, None] * np.array((.85, 1.0, .85) if RINGAN else (.85, 1.0, 1.0, .85)) / 2)[..., None]
     P = np.stack([X - W * b, X + W * b], 2)            # (m, 4, 2, 3)
     pendek = L < .036
     kol = np.where(pendek, rng.integers(5, KOL, m), rng.integers(0, 5, m))
@@ -136,7 +152,7 @@ def lembar(p, N):
     c0, c1 = corak.warna(p)
     beda = np.exp((rng.normal(0, .07, m) + .60 * (fbm(p * 16, 3, 73) - .5)) * (.25 + .75 * S(.010, .04, L)))[:, None]
     # bulu sangat pendek di moncong berwarna rata supaya ujungnya tidak tampak seperti serpihan
-    k = np.array((0, .22, .62, 1.0))[None, :, None] * (.18 + .82 * S(.014, .046, L))[:, None, None]
+    k = np.array((0, .40, 1.0) if RINGAN else (0, .22, .62, 1.0))[None, :, None] * (.18 + .82 * S(.014, .046, L))[:, None, None]
     c = ((c0 * 1.52)[:, None] * (1 - k) + (c1 * 1.55)[:, None] * k) * beda[:, None]
     c = np.repeat(c[:, :, None], 2, 2)
     i = np.arange(m * n * 2).reshape(m, n, 2)

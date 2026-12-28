@@ -30,7 +30,9 @@ const tepi = new THREE.DirectionalLight(0xbcd0ff, 1.8); tepi.position.set(-4, 3,
 const lt = new THREE.Mesh(new THREE.CircleGeometry(20, 64), new THREE.MeshStandardMaterial({ color: 0x3a3532, roughness: .9 })); lt.rotation.x = -Math.PI / 2; lt.receiveShadow = true; sc.add(lt);
 const ukur = () => { r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 48 : 30; cam.updateProjectionMatrix(); }; addEventListener('resize', ukur); ukur();
 const tombol = (t, f, a = false) => { const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', a); b.onclick = () => f(b); k.append(b); return b; };
-new GLTFLoader().load('beruang_v2.glb', g => {
+// ?ringan memuat versi kecil
+const berkas = new URLSearchParams(location.search).has('ringan') ? 'beruang_v2_ringan.glb' : 'beruang_v2.glb';
+new GLTFLoader().load(berkas, g => {
   sc.add(g.scene);
   const bulu = [], an = Math.min(16, r.capabilities.getMaxAnisotropy());
   g.scene.traverse(m => {

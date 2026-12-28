@@ -1,4 +1,5 @@
-"""Tekstur kulit di bawah bulu: warna, normal, ORM. Hidung, kelopak, bibir, telapak, dan cakar terlihat langsung. python tekstur_kulit.py [2048|4096]"""
+"""Tekstur kulit di bawah bulu: warna, normal, ORM. Hidung, kelopak, bibir, telapak, dan cakar terlihat langsung. python tekstur_kulit.py [2048|4096]
+python tekstur_kulit.py 2048 ringan -> textures/ringan/ (1024): bulu pendek dilukis di kulit karena lembar bulunya sedikit."""
 import os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "parts"))
 import numpy as np
@@ -9,6 +10,8 @@ import corak, tubuh
 from bentuk import Paralel
 from corak import S
 from raster import ambil, derau, fbm, isi, raster
+
+RINGAN = "ringan" in sys.argv
 
 
 def helai(p):
@@ -26,21 +29,25 @@ def permukaan(p, bag, bulu, ao, nz):
     kep = corak.letak(p)[5][:, None]                     # di muka disamakan dengan bulu pendeknya supaya tidak berbercak
     c = c * (.95 - .25 * kep) + u * (.30 - .08 * kep)
     c = c * (1 - .55 * corak.perut(p)[:, None])
+    pendek = S(.044, .030, corak.panjang(p))[:, None] if RINGAN else 0
+    c = c * (1 - .26 * pendek) * (1 + pendek * np.array((.05, -.01, -.08)))      # setara warna lembar bulu di atasnya
     gundul = corak.hidung(p)
     n1, n2, bintik = fbm(p * 60, 3, 41), fbm(p * 260, 2, 42), derau(p * 700, 43)
     sel = np.abs(derau(p * 420, 44) - .5) * 2      # kulit hidung dan telapak berbintil
     sol = S(.030, .012, p[:, 2]) * S(-.55, -.85, nz) * (bag == 0)
     bibir = corak.mulut(p) * (bag == 0)
+    if RINGAN:                                           # tanpa bulu pendek di atasnya, bibir di balik sudut mulut terbaca sebagai garis di pipi
+        bibir = bibir * S(.136, .116, tubuh.sv(p)[0])
     kelopak = corak.garis_mata(p, .0032) * (bag == 0)
     lubang = corak.lubang(p) * (bag == 0)
     rongga, lidah = (q * (bag == 0) for q in corak.mulut_dalam(p))
-    c = c * np.exp(bulu[:, 0] * .42 + bulu[:, 1] * .34)[:, None]
+    c = c * np.exp((bulu[:, 0] * .42 + bulu[:, 1] * .34)[:, None] * (1 + .7 * pendek))
     gelap = np.array((.0125, .0105, .0105)) * (.7 + .6 * n1[:, None])
     for w, t in ((bibir, gelap), (kelopak * .92, gelap * 1.1), (gundul, gelap * 1.15), (sol, np.array((.034, .025, .021)) * (.6 + .8 * n1[:, None])),
                  (rongga, np.array((.150, .040, .036)) * (.55 + .8 * n1[:, None])), (lidah, np.array((.300, .092, .085)) * (.7 + .5 * n1[:, None]))):
         c = c * (1 - w[:, None]) + t * w[:, None]
     kulit = np.clip(np.maximum.reduce([gundul, sol, bibir, kelopak, rongga]), 0, 1)
-    ro = .74 + .05 * bulu[:, 0]
+    ro = (.94 if RINGAN else .74) + .05 * bulu[:, 0]
     ro = ro * (1 - kulit) + kulit * (.54 + .10 * n1) + .16 * bibir
     ro = ro - gundul * .06 + .4 * lubang + .45 * kelopak + .08 * rongga + .30 * gundul * S(-.008, -.016, tubuh.sv(p)[1])
     c = c * (1 - .9 * lubang)[:, None]
@@ -132,7 +139,17 @@ def main():
     img = np.zeros((res, res, 3), np.float32)
     img[R, C] = np.clip(c, 0, 1)
     img = np.where(img <= .0031308, img * 12.92, 1.055 * np.maximum(img, 1e-6) ** (1 / 2.4) - .055)
-    simpan = lambda a, nama, q: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)[::-1]).save(f"textures/{nama}", quality=q, subsampling=0)
+    os.makedirs("textures/ringan", exist_ok=True)
+
+    def simpan(a, nama, q):
+        g = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)[::-1])
+        if RINGAN:
+            g, q = g.resize((g.width // 2, g.height // 2), Image.LANCZOS), 86
+        g.save(f"textures/{'ringan/' if RINGAN else ''}{nama}", quality=q, subsampling=0)
+
+    if RINGAN:
+        g = Image.open("textures/helai.png")
+        g.resize((g.width // 2, g.height // 2), Image.LANCZOS).save("textures/ringan/helai.png", optimize=True)
     simpan(isi(img, ada), "kulit_warna.jpg", 90)
     tinggi = np.zeros((res, res), np.float32)
     tinggi[R, C] = h

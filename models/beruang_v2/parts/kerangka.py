@@ -93,11 +93,12 @@ def global_(D, geser):
 KURANG = [0.0]  # catatan: kekurangan jangkauan kaki terbesar (m)
 
 
-def kaki_ik(D, geser, atas, bawah, telapak, jari, bola, pitch, jari_abs):
+def kaki_ik(D, geser, atas, bawah, telapak, jari, bola, pitch, jari_abs, yaw=0.0, roll=0.0):
     """Taruh pangkal jari di `bola` dengan telapak miring `pitch` derajat."""
     G, H = global_(D, geser)
     A, B, C, J = (TULANG[n][0] for n in (atas, bawah, telapak, jari))
-    Rt = rx(pitch)
+    belok = sudut(0, roll, yaw)
+    Rt = belok @ rx(pitch)
     target = bola + Rt @ (C - J)
     g0, h = G[INDUK[atas]], H[atas]
     a, b = np.linalg.norm(B - A), np.linalg.norm(C - B)
@@ -116,12 +117,15 @@ def kaki_ik(D, geser, atas, bawah, telapak, jari, bola, pitch, jari_abs):
     Gu = ayun @ g0
     Gl = Gu @ lipat
     D[atas], D[bawah] = g0.T @ Gu, Gu.T @ Gl
-    D[telapak], D[jari] = Gl.T @ Rt, Rt.T @ rx(jari_abs)
+    D[telapak], D[jari] = Gl.T @ Rt, Rt.T @ belok @ rx(jari_abs)
 
 
 halus = alat.halus
-LANGKAH, TAPAK = 1.00, .64          # panjang langkah (m) dan bagian waktu telapak di tanah
-DETIK = 1.5
+LANGKAH, TAPAK = 1.30, .64          # panjang langkah (m) dan bagian waktu telapak di tanah
+DETIK = 1.35
+JEDA = .20                          # kaki depan menyusul kaki belakang sisi yang sama
+MUNDUR_D, TUMIT_D, AYUN_BELIKAT, TURUN = .14, 75, 40, -.050      # disetel cek_sendi.py ke data grizzly (Shine dkk. 2017)
+TEKUK_DALAM, GULING = 24, 11          # telapak depan menghadap ke dalam; sisi luar menyentuh tanah lebih dulu
 
 
 def tapak(u, angkat, tumit, tuas):
@@ -152,17 +156,20 @@ def jalan(t):
          "Punggung": sudut(0, -2.4 * s(TAU * t + .4), 3.8 * c(TAU * t)), "Dada": sudut(-.8 * s(2 * TAU * t), -1.8 * s(TAU * t - .3), 3.0 * c(TAU * t - .2)),
          "Rahang": sudut(-19 + 2.5 * s(2 * TAU * t)), "Leher_1": sudut(3 + 1.8 * s(2 * TAU * t + .6), 0, -2.0 * c(TAU * t - .3)), "Leher_2": sudut(1.4 * s(2 * TAU * t + .2), 0, -1.6 * c(TAU * t - .4)),
          "Kepala": sudut(-2.2 * s(2 * TAU * t + .1), 1.2 * s(TAU * t), -1.4 * c(TAU * t - .5)), "Ekor": sudut(0, 5 * s(TAU * t), 0)}
-    geser = np.array((.020 * s(TAU * t + .4), 0, -.026 + .013 * c(2 * TAU * t + .8)))
+    geser = np.array((.020 * s(TAU * t + .4), 0, TURUN + .013 * c(2 * TAU * t + .8)))
     for sisi, u0 in (("L", 0.0), ("R", .5)):
         u = (t + u0) % 1
         maju, z, miring, jari = tapak(u, .075, 40, .31)
         J = TULANG[f"Belakang_Jari_{sisi}"][0]
         kaki_ik(D, geser, *(f"Belakang_{n}_{sisi}" for n in ("Paha", "Betis", "Telapak", "Jari")), J + (0, -maju - .02, z), miring, jari)
-        u = (t + u0 - .20) % 1
-        maju, z, miring, jari = tapak(u, .095, 32, .19)
-        D[f"Depan_Belikat_{sisi}"] = sudut(-maju / LANGKAH * 26)
-        J = TULANG[f"Depan_Jari_{sisi}"][0]
-        kaki_ik(D, geser, *(f"Depan_{n}_{sisi}" for n in ("Lengan", "Hasta", "Telapak", "Jari")), J + (0, -maju + .02, z), miring, jari)
+        u = (t + u0 - JEDA) % 1
+        maju, z, miring, jari = tapak(u, .095, TUMIT_D, .19)
+        D[f"Depan_Belikat_{sisi}"] = sudut(-maju / LANGKAH * AYUN_BELIKAT)
+        J, x = TULANG[f"Depan_Jari_{sisi}"][0], 1 if sisi == "L" else -1
+        guling = GULING * (1 - halus(u / TAPAK, 0, .18) if u < TAPAK else halus((u - TAPAK) / (1 - TAPAK), .55, .95))
+        z += .13 * math.sin(math.radians(guling))
+        kaki_ik(D, geser, *(f"Depan_{n}_{sisi}" for n in ("Lengan", "Hasta", "Telapak", "Jari")), J + (0, -maju + MUNDUR_D, z), miring, jari,
+                -TEKUK_DALAM * x, guling * x)
     return D, geser
 
 
@@ -216,11 +223,11 @@ def bangkit(t):
     hentak = halus(t, .84, .89) * (1 - halus(t, .89, 1.0))      # badan amblas sesudah kaki depan mendarat
     getar = aum * s(TAU * 30 * t)
     ayun = naik * s(TAU * 2.5 * (t - .34)) * halus(t, .34, .44)
-    D = {"Pinggul": sudut(3 * ancang - 66 * naik + 1.5 * hentak, 2.2 * ayun), "Punggung": sudut(-9 * naik, 1.5 * ayun), "Dada": sudut(3 * ancang - 5 * naik - 4 * aum, 0, 5 * ayun),
+    D = {"Pinggul": sudut(3 * ancang - 52 * naik + 1.5 * hentak, 2.2 * ayun), "Punggung": sudut(-15 * naik, 1.5 * ayun), "Dada": sudut(3 * ancang - 13 * naik - 4 * aum, 0, 5 * ayun),
          "Leher_1": sudut(6 * ancang + 24 * naik - 7 * aum + 4 * hentak, 0, 3 * ayun), "Leher_2": sudut(4 * ancang + 22 * naik - 8 * aum + 3 * hentak, 0, 4 * ayun),
          "Kepala": sudut(-4 * ancang + 26 * naik - 10 * aum + .8 * getar, 3 * ayun, 4 * ayun), "Rahang": sudut(GERAM + (7 - GERAM) * aum - 6 * ancang + 1.0 * getar),
          "Telinga_L": sudut(-26 * aum), "Telinga_R": sudut(-26 * aum), "Ekor": sudut(-20 * naik)}
-    geser = SK * np.array((.012 * ayun, .050 * ancang + .165 * halus(naik, 0, .45), -.045 * ancang + .012 * naik - .030 * hentak))
+    geser = SK * np.array((.012 * ayun, .050 * ancang + .150 * halus(naik, 0, .45), -.045 * ancang - .035 * naik - .030 * hentak))
     for sisi in "LR":
         n = [f"Belakang_{k}_{sisi}" for k in ("Paha", "Betis", "Telapak", "Jari")]
         kaki_ik(D, geser, *n, TULANG[n[3]][0], 0, 0)
@@ -229,12 +236,13 @@ def bangkit(t):
     for sisi, x in (("L", 1), ("R", -1)):
         n = [f"Depan_{k}_{sisi}" for k in ("Lengan", "Hasta", "Telapak", "Jari")]
         catatan = KURANG[0]
+        D[f"Depan_Belikat_{sisi}"] = sudut((16 - (12 if x < 0 else 4) * aum) * w)     # belikat ikut, bukan bahu saja
         kaki_ik(D, geser, *n, TULANG[n[3]][0], 0, 0)
         if w > 0:
             KURANG[0] = catatan
             kibas = aum * s(TAU * 2.5 * (t - .34) + (0 if x > 0 else 1.9))
             tinggi = aum * (14 if x < 0 else 0)               # satu cakar lebih tinggi, siap menyambar
-            gaya = (sudut(46 - 14 * aum - tinggi + 10 * kibas, -x * (5 + 8 * aum)), sudut(-26 - 14 * aum + 8 * kibas), sudut(62 - 8 * aum + 6 * kibas), sudut(26 + 6 * aum))
+            gaya = (sudut(30 - 8 * aum - tinggi + 10 * kibas, -x * (5 + 8 * aum)), sudut(-26 - 14 * aum + 8 * kibas), sudut(62 - 8 * aum + 6 * kibas), sudut(26 + 6 * aum))
             for nama, g in zip(n, gaya):
                 D[nama] = campur(D[nama], g, w)
     return D, geser

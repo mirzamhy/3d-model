@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pilihan beruang</title>
+<link rel="icon" href="data:,">
+<!-- Dibuat oleh buat_referensi.py. Foto dimuat dari alamat aslinya di Pinterest dan tidak disimpan di sini. Acuan pribadi, bukan untuk diterbitkan. -->
+<style>
+  :root { --kertas: #f4f2ed; --lantai: #d5d2ca; --tinta: #24221f; --redup: #5d5951; --garis: #c9c5bb; --aktif: #1d5a4a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--kertas); color: var(--tinta); font: 16px/1.45 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; padding-bottom: 96px; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--garis); border-radius: 4px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
+  button:hover:enabled { background: #e6e2d9; }
+  button:disabled { color: #8a857b; cursor: default; }
+  button[aria-pressed="true"], button[aria-pressed="true"]:hover { background: var(--aktif); border-color: var(--aktif); color: #fff; }
+  :focus-visible { outline: 3px solid #b4561f; outline-offset: 2px; }
+  a { color: var(--aktif); }
+  header { position: sticky; top: 0; z-index: 2; background: var(--kertas); border-bottom: 1px solid var(--garis); padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0; }
+  #tab { display: flex; gap: 6px; }
+  main { padding: 0 24px; max-width: 1500px; }
+  section.kelompok { padding: 32px 0 8px; }
+  h2 { font-size: 26px; font-weight: 600; margin: 0; line-height: 1.15; }
+  section.kelompok > p { margin: 4px 0 18px; color: var(--redup); max-width: 68ch; }
+  article { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--garis); }
+  h3 { font-size: 19px; font-weight: 600; margin: 0; line-height: 1.2; }
+  h3 span { color: var(--redup); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  article p { margin: 6px 0 12px; color: var(--redup); }
+  .foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .foto button { padding: 0; border: 0; border-radius: 3px; overflow: hidden; background: var(--lantai); aspect-ratio: 3 / 2; position: relative; }
+  .foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .bagan img { object-fit: contain; }
+  .foto .gagal { font-size: 14px; color: var(--tinta); padding: 10px; }
+  #pilihan { position: fixed; inset: auto 0 0; background: var(--kertas); border-top: 1px solid var(--garis); padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  #daftar { flex: 1 1 260px; }
+  dialog { border: 0; border-radius: 5px; padding: 0; background: var(--kertas); color: inherit; max-width: min(94vw, 900px); }
+  dialog::backdrop { background: rgb(36 34 31 / .82); }
+  dialog img { display: block; max-width: 100%; max-height: 74vh; margin: 0 auto; }
+  dialog div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; }
+  dialog output { flex: 1 1 160px; }
+  dialog a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+  @media (max-width: 720px) {
+    header, main, #pilihan { padding-left: 14px; padding-right: 14px; }
+    h1 { font-size: 20px; } #tab button { padding: 6px 10px; }
+    article { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .foto { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pilihan beruang</h1>
+  <div id="tab" role="group" aria-label="Bagian halaman"></div>
+</header>
+<main id="isi"><p role="status">Memuat pilihan</p></main>
+<div id="pilihan">
+  <span id="daftar" role="status"></span>
+  <button id="salin">Salin pilihan</button><button id="kosong">Kosongkan</button>
+</div>
+<dialog id="besar" aria-label="Foto besar">
+  <img alt="">
+  <div><output></output><button data-g="-1">Sebelumnya</button><button data-g="1">Berikutnya</button><a target="_blank" rel="noopener noreferrer">Buka sumbernya</a><button data-g="0">Tutup</button></div>
+</dialog>
+<script type="module">
+const el = id => document.getElementById(id), isi = el('isi'), besar = el('besar');
+const buat = (tag, props = {}, ...anak) => { const e = Object.assign(document.createElement(tag), props); e.append(...anak); return e; };
+const url = (f, w) => `https://i.pinimg.com/${w}x/${f.i}`;
+let data, semua, buka = null, pilih = new Set();
+try { pilih = new Set(JSON.parse(localStorage.getItem('pilihan-beruang') || '[]')); } catch { /* storage blocked: picks last until reload */ }
+
+try {
+  data = [{"id": "jenis", "nama": "Jenis", "kelompok": [{"nama": "Beruang yang mana?", "catatan": "Pilih satu. Ukuran di bawah tiap nama berasal dari sumber data satwa, bukan kira-kira.", "gaya": [{"kode": "J1", "nama": "Grizzly (beruang cokelat)", "ciri": "Punuk bahu, muka cekung, bulu cokelat lebat, cakar panjang. Tinggi bahu 90–150 cm.", "foto": [{"p": "702350504359773433", "i": "81/3f/a3/813fa3af99a8ab87b876a08313972c25.jpg"}, {"p": "783344928909589961", "i": "48/12/f8/4812f80d11d760fab9b20834ea211379.jpg"}, {"p": "843228730277334065", "i": "d3/23/31/d32331c3448845b45238c5624f90131c.jpg"}, {"p": "299700550184903195", "i": "8e/61/ca/8e61ca4b00fbbeae3e5c8157f79610e1.jpg"}, {"p": "121526889919861948", "i": "ff/1b/fd/ff1bfdaa4e1becd1ea438fd81e3ff504.jpg"}]}, {"kode": "J2", "nama": "Beruang madu", "ciri": "Beruang asli Indonesia dan yang terkecil. Bulu hitam pendek, moncong terang, tanda kuning di dada, cakar lebih dari 10 cm. Tinggi bahu sekitar 70 cm.", "foto": [{"p": "394909461093553635", "i": "2b/e2/72/2be2721c4e152d41066414d805a304ff.jpg"}, {"p": "738449670126562650", "i": "c1/89/b9/c189b921bc106665254a5eb32c90011b.jpg"}, {"p": "393290979953461345", "i": "96/71/89/9671894649637d08e51f712e75239000.jpg"}, {"p": "445152744412618750", "i": "c7/5d/68/c75d68a4c39b9918e8e6201ef8e33e86.jpg"}, {"p": "200973202095118893", "i": "8a/57/b4/8a57b47ea5220ad291ea401d1702a7f9.jpg"}]}, {"kode": "J3", "nama": "Beruang kutub", "ciri": "Leher panjang, kepala ramping, telapak lebar, bulu putih gading. Jantan dewasa 130–160 cm di bahu.", "foto": [{"p": "129689664262163335", "i": "63/68/3c/63683c76a34bacb4880e876a3b93110c.jpg"}, {"p": "440015826075956214", "i": "6f/c0/d9/6fc0d9a79f5dd9949537a724e0f1a71e.jpg"}, {"p": "642818546845320694", "i": "9a/c0/44/9ac0440ddb9e1b83c5e57cf5995944f0.jpg"}, {"p": "708331847623930348", "i": "b3/9f/8d/b39f8d0c8cae965705f611ac9bbe1c7b.jpg"}, {"p": "701435710750378642", "i": "5c/f9/92/5cf99230e708853d7d1fb07596654bfb.jpg"}]}, {"kode": "J4", "nama": "Beruang perang berzirah", "ciri": "Badan grizzly dengan zirah, kain, dan pelana sekeluarga dengan kuda perang. Zirahnya bisa dilepas, jadi grizzly polosnya ikut didapat. Gambar ini karya seniman, hanya untuk suasana.", "foto": [{"p": "392939136254724071", "i": "bc/cd/22/bccd22710b8bea078a42644d084fb801.jpg"}, {"p": "770115605043774931", "i": "d4/c1/e5/d4c1e500d1f8fa7aa2868184ba9e91e8.jpg"}, {"p": "683069468499092082", "i": "48/f7/a4/48f7a4d77ea0713fa3b8128ff4bdfc18.jpg"}, {"p": "611645193123821857", "i": "cb/2c/f0/cb2cf0dd7510a1b9d26b74e695023c54.jpg"}]}]}]}, {"id": "pose", "nama": "Pose", "kelompok": [{"nama": "Pose dasarnya?", "catatan": "Pose dasar menentukan bentuk badan dan rangkanya. Gerakan ditambahkan sesudahnya.", "gaya": [{"kode": "P1", "nama": "Berjalan, empat kaki", "ciri": "Paling serbaguna untuk game dan video. Punuk dan bobot badannya paling terlihat.", "foto": [{"p": "469711436156048251", "i": "ab/f6/1b/abf61bf30ce61ed5527099cca63c57c0.jpg"}, {"p": "348114246218989895", "i": "05/8d/54/058d54398655dfc27951c681d1d45925.jpg"}, {"p": "413979390728590037", "i": "61/75/8f/61758fc307b527c5c95254a1e6a0b5fa.jpg"}]}, {"kode": "P2", "nama": "Berdiri, dua kaki", "ciri": "Paling gagah untuk gambar diam. Lebih sulit dipakai untuk gerakan jalan.", "foto": [{"p": "225531893827449357", "i": "06/48/ba/0648ba4d48363e14506e79f5916c0018.jpg"}, {"p": "1132373900059023841", "i": "fa/ac/fd/faacfdc94aff07e8dd80becf027caddb.jpg"}, {"p": "311452130455087765", "i": "a3/93/71/a393714af2d2e31dc6227678216096ba.jpg"}, {"p": "236439049186240946", "i": "e5/65/07/e565075a6e72aeaac617ec1b9c8ffc47.jpg"}]}]}]}, {"id": "mata", "nama": "Mata", "kelompok": [{"nama": "Mata beruangnya?", "catatan": "Aturan tanpa mata yang kamu sebut dulu untuk manusia. Untuk kuda kuterapkan juga, tetapi itu tafsiranku.", "gaya": [{"kode": "T1", "nama": "Terpejam, tanpa bola mata", "ciri": "Sama seperti kuda perang.", "foto": []}, {"kode": "T2", "nama": "Terbuka", "ciri": "Mata kecil cokelat gelap seperti beruang asli.", "foto": []}]}]}];
+  semua = data.flatMap(b => b.kelompok.flatMap(k => k.gaya));
+  pilih = new Set([...pilih].filter(k => semua.some(s => s.kode === k)));
+  data.forEach(b => el('tab').append(buat('button', { textContent: b.nama, onclick: () => { location.hash = b.id; } })));
+  addEventListener('hashchange', tampil);
+  tampil(); ringkas();
+} catch (e) {
+  isi.replaceChildren(buat('p', { textContent: `Daftar pilihan tidak termuat (${e.message}). Buka halaman ini lewat server lokal, bukan langsung dari folder.` }));
+  el('pilihan').hidden = true;
+}
+
+function tampil() {
+  const b = data.find(x => x.id === location.hash.slice(1)) || data[0];
+  [...el('tab').children].forEach((t, i) => t.setAttribute('aria-pressed', data[i] === b));
+  isi.replaceChildren(...b.kelompok.map(k => buat('section', { className: 'kelompok' },
+    buat('h2', { textContent: k.nama }), buat('p', { textContent: k.catatan }), ...k.gaya.map(s => kartu(s, b.id)))));
+  scrollTo(0, 0);
+}
+
+function kartu(s, bagian) {
+  const teks = buat('div', {}, buat('h3', {}, buat('span', { textContent: s.kode }), s.nama), buat('p', { textContent: s.ciri }));
+  if (bagian !== 'bagian') {
+    const t = buat('button', { onclick: () => { pilih.has(s.kode) ? pilih.delete(s.kode) : pilih.add(s.kode); tanda(); ringkas(); } });
+    const tanda = () => { const ada = pilih.has(s.kode); t.textContent = ada ? 'Dipilih' : 'Pilih ini'; t.setAttribute('aria-pressed', ada); };
+    t.dataset.kode = s.kode; t.setAttribute('aria-label', `Pilih ${s.nama}`); tanda(); teks.append(t);
+  }
+  const foto = buat('div', { className: bagian === 'bagian' ? 'foto bagan' : 'foto' }, ...s.foto.map((f, i) => {
+    const im = buat('img', { src: url(f, 474), alt: `${s.nama}, foto ${i + 1}` });
+    const t = buat('button', { onclick: () => perbesar(s, i) }, im);
+    im.onerror = () => t.replaceChildren(buat('span', { className: 'gagal', textContent: 'Foto tidak termuat. Cek internet.' }));
+    return t;
+  }));
+  return buat('article', {}, teks, foto);
+}
+
+function perbesar(s, i) {
+  buka = [s, (i + s.foto.length) % s.foto.length];
+  const f = s.foto[buka[1]], im = besar.querySelector('img');
+  im.onerror = () => { im.onerror = null; im.src = url(f, 474); };
+  im.src = url(f, 736); im.alt = `${s.nama}, foto ${buka[1] + 1}`;
+  besar.querySelector('output').textContent = `${s.kode} ${s.nama}, ${buka[1] + 1} dari ${s.foto.length}`;
+  besar.querySelector('a').href = `https://id.pinterest.com/pin/${f.p}/`;
+  if (!besar.open) besar.showModal();
+}
+besar.addEventListener('click', e => {
+  const g = e.target.dataset.g;
+  if (e.target === besar || g === '0') besar.close(); else if (g) perbesar(buka[0], buka[1] + +g);
+});
+besar.addEventListener('keydown', e => { const g = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (g) perbesar(buka[0], buka[1] + g); });
+
+function ringkas() {
+  const p = semua.filter(s => pilih.has(s.kode));
+  el('daftar').textContent = p.length ? `${p.length} dipilih: ${p.map(s => `${s.kode} ${s.nama}`).join(', ')}` : 'Belum ada yang dipilih';
+  el('salin').disabled = el('kosong').disabled = !p.length;
+  el('salin').textContent = 'Salin pilihan';
+  try { localStorage.setItem('pilihan-beruang', JSON.stringify([...pilih])); } catch { /* storage blocked */ }
+}
+el('kosong').onclick = () => { pilih.clear(); document.querySelectorAll('[data-kode]').forEach(t => { t.textContent = 'Pilih ini'; t.setAttribute('aria-pressed', false); }); ringkas(); };
+el('salin').onclick = async () => {
+  try { await navigator.clipboard.writeText(semua.filter(s => pilih.has(s.kode)).map(s => `${s.kode} ${s.nama}`).join(', ')); el('salin').textContent = 'Tersalin'; }
+  catch { getSelection().selectAllChildren(el('daftar')); el('salin').textContent = 'Tekan Ctrl+C'; }
+};
+</script>
+</body>
+</html>

@@ -216,3 +216,11 @@ Selisih ukuran jadi dengan ANSUR II ada di `hasil_ukur.json`. Yang paling jauh: 
 ## Foto acuan
 
 `refs/` berisi 25 foto acuan pose, dengan asal dan lisensi di `refs/sources.json`. Empat di antaranya berlisensi CC BY atau CC BY-SA (`lempar`, `melambai`, `tepuk_tangan`, `overhead_gymnast`), jadi nama pembuatnya wajib dicantumkan kalau folder itu dipublikasikan. Foto-foto itu tidak masuk ke dalam file model.
+
+## Petinju
+
+`petinju/buat_petinju.py` memakaikan sarung, singlet, celana, dan sepatu tinju ke `rambut/semi_pria_P7.glb`, lalu menulis `petinju.glb` ke repo `boxing`. File manekin dan rambutnya tidak diubah.
+
+`petinju/otot.py` menghitung otot badan dan menyimpannya di `petinju/otot.npz`; `buat_petinju.py` memakainya sebelum baju dipasang. Sasarannya lingkar badan tiga petinju (sumber di dalam file) yang diskalakan ke 1,78 m. Skrip itu butuh data MPFB, tetapi hanya kalau ototnya mau dihitung ulang.
+
+Hasilnya tanpa klip gerakan, karena game menggerakkan tulangnya sendiri.
