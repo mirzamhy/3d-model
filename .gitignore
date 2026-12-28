@@ -76,6 +76,21 @@ models/honda_brio/textures/
 models/honda_brio/renders/
 models/honda_hrv/textures/
 models/honda_hrv/renders/
+models/bmw_m4_gt3/textures/
+models/bmw_m4_gt3/renders/
+models/bmw_m4_gt3/inspeksi/
+models/mercedes_amg_gt3/textures/
+models/mercedes_amg_gt3/renders/
+models/mercedes_amg_gt3/inspeksi/
+models/ferrari_296_gt3/textures/
+models/ferrari_296_gt3/renders/
+models/ferrari_296_gt3/inspeksi/
+models/lamborghini_huracan_gt3/textures/
+models/lamborghini_huracan_gt3/renders/
+models/lamborghini_huracan_gt3/inspeksi/
+models/porsche_911_gt3rs/textures/
+models/porsche_911_gt3rs/renders/
+models/porsche_911_gt3rs/inspect/
 models/honda_brio/.log
 models/yamaha_nmax_turbo/inspeksi/
 models/toyota_gr86_custom/renders/
@@ -84,6 +99,8 @@ models/toyota_gr86_custom/inspect/
 # Creatures: intermediate meshes are rebuilt by semua.sh
 models/kuda_perang/data/
 models/kuda_perang/renders/inspect/
+models/beruang/data/
+models/beruang/renders/
 models/beruang_v2/data/
 
 # UNAIR Kampus C raw scraped references, heavy per-angle raw PNGs, and reproducible texture caches
@@ -110,3 +127,6 @@ unair-kampus-c/references/acc/sarpras_photos/
 unair-kampus-c/references/acc/sheets/
 unair-kampus-c/references/satellite/
 unair-kampus-c/references/sat_unair_c_*.jpg
+unair-kampus-c/models/drone_video/frames_*/
+unair-kampus-c/models/drone_video/*_preview/
+unair-kampus-c/models/drone_video/overlays/
