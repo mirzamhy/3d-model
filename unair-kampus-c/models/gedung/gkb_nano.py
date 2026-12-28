@@ -2573,23 +2573,26 @@ def buat_gkb_nano(t=DETAIL):
     c_veg.objects.link(p12)
     _make_part("12b_Sepeda_Kiosk_Lampu_UNAIR", g12_furn, p12, c_veg)
 
+    # 3-bin sorting stations (local +Y = back, -Y = openings at rot=0°):
+    # Removed from formal VIP glass canopy entrance; tucked flush against dark granite retaining wall on Z_LOWER!
     sampah_glb = GLB_V2_DIR / "perabot" / "tempat_sampah_detail.glb"
     instance_glb_prop(
         sampah_glb, p12,
         [
-            (-8.4, -27.22, Z_PODIUM + 0.14, 0.0, 1.0),
-            ( 8.4, -27.22, Z_PODIUM + 0.14, 0.0, 1.0),
+            (-9.15, -35.98, Z_LOWER, 0.0, 1.0),    # North lower terrace between bike dock (-10.3) & corner bollard (-8.1)
+            (19.80, -35.98, Z_LOWER, 0.0, 1.0),    # South lower terrace outer end beside walkway to SW pergola
         ],
         coll=c_veg,
     )
+    # Campus benches (local -Y = backrest, +Y = seat at rot=0°; rot=180° backs against +Y wall facing -Y promenade!):
     bangku_glb = GLB_V2_DIR / "perabot" / "bangku_detail.glb"
     instance_glb_prop(
         bangku_glb, p12,
         [
-            ( 10.5, -38.6, Z_LOWER, 0.0, 1.0),
-            ( 16.5, -38.6, Z_LOWER, 0.0, 1.0),
-            (-12.5, -51.6, 0.02, 180.0, 1.0),
-            ( 11.2, -51.6, 0.02, 180.0, 1.0),
+            ( 11.80, -36.18, Z_LOWER, 180.0, 1.0),  # Backed against South granite retaining wall, facing -Y promenade
+            ( 16.20, -36.18, Z_LOWER, 180.0, 1.0),  # Backed against South granite retaining wall, facing -Y promenade
+            (-11.50, -51.60, 0.02,      0.0, 1.0),  # Outer West boulevard edge, facing +Y toward walk & GKB NANO
+            (  8.50, -51.60, 0.02,      0.0, 1.0),  # Outer West boulevard edge, facing +Y toward walk & GKB NANO
         ],
         coll=c_veg,
     )

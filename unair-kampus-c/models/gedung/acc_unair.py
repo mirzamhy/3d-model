@@ -1611,8 +1611,8 @@ def build_acc_unair():
     instance_glb_prop(
         GLB_V2_DIR / "perabot" / "tempat_sampah_detail.glb", p16, c_veg,
         [
-            # West VIP: tucked cleanly to South wing outer wall away from steps & wheelchair ramp (facing +n outward)
-            (*ef_NW.p3( -8.40, 10.65, 0.12)[:3], math.degrees(ef_NW.rot_z) + 180.0, 1.0),
+            # West VIP: tucked cleanly flush on solid South-end wall pier (clear of windows, planters & VIP steps, facing -t onto SW walkway)
+            (*ef_NW.p3(-10.35,  9.25, 0.12)[:3], math.degrees(ef_NW.rot_z) - 90.0, 1.0),
             # SW Retail U-bay: tucked flush against NW-most SW pavilion solid side wall (facing -t into walkway, clear of shops & stalls)
             (*ef_SW.p3(  8.60,  6.95, 0.12)[:3], math.degrees(ef_SW.rot_z) - 90.0, 1.0),
             # SE Amphitheater: tucked flush against solid NE side wall of SE lobby (facing -t onto NE terrace walkway)
