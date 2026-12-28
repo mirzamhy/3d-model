@@ -1,0 +1,12 @@
+{
+  "name": "makasih-tuhan",
+  "title": "Makasih Tuhan - clay 10,75 detik pertama",
+  "version": "0.4.0",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 24,
+  "duration": 10.75,
+  "output": "video/clay_11detik_v1.mp4"
+}

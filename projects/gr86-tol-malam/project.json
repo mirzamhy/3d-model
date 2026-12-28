@@ -1,0 +1,21 @@
+{
+  "name": "gr86-tol-malam",
+  "title": "Toyota GR86 Custom — Tol Dalam Kota Night Rain",
+  "version": "1.0.0",
+  "resolution": [1280, 720],
+  "fps": 30,
+  "duration": 16.7333,
+  "heroModel": "../../models/toyota_gr86_custom/toyota_gr86_custom.glb",
+  "audio": "video/audio/audio_ref39_sync.wav",
+  "output": "video/gr86_tol_malam.mp4",
+  "shots": [
+    { "id": 1, "start": 0.00, "end": 1.79, "name": "Low FPV Rear-Right Chase through Pouring Rain Wake" },
+    { "id": 2, "start": 1.79, "end": 3.63, "name": "Low Side-Rear Tracking + Beat-Drop Exhaust Flame Roar" },
+    { "id": 3, "start": 3.63, "end": 5.46, "name": "High Overhead Viaduct Aerial Chase (Above Lamp Arms)" },
+    { "id": 4, "start": 5.46, "end": 6.42, "name": "Quarter-Window Rig Looking Back at Swan-Neck Carbon Wing" },
+    { "id": 5, "start": 6.42, "end": 7.30, "name": "Extreme Widebody Wheel-Arch Rig at 187 km/h" },
+    { "id": 6, "start": 7.30, "end": 9.22, "name": "Low Side-Rear Skyline Silhouette + Double Flame Roar" },
+    { "id": 7, "start": 9.22, "end": 13.01, "name": "Banking FPV Overtake Chase -> Intimate Low Front-Right 3/4 Hero Tracking" },
+    { "id": 8, "start": 13.01, "end": 16.73, "name": "Right-Flank Oncoming Whip-Flyby -> Sustained Rainy Night Flame Finale" }
+  ]
+}
