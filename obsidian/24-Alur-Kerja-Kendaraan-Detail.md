@@ -231,9 +231,94 @@ Scoopy dan BeAT satu keluarga dengan Vario, tetapi bagian yang dipakai ulang tet
 - **Buka pintunya, lalu lihat ke dalam.** Di balik engsel ternyata kosong. Tiang pintu, karet, dan engsel ditambahkan setelah itu.
 - **Hitung ulang ukuran akhir terhadap titik foto.** Antena ternyata 14 mm lebih pendek dan baru ketahuan di tabel ukuran.
 
+## Hasil BMW M4 GT3 EVO (mobil balap)
+
+![[attachments/kendaraan/bmw_m4_gt3.jpg]]
+
+- Mobil pertama untuk game balapan. Luarnya detail, kabinnya hanya yang terlihat lewat kaca.
+- Versi detail: [bmw_m4_gt3.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/bmw_m4_gt3/bmw_m4_gt3.glb), 8,8 MB, 342.831 segitiga.
+- Versi balap: [bmw_m4_gt3_balap.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/bmw_m4_gt3/bmw_m4_gt3_balap.glb), 3,8 MB, 97.881 segitiga, 10 *mesh*.
+- Panjang 5,021 m (resmi 5,020 m), jarak sumbu 2,917 m (sama).
+- Roda berputar dan belok, kaliper tetap diam. Diuji di Three.js: 12 mobil sekitar 15 ms per gambar, belum termasuk lintasan.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/bmw_m4_gt3/README.md).
+
+![[attachments/kendaraan/bmw_m4_gt3_detail.jpg]]
+
+### Pelajaran baru dari M4 GT3
+
+- **Jangan memangkas kulit bodi.** *Decimate* menggeser garis sambungan, jadi tepi buritan kisut. Kulitnya dibangun ulang dengan jala lebih renggang (`M4_H=.055`) dan hasilnya lebih bersih.
+- **Lapisan tipis yang bertumpuk harus dibiarkan utuh.** Pilar B dan kaca samping saling menembus setelah dipangkas. Pemangkasan hanya untuk benda yang berdiri sendiri.
+- **Periksa versi ringan di Three.js dari dekat.** Serpihan di jendela tidak terlihat di render Blender dari jauh.
+- **Gabungkan per poros.** Dari 274 *mesh* menjadi 10, dan roda tetap bisa digerakkan.
+
+## Hasil Ferrari 296 GT3 (mobil balap)
+
+![[attachments/kendaraan/ferrari_296_gt3.jpg]]
+
+- Mobil balap bermesin tengah. Luarnya detail, kabinnya hanya yang terlihat lewat kaca.
+- Versi detail: [ferrari_296_gt3.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/ferrari_296_gt3/ferrari_296_gt3.glb), 8,8 MB, 337.927 segitiga.
+- Versi balap: [ferrari_296_gt3_balap.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/ferrari_296_gt3/ferrari_296_gt3_balap.glb), 4,1 MB, 100.204 segitiga, 10 *mesh*.
+- Jarak sumbu 2,660 m dan jejak roda 1,726/1,710 m, sama dengan data acuan. Panjang resmi versi GT3 tidak ditemukan.
+- Diuji di Three.js: roda berputar dan belok, 12 mobil sekitar 14 ms per gambar, belum termasuk lintasan.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/ferrari_296_gt3/README.md).
+
+![[attachments/kendaraan/ferrari_296_gt3_detail.jpg]]
+
+### Pelajaran baru dari 296 GT3
+
+- **Haluskan sambungan, kunci tepinya.** Dua panel bertemu di bawah lampu dan pantulannya patah. Titik di sekitar sambungan diratakan (`_rata` di `kulit.py`), sedangkan garis tepi hasil ukur tidak bergeser.
+- **Lapisan gelap di balik panel harus diperiksa setelah model diringankan.** Kulit yang lebih kasar melengkung ke dalam, lalu lapisan itu menembus ke luar sebagai bercak hitam. Sekarang `ringan.py` memeriksanya dengan sinar dan mendorongnya masuk.
+- **Rangka pengaman ikut ukuran atap mobilnya sendiri.** Rangka bekas BMW yang diskala menembus atap 296. Rangka baru dibuat 5 cm di bawah kulit atap.
+- **Jangan campur foto dua versi mobil.** Rok dan sirip 296 GT3 Evo berbeda dari versi pertama, jadi foto Evo hanya dipakai untuk garis yang memang sama.
+
+## Hasil Mercedes-AMG GT3 Evo (mobil balap)
+
+![[attachments/kendaraan/mercedes_amg_gt3.jpg]]
+
+- Mobil kedua untuk game balapan, dengan cara kerja yang sama seperti BMW M4 GT3.
+- Versi detail: [mercedes_amg_gt3.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/mercedes_amg_gt3/mercedes_amg_gt3.glb), 9,1 MB, 365.698 segitiga.
+- Versi balap: [mercedes_amg_gt3_balap.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/mercedes_amg_gt3/mercedes_amg_gt3_balap.glb), 4,5 MB, 115.402 segitiga, 10 *mesh*.
+- Panjang 4,745 m (data 4,746 m), lebar bodi 2,048 m (data 2,049 m), tinggi atap 1,240 m (data 1,238 m).
+- Jarak sumbu 2,630 m diambil dari AMG GT jalan raya, karena angka untuk GT3 tidak ditemukan.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/mercedes_amg_gt3/README.md).
+
+![[attachments/kendaraan/mercedes_amg_gt3_detail.jpg]]
+
+### Pelajaran baru dari AMG GT3
+
+- **Ukur lebar per bagian, jangan hanya kotak luar.** Kotak luar memuat spion, jadi panel bawah yang menggelembung 40 mm di belakang roda depan tidak ketahuan. Baru terlihat setelah tiap bagian diukur sendiri.
+- **Beri titik bantu di antara dua garis tepi.** Garis tepinya benar, tetapi permukaan di antaranya bisa melebar. Titik bantu dihitung dari kedua garis itu.
+- **Bercak yang muncul di dua *renderer* bukan pantulan.** Titik putih di atap ternyata rangka kabin yang menembus kulit.
+- **Lubang kecil bisa ikut tertutup di versi renggang.** Ventilasi samping hilang karena dianggap celah kecil. Batasnya sekarang mengikuti kerapatan jala.
+
+## Hasil Lamborghini Huracán GT3 EVO2 (mobil balap)
+
+![[attachments/kendaraan/lamborghini_huracan_gt3.jpg]]
+
+- Mobil keempat untuk game balapan. Luarnya detail, kabinnya hanya yang terlihat lewat kaca.
+- Versi detail: [lamborghini_huracan_gt3.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/lamborghini_huracan_gt3/lamborghini_huracan_gt3.glb), 8,8 MB, 338.294 segitiga.
+- Versi balap: [lamborghini_huracan_gt3_balap.glb](file:///C:/Mirza%20Personal/3d-studio-lab/models/lamborghini_huracan_gt3/lamborghini_huracan_gt3_balap.glb), 4,4 MB, 104.295 segitiga, 10 *mesh*.
+- Lebar 2,217 m (data 2,221 m), tinggi tanpa antena 1,172 m (data 1,165 m), jarak sumbu 2,648 m (sama dengan data).
+- Panjang 4,708 m dengan bibir depan dan sayap, data 4,551 m. Sumbernya tidak menyebut titik ukurnya.
+- Diuji di Three.js: roda berputar dan belok, 12 mobil sekitar 12-15 ms per gambar, belum termasuk lintasan.
+- Cara membangun ulang dan hal yang belum pasti: [README](file:///C:/Mirza%20Personal/3d-studio-lab/models/lamborghini_huracan_gt3/README.md).
+
+![[attachments/kendaraan/lamborghini_huracan_gt3_detail.jpg]]
+
+### Pelajaran baru dari Huracán GT3
+
+- **Periksa GLB akhir, bukan hanya model kerjanya.** Segitiga gelap di rangka putih dan bentuk hitam di atas lampu belakang hanya muncul di versi balap. `ukur/cek_glb.py` membaca berkas akhirnya langsung, tetapi yang di ekor baru ketahuan lewat gambar dekat dari kamera yang sama.
+- **Lapisan gelap tidak perlu ada di semua tempat.** Di ekor ia terlihat lewat ceruk lampu, jadi dibuang mulai dari belakang roda.
+- **Menurunkan atap berarti memeriksa rangka pengaman lagi.** Atap diturunkan agar cocok dengan foto, lalu rangkanya menembus kulit.
+- **Dudukan yang memegang bilah tipis harus berhenti di dalam bilahnya.** Sudut dudukan sayap menembus sisi bawah dan memotong tulisan.
+
 ## Mobil berikutnya
 
 - [x] Toyota Avanza
 - [x] Mitsubishi Pajero Sport
 - [x] Honda Brio
 - [x] Honda HR-V
+- [x] BMW M4 GT3 EVO (balap)
+- [x] Mercedes-AMG GT3 Evo (balap)
+- [x] Ferrari 296 GT3 (balap)
+- [x] Lamborghini Huracán GT3 EVO2 (balap)

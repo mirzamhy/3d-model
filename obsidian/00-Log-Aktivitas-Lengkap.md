@@ -177,6 +177,19 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 - Catatan: [[25-Proyek-UNAIR-Kampus-C]], [[Ref-UNAIR-Kampus-C]].
 - **Revisi 26 Desember 2026:** lima gedung detail dibetulkan lalu dipasang ke *masterplan* (`49,42 MB`, 819.826 segitiga), empat gedung yang hilang ditambahkan, dan sumber foto dicantumkan di `THIRD_PARTY_NOTICES.md`. Ukuran di atas adalah ukuran sebelum revisi.
 
+## Hewan: Kuda Perang dan Beruang Grizzly (27 Desember 2026)
+
+- **Kuda perang** berzirah (`models/kuda_perang/`, 29 MB) dan **beruang grizzly v2** (`models/beruang_v2/`, 68 MB). Beruang v1 diganti karena terbaca seperti landak.
+- **Beruang ringan:** `beruang_v2_ringan.glb`, 93.234 segitiga, 9,2 MB. Bobot perut dan langkahnya dibetulkan memakai data gerak grizzly sungguhan. Versi penuh tidak ditimpa dan masih memakai gerakan lama.
+- **Obsidian baru:** [[26-Cara-Membuat-Hewan-Kuda-dan-Beruang]].
+
+## Mobil Balap untuk Game (28 Desember 2026)
+
+- **BMW M4 GT3 EVO** (`models/bmw_m4_gt3/`) untuk game balapan: versi detail 342.831 segitiga dan versi balap 97.881 segitiga. Lihat [[24-Alur-Kerja-Kendaraan-Detail]].
+- **Mercedes-AMG GT3 Evo** (`models/mercedes_amg_gt3/`): versi detail 365.698 segitiga dan versi balap 115.402 segitiga. Lihat [[24-Alur-Kerja-Kendaraan-Detail]].
+- **Ferrari 296 GT3** (`models/ferrari_296_gt3/`): versi detail 337.927 segitiga dan versi balap 100.204 segitiga. Lihat [[24-Alur-Kerja-Kendaraan-Detail]].
+- **Lamborghini Huracán GT3 EVO2** (`models/lamborghini_huracan_gt3/`): versi detail 338.294 segitiga dan versi balap 104.295 segitiga. Lihat [[24-Alur-Kerja-Kendaraan-Detail]].
+
 ## Inventaris File & Ukuran Eksak
 
 | Kategori | File | Ukuran |

@@ -91,6 +91,7 @@ flowchart LR
 20. [[23-Aset-Kota-dan-Miniatur]] — 101 objek kota dalam tiga tingkat bentuk, hasil uji gerak, dan pelajarannya; videonya di [[Proyek-kota-miniatur]]
 21. [[24-Alur-Kerja-Kendaraan-Detail]] — alur kerja Vario 160 v3 dari foto sampai GLB, uji, dan pelajarannya untuk motor berikutnya
 22. [[25-Proyek-UNAIR-Kampus-C]] — masterplan 61,3 Ha UNAIR Kampus C (MERR-C), 5 gedung detail hero (Rektorat, Masjid Ulul 'Azmi, GKB NANO, Gedung NANI, ACC), dan QA checklist 4-gate
+23. [[26-Cara-Membuat-Hewan-Kuda-dan-Beruang]] — cara membuat kuda dan beruang dari kode: anatomi, sendi, bobot kulit, data gerak asli, versi ringan, dan ujinya
 
 > [!TIP] Tips Navigasi Obsidian
 > Buka **Graph View** (`Ctrl+G`) untuk melihat koneksi antar modul yang sudah diberi warna otomatis berdasarkan tag (`#moc`, `#pipeline`, `#juanda`, `#skyline`, `#livery`, `#troubleshooting`). Catatan baru otomatis tersimpan di folder `notes/`.
