@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>BMW M4 GT3 EVO</title>
+<style>body{margin:0;background:#3a3f47;font:14px system-ui;color:#eee;overflow:hidden}#t{position:fixed;left:14px;top:12px;line-height:1.6}button{font:inherit;margin-right:6px;padding:4px 10px}</style>
+<div id="t"><button data-v="bmw_m4_gt3_balap.glb">Versi balap</button><button data-v="bmw_m4_gt3.glb">Versi detail</button><div id="s">memuat…</div><div>A/D belok · W/S gas dan rem · geser untuk memutar</div></div>
+<script type="importmap">{"imports":{"three":"../../vendor/three/build/three.module.js","three/addons/":"../../vendor/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {OrbitControls} from 'three/addons/controls/OrbitControls.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), N = +(q.get('n') || 1), r = new T.WebGLRenderer({antialias:true}); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .85; r.shadowMap.enabled = true; document.body.append(r.domElement);
+const s = new T.Scene(); s.background = new T.Color(0x3a3f47); s.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .7;
+const c = new T.PerspectiveCamera(32, innerWidth/innerHeight, .1, 200); c.position.set(...(q.get('cam') || '-6.4,2.1,-6.2').split(',').map(Number)); const o = new OrbitControls(c, r.domElement); o.target.set(0, .55, 0); o.update();
+const l = new T.DirectionalLight(0xffffff, 2.2); l.position.set(-4, 8, -3); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); Object.assign(l.shadow.camera, {left:-5, right:5, top:5, bottom:-5}); l.shadow.bias = -.0004; s.add(l);
+const f = new T.Mesh(new T.PlaneGeometry(120, 120), new T.MeshStandardMaterial({color:0x4a4e55, roughness:.9})); f.rotation.x = -Math.PI/2; f.receiveShadow = true; s.add(f);
+let cars = [], R = [], belok = +(q.get('belok') || 0), putar = +(q.get('putar') || 0), laju = 0; const K = {}; onkeydown = e => K[e.key.toLowerCase()] = 1; onkeyup = e => K[e.key.toLowerCase()] = 0;
+const Y = new T.Vector3(0, 1, 0), X = new T.Vector3(1, 0, 0), a = new T.Quaternion(), b = new T.Quaternion();
+async function muat(v){ cars.forEach(m => s.remove(m)); const g = await new GLTFLoader().loadAsync(v); g.scene.traverse(m => { if (m.isMesh){ m.castShadow = m.receiveShadow = true; const p = m.material.map; if (p) p.anisotropy = Math.min(16, r.capabilities.getMaxAnisotropy()); } });
+  cars = [...Array(N)].map((_, i) => { const m = i ? g.scene.clone() : g.scene; m.position.set((i%3)*3, 0, Math.floor(i/3)*6.5); s.add(m); return m; });
+  R = cars.flatMap(m => ['FL','FR','RL','RR'].map(n => { const w = m.getObjectByName('Wheel_'+n), k = m.getObjectByName('Brake_'+n); return {w, k, d: n[0] === 'F', kiri: n[1] === 'L', q: w.quaternion.clone(), qk: k.quaternion.clone()}; })); window.siap = v; }
+window.muat = muat; window.setel = (x, y) => { belok = x; putar = y; };
+document.querySelectorAll('button').forEach(e => e.onclick = () => muat(e.dataset.v)); await muat(q.get('v') || 'bmw_m4_gt3_balap.glb');
+let t0 = performance.now(), fr = 0, tf = t0; function gambar(){ const t = performance.now(), dt = Math.min(.05, (t-t0)/1000); t0 = t; belok += (((K.a||0)-(K.d||0))*.5-belok)*(K.a||K.d ? dt*6 : 0); laju += ((K.w||0)*14-(K.s||0)*18)*dt; laju = Math.max(0, laju*(1-dt*.3)); putar += laju*dt/.345;
+  for (const e of R){ a.setFromAxisAngle(Y, e.d ? belok : 0); b.setFromAxisAngle(X, e.kiri ? putar : -putar); e.w.quaternion.copy(a).multiply(e.q).multiply(b); e.k.quaternion.copy(a).multiply(e.qk); }
+  r.render(s, c); if (++fr && t-tf > 700){ document.getElementById('s').textContent = `${window.siap} · ${r.info.render.triangles.toLocaleString('id')} segitiga digambar · ${r.info.render.calls} panggilan · ${Math.round(fr*1000/(t-tf))} fps · ${Math.round(laju*3.6)} km/j`; fr = 0; tf = t; } }
+r.setAnimationLoop(gambar); window.ukur = n => { const g = r.getContext(), p = new Uint8Array(4), t = performance.now(); for (let i = 0; i < n; i++){ r.render(s, c); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); } return (performance.now()-t)/n; };
+onresize = () => { c.aspect = innerWidth/innerHeight; c.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); };
+</script></html>
