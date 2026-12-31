@@ -92,6 +92,9 @@ flowchart LR
 21. [[24-Alur-Kerja-Kendaraan-Detail]] — alur kerja Vario 160 v3 dari foto sampai GLB, uji, dan pelajarannya untuk motor berikutnya
 22. [[25-Proyek-UNAIR-Kampus-C]] — masterplan 61,3 Ha UNAIR Kampus C (MERR-C), 5 gedung detail hero (Rektorat, Masjid Ulul 'Azmi, GKB NANO, Gedung NANI, ACC), dan QA checklist 4-gate
 23. [[26-Cara-Membuat-Hewan-Kuda-dan-Beruang]] — cara membuat kuda dan beruang dari kode: anatomi, sendi, bobot kulit, data gerak asli, versi ringan, dan ujinya
+24. [[27-Panduan-Kendaraan-untuk-Gemini]] — alur kendaraan Claude per tahap, syarat lolos, dan perintah siap tempel untuk Gemini
+25. [[Proyek-Costume-Party-3D]] — boardgame 3D: 20 karakter chibi, papan lima ruang, dadu fisika, dan pelajarannya
+- [[Proyek-Codenames-3D]]: Codenames 3D dengan tiga tema papan
 
 > [!TIP] Tips Navigasi Obsidian
 > Buka **Graph View** (`Ctrl+G`) untuk melihat koneksi antar modul yang sudah diberi warna otomatis berdasarkan tag (`#moc`, `#pipeline`, `#juanda`, `#skyline`, `#livery`, `#troubleshooting`). Catatan baru otomatis tersimpan di folder `notes/`.

@@ -189,6 +189,7 @@ Kembali ke [[Home]] · Lihat visual alur di [[Pipeline-3D-Video.canvas]].
 - **Mercedes-AMG GT3 Evo** (`models/mercedes_amg_gt3/`): versi detail 365.698 segitiga dan versi balap 115.402 segitiga. Lihat [[24-Alur-Kerja-Kendaraan-Detail]].
 - **Ferrari 296 GT3** (`models/ferrari_296_gt3/`): versi detail 337.927 segitiga dan versi balap 100.204 segitiga. Lihat [[24-Alur-Kerja-Kendaraan-Detail]].
 - **Lamborghini Huracán GT3 EVO2** (`models/lamborghini_huracan_gt3/`): versi detail 338.294 segitiga dan versi balap 104.295 segitiga. Lihat [[24-Alur-Kerja-Kendaraan-Detail]].
+- **Panduan untuk Gemini:** [[27-Panduan-Kendaraan-untuk-Gemini]], ditambah `tools/mulai_kendaraan.py` (menyiapkan folder dan alat ukur) dan `tools/cek_garis.py` (menandai garis ukur yang janggal).
 
 ## Inventaris File & Ukuran Eksak
 
