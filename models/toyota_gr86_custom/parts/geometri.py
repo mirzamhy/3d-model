@@ -673,11 +673,11 @@ def x_sisi_body(s, z):
     # Above beltline: tumblehome inward to roof cant rail (A/C pillars & side glass)
     z_rail = z_roof_rail(s)
     x_rail = x_roof_rail(s)
-    u_top = np.clip((z - zb) / np.maximum(z_rail - zb, 0.08), 0.0, 1.25)
-    # Smooth convex coupe greenhouse tumblehome curve
-    t_blend = u_top ** 1.12
+    u_top = np.clip((z - zb) / np.maximum(z_rail - zb, 0.08), 0.0, 1.0)
+    # Smooth convex coupe greenhouse tumblehome converging cleanly onto x_roof_rail at u_top=1!
+    t_blend = u_top ** 1.08
     x_at_belt = x_max - 0.055 + haunch * 0.7 + f_ridge * 0.4
-    x_upper = x_at_belt * (1.0 - t_blend) + x_rail * t_blend + 0.018 * np.sin(np.clip(u_top, 0, 1) * math.pi)
+    x_upper = x_at_belt * (1.0 - t_blend) + x_rail * t_blend + 0.010 * np.sin(u_top * math.pi)
 
     above = mulus((z - (zb - 0.025)) / 0.055)
     return x_lower * (1.0 - above) + x_upper * above
@@ -765,18 +765,43 @@ def s_front_fascia(x, z):
 
 
 def s_rear_fascia(x, z):
-    """Master Rear Tail / Bumper surface s = f(x, z) (positive s > WB)."""
+    """Master Deeply-Sculpted GR86 (ZN8) Rear Tail & Bumper surface s = f(x, z) (positive s > WB).
+    Captures the 5 signature GR86 ZN8 rear creases ('lekukan belakang'):
+      1. Protruding upper trunk lip overhang (z ~ 0.89..0.92)
+      2. Deep concave trunk recess (-65 mm inward at z ~ 0.72..0.84) for garnish & emblem
+      3. Bold horizontal bumper deck shelf kicking sharply rearward at z ~ 0.64..0.70
+      4. Deep 56 mm trapezoidal license plate cavity (z = 0.34..0.63) framed by angled cheeks
+      5. Muscular sculpted outer bumper cheeks + horizontal character crease under taillights
+    """
     ax = np.abs(np.asarray(x, float))
     z = np.asarray(z, float)
-    # Vertical rear tail profile: crisp upper tail deck -> subtle inward recess for license/taillights -> lower bumper fullness -> diffuser undercut
-    zk = [0.11, 0.22, 0.36, 0.50, 0.66, 0.80, 0.92, 0.98]
-    sc = [3.345, 3.375, 3.402, 3.405, 3.388, 3.358, 3.315, 3.260]
+
+    # Centerline S-curve profile: diffuser undercut -> muscular bumper belly -> bumper deck shelf ->
+    # deep concave trunk recess -> overhanging upper trunk ducktail lip -> roll into decklid!
+    zk = [0.11, 0.22, 0.34, 0.48, 0.62, 0.675, 0.715, 0.78, 0.845, 0.895, 0.935, 0.98]
+    sc = [3.318, 3.356, 3.394, 3.428, 3.430, 3.412, 3.346, 3.332, 3.342, 3.368, 3.344, 3.272]
     s0 = common.pchip(zk, sc, z)
-    # Plan-view wrap forward toward rear wheel arches
-    wrap = 0.225 * ((ax / 0.84) ** 2.25)
-    # Center license plate pocket slight recess
-    plate_recess = -0.018 * mulus((0.23 - ax) / 0.04) * mulus((z - 0.38) / 0.04) * mulus((0.62 - z) / 0.04)
-    return s0 - wrap + plate_recess
+
+    # Organic sports-car plan-view wrap sweeping roundly into SISI rear quarters
+    wrap = 0.248 * ((ax / 0.84) ** 2.15)
+
+    # 1) Deep 56 mm Trapezoidal License Plate Cavity (wider at top w=0.295, tapering cleanly to w=0.232 at bottom!)
+    t_z = np.clip((z - 0.34) / (0.63 - 0.34), 0.0, 1.0)
+    w_cav = 0.232 + 0.063 * t_z
+    in_x = mulus((w_cav - ax) / 0.056)
+    in_z = mulus((z - 0.325) / 0.044) * mulus((0.645 - z) / 0.040)
+    plate_recess = -0.054 * in_x * in_z
+
+    # 2) Muscular sculpted outer bumper cheeks below taillights (|x|=0.44..0.76, z=0.40..0.68)
+    cheek_full = 0.022 * np.exp(-((ax - 0.58) / 0.19) ** 2 - ((z - 0.56) / 0.14) ** 2)
+
+    # 3) Crisp horizontal bumper deck shoulder ridge at z ~ 0.655 wrapping cleanly under taillights
+    shelf_ridge = 0.014 * np.exp(-((z - 0.652) / 0.032) ** 2) * mulus((0.80 - ax) / 0.10)
+
+    # 4) Subtle concave trunk center scallop (deepens trunk recess between taillights |x| < 0.44)
+    trunk_cup = -0.014 * mulus((0.46 - ax) / 0.06) * np.exp(-((z - 0.785) / 0.065) ** 2)
+
+    return s0 - wrap + plate_recess + cheek_full + shelf_ridge + trunk_cup
 
 
 # Instantiate locked Master Fields (imported directly by all 5 specialist agents!)
@@ -852,23 +877,61 @@ DLO_QUARTER_SZ = [
 ]
 
 # Headlamp & Taillamp canonical opening coordinates (right half, mirrored)
+# Anchored to real GR86 (ZN8) photogrammetric proportions (hlI ~ 0.452,-0.705,0.573 -> hlO ~ 0.765,-0.285,0.706)
 HEADLAMP_SPEC = {
     "x_in": 0.455,
     "x_out": 0.805,
-    "s_front": -0.740,
-    "s_back": -0.250,
-    "z_low": 0.495,
-    "z_high": 0.720,
+    "s_front": -0.732,
+    "s_back": -0.282,
+    "z_low": 0.502,
+    "z_high": 0.706,
 }
 
 TAILLAMP_SPEC = {
-    "x_in": 0.420,
-    "x_out": 0.835,
-    "s_front": 3.100,
+    "x_in": 0.412,
+    "x_out": 0.840,
+    "s_front": 2.985,
     "s_back": 3.365,
-    "z_low": 0.695,
-    "z_high": 0.875,
+    "z_low": 0.700,
+    "z_high": 0.860,
 }
+
+
+def headlamp_boundary_curves():
+    """SINGLE SOURCE OF TRUTH for sleek GR86 (ZN8) wedge headlamp pocket boundary (c_low, c_high) in (x, s, z).
+    Consumed identically by BOTH bodi.py (Spatbor_Depan, Spatbor_Atas, Alis_Lampu_Depan) and lampu.py
+    (Lampu_Depan_Lensa, Frit, Housing) so there is ZERO gap and ZERO poke-through spike!
+    """
+    _sc = lambda v: float(np.asarray(v, float).ravel()[0])
+    s_tip = -0.282
+    z_tip = _sc(z_belt(s_tip)) - 0.024  # sleek tapered fender tip (~0.706 m, matching real GR86 ZN8!)
+    x_tip = _sc(SISI.f([[s_tip, z_tip]]))
+
+    # Lower front bumper brow -> swept outer fender notch up to sharp rear-outer tip (x_tip, s_tip, z_tip)
+    low_ctrl = [
+        (0.456, _sc(DEPAN_M.f([[0.456, 0.530]])), 0.530),
+        (0.540, _sc(DEPAN_M.f([[0.540, 0.506]])), 0.506),
+        (0.675, _sc(DEPAN_M.f([[0.675, 0.506]])), 0.506),
+        (_sc(SISI.f([[-0.585, 0.514]])), -0.585, 0.514),
+        (_sc(SISI.f([[-0.485, 0.545]])), -0.485, 0.545),
+        (_sc(SISI.f([[-0.388, 0.592]])), -0.388, 0.592),
+        (_sc(SISI.f([[-0.318, 0.648]])), -0.318, 0.648),
+        (x_tip, s_tip, z_tip),
+    ]
+    # Upper/inner hood seam along KAPM -> tight diagonal rear brow on fender crown to exact SAME (x_tip, s_tip, z_tip)
+    high_ctrl = [
+        (0.456, -0.730, _sc(KAPM.f([[0.456, -0.730]]))),
+        (0.525, -0.686, _sc(KAPM.f([[0.525, -0.686]]))),
+        (0.578, -0.644, _sc(KAPM.f([[0.578, -0.644]]))),
+        (0.612, -0.530, _sc(KAPM.f([[0.612, -0.530]]))),
+        (0.640, -0.420, _sc(KAPM.f([[0.640, -0.420]]))),
+        (0.692, -0.352, _sc(KAPM.f([[0.640, -0.352]])) + 0.008),
+        (0.752, -0.308, z_tip + 0.002),
+        (x_tip, s_tip, z_tip),
+    ]
+    c_low = np.array([tuple(p) for p in catmull(low_ctrl, n=10)], float)
+    c_high = np.array([tuple(p) for p in catmull(high_ctrl, n=10)], float)
+    return c_low, c_high
 
 # Wing mount & exhaust canonical positions
 WING_SPEC = {

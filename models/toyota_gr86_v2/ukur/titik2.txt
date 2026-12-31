@@ -1,0 +1,1 @@
+# nama  potongan x,y  potongan x,y ... (piksel potongan, lihat POT di kurva.py)

@@ -18,6 +18,7 @@ from .geometri import (
     KAPM,
     SISI,
     TAILLAMP_SPEC,
+    headlamp_boundary_curves,
     loft,
     putar,
     z_belt,
@@ -37,62 +38,24 @@ def _interp_curve(C, u):
 
 
 # ================================================================ 1. FLUSH GR86 WEDGE FRONT HEADLIGHTS (RIGHT, MIRRORED)
-def _headlamp_boundary_curves():
-    """Return dense smooth lower and upper 3D boundary curves (x, s, z) matching bodi.py's EXACT headlamp pocket:
-    - Lower/outer edge follows Bumper_Depan top -> Spatbor_Depan headlamp_notch on SISI up to (-0.238, z_belt(-0.238))
-    - Upper/inner edge follows HOOD_EDGE_XS on KAPM -> Spatbor_Atas lead_arc to (-0.238, z_belt(-0.238))
-    Guarantees 100% flush fit with ZERO dark overhang cavity above or beside the lens!
-    """
-    z_rear_top = _scalar(z_belt(-0.238))          # 0.7378
-    x_rear_top = _scalar(SISI.f([[-0.238, z_rear_top]]))  # 0.8187
-
-    # Lower brow (Bumper_Depan, cleanly clearing bumper corner lip!) -> outer swept fender rim (Spatbor_Depan on SISI)
-    low_ctrl = [
-        (0.456, _scalar(DEPAN_M.f([[0.456, 0.530]])), 0.530),
-        (0.540, _scalar(DEPAN_M.f([[0.540, 0.504]])), 0.504),
-        (0.675, _scalar(DEPAN_M.f([[0.675, 0.504]])), 0.504),
-        (_scalar(SISI.f([[-0.598, 0.506]])), -0.598, 0.506),
-        (_scalar(SISI.f([[-0.485, 0.520]])), -0.485, 0.520),
-        (_scalar(SISI.f([[-0.372, 0.562]])), -0.372, 0.562),
-        (_scalar(SISI.f([[-0.288, 0.624]])), -0.288, 0.624),
-        (_scalar(SISI.f([[-0.246, 0.692]])), -0.246, 0.692),
-        (x_rear_top, -0.238, z_rear_top),
-    ]
-    # Upper/inner hood seam (HOOD_EDGE_XS on KAPM) -> rear-top Spatbor_Atas lead_arc
-    high_ctrl = [
-        (0.456, -0.732, _scalar(KAPM.f([[0.456, -0.732]]))),
-        (0.518, -0.692, _scalar(KAPM.f([[0.518, -0.692]]))),
-        (0.575, -0.650, _scalar(KAPM.f([[0.575, -0.650]]))),
-        (0.606, -0.540, _scalar(KAPM.f([[0.606, -0.540]]))),
-        (0.640, -0.420, _scalar(KAPM.f([[0.640, -0.420]]))),
-        (0.652, -0.340, _scalar(KAPM.f([[0.652, -0.340]]))),
-        (0.736, -0.295, 0.728),
-        (x_rear_top, -0.238, z_rear_top),
-    ]
-    c_low = np.array([tuple(p) for p in catmull(low_ctrl, n=10)], float)
-    c_high = np.array([tuple(p) for p in catmull(high_ctrl, n=10)], float)
-    return c_low, c_high
-
-
 def _make_headlamp_canopy():
-    """Return evaluator (pt_ws(u, v, inset), out_normal_ws(u, v)) for sleek, convex corner-wrapping GR86 lens canopy.
-    Stays 100% flush on c_low (v=0) and c_high (v=1) while bowing smoothly outward around the front-fender corner
-    so the lens is genuinely convex (zero concave dip!) and clears bodi.py's Kantong_Lampu_Depan by > 55 mm!
+    """Return evaluator (pt_ws(u, v, inset), out_normal_ws(u, v)) for sleek, taut GR86 (ZN8) wedge lens canopy.
+    Consumes the EXACT shared boundary curves from geometri.headlamp_boundary_curves() (same as bodi.py!)
+    with a sleek low-profile aerodynamic crown (NO bulbous frog-eye bulge, ZERO spike poke-through!).
     """
-    c_low, c_high = _headlamp_boundary_curves()
+    c_low, c_high = headlamp_boundary_curves()
 
     def base_pt(u, v):
         p0 = _interp_curve(c_low, u)
         p1 = _interp_curve(c_high, u)
-        # Smooth convex corner wrap bridging DEPAN_M/SISI (v=0) into KAPM (v=1) without concave dip
         bulge_v = math.sin(v * math.pi)
-        bulge_u = math.sin(u * math.pi) ** 0.62
+        bulge_u = math.sin(u * math.pi) ** 0.75
         b = bulge_v * bulge_u
         pt = p0 * (1.0 - v) + p1 * v
-        # Bow outward (+x) along fender shoulder, forward (-s) along front wrap, gently up (+z)
-        dx = 0.046 * b * (0.45 + 0.65 * math.sin(u * math.pi))
-        ds = -0.036 * b * (1.0 - 0.55 * u)
-        dz = 0.012 * b
+        # Sleek taut aerodynamic GR86 lens crown (less than half the old frog-eye bulge!)
+        dx = 0.018 * b * (0.45 + 0.55 * math.sin(u * math.pi))
+        ds = -0.018 * b * (1.0 - 0.55 * u)
+        dz = 0.004 * b
         return pt + np.array([dx, ds, dz], float)
 
     def out_normal(u, v):
@@ -121,17 +84,17 @@ def _build_headlights():
     us = np.linspace(0.0, 1.0, nu)
     vs = np.linspace(0.0, 1.0, nv)
 
-    # 1A. Flush Convex Curved Outer Polycarbonate Lens (single-sided Lensa_Bening is twosided=True -> crystal clear!)
-    lens_rows = [[tuple(pt_ws(u, v, inset=-0.001)) for v in vs] for u in us]
+    # 1A. Flush Curved Crystal-Clear Polycarbonate Lens sitting strictly inside body pocket
+    lens_rows = [[tuple(pt_ws(u, v, inset=0.0005)) for v in vs] for u in us]
     loft("Lampu_Depan_Lensa", lens_rows, "Lensa_Bening", cermin=True, sudut=55.0, tebal=0.0)
 
-    # 1B. Flush OEM Black Perimeter Frit Sealant Gasket hugging the exact body pocket edge (zero gaps!)
+    # 1B. Flush OEM Black Perimeter Frit Sealant Gasket tucked strictly inside rim (inset=0.003 -> ZERO poke-through!)
     rim_pts = (
-        [pt_ws(u, 0.0, inset=0.001) for u in np.linspace(0.0, 1.0, 22)]
-        + [pt_ws(u, 1.0, inset=0.001) for u in np.linspace(0.96, 0.04, 22)]
+        [pt_ws(u, 0.02, inset=0.003) for u in np.linspace(0.01, 0.98, 22)]
+        + [pt_ws(u, 0.98, inset=0.003) for u in np.linspace(0.96, 0.02, 22)]
     )
     bm_frit = bmesh.new()
-    add_tube(bm_frit, [B(*p) for p in rim_pts], ellipse_2d(0.0065, 0.0048, 10), closed=True)
+    add_tube(bm_frit, [B(*p) for p in rim_pts], ellipse_2d(0.0045, 0.0036, 10), closed=True)
     bmesh.ops.recalc_face_normals(bm_frit, faces=bm_frit.faces)
     new_obj("Lampu_Depan_Frit", bm_frit, "Frit", mirror=True, sharp_angle=55.0)
 
@@ -292,27 +255,28 @@ def _make_taillamp_canopy():
     corner_xs = np.array(corner_xs)
     corner_ss = np.array(corner_ss)
 
-    x_in = 0.425              # Meets bodi.py's Garnish_Belakang (x=±0.432) cleanly!
-    s_side_front = 3.074      # Meets bodi.py's Bodi_Samping rear notch (s=3.066..3.080) with zero gap!
+    s_side_front = 2.990      # Matches real GR86 ZN8 wrap-around fender tip & bodi.py's rear notch!
 
     def base_pt(u, v):
-        # Iconic GR86 tapered wedge silhouette strictly inside z = 0.700..0.862:
-        # - Narrower sleek inner end meeting black garnish (z = 0.722..0.844)
-        # - Sweeping wider & bolder toward the rear corner (z = 0.701..0.860)
-        # - Subtle angled lower-outer chamfer sweeping cleanly up onto the rear fender side (z = 0.734..0.854)
-        w_inner = 1.0 - mulus(u / 0.45)
-        w_outer = mulus((u - 0.74) / 0.26)
-        z_lo = 0.702 + 0.020 * w_inner + 0.032 * w_outer
-        z_hi = 0.860 - 0.016 * w_inner - 0.008 * w_outer
+        # Authentic pinched GR86 (ZN8) rear taillight wedge (matching B1_grid.jpg & RR1_grid.jpg!):
+        # - Slanted inner trunk cut meeting slim black garnish bar
+        # - Lower edge sweeps boldly UPWARD toward the outer corner & rear fender tip (zero boxy rectangle!)
+        # - Upper outer corner curves gracefully downward into a razor-sharp fender blade tip at s=2.990
+        x_in = 0.415 + 0.043 * v
+        w_inner = 1.0 - mulus(u / 0.32)
+        w_corner = mulus((u - 0.35) / 0.42)
+        w_outer = mulus((u - 0.65) / 0.35)
+        z_lo = 0.700 + 0.005 * w_inner + 0.042 * (w_corner ** 1.35) + 0.088 * (w_outer ** 1.20)
+        z_hi = 0.858 - 0.004 * w_inner - 0.018 * (w_outer ** 1.25)
         z = z_lo * (1.0 - v) + z_hi * v
 
         xc = float(np.interp(z, zs_c, corner_xs))
         sc = float(np.interp(z, zs_c, corner_ss))
 
-        # Segment A: u in [0, 0.66] on BELAKANG_M
-        # Segment B: u in [0.66, 0.85] smooth C1 cubic Hermite wrap around rear corner
-        # Segment C: u in [0.85, 1.00] on SISI forward to s_side_front
-        u_a, u_b = 0.66, 0.85
+        # Segment A: u in [0, 0.60] on BELAKANG_M
+        # Segment B: u in [0.60, 0.78] smooth C1 cubic Hermite wrap around rear corner
+        # Segment C: u in [0.78, 1.00] on SISI sweeping forward to sharp pointed tip s_side_front=2.990!
+        u_a, u_b = 0.60, 0.78
         x_a = xc - 0.018
         s_a = _scalar(BELAKANG_M.f([[x_a, z]]))
         s_b = sc - 0.018

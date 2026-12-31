@@ -19,7 +19,7 @@ from .geometri import (
     SISI, KAPM, ATAP, BAGASI_M, DEPAN_M, BELAKANG_M, MedanFunc,
     ARCH_F_SZ, ARCH_R_SZ, DOOR_FRONT_SZ, DOOR_REAR_SZ, HOOD_EDGE_XS,
     DLO_DOOR_SZ, DLO_QUARTER_SZ, HEADLAMP_SPEC, TAILLAMP_SPEC,
-    z_belt, z_roof_rail, x_roof_rail,
+    z_belt, z_roof_rail, x_roof_rail, headlamp_boundary_curves,
     lembar, loft, cor, bulat, halusi, lingkar, dasar_frame, rangka3, teks3d,
 )
 
@@ -316,21 +316,19 @@ def spatbor_depan():
     # Front corner seam matching exact DEPAN_M ∩ SISI intersection (z = 0.120 .. 0.514)
     front_seam = [(_s_intersect_depan_sisi(z), z) for z in np.linspace(0.120, 0.514, 8)]
 
-    # Tight, razor-sharp GR86 triangular wedge headlamp cutout hugging lampu.py's exact rim
-    # (low_ctrl: (-0.495,0.545) -> (-0.370,0.605) -> (-0.268,0.678)) so ZERO dark overhanging cave forms!
-    headlamp_notch = [
-        (_s_intersect_depan_sisi(0.514), 0.514),
-        (-0.500, 0.542),
-        (-0.376, 0.600),
-        (-0.305, 0.648),
-        (-0.265, 0.684),
-        (-0.262, _scalar(_z_fender_top(-0.262))),
-    ]
-    hl_smooth = [tuple(p) for p in halusi(headlamp_notch[:-1], 12)] + [headlamp_notch[-1]]
+    # Consume SINGLE SOURCE OF TRUTH headlamp curves from geometri.py so bodi & lampu match to <1mm!
+    c_low, c_high = headlamp_boundary_curves()
+    x_tip, s_tip, z_tip = float(c_low[-1, 0]), float(c_low[-1, 1]), float(c_low[-1, 2])
 
-    # Top beltline behind headlamp to top of DOOR_FRONT_SZ (uses sleek tapered _z_fender_top!)
-    s_top = np.linspace(-0.262, 0.470, 16)
+    # Extract side-fender segment of c_low (s >= front_seam top s) up to exact (s_tip, z_tip)
+    s_front_top = front_seam[-1][0]
+    side_hl = [(float(p[1]), float(p[2])) for p in c_low if p[1] > s_front_top + 0.005]
+    hl_smooth = [(s_front_top, 0.514)] + side_hl[::3] + [(s_tip, z_tip)]
+
+    # Top beltline behind headlamp tip to top of DOOR_FRONT_SZ
+    s_top = np.linspace(s_tip, 0.470, 16)
     top_edge = [(float(s), _scalar(_z_fender_top(s))) for s in s_top]
+    top_edge[0] = (s_tip, z_tip)
     top_edge[-1] = DOOR_FRONT_SZ[0]
 
     # Rear edge along DOOR_FRONT_SZ down to lower rocker sill
@@ -416,22 +414,18 @@ def spatbor_depan():
     loft("Kantong_Lampu_Depan", hl_rings, "Gelap", cermin=True, sudut=45.0)
 
     # --- Spatbor_Atas: Smooth Transition Bridge between KAPM outer edge & SISI top edge ---
-    # Swept leading edge hugs the exact upper-rear rim of lampu.py's headlamp canopy
-    # ((0.641,-0.415) -> (0.682,-0.346) -> (0.726,-0.295) -> (0.786,-0.266) -> SISI(-0.262))!
-    s_main = np.linspace(-0.262, 0.476, 20)
+    # Swept leading edge uses the EXACT SAME shared c_high rear-brow segment from geometri.headlamp_boundary_curves()!
+    s_main = np.linspace(s_tip, 0.476, 20)
     inner_main = [(_x_hood_edge(s), float(s)) for s in s_main]
     outer_main = [(_scalar(SISI.f([[s, _scalar(_z_fender_top(s))]])), float(s)) for s in s_main]
+    outer_main[0] = (x_tip, s_tip)
 
-    # Exact swept upper-rear headlamp rim curve in (x, s) from hood seam out to SISI corner
-    hl_rim_xs = [
-        (_x_hood_edge(-0.415), -0.415),
-        (0.682, -0.346),
-        (0.728, -0.294),
-        (0.784, -0.266),
-        (outer_main[0][0], -0.262),
-    ]
-    hl_rim_smooth = [tuple(p) for p in halusi(hl_rim_xs, 12)]
-    inner_ext = [(_x_hood_edge(s), float(s)) for s in np.linspace(-0.415, -0.262, 6)[1:-1]]
+    # Extract rear upper brow segment from c_high (s >= -0.420 up to exact (x_tip, s_tip))
+    brow_pts_3d = [p for p in c_high if p[1] >= -0.421]
+    hl_rim_smooth = [(float(p[0]), float(p[1])) for p in brow_pts_3d[::2]]
+    if math.hypot(hl_rim_smooth[-1][0] - x_tip, hl_rim_smooth[-1][1] - s_tip) > 0.002:
+        hl_rim_smooth.append((x_tip, s_tip))
+    inner_ext = [(_x_hood_edge(s), float(s)) for s in np.linspace(hl_rim_smooth[0][1], s_tip, 6)[1:-1]]
 
     contour_top = [hl_rim_smooth[0]] + inner_ext + inner_main + list(reversed(outer_main)) + list(reversed(hl_rim_smooth[1:-1]))
 
@@ -452,36 +446,26 @@ def spatbor_depan():
         cermin=True,
     )
 
-    # --- Alis_Lampu_Depan: Sculpted Painted Upper-Rear Headlamp Brow Closing the Overhead Cave to 0 mm! ---
-    # Rolls smoothly down from Spatbor_Atas leading edge (FENDER_TOP_M) right onto lampu.py's upper headlamp rim!
-    rim_3d_ctrl = [
-        (0.646, -0.415, _scalar(KAPM.f([[0.646, -0.415]]))),
-        (0.682, -0.346, 0.703),
-        (0.726, -0.295, 0.703),
-        (0.784, -0.266, 0.687),
-        (_scalar(SISI.f([[-0.264, 0.683]])), -0.264, 0.683),
-    ]
-    rim_3d = [tuple(p) for p in halusi(rim_3d_ctrl, 16)]
+    # --- Alis_Lampu_Depan: Sculpted Painted Upper-Rear Headlamp Brow Closing the Seam to 0.0 mm! ---
+    # Rolls smoothly from Spatbor_Atas leading edge directly onto the EXACT shared c_high 3D rim!
+    rim_3d = [tuple(p) for p in brow_pts_3d]
     brow_rings = []
     for k, (xr, sr, zr) in enumerate(rim_3d):
-        t = k / (len(rim_3d) - 1)
-        # Upper edge sits cleanly on Spatbor_Atas (FENDER_TOP_M) slightly behind the rim
-        s_up = sr + 0.005
-        x_up = xr + 0.003 * t
-        z_up = _scalar(FENDER_TOP_M.f([[x_up, s_up]])) - 0.001
-        if z_up < zr + 0.002:
-            z_up = zr + 0.002
-        # Smooth 5-station rolled eyebrow descending cleanly onto headlamp frit rim + 6 mm inner return flange
+        t = k / max(1, len(rim_3d) - 1)
+        s_up = sr + 0.006
+        x_up = xr + 0.002 * t
+        z_up = _scalar(FENDER_TOP_M.f([[x_up, s_up]])) - 0.0008
+        if z_up < zr + 0.0015:
+            z_up = zr + 0.0015
         ring = []
         for j, frac in enumerate((0.0, 0.30, 0.62, 0.92, 1.0)):
             ang = frac * math.pi * 0.5
             zv = zr + (z_up - zr) * math.cos(ang)
             sv = s_up + (sr - s_up) * math.sin(ang)
             xv = x_up * (1.0 - frac) + xr * frac
-            # Tuck final lip 4 mm behind the frit gasket so zero gap from every viewing angle!
             if j == 4:
-                sv += 0.004
-                zv -= 0.003
+                sv += 0.005
+                zv -= 0.004
             ring.append((float(xv), float(sv), float(zv)))
         brow_rings.append(ring)
     loft("Alis_Lampu_Depan", brow_rings, "Cat", cermin=True, sudut=58.0)
@@ -635,7 +619,7 @@ def _bodi_samping_contour():
     """Outer 2D (s, z) contour of continuous A-pillar, cant rail, C-pillar & muscular rear quarter panel."""
     # Exact SISI ∩ BELAKANG_M rear corner coordinates so quarter wraps organically around taillight!
     s_tl_hi = _s_intersect_belakang_sisi(0.870)     # ~3.106
-    s_tl_lo = _s_intersect_belakang_sisi(0.694)     # ~3.157
+    s_tl_lo = _s_intersect_belakang_sisi(0.740)     # matches upward-swept Bumper_Belakang corner!
     s_bm_mid = _s_intersect_belakang_sisi(0.510)    # ~3.192
     s_bm_lo = _s_intersect_belakang_sisi(0.340)     # ~3.201
 
@@ -649,12 +633,13 @@ def _bodi_samping_contour():
     for s in s_arc2:
         upper.append((float(s), _scalar(_z_rear_shoulder(s))))
 
-    # 2) Rear corner edge with clean recess notch for TAILLAMP_SPEC (hugging lampu.py's wrap side edge s=3.096)
+    # 2) Rear corner edge with sleek swept GR86 notch for pinched wrap-around taillight (s = 2.990 at tip!)
     rear_edge = [
-        (3.092, 0.858),
-        (3.084, 0.785),
-        (3.090, 0.708),
-        (s_tl_lo, 0.694),
+        (3.058, 0.858),
+        (2.990, 0.840),
+        (3.035, 0.798),
+        (3.078, 0.752),
+        (s_tl_lo, 0.740),
         (s_bm_mid, 0.515),
         (s_bm_lo, 0.340),
     ]
@@ -742,23 +727,26 @@ def bodi_samping():
     )
     _mirror_obj_to_left_only(kiri)
 
-    # --- Pangkal_Pilar_A: Smoothly closes the triangular transition between SISI and ATAP at s=0.474..0.595 ---
-    s_ap = np.linspace(0.474, 0.595, 16)
+    # --- Jembatan_Pilar_Atap: Continuous Full-Length A-Pillar / Cant Rail / C-Pillar Bridge (s=0.472..2.792) ---
+    # Completely eliminates the see-through triangular gaps between ATAP (Kaca_Depan/Atap/Kaca_Belakang)
+    # and SISI (Bodi_Samping A/C-pillars) across the ENTIRE greenhouse!
+    s_ap = np.linspace(0.472, 2.792, 64)
     ap_rings = []
-    for k, sv in enumerate(s_ap):
-        t = k / (len(s_ap) - 1)
-        xr = _scalar(x_roof_rail(sv))
-        zr = _scalar(z_roof_rail(sv))
+    for sv in s_ap:
+        xr = _scalar(x_roof_rail(sv)) - 0.003  # 3 mm overlap under ATAP/Kaca_Depan/Atap/Kaca_Belakang
+        zr = _scalar(ATAP.f([[xr, sv]])) - 0.001
         zb = _scalar(z_belt(sv))
-        z_top = max(zr, zb)
-        xs = _scalar(SISI.f([[sv, z_top]]))
+        z_top = max(_scalar(z_roof_rail(sv)), zb)
+        xs = _scalar(SISI.f([[sv, z_top]])) + 0.002  # 2 mm overlap into Bodi_Samping upper edge
+        if xs < xr + 0.004:
+            xs = xr + 0.004
         ring = []
-        for u in np.linspace(0.0, 1.0, 10):
+        for u in np.linspace(0.0, 1.0, 8):
             xv = xr * (1.0 - u) + xs * u
-            zv = zr * (1.0 - u) + z_top * u + 0.003 * math.sin(u * math.pi) * (1.0 - t)
-            ring.append((xv, float(sv), zv))
+            zv = zr * (1.0 - u) + z_top * u + 0.0025 * math.sin(u * math.pi)
+            ring.append((float(xv), float(sv), float(zv)))
         ap_rings.append(ring)
-    loft("Pangkal_Pilar_A", ap_rings, "Cat", cermin=True, sudut=60.0)
+    loft("Jembatan_Pilar_Atap", ap_rings, "Cat", cermin=True, sudut=60.0)
 
     # --- Bahu_Belakang: Smoothly tapered curved rear shoulder sweeping organically into rounded GR86 tail ---
     # Follows the exact curved BELAKANG_M plan-view wrap & rolls gently downward toward the taillight top edge
@@ -945,19 +933,19 @@ def bagasi():
     top_m = [(float(x), _scalar(BAGASI_M.f([[x, _trunk_rear_s(x)]])) - 0.008) for x in x_top_m]
     right_m = [
         (0.536, 0.878),
-        (0.422, 0.874),
-        (0.418, 0.855),
-        (0.418, 0.712),
+        (0.460, 0.872),
+        (0.456, 0.855),
+        (0.413, 0.712),
     ]
     left_m = [(-x, z) for x, z in reversed(right_m)]
-    bot_m = [(float(x), 0.710) for x in np.linspace(0.418, -0.418, 11)[1:-1]]
+    bot_m = [(float(x), 0.710) for x in np.linspace(0.413, -0.413, 11)[1:-1]]
 
     face_contour = top_m + right_m + bot_m + left_m
 
     lembar(
         "Bagasi_Muka", BELAKANG_M, face_contour,
         mat="Cat",
-        celah=0.0018, r=0.0020, sisip=0.012, h=0.018,
+        celah=0.0018, r=0.0020, sisip=0.012, h=0.014,
         cermin=False,
     )
 
@@ -979,32 +967,33 @@ def bagasi():
         ])
     loft("Bagasi_Bibir", lip_rings, "Cat", cermin=False, sudut=58.0)
 
-    # 4) Iconic GR86 Gloss-Black Rear Trunk Garnish Strip (SINGLE owner: x = ±0.430, z = 0.785..0.855)
-    # Aligned dead-level with the upper-mid band of the wrap-around C-shaped GR86 taillights!
+    # 4) Iconic GR86 Slim Gloss-Black Rear Trunk Garnish Strip (x = ±0.455, z = 0.812..0.854)
+    # Matches real GR86 (ZN8) proportions: slim black blade connecting the upper-inner corners of both taillights,
+    # with the Toyota emblem positioned cleanly BELOW the black garnish on the painted trunk face!
     garnish_pts = bulat(
-        [(-0.430, 0.785), (0.430, 0.785), (0.428, 0.855), (-0.428, 0.855)],
-        r=0.007, n=4,
+        [(-0.455, 0.812), (0.455, 0.812), (0.452, 0.854), (-0.452, 0.854)],
+        r=0.006, n=4,
     )
     lembar(
         "Garnish_Belakang", BELAKANG_M, garnish_pts,
         mat="Cat_Hitam",
-        naik=0.0055, r=0.0022, celah=0.0, sisip=0.010, h=0.018,
+        naik=0.0045, r=0.0020, celah=0.0, sisip=0.009, h=0.018,
         cermin=False,
     )
 
-    # 5) 3D Chrome Toyota Oval Emblem centered cleanly on the rear garnish bar (x = 0, z = 0.820)
-    p_rb = BELAKANG_M.X([[0.0, 0.820]], 0.0058)[0]
-    n_rb = BELAKANG_M.n([[0.0, 0.820]])[0]
+    # 5) 3D Chrome Toyota Oval Emblem centered cleanly BELOW the black garnish bar (real GR86 ZN8 layout: z = 0.768!)
+    p_rb = BELAKANG_M.X([[0.0, 0.768]], 0.0034)[0]
+    n_rb = BELAKANG_M.n([[0.0, 0.768]])[0]
     p_rb_bl = B(p_rb[0], p_rb[1], p_rb[2])
     n_rb_bl = Vector((n_rb[0], -n_rb[1], n_rb[2])).normalized()
     _build_toyota_emblem(
         "Emblem_Toyota_Belakang", p_rb_bl, n_rb_bl, Vector((0.0, 0.0, 1.0)),
-        width=0.088, height=0.056, depth=0.0046,
+        width=0.090, height=0.058, depth=0.0055,
     )
 
-    # 6) Single Crisp 3D GR86 Badge right below-right of garnish (x = 0.300..0.400, z = 0.725..0.758)
-    x_badge = 0.350
-    z_badge = 0.7415
+    # 6) Single Crisp 3D GR86 Badge neatly on lower-right trunk face (x = 0.305, z = 0.730)
+    x_badge = 0.305
+    z_badge = 0.730
     p_gr = BELAKANG_M.X([[x_badge, z_badge]], 0.0022)[0]
     n_gr = BELAKANG_M.n([[x_badge, z_badge]])[0]
     n_gr_bl = Vector((n_gr[0], -n_gr[1], n_gr[2])).normalized()

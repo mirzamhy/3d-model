@@ -353,17 +353,17 @@ def spion():
     - Thin glowing DRL_Amber LED turn-signal blade along front-outer nose
     - Recessed reflective Cermin mirror glass facing rearward
     """
-    # Anchor point on upper front door skin just below beltline (s = 0.68, z = 0.798)
-    s_base = 0.680
-    z_base = 0.798
+    # Anchor point on upper front door skin just below beltline (matching real GR86 door-mounted mirror!)
+    s_base = 0.710
+    z_base = 0.808
     x_door = _scalar(SISI.f([[s_base, z_base]]))
 
     # 1) Gloss-black door mounting foot & swept aerodynamic stalk ("Cat_Hitam")
-    # Foot sits flush & embedded 4 mm into SISI so it NEVER floats
+    # Foot sits flush & embedded 5 mm into SISI so it NEVER floats
     foot_rings = []
-    for k, dn in enumerate((-0.005, 0.004, 0.012)):
-        sc_s = 0.056 * (1.0 - 0.14 * k)
-        sc_z = 0.018 * (1.0 - 0.12 * k)
+    for k, dn in enumerate((-0.006, 0.004, 0.014)):
+        sc_s = 0.068 * (1.0 - 0.14 * k)
+        sc_z = 0.022 * (1.0 - 0.12 * k)
         ring = []
         for a in np.linspace(0.0, math.tau, 16, endpoint=False):
             sv = s_base + math.cos(a) * sc_s
@@ -373,12 +373,12 @@ def spion():
         foot_rings.append(ring)
     loft("Spion_Kaki", foot_rings, "Cat_Hitam", tutup=True, ujung=(True, True), cermin=True, sudut=42.0)
 
-    # Swept aerodynamic stalk angling outward (+X), slightly rearward (+s), and upward (+z) into lower mirror shell
+    # Solid swept aerodynamic stalk angling outward (+X), rearward (+s), and upward (+z) into lower mirror shell
     stalk_stations = [
-        (x_door + 0.004, s_base + 0.002, z_base + 0.004, 0.035, 0.012),
-        (x_door + 0.034, s_base + 0.014, z_base + 0.020, 0.031, 0.010),
-        (x_door + 0.068, s_base + 0.024, z_base + 0.038, 0.030, 0.011),
-        (x_door + 0.104, s_base + 0.034, z_base + 0.055, 0.033, 0.013),
+        (x_door + 0.004, s_base + 0.002, z_base + 0.005, 0.042, 0.015),
+        (x_door + 0.036, s_base + 0.018, z_base + 0.024, 0.038, 0.013),
+        (x_door + 0.070, s_base + 0.034, z_base + 0.046, 0.036, 0.014),
+        (x_door + 0.104, s_base + 0.048, z_base + 0.066, 0.040, 0.016),
     ]
     stalk_rings = []
     for xc, sc, zc, rs, rz in stalk_stations:
@@ -392,40 +392,36 @@ def spion():
         stalk_rings.append(ring)
     loft("Spion_Tangkai", stalk_rings, "Cat_Hitam", tutup=True, ujung=(True, True), cermin=True, sudut=42.0)
 
-    # 2) Sleeker Horizontal Aero-Wedge Mirror Head (~24% slimmer vertically, sharper outer blade taper!)
-    xc_m = x_door + 0.122
-    sc_m = 0.720
-    zc_m = 0.868
+    # 2) Proportioned Sculpted GR86 Coupe Door Mirror Head (real GR86 mirO ~ x=0.985, z=0.91-0.94)
+    xc_m = x_door + 0.128
+    sc_m = 0.775
+    zc_m = 0.896
 
     ts = np.linspace(0.0, 1.0, 14)
 
     def _mirror_ring(t, angs, scale=1.0, s_shift=0.0):
-        # Sleeker aerodynamic wedge expansion from sharp leading blade -> widest belly -> crisp rear rim
-        env = math.sin(min(t / 0.80, 1.0) * math.pi * 0.5) ** 0.58
+        env = math.sin(min(t / 0.80, 1.0) * math.pi * 0.5) ** 0.56
         if t > 0.80:
             env *= (1.0 - 0.05 * ((t - 0.80) / 0.20) ** 2)
         env = max(env, 0.07)
 
-        # Horizontal sports-car blade aspect ratio (rx=0.088, rz=0.040 -> 24% slimmer than 0.053!)
-        rx = 0.088 * env * scale
-        rz = 0.040 * env * scale
-        sv_base = (sc_m - 0.070) + t * 0.118 + s_shift
-        zc_local = zc_m - 0.003 * (1.0 - t)
+        # Authentic coupe mirror aspect ratio (rx=0.094, rz=0.052 -> well-proportioned, not a tiny spoon!)
+        rx = 0.094 * env * scale
+        rz = 0.052 * env * scale
+        sv_base = (sc_m - 0.076) + t * 0.128 + s_shift
+        zc_local = zc_m - 0.004 * (1.0 - t)
         xc_local = xc_m - 0.008 * (1.0 - t)
 
         ring = []
         for a in angs:
             ca, sa = math.cos(a), math.sin(a)
-            # Sharper horizontal superellipse squaring (super-sleek motorsport blade vs tall round egg!)
             sq_x = math.copysign(abs(ca) ** 0.86, ca)
-            sq_z = math.copysign(abs(sa) ** 0.92, sa)
-            # Aggressive outer winglet taper sweeping rearward & slightly upward
-            outer_taper = 1.0 - 0.24 * max(ca, 0.0)
-            # Crisp M/GR aero inner-upper fin crease (subtle horizontal aero accent, not bulky bump)
-            horn = 0.0038 * math.exp(-((ca + 0.52) / 0.30) ** 2) * max(sa, 0.0) * env
+            sq_z = math.copysign(abs(sa) ** 0.90, sa)
+            outer_taper = 1.0 - 0.22 * max(ca, 0.0)
+            horn = 0.0042 * math.exp(-((ca + 0.52) / 0.30) ** 2) * max(sa, 0.0) * env
             xv = xc_local + sq_x * rx
             zv = zc_local + sq_z * rz * outer_taper + horn + 0.004 * max(ca, 0.0)
-            sv = sv_base + 0.026 * max(ca, 0.0) * (1.0 - 0.35 * t) + 0.014 * (ca ** 2) * (1.0 - t)
+            sv = sv_base + 0.028 * max(ca, 0.0) * (1.0 - 0.35 * t) + 0.015 * (ca ** 2) * (1.0 - t)
             ring.append((xv, sv, zv))
         return ring
 
@@ -457,33 +453,33 @@ def spion():
     bm_led = bmesh.new()
     led_pts = []
     for k, u in enumerate(np.linspace(0.08, 0.78, 12)):
-        env = math.sin(min(u / 0.80, 1.0) * math.pi * 0.5) ** 0.58
-        rx = 0.088 * env * 1.015
+        env = math.sin(min(u / 0.80, 1.0) * math.pi * 0.5) ** 0.56
+        rx = 0.094 * env * 1.015
         xc_local = xc_m - 0.008 * (1.0 - u)
-        zc_local = zc_m - 0.003 * (1.0 - u)
+        zc_local = zc_m - 0.004 * (1.0 - u)
         ca = clamp(-0.35 + 1.35 * (k / 11.0), -1.0, 1.0)
         sq_x = math.copysign(abs(ca) ** 0.86, ca)
         xv = xc_local + sq_x * rx
-        sv = (sc_m - 0.070) + u * 0.118 - 0.006 * (1.0 - ca ** 2) + 0.026 * max(ca, 0.0) * (1.0 - 0.35 * u)
+        sv = (sc_m - 0.076) + u * 0.128 - 0.006 * (1.0 - ca ** 2) + 0.028 * max(ca, 0.0) * (1.0 - 0.35 * u)
         zv = zc_local - 0.001 + 0.004 * max(ca, 0.0)
         led_pts.append(B(xv, sv, zv))
     add_tube(bm_led, led_pts, rounded_rect_2d(0.0052, 0.0034, 0.0012, seg=2), closed=False, cap=True)
     new_obj("Spion_Sein", bm_led, "DRL_Amber", mirror=True, sharp_angle=45.0)
 
-    # Reflective Mirror Glass ("Cermin") recessed cleanly inside the sleeker rear cavity facing rearward
+    # Reflective Mirror Glass ("Cermin") recessed cleanly inside the rear cavity facing rearward
     n_mir = Vector((-0.17, -0.985, 0.02)).normalized()
     up_mir = (Vector((0.0, 0.0, 1.0)) - n_mir * n_mir.z).normalized()
     rt_mir = up_mir.cross(n_mir).normalized()
-    p_mir = B(xc_m + 0.002, sc_m + 0.044, zc_m)
+    p_mir = B(xc_m + 0.002, sc_m + 0.048, zc_m)
     X_mir = rangka3(p_mir, rt_mir, up_mir, n_mir)
 
     mir_poly = []
     for a in np.linspace(0.0, math.tau, 28, endpoint=False):
         ca, sa = math.cos(a), math.sin(a)
         sq_x = math.copysign(abs(ca) ** 0.86, ca)
-        sq_z = math.copysign(abs(sa) ** 0.92, sa)
-        outer_tap = 1.0 - 0.22 * max(ca, 0.0)
-        mir_poly.append((sq_x * 0.073, sq_z * 0.032 * outer_tap + 0.003 * max(ca, 0.0)))
+        sq_z = math.copysign(abs(sa) ** 0.90, sa)
+        outer_tap = 1.0 - 0.20 * max(ca, 0.0)
+        mir_poly.append((sq_x * 0.078, sq_z * 0.042 * outer_tap + 0.003 * max(ca, 0.0)))
     bm_mir = bmesh.new()
     cor(bm_mir, X_mir, mir_poly, (), t0=-0.0020, t1=0.0015, r0=0.0004, r1=0.0006, n=2)
     new_obj("Spion_Cermin", bm_mir, "Cermin", mirror=True, sharp_angle=45.0)

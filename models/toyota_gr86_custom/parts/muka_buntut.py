@@ -120,8 +120,8 @@ def _build_front_bumper():
     top_right = [
         (corner[-1][0] - c_inset, 0.528),
         (0.755, 0.514),
-        (0.640, 0.498),
-        (0.505, 0.496),
+        (0.640, 0.506),
+        (0.505, 0.505),
         (0.455, 0.532),
         (0.320, 0.548),
         (0.160, 0.556),
@@ -608,45 +608,48 @@ def _rear_vent_poly(side=1):
     return pts
 
 
+def _diffuser_top_z(x):
+    """Signature GR86 (ZN8) twin-arch sculpted rear diffuser top contour z(x):
+    - Drops cleanly in center (z=0.300) beneath the deep trapezoidal license plate recess
+    - Arches dramatically upward (z=0.382) over the left & right exhaust clusters (|x|~0.45..0.64)
+    - Sweeps sharply down into outer rear bumper corner fangs (|x|>0.70 -> z=0.145)
+    """
+    ax = abs(float(x))
+    # Center saddle z=0.300 rising smoothly into twin muscular exhaust arches z=0.382 around |x|=0.54
+    arch_rise = 0.082 * mulus((ax - 0.245) / 0.135)
+    # Outer vertical drop into bumper corner fangs
+    outer_drop = 0.237 * (mulus((ax - 0.655) / 0.095) ** 1.35)
+    return 0.300 + arch_rise - outer_drop
+
+
 def _build_rear_bumper():
-    """Build Class-A Track Rear Bumper (BELAKANG_M), smooth corner transition, side wrap cheeks, side vents & plate."""
-    corner = _belakang_sisi_pts(0.145, 0.708, n=14)
+    """Build Class-A Deeply-Sculpted GR86 Rear Bumper (BELAKANG_M), trunk deck shelf, twin-arch cutout & recessed plate."""
+    corner = _belakang_sisi_pts(0.145, 0.742, n=15)
     c_inset = 0.010
 
     # Right outer edge (bottom -> top)
     right_edge = [(x - c_inset, z) for x, _, z in corner]
 
-    # Top edge (right -> center -> left) hugging under TAILLAMP_SPEC (z_low=0.695) and center trunk (z=0.720)
+    # Top edge (right -> center -> left) hugging the upward-swept pinched GR86 taillight bottom curve!
     top_right = [
-        (corner[-1][0] - c_inset, 0.708),
-        (0.780, 0.696),
-        (0.620, 0.694),
-        (0.455, 0.696),
-        (0.410, 0.716),
-        (0.240, 0.720),
-        (0.000, 0.720),
+        (corner[-1][0] - c_inset, 0.742),
+        (0.760, 0.730),
+        (0.660, 0.714),
+        (0.540, 0.703),
+        (0.425, 0.702),
+        (0.410, 0.712),
+        (0.240, 0.714),
+        (0.000, 0.714),
     ]
     top_left = [(-x, z) for x, z in reversed(top_right[:-1])]
     left_edge = [(-(x - c_inset), z) for x, _, z in reversed(corner)]
 
-    # Bottom contour arches over the wide carbon rear diffuser & quad exhausts (x = -0.755..+0.755, z = 0.352)
-    bot_arch = [
-        (-(corner[0][0] - c_inset), 0.145),
-        (-0.752, 0.145),
-        (-0.742, 0.255),
-        (-0.715, 0.342),
-        (-0.560, 0.354),
-        (-0.280, 0.356),
-        ( 0.000, 0.356),
-        ( 0.280, 0.356),
-        ( 0.560, 0.354),
-        ( 0.715, 0.342),
-        ( 0.742, 0.255),
-        ( 0.752, 0.145),
-    ]
+    # Iconic GR86 twin-arch diffuser cutout contour sampled densely from _diffuser_top_z(x)
+    x_bot = [-(corner[0][0] - c_inset)] + list(np.linspace(-0.748, 0.748, 37))
+    bot_arch = [(float(xv), _diffuser_top_z(xv)) for xv in x_bot]
 
     outer = bot_arch + right_edge[1:-1] + top_right + top_left + left_edge[1:-1]
-    outer = bulat(outer, 0.008, n=3)
+    outer = bulat(outer, 0.006, n=3)
 
     vent_r = _rear_vent_poly(+1)
     vent_l = _rear_vent_poly(-1)
@@ -658,11 +661,26 @@ def _build_rear_bumper():
         lubang=[vent_r, vent_l],
         mat="Cat",
         r=0.0022,
-        h=0.018,
+        h=0.014,
         celah=0.0012,
         sisip=0.016,
         cermin=False,
     )
+
+    # 3A-extra: Sculpted Horizontal Bumper Deck Shelf bridging concave trunk recess into protruding bumper lip
+    xs_sh = np.linspace(-0.440, 0.440, 29)
+    shelf_rows = []
+    for t_s in np.linspace(0.0, 1.0, 7):
+        row = []
+        for xv in xs_sh:
+            # Top rear edge tucks cleanly under Bagasi_Muka bottom (z=0.715), rolls outward to bumper crest (z=0.672)
+            zv = 0.716 * (1.0 - t_s) + 0.668 * t_s
+            s_in = float(BELAKANG_M.f([[xv, 0.718]])[0]) - 0.008
+            s_out = float(BELAKANG_M.f([[xv, 0.668]])[0]) + 0.002
+            sv = s_in + (s_out - s_in) * (math.sin(t_s * math.pi * 0.5) ** 0.85)
+            row.append((float(xv), float(sv), float(zv)))
+        shelf_rows.append(row)
+    loft("Bumper_Belakang_Rak", shelf_rows, "Cat", cermin=False, sudut=58.0)
 
     # 3B. Smooth C1 Rear Corner Blend Strip bridging BELAKANG_M to SISI (seamless overlap, silky wraparound!)
     s_offset = 0.012
@@ -706,8 +724,8 @@ def _build_rear_bumper():
     side_poly = (
         rear_arch_pts
         + [
-            (2.960, 0.585),
-            (3.085, 0.692),
+            (2.960, 0.595),
+            (3.068, 0.735),
         ]
         + side_rear_edge
         + [(s_bot_arch, 0.145)]
@@ -764,16 +782,15 @@ def _build_rear_bumper():
     bmesh.ops.recalc_face_normals(bm_vl, faces=bm_vl.faces)
     new_obj("Vent_Belakang_Sirip", bm_vl, "Plastik_Halus", mirror=True, sharp_angle=35.0)
 
-    # 3E. Razor-Sharp 3D-Embossed Enameled Metal Rear License Plate inside Carbon Frame!
-    # Viewing from behind (-Y looking +Y): u = (+1, 0, 0) [right], v = (0, 0, +1) [up], n = (0, -1, 0) [rearward].
-    # Slight 1.2-deg pitch matching BELAKANG_M pocket normal; 3D beveled lettering reads 100% unmirrored L->R from behind!
-    s_plate = float(BELAKANG_M.f([[0.0, 0.515]])[0]) + 0.006  # ~3.392, cleanly proud of recessed pocket
+    # 3E. Razor-Sharp 3D-Embossed Enameled Metal Rear License Plate seated DEEP inside the 56 mm trapezoidal cavity!
+    z_plate = 0.488
+    s_plate = float(BELAKANG_M.f([[0.0, z_plate]])[0]) + 0.007
     u_pl = Vector((1.0, 0.0, 0.0))
     n_pl = Vector((0.0, -1.0, 0.02)).normalized()
     v_pl = n_pl.cross(u_pl).normalized()
     if v_pl.z < 0:
         v_pl = -v_pl
-    Xp = rangka3(B(0.0, s_plate, 0.515), u_pl, v_pl, n_pl)
+    Xp = rangka3(B(0.0, s_plate, z_plate), u_pl, v_pl, n_pl)
 
     # Smooth glossy white enameled aluminum plate backing ("GR_Putih", 330 x 160 mm)
     bm_pl = bmesh.new()
@@ -814,12 +831,12 @@ def _build_rear_bumper():
         baut(bm_pb, Xp(sx, 0.051, 0.0016), n_pl, r=0.0045, h=0.0030, jenis="L")
     new_obj("Plat_Nomor_Baut", bm_pb, "Baut_Titanium", sharp_angle=45.0)
 
-    # Twin recessed license plate LEDs under pocket brow
+    # Twin recessed license plate LEDs tucked neatly under overhanging upper trapezoidal cavity brow
     bm_lp_h = bmesh.new()
     bm_lp_e = bmesh.new()
     for sx in (-0.085, 0.085):
-        add_box(bm_lp_h, B(sx, s_plate + 0.004, 0.612), (0.036, 0.020, 0.010), bev=0.0015)
-        add_box(bm_lp_e, B(sx, s_plate + 0.004, 0.606), (0.026, 0.012, 0.003))
+        add_box(bm_lp_h, B(sx, s_plate + 0.012, 0.602), (0.036, 0.020, 0.010), bev=0.0015)
+        add_box(bm_lp_e, B(sx, s_plate + 0.012, 0.596), (0.026, 0.012, 0.003))
     new_obj("Lampu_Plat_Housing", bm_lp_h, "Housing_Gelap", sharp_angle=40.0)
     new_obj("Lampu_Plat_LED", bm_lp_e, "LED_Putih", sharp_angle=45.0)
 
@@ -869,7 +886,7 @@ def _build_rear_diffuser():
         row = []
         for x in xs:
             ax = abs(x)
-            z_top = 0.358 - 0.015 * mulus((ax - 0.65) / 0.12)
+            z_top = max(_diffuser_top_z(x) + 0.005, _diffuser_lower_z(x) + 0.025)
             z_low = _diffuser_lower_z(x)
             if z_ovr is not None:
                 # Underbody Venturi floor tunnel stays above z=0.115 and lifts neatly above exhaust arch
@@ -880,14 +897,24 @@ def _build_rear_diffuser():
             else:
                 z = z_low + (z_top - z_low) * fz
                 s_base = float(BELAKANG_M.f([[x, z]])[0])
-                # Give the center F1 valence a crisp aggressive kick-out
-                kick = 0.014 * (1.0 - mulus((ax - 0.38) / 0.12)) * (1.0 - fz * 0.55)
+                # Crisp sculpted kick-out along the lower diffuser valence & twin exhaust arches
+                kick = 0.018 * (1.0 - mulus((ax - 0.58) / 0.14)) * (1.0 - fz * 0.65)
                 s = s_base + ds_off + kick
             row.append((float(x), float(s), float(z)))
         rows.append(row)
 
     obj_val = loft("Diffuser_Belakang", rows, "Carbon", sudut=36.0, tebal=0.004)
     common.apply_box_uv_mesh(obj_val.data, 12.0)
+
+    # Gloss-black sculpted perimeter accent molding outlining the iconic twin-arch GR86 diffuser seam!
+    bm_trim = bmesh.new()
+    pts_trim = [
+        B(float(xv), float(BELAKANG_M.f([[xv, _diffuser_top_z(xv)]])[0]) + 0.004, _diffuser_top_z(xv))
+        for xv in np.linspace(-0.742, 0.742, 48)
+    ]
+    add_tube(bm_trim, pts_trim, rounded_rect_2d(0.011, 0.009, 0.003, seg=3), closed=False, cap=True)
+    bmesh.ops.recalc_face_normals(bm_trim, faces=bm_trim.faces)
+    new_obj("Diffuser_Bingkai_Atas", bm_trim, "Cat_Hitam", sharp_angle=45.0)
 
     # Recessed dark exhaust tunnel shroud plates behind the twin exhaust arches so zero bright studio leaks behind tips!
     bm_sh = bmesh.new()
@@ -911,11 +938,11 @@ def _build_rear_diffuser():
     bmesh.ops.recalc_face_normals(bm_sh, faces=bm_sh.faces)
     new_obj("Diffuser_Terowongan_Gelap", bm_sh, "Gelap", sharp_angle=55.0)
 
-    # 4B. 4 Bold Vertical Carbon Aero Strake Fins (x = ±0.14, ±0.34, sweeping down to z=0.105 and back to s=3.425!)
+    # 4B. 4 Bold Vertical Carbon Aero Strake Fins conforming to the twin-arch diffuser height
     bm_fin = bmesh.new()
     fin_specs = [
-        (0.140, 3.426, 0.105, 0.348, 3.060),
-        (0.340, 3.404, 0.105, 0.346, 3.070),
+        (0.140, 3.418, 0.105, 0.296, 3.060),
+        (0.340, 3.412, 0.105, 0.335, 3.070),
     ]
     for xf, s_rear, z_bot, z_top, s_front in fin_specs:
         # 2D fin side silhouette in (s, z) mapped via X(u=s, v=z, n=x) — top sweeps cleanly INTO valence!

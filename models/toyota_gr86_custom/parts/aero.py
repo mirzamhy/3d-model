@@ -419,14 +419,12 @@ def build_rear_overfender():
     # Angular sweep around rear wheel arch: front bottom (217.0 deg) -> top (90 deg) -> rear bottom (-33.5 deg)
     ang_deg = np.linspace(217.0, -33.5, n_ang)
 
-    # Outer mounting boundary on SISI (strictly s >= 1.80 behind DOOR_REAR_SZ, z <= 0.840, clearing taillamp!)
-    # Lower front meets Side_Skirt_Body rear cleanly at s = 2.215 (z = 0.108..0.215), then sweeps cleanly
-    # ABOVE the side skirt (z >= 0.225) in a pure monotonically convex teardrop arc — ZERO skirt clash, ZERO crease!
+    # Outer mounting boundary on SISI (smoothly monotonic arc behind DOOR_REAR_SZ, no pinched hook!)
     ak = np.array([-33.5, -12.0,   8.0,  26.0,  44.0,  62.0,  80.0,  96.0, 114.0, 132.0, 152.0, 172.0, 190.0, 204.0, 217.0])
-    sk = np.array([ 3.128, 3.140, 3.130, 3.085, 3.005, 2.865, 2.675, 2.435, 2.175, 1.965, 1.825, 1.805, 1.950, 2.165, 2.215])
-    zk = np.array([ 0.122, 0.295, 0.455, 0.610, 0.720, 0.798, 0.836, 0.840, 0.802, 0.720, 0.585, 0.425, 0.285, 0.215, 0.108])
+    sk = np.array([ 3.128, 3.140, 3.130, 3.085, 3.005, 2.865, 2.675, 2.455, 2.235, 2.060, 1.970, 1.975, 2.045, 2.140, 2.215])
+    zk = np.array([ 0.122, 0.295, 0.455, 0.610, 0.720, 0.798, 0.836, 0.840, 0.804, 0.728, 0.605, 0.455, 0.315, 0.215, 0.108])
     # Smoothly graded arch rim width peaking at x = 0.974 m over the rear wheel arch crown (s=2.575)
-    xk = np.array([ 0.914, 0.944, 0.966, 0.972, 0.974, 0.974, 0.974, 0.974, 0.973, 0.971, 0.967, 0.961, 0.954, 0.946, 0.942])
+    xk = np.array([ 0.914, 0.944, 0.966, 0.972, 0.974, 0.974, 0.974, 0.974, 0.973, 0.970, 0.964, 0.956, 0.948, 0.942, 0.938])
 
     s_out_arr = pchip(ak, sk, ang_deg)
     z_out_arr = pchip(ak, zk, ang_deg)
