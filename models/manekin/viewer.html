@@ -8,7 +8,8 @@
 <!--
   Serve the 3d-studio-lab folder over http and open /models/manekin/viewer.html
   window.seek(t) freezes the current clip at t seconds, for renders. #polos_wanita/Jalan in the address opens that model and clip,
-  #semi_berdua/Jalan/P3,W6 with hair, #semi_berdua/Jalan/P3-hitam,W6-pirang with hair in another colour, #semi_wanita/Jalan/K1-marun with a headscarf.
+  #semi_berdua/Jalan/P3,W6 with hair, #semi_berdua/Jalan/P3-hitam,W6-pirang with hair in another colour, #semi_wanita/Jalan/K1-marun with a headscarf,
+  #tanpa_mata_berdua/Diam/Marah-80 with an expression at 80 percent.
   Design: a measuring bench. Plain warm grey so that only the shape is judged, DIN-style lettering as on drawings,
   one green for whatever is switched on.
 -->
@@ -29,10 +30,14 @@
   :focus-visible { outline: 3px solid #b4561f; outline-offset: 1px; }
   .baris { display: flex; border: 1px solid var(--garis); border-radius: 5px; padding: 2px; margin-bottom: 8px; }
   .baris button { flex: 1 1 auto; padding: 4px 6px; white-space: nowrap; }
+  #jenis { flex-wrap: wrap; } #jenis button { flex: 1 1 45%; }
   .rambut { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .rambut[hidden] { display: none; }
   .rambut span { flex: 0 0 56px; }
   .rambut i { flex: 0 0 22px; height: 22px; border: 1px solid var(--garis); border-radius: 4px; }
+  .rambut input { flex: 1; min-width: 0; height: 32px; accent-color: var(--aktif); }
+  .rambut output { flex: 0 0 40px; text-align: right; font-variant-numeric: tabular-nums; }
+  #muka[hidden] { display: none; }
   .rambut select { flex: 1; min-width: 0; min-height: 38px; background: var(--kertas); }
   #klip button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; align-items: center; }
   #klip span { font-variant-numeric: tabular-nums; opacity: .75; white-space: nowrap; }
@@ -66,10 +71,15 @@
   <h1>Manekin</h1>
   <p id="ukuran"></p>
   <div class="baris" id="jenis" role="group" aria-label="Jenis manekin">
-    <button data-v="stick">Stickman</button><button data-v="polos">Polos</button><button data-v="semi">Semi detail</button>
+    <button data-v="stick">Stickman</button><button data-v="polos">Polos</button><button data-v="semi">Semi detail</button><button data-v="tanpa_mata">Tanpa mata</button>
   </div>
   <div class="baris" id="badan" role="group" aria-label="Bentuk tubuh">
     <button data-v="pria">Pria</button><button data-v="wanita">Wanita</button><button data-v="berdua">Berdua</button>
+  </div>
+  <div id="muka" hidden>
+    <h2>Ekspresi</h2>
+    <label class="rambut"><span>Wajah</span><select id="ekspresi"></select></label>
+    <label class="rambut"><span>Kuat</span><input id="kuat" type="range" min="0" max="100" value="100"><output id="persen"></output></label>
   </div>
   <h2>Rambut dan kerudung</h2>
   <div class="baris" id="mutu" role="group" aria-label="Versi rambut dan kerudung">
@@ -116,6 +126,7 @@ const HAIR = {
 };
 const SCARF = { K1: 'Pashmina', K2: 'Pashmina viscose', K3: 'Segi empat', K4: 'Lilit leher', K5: 'Selendang gradasi' };
 const WORN = { pria: HAIR.pria, wanita: { ...HAIR.wanita, ...SCARF } };
+const FACES = { '': 'Tanpa alis timbul', Netral: 'Netral', Senyum: 'Senyum', Marah: 'Marah', Sedih: 'Sedih', Kaget: 'Kaget', Kesakitan: 'Kesakitan', Teriak: 'Teriak' };
 const isScarf = code => code in SCARF;
 // linear; the colours the five scarves have in their files, set by the photos
 const CLOTH = {
@@ -205,14 +216,15 @@ function props(q) {
 }
 
 let data, slots = [], loops = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, turn = 0;
-const now = { jenis: 'polos', badan: 'berdua', klip: 'Diam', t: 0, arah: 'serong', dekat: false, mutu: 'detail', pria: '', wanita: '', warna_pria: '', warna_wanita: '' }, cache = {};
+const now = { jenis: 'polos', badan: 'berdua', klip: 'Diam', t: 0, arah: 'serong', dekat: false, mutu: 'detail', pria: '', wanita: '', warna_pria: '', warna_wanita: '', ekspresi: '', kuat: 100 }, cache = {};
 const long = () => data.klip.find(k => k.nama === now.klip).detik;
 const load = name => cache[name] ??= new GLTFLoader().loadAsync(name + '.glb').then(({ scene: root, animations }) => {
-  const s = { name: name.match(/[a-z]+_[a-z]+/g).pop(), hair: [], group: new THREE.Group(), root, mixer: new THREE.AnimationMixer(root), clips: Object.fromEntries(animations.map(a => [a.name, a])), floor: strip() };
+  const s = { name: name.match(/(stick|polos|semi|tanpa_mata|ekspresi)_(pria|wanita)/)[0], hair: [], face: [], group: new THREE.Group(), root, mixer: new THREE.AnimationMixer(root), clips: Object.fromEntries(animations.map(a => [a.name, a])), floor: strip() };
   root.traverse(o => {
     if (!o.isSkinnedMesh) return;
     o.frustumCulled = false; o.receiveShadow = true;
     o.castShadow = !o.material.transparent;  // the shaved part is only colour on the skin
+    if (o.morphTargetInfluences) { s.face.push(o); if (!o.material.name.endsWith('Matte')) return; }  // inside of the mouth and teeth
     const scarf = o.material.name.startsWith('Kerudung');
     if (!scarf && !o.material.name.startsWith('Rambut')) { s.mesh = o; return; }
     s.hair.push(o);
@@ -230,17 +242,31 @@ const load = name => cache[name] ??= new GLTFLoader().loadAsync(name + '.glb').t
     };
   });
   s.head = s.mesh.skeleton.bones.filter(b => b.name === 'Head');
+  if (s.face.length) s.nod = ['Neck', 'Head'].map(n => {
+    const i = s.mesh.skeleton.bones.findIndex(b => b.name === n), rest = new THREE.Quaternion().setFromRotationMatrix(s.mesh.skeleton.boneInverses[i].clone().invert());
+    return { bone: s.mesh.skeleton.bones[i], rest, clean: s.mesh.skeleton.bones[i].quaternion.clone() };
+  });
   s.bones = new THREE.SkeletonHelper(root);
   s.bones.material.linewidth = 2;
   s.group.add(root, s.floor);
   return s;
 }).catch(e => { delete cache[name]; throw e; });
 
+/** Face and tilt of the head; the tilt comes on top of the clip, half in the neck and half in the head. */
+function express(s) {
+  const much = now.kuat / 100, m = s.face[0], [nod, lean] = (m.userData.kepala ?? m.parent.userData.kepala)[now.ekspresi] || [0, 0];
+  for (const o of s.face) for (const [n, i] of Object.entries(o.morphTargetDictionary)) o.morphTargetInfluences[i] = n === now.ekspresi ? much : 0;
+  const k = much * Math.PI / 360, w = new THREE.Quaternion().setFromEuler(new THREE.Euler(nod * k, 0, lean * k));
+  for (const b of s.nod) { b.clean.copy(b.bone.quaternion); b.bone.quaternion.multiply(b.rest.clone().invert().multiply(w).multiply(b.rest)); }
+}
+
 function pose() {
   const T = long(), f = now.t * data.fps;
   for (const s of slots) {
     s.action.time = Math.min(now.t, T - 1e-6);
+    if (s.nod) for (const b of s.nod) b.bone.quaternion.copy(b.clean);  // the mixer only writes what changed
     s.mixer.update(0);
+    if (s.nod) express(s);
     s.floor.material.map.offset.y = -(((s.q.lantai || 0) * (loops * T + now.t)) / .5) % 1;
     const i = Math.min(Math.floor(f), Math.round(T * data.fps) - 1), at = (o, list) => o.position.fromArray(list[i]).lerp(new THREE.Vector3().fromArray(list[i + 1]), f - i);
     if (s.q.kotak) at(s.things.box, s.q.kotak.pusat);
@@ -310,22 +336,28 @@ function dye(s) {
     else o.material.color.copy(o.userData.own);
   }
 }
+const bare = () => now.jenis === 'stick' || now.jenis === 'tanpa_mata';  // these two come without hair
+const moves = s => data.model[s.name.replace(/tanpa_mata|ekspresi/, 'semi')];  // the eyeless face moves like the semi-detailed one
 const note = () => {
-  const hair = now.jenis !== 'stick' ? Object.keys(HAIR).filter(k => now[k]).map(k => now[k] + (now['warna_' + k] && '-' + now['warna_' + k])) : [];
-  history.replaceState(null, '', `#${now.jenis}_${now.badan}/${now.klip}${hair.length ? '/' + hair + (now.jenis === 'semi' && now.mutu === 'sederhana' ? '/sederhana' : '') : ''}`);
+  const hair = !bare() ? Object.keys(HAIR).filter(k => now[k]).map(k => now[k] + (now['warna_' + k] && '-' + now['warna_' + k])) : [];
+  history.replaceState(null, '', `#${now.jenis}_${now.badan}/${now.klip}${now.jenis === 'tanpa_mata' && now.ekspresi ? `/${now.ekspresi}${now.kuat < 100 ? '-' + now.kuat : ''}` : ''}${hair.length ? '/' + hair + (now.jenis === 'semi' && now.mutu === 'sederhana' ? '/sederhana' : '') : ''}`);
 };
 
-const wire = (s, on) => [s.mesh, ...s.hair].forEach(o => o.material.wireframe = on);
+const wire = (s, on) => [s.mesh, ...s.face, ...s.hair].forEach(o => o.material.wireframe = on);
 
 function marks() {
   for (const k of ['jenis', 'badan', 'arah']) for (const b of el(k).children) b.setAttribute('aria-pressed', b.dataset.v === now[k]);
   const [full, simple] = el('mutu').children, plain = now.jenis === 'polos' || now.mutu === 'sederhana';  // the plain mannequin only has simple hair
   full.setAttribute('aria-pressed', !plain); simple.setAttribute('aria-pressed', plain);
   full.disabled = now.jenis === 'polos'; full.title = full.disabled ? 'Versi detail hanya ada di manekin semi detail' : '';
+  el('muka').hidden = now.jenis !== 'tanpa_mata';
+  el('ekspresi').value = now.ekspresi; el('kuat').value = now.kuat; el('persen').textContent = `${now.kuat}%`;
+  el('kuat').disabled = !now.ekspresi || now.ekspresi === 'Netral';
   for (const k in HAIR) {  // the stickman has no hair and no scarf
     const colours = isScarf(now[k]) ? CLOTH : DYES, list = el('warna_' + k);
     if (list.colours !== colours) { list.replaceChildren(...Object.entries(colours).map(([code, [name]]) => new Option(name, code))); list.colours = colours; }
-    el('rambut_' + k).value = now.jenis === 'stick' ? '' : now[k];
+    el('rambut_' + k).value = bare() ? '' : now[k];
+    el('rambut_' + k).disabled = now.jenis === 'tanpa_mata'; el('rambut_' + k).title = now.jenis === 'tanpa_mata' ? 'Belum ada rambut untuk manekin tanpa mata' : '';
     el('rambut_' + k).parentElement.hidden = now.badan !== 'berdua' && now.badan !== k;
     el('warna_' + k).value = now['warna_' + k];
     el('warna_' + k).parentElement.hidden = el('rambut_' + k).parentElement.hidden || !el('rambut_' + k).value || now[k] === 'K5';  // that one runs from brown to cream
@@ -340,7 +372,7 @@ function say(text, code) {
 
 async function show(change = {}, keep = true) {
   Object.assign(now, change);
-  const mine = ++turn, names = (now.badan === 'berdua' ? ['pria', 'wanita'] : [now.badan]).map(b => now.jenis !== 'stick' && now[b] ? `${isScarf(now[b]) ? 'kerudung' : 'rambut'}/${now.jenis === 'polos' || now.mutu === 'sederhana' ? 'sederhana/' : ''}${now.jenis}_${b}_${now[b]}` : `${now.jenis}_${b}`);
+  const mine = ++turn, names = (now.badan === 'berdua' ? ['pria', 'wanita'] : [now.badan]).map(b => !bare() && now[b] ? `${isScarf(now[b]) ? 'kerudung' : 'rambut'}/${now.jenis === 'polos' || now.mutu === 'sederhana' ? 'sederhana/' : ''}${now.jenis}_${b}_${now[b]}` : `${now.jenis === 'tanpa_mata' && now.ekspresi ? 'ekspresi' : now.jenis}_${b}`);
   marks();
   const wait = setTimeout(() => mine === turn && say('Memuat manekin'), 150);
   try {
@@ -350,7 +382,7 @@ async function show(change = {}, keep = true) {
     slots = found;
     slots.forEach(s => {
       dye(s);
-      s.q = data.model[s.name].gerakan[now.klip];
+      s.q = moves(s).gerakan[now.klip];
       s.things = props(s.q); s.group.add(s.things);
       s.mixer.stopAllAction(); s.action = s.mixer.clipAction(s.clips[now.klip]); s.action.play();
       s.bones.visible = el('tulang').getAttribute('aria-pressed') === 'true';
@@ -360,13 +392,13 @@ async function show(change = {}, keep = true) {
     });
     if (!keep) { now.t = 0; loops = 0; }
     el('waktu').max = long();
-    el('ukuran').textContent = slots.map(s => `${(data.model[s.name].tinggi * 100).toFixed(0)} cm`).join(' dan ');
+    el('ukuran').textContent = slots.map(s => `${(moves(s).tinggi * 100).toFixed(0)} cm`).join(' dan ');
     note();
     look(); pose(); say('');
     window.ready = true;
   } catch (e) {
     console.error(e);
-    if (mine === turn) say(`File ${names.join('.glb dan ')}.glb tidak bisa dimuat. Jalankan ${names.some(n => n.startsWith('kerudung')) ? 'python buat_kerudung.py di folder models/manekin/kerudung' : names.some(n => n.startsWith('rambut')) ? names.some(n => n.includes('sederhana')) ? 'python buat_sederhana.py di folder models/manekin/rambut' : 'python buat_rambut.py di folder models/manekin/rambut' : 'python buat.py di folder models/manekin'}, lalu muat ulang halaman ini.`);
+    if (mine === turn) say(`File ${names.join('.glb dan ')}.glb tidak bisa dimuat. Jalankan ${names.some(n => n.startsWith('kerudung')) ? 'python buat_kerudung.py di folder models/manekin/kerudung' : names.some(n => n.startsWith('rambut')) ? names.some(n => n.includes('sederhana')) ? 'python buat_sederhana.py di folder models/manekin/rambut' : 'python buat_rambut.py di folder models/manekin/rambut' : (now.jenis === 'tanpa_mata' ? now.ekspresi ? 'python ekspresi.py' : 'python tanpa_mata.py' : 'python buat.py') + ' di folder models/manekin'}, lalu muat ulang halaman ini.`);
   } finally { clearTimeout(wait); }
 }
 
@@ -386,6 +418,9 @@ for (const k in HAIR) {
   el('warna_' + k).onchange = e => { now['warna_' + k] = e.target.value; slots.forEach(dye); note(); };
   el('rambut_' + k).onchange = e => show({ [k]: e.target.value, ...(isScarf(e.target.value) !== isScarf(now[k]) || e.target.value === 'K5' ? { ['warna_' + k]: '' } : {}), ...(now.jenis !== 'stick' ? {} : { jenis: 'semi', [k === 'pria' ? 'wanita' : 'pria']: '' }) });
 }
+el('ekspresi').append(...Object.entries(FACES).map(([code, name]) => new Option(name, code)));
+el('ekspresi').onchange = e => show({ ekspresi: e.target.value });
+el('kuat').oninput = e => { now.kuat = +e.target.value; marks(); pose(); note(); };
 el('mutu').onclick = e => e.target.dataset.v && show({ mutu: e.target.dataset.v });
 el('arah').onclick = e => e.target.dataset.v && (look(e.target.dataset.v), pose());
 el('dekat').onclick = e => { now.dekat = !now.dekat; e.target.setAttribute('aria-pressed', now.dekat); look(); pose(); };
@@ -398,7 +433,7 @@ for (const id of ['tulang', 'jaring']) el(id).onclick = e => {
 el('putar').onclick = () => { playing = !playing; marks(); };
 el('waktu').oninput = e => { playing = false; now.t = +e.target.value; marks(); pose(); };
 addEventListener('keydown', e => {
-  if (!data || !slots.length || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('button, select')) return;
+  if (!data || !slots.length || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('button, select, #kuat')) return;
   if (e.key === ' ') { e.preventDefault(); el('putar').click(); }
   const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (step) { e.preventDefault(); playing = false; now.t = Math.min(Math.max((Math.round(now.t * data.fps) + step) / data.fps, 0), long()); marks(); pose(); }
@@ -431,8 +466,10 @@ try {
       b.dataset.v = n; b.append(k.label.replace(/^Uji (.)/, (_, c) => c.toUpperCase())); s.textContent = `${k.detik.toFixed(1).replace('.', ',')} dtk`; b.append(s); el('klip').append(b);
     }
   }
-  const [, j, b, k, h = '', m = 'detail'] = location.hash.match(/^#(stick|polos|semi)_(pria|wanita|berdua)\/(\w+?)(?:\/([PWK\da-z_,-]+?)(?:\/(sederhana))?)?$/) || [];
+  const [, j, b, k, h = '', m = 'detail'] = location.hash.match(/^#(stick|polos|semi|tanpa_mata)_(pria|wanita|berdua)\/(\w+?)(?:\/([PWK\da-z_,-]+?)(?:\/(sederhana))?|\/[A-Z][a-z]+(?:-\d+)?)?$/) || [];
   for (const [c, w = ''] of h.split(',').map(q => q.split('-'))) for (const g in WORN) if (WORN[g][c]) { now[g] = c; if ((isScarf(c) ? CLOTH : DYES)[w] && c !== 'K5') now['warna_' + g] = w; }
+  const [, face, much] = location.hash.match(/^#tanpa_mata_\w+\/\w+\/([A-Z][a-z]+)(?:-(\d+))?$/) || [];
+  if (face in FACES) { now.ekspresi = face; now.kuat = Math.min(100, +(much ?? 100)); }
   await show(j && data.klip.some(q => q.nama === k) ? { jenis: j, badan: b, klip: k, mutu: m } : {}, false);
 } catch (e) {
   console.error(e);

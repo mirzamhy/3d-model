@@ -1,12 +1,14 @@
 # Manekin
 
-Enam manekin 3D bertulang dengan 19 gerakan. Tidak ada satu pun yang punya mata: stickman dan polos berwajah kosong, semi detail punya hidung, bibir, telinga, dan kelopak yang tertutup rapat tanpa bola mata di baliknya.
+Delapan manekin 3D bertulang dengan 19 gerakan. Tidak ada satu pun yang punya mata: stickman dan polos berwajah kosong, semi detail punya hidung, bibir, telinga, dan kelopak yang tertutup rapat tanpa bola mata di baliknya, sedangkan tanpa mata punya rongga mulus tanpa kelopak di bawah tepi alis yang tegas.
 
 | File | Tinggi | Titik | Tulang |
 |---|---|---|---|
 | `stick_pria.glb`, `stick_wanita.glb` | 178 cm, 166 cm | 13.586 | 38 |
 | `polos_pria.glb`, `polos_wanita.glb` | 178 cm, 166 cm | 35.314 | 68 |
 | `semi_pria.glb`, `semi_wanita.glb` | 178 cm, 166 cm | 48.778 | 68 |
+| `tanpa_mata_pria.glb`, `tanpa_mata_wanita.glb` | 178 cm, 166 cm | 48.778 | 68 |
+| `ekspresi_pria.glb`, `ekspresi_wanita.glb` | 178 cm, 166 cm | sekitar 65.367 dan 55.139 | 68 |
 
 1 unit = 1 meter, telapak kaki di lantai, wajah menghadap `+Z` di Three.js (`-Y` di Blender).
 
@@ -19,6 +21,38 @@ python -m http.server 8093
 ```
 
 Spasi untuk putar atau jeda, panah kiri dan kanan untuk maju per frame. `window.seek(t)` membekukan gerakan di detik ke-`t` untuk render video.
+
+## Wajah tanpa mata
+
+`tanpa_mata_*.glb` dibuat dari `semi_*.glb`. Hanya sekitar 4 ribu titik di wajah yang bergeser; badan, tulang, dan gerakannya sama persis. Untuk membuat ulang:
+
+```powershell
+python tanpa_mata.py
+```
+
+```powershell
+python uji.py tanpa_mata_pria tanpa_mata_wanita
+```
+
+- **Diukur dari foto manekin toko yang dipilih**, dengan jarak dagu ke ubun sebagai penggaris: tinggi dan lengkung tepi alis, panjang bidang di bawahnya sampai dekat pelipis, dan letak titik terdalam.
+- **Disetel dengan mata** terhadap foto yang sama: dalamnya rongga dan tonjolan alis. Satu foto dari depan tidak memberi ukuran kedalaman.
+- Hidung, bibir, telinga, dan bentuk kepala tetap milik manekin semi detail. Lipatan kecil di pipi dan dagu diratakan.
+- Alisnya hanya tonjolan, tanpa rambut alis. Rambut dan kerudung belum ada untuk manekin ini.
+
+### Ekspresi
+
+`ekspresi_*.glb` adalah manekin tanpa mata yang sama, ditambah alis timbul, mulut yang bisa terbuka, dan enam ekspresi: senyum, marah, sedih, kaget, kesakitan, teriak. Di dalam file, tiap ekspresi adalah *morph target* dengan kekuatan 0 sampai 1, jadi bisa dipakai bersama semua gerakan. Di penampil, pilih "Tanpa mata", lalu menu "Ekspresi".
+
+```powershell
+python ekspresi.py
+```
+
+- **Dari data:** arah dan bentuk gerak kulit, rongga mulut, dan gigi berasal dari *base mesh* MakeHuman (CC0), disimpan di `ekspresi_data.npz`. Gerak kelopak mata tidak dipakai.
+- **Disetel dengan mata:** kekuatan tiap gerak di setiap ekspresi, kemiringan kepala, dan bentuk alis timbul. Kelompok ototnya mengikuti kebiasaan FACS, tetapi angkanya bukan hasil ukur orang.
+- **Senyum** dicocokkan dengan angka senyum orang: sudut bibir bergerak 45° dari datar (orang rata-rata sekitar 40°) dan mulut melebar 25% di pria, 27% di wanita (orang 20-an tahun sekitar 23% dan 29%). Angka orangnya dari ringkasan pencarian (jurnal gigi 2019 dan satu tesis), makalah lengkapnya tidak bisa dibuka. Pipinya ikut naik, dan kulit di samping mulut diratakan supaya tidak berkerut.
+- Lebar barisan gigi dikecilkan ke sekitar 60 mm, dan gigi geraham dibuang karena tampak seperti balok di sudut mulut.
+- Kemiringan kepala tersimpan di `extras.kepala` pada mesh (derajat: menunduk, miring) dan dijalankan oleh penampil. Program lain harus menerapkannya sendiri.
+- `uji.py` belum membaca file ini. Tulang, gerakan, dan badan di bawah kepala sama dengan `tanpa_mata_*`, yang lolos uji.
 
 ## Rambut
 

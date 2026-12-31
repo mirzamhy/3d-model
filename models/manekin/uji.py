@@ -24,7 +24,7 @@ RANGE = {"siku": 145, "lutut": 140, "bahu": 175, "pinggul": 120, "pergelangan ta
 
 def info(name):
     d = json.load(open(os.path.join(HERE, "gerakan.json"), encoding="utf8"))
-    return d["model"][name], [k["nama"] for k in d["klip"]]
+    return d["model"][name.replace("tanpa_mata", "semi")], [k["nama"] for k in d["klip"]]  # the eyeless face moves like the semi-detailed one
 
 
 def back(q):
@@ -105,7 +105,7 @@ def main():
     arg = sys.argv[1:]
     take = lambda key, other: arg[arg.index(key) + 1] if key in arg else other
     every, only = int(take("--langkah", 1)), take("--klip", None)
-    names = [a for a in arg if a.split("_")[0] in ("stick", "polos", "semi")] or sorted(json.load(open(os.path.join(HERE, "gerakan.json"), encoding="utf8"))["model"])
+    names = [a for a in arg if a.split("_")[0] in ("stick", "polos", "semi", "tanpa")] or sorted(json.load(open(os.path.join(HERE, "gerakan.json"), encoding="utf8"))["model"])
     jobs = [(n, c, every) for n in names for c in (only.split(",") if only else info(n)[1])]
     length = {k["nama"]: k["detik"] for k in json.load(open(os.path.join(HERE, "gerakan.json"), encoding="utf8"))["klip"]}
     jobs.sort(key=lambda j: -length[j[1]] * (1 if j[0].startswith("stick") else 3))
