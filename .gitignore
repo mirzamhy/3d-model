@@ -95,6 +95,16 @@ models/honda_brio/.log
 models/yamaha_nmax_turbo/inspeksi/
 models/toyota_gr86_custom/renders/
 models/toyota_gr86_custom/inspect/
+models/toyota_gr86_v2/textures/
+models/toyota_gr86_v2/renders/
+models/toyota_gr86_v2/inspeksi/
+models/toyota_gr86_v2/inspect/
+models/bmw_m3_e30_sport_evo/textures/
+models/bmw_m3_e30_sport_evo/renders/
+models/bmw_m3_e30_sport_evo/inspeksi/
+models/skyline_r34_v2/textures/
+models/skyline_r34_v2/renders/
+models/skyline_r34_v2/inspect/
 
 # Creatures: intermediate meshes are rebuilt by semua.sh
 models/kuda_perang/data/
